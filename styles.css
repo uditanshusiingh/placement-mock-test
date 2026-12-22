@@ -962,16 +962,6 @@ aside>b{font-size:14px}
 
 
 /* Coding practice: keep sample and hint content visually neutral across every problem */
-.practice-editor-panel pre{
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  color:var(--fg);
-  font:inherit;
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-}
 .practice-editor-panel:first-child pre{
   padding:0!important;
   border:0!important;
