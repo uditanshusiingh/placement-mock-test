@@ -26,7 +26,7 @@ PORT=<port provided by host>
 ALLOWED_ORIGINS=https://your-site.example.com
 JUDGE0_URL=https://your-judge0.example.com
 JUDGE0_AUTH_TOKEN=<server-side secret, if required by Judge0>
-NQT_HIDDEN_CASES_JSON=<private JSON for both coding problems>
+NQT_HIDDEN_CASES_JSON=<private JSON for all four coding problems>
 RUNS_PER_MINUTE=10
 ```
 
@@ -34,7 +34,7 @@ Use the host's start command `python runner.py`. Keep the Judge0 token in the se
 
 The runner submits each visible and hidden input to Judge0 with CPU, wall-time and memory limits. It returns visible outputs and only pass/fail for hidden tests. Judge0 documents its submission API, execution limits and batch submission endpoints in its [official API documentation](https://ce.judge0.com/docs). The `ce.judge0.com` public service may have its own availability and usage rules; use a Judge0 instance you control or are authorized to use for a public site.
 
-Hidden test data is deliberately excluded from Git. For local use, `hidden_cases.json` is read from the project folder and ignored by `.gitignore`. For deployment, provide the equivalent two-problem JSON through the private `NQT_HIDDEN_CASES_JSON` environment setting or a secret file configured with `NQT_HIDDEN_CASES_FILE`. Each problem needs five objects with string `input` and `output` fields.
+Hidden test data is deliberately excluded from Git. For local use, `hidden_cases.json` is read from the project folder and ignored by `.gitignore`. For deployment, provide the equivalent four-problem JSON through the private `NQT_HIDDEN_CASES_JSON` environment setting or a secret file configured with `NQT_HIDDEN_CASES_FILE`. The order is Mock Test 1's two coding problems, then Mock Test 2's two coding problems. Each problem needs five objects with string `input` and `output` fields.
 
 ## Public service notes
 

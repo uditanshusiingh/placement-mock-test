@@ -39,6 +39,19 @@ VISIBLE_TESTS = [
         ("5 2 4\n", "10"),
         ("3 4 6\n", "12"),
         ("7 5 5\n", "35"),
+    [
+        ("xyzxyabe\n", "6"),
+        ("abba\n", "2"),
+        ("aaaa\n", "1"),
+        ("abcdefghijklmnopqrstuvwxyz\n", "26"),
+        ("dvdf\n", "3"),
+    ],
+    [
+        ("3 11\n1 2 5\n", "3 11"),
+        ("3 6\n1 3 4\n", "2 4"),
+        ("2 7\n2 4\n", "-1 0"),
+        ("1 0\n7\n", "0 1"),
+        ("3 10\n2 3 5\n", "2 3"),
     ],
 ]
 
@@ -144,17 +157,19 @@ class Handler(SimpleHTTPRequestHandler):
             request = json.loads(self.rfile.read(length))
             language = request.get("language")
             problem = request.get("problem")
+            mock = request.get("mock", 0)
             source = request.get("source", "")
-            if language not in LANGUAGES or problem not in (0, 1) or not isinstance(source, str):
+            if language not in LANGUAGES or problem not in (0, 1) or not isinstance(mock, int) or isinstance(mock, bool) or not 0 <= mock <= 9 or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
             if not source.strip() or len(source) > 64_000:
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
+            test_problem = problem + 2 if mock == 1 else problem
             if JUDGE0_URL:
-                self.run_with_judge0(language, problem, source)
+                self.run_with_judge0(language, test_problem, source)
             else:
-                self.run_solution(language, problem, source)
+                self.run_solution(language, test_problem, source)
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self.send_json(400, {"error": f"Invalid request: {exc}"})
 
