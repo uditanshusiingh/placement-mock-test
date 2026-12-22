@@ -258,7 +258,7 @@ if(typeof window.require==='function'){
 window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
 window.require(['vs/editor/editor.main'],function(){
 if(!host.isConnected)return;
-editorInstance=window.monaco.editor.create(host,{value:initialCode,language:editorLanguage,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:14,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,renderLineHighlight:'all',smoothScrolling:true,cursorBlinking:'smooth',padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:editorLanguage+' code editor'});
+editorInstance=window.monaco.editor.create(host,{value:initialCode,language:editorLanguage,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:16,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,renderLineHighlight:'all',smoothScrolling:true,cursorBlinking:'smooth',padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:editorLanguage+' code editor'});
 editorInstance.onDidChangeModelContent(()=>{codingAnswers[ci][editorLanguage]=editorInstance.getValue();saveCodingAnswers()});
 runButton.disabled=false;resetButton.disabled=false;
 },function(){if(host.isConnected)host.innerHTML='<div class="monaco-loading">Monaco Editor could not load. Check your internet connection and refresh this page.</div>'});
