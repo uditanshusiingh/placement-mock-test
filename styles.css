@@ -1083,3 +1083,6 @@ aside>b{font-size:14px}
  .exam-layout .pal button{min-height:42px}
  .exam-layout .row{grid-template-columns:1fr 1fr;gap:7px}
 }
+
+@media(min-width:901px){.exam-layout.coding-layout{grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr)}}
+@media(max-width:900px){.exam-layout.coding-layout{grid-template-columns:minmax(0,1fr)}}
