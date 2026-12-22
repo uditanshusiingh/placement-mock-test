@@ -1156,7 +1156,6 @@ function drawPracticeCoding(problemIndex){
  if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];
  practiceDrafts[problemIndex]=saved;
  const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- const sampleParts=p[4].split(' ? ');
  const sampleText=p[4];
  app.innerHTML=`<header><span>Coding Practice · Problem ${problemIndex+1}</span></header><div class="practice-editor-shell"><div class="practice-editor-top"><button id="practice-back">← Back to problems</button><span class="mock-card-meta">Practice mode · No timer</span></div><div class="practice-editor-grid"><section class="practice-editor-panel"><span class="tracker-kicker">${p[1]}</span><h2>${p[0]}</h2><p>${p[2]}</p><h4>Input / Output</h4><p>${p[3]}</p><h4>Sample</h4><pre>${esc(sampleText)}</pre><h4>Hint</h4><p>${p[5]}</p></section><section class="practice-editor-panel"><h2>Code Editor</h2><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-practice-lang="${id}" class="${lang===id?'selected':''}">${name}</button>`).join('')}</div><div id="practice-code-editor" class="monaco-editor-host" aria-label="${lang} code editor"></div><div class="practice-editor-actions"><button class="p" id="practice-run" disabled>Run test cases</button><button id="practice-reset" disabled>Reset code</button></div><div id="practice-results" class="practice-editor-results" aria-live="polite"></div></section></div></div>`;
  addThemeToggle();
@@ -1172,7 +1171,7 @@ function drawPracticeCoding(problemIndex){
   window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
   window.require(['vs/editor/editor.main'],boot,()=>{host.textContent='Monaco Editor could not load. Refresh and try again.'});
  }else host.textContent='Monaco Editor loader is unavailable. Refresh and try again.';
- app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor)saved[lang]=editor.getValue();savePracticeDrafts();lang=btn.dataset.practiceLang;if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];drawPracticeCoding(problemIndex)});
+ app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor){saved[lang]=editor.getValue();editor.dispose();editor=null}savePracticeDrafts();lang=btn.dataset.practiceLang;if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];drawPracticeCoding(problemIndex)});
  reset.onclick=()=>{if(!editor)return;editor.setValue(CODE_TEMPLATES[lang]);saved[lang]=editor.getValue();savePracticeDrafts()};
  run.onclick=async()=>{
   if(!editor)return;
