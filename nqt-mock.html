@@ -177,6 +177,58 @@ aside small i{border-radius:4px;vertical-align:middle}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+
+/* Card interaction refresh — soft spotlight + edge glow */
+.mock-card,.result-card,.tracker-stats>div,.formula-grid details,.review-item,.q,aside{
+  position:relative;
+  overflow:hidden;
+  transition:transform .24s cubic-bezier(.2,.75,.25,1),border-color .24s ease,box-shadow .24s ease,background-color .24s ease;
+}
+.mock-card,.result-card,.tracker-stats>div,.formula-grid details{
+  background-image:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,0) 58%);
+}
+:root[data-theme=dark] .mock-card,
+:root[data-theme=dark] .result-card,
+:root[data-theme=dark] .tracker-stats>div,
+:root[data-theme=dark] .formula-grid details{
+  background-image:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,0) 58%);
+}
+.mock-card:after,.result-card:after,.tracker-stats>div:after,.formula-grid details:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 12% 0%,rgba(64,156,230,.19),transparent 58%);
+  transition:opacity .24s ease;
+}
+.mock-card:hover,.result-card:hover,.tracker-stats>div:hover,.formula-grid details:hover{
+  transform:translateY(-5px) scale(1.012);
+  border-color:color-mix(in srgb,var(--accent) 58%,var(--line));
+  box-shadow:0 16px 32px rgba(20,67,110,.14),0 0 0 1px color-mix(in srgb,var(--accent) 13%,transparent);
+}
+.mock-card:hover:after,.result-card:hover:after,.tracker-stats>div:hover:after,.formula-grid details:hover:after{opacity:1}
+.review-item:hover,.q:hover,aside:hover{
+  border-color:color-mix(in srgb,var(--accent) 38%,var(--line));
+  box-shadow:0 12px 28px rgba(20,67,110,.09);
+}
+:root[data-theme=dark] .mock-card:hover,
+:root[data-theme=dark] .result-card:hover,
+:root[data-theme=dark] .tracker-stats>div:hover,
+:root[data-theme=dark] .formula-grid details:hover,
+:root[data-theme=dark] .review-item:hover,
+:root[data-theme=dark] .q:hover,
+:root[data-theme=dark] aside:hover{
+  box-shadow:0 16px 34px rgba(0,0,0,.34),0 0 0 1px rgba(91,168,226,.18);
+}
+@media(hover:none){
+  .mock-card:hover,.result-card:hover,.tracker-stats>div:hover,.formula-grid details:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .mock-card,.result-card,.tracker-stats>div,.formula-grid details,.review-item,.q,aside,.mock-card:after,.result-card:after,.tracker-stats>div:after,.formula-grid details:after{transition:none}
+}
+
 </style><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
 <script>
 // [question, [options], correct index]
