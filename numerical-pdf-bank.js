@@ -110,13 +110,14 @@
     ["[Paper 7 · Q11] If a is the percentage corresponding to 24/25 and 30 km is b% of 40 km, find b as a percentage of a².", ["0.81", "78.13", "7.81", "8.13"], 0],
     ["[Paper 7 · Q12] A car travels half its journey at 40 km/h and the remaining half at 60 km/h. Total time is 12 hours. Find the distance.", ["432 km", "144 km", "576 km", "288 km"], 2],
     ["[Paper 7 · Q13] A person travels part of a 2,160 km journey at 120 km/h and the rest at 180 km/h, taking 15 hours total. Find the time spent on the first part.", ["8 h", "9 h", "7 h", "10 h"], 1],
+    ["[Paper 7 · Q18] A cylinder has curved surface area 1320 cm² and total surface area equal to 130% of curved surface area. Find approximate radius (π=22/7).", ["8.28 cm", "9.04 cm", "7.94 cm", "7.62 cm"], 2],
     ["[Paper 7 · Q18] A cylinder has curved surface area 1320 cm² and total surface area equal to 130% of curved surface area. Find approximate radius.", ["8.28 cm", "9.04 cm", "7.94 cm", "7.62 cm"], 2],
 
     // TCS NQT Paper 8 (PDF pages 227-232)
     ["[Paper 8 · Q1] Six bells ring at intervals of 10, 15, 30, 50, 60 and 75 seconds. If they ring together at 10 a.m., how many times do they ring together in the next 3 hours, including 10 a.m.?", ["37", "31", "35", "33"], 0],
     ["[Paper 8 · Q2] 0.125 of a number exceeds 0.1 of it by 13.75. Find the number.", ["495", "275", "110", "550"], 3],
     ["[Paper 8 · Q3] Average age in company P is 20; combined average for P and Q is 23. Employee ratio P:Q is 4:7. Find Q's average age.", ["15", "17", "19", "21"], 3],
-    ["[Paper 8 · Q4] Of 2,000 male and female candidates in equal numbers, 20% of males and 30% of females qualify in a written test; then 10% of those males and 12% of those females qualify in interview. What percentage is stated in the source paper for finally qualified females?", ["55.56%", "180%", "66.67%", "18%"], 3],
+    ["[Paper 8 · Q4] Of 2,000 male and female candidates in equal numbers, 20% of males and 30% of females qualify in a written test; thereafter 10% and 12%, respectively, qualify in interview. What is the percentage of finally qualified females out of finally qualified males, as keyed in the source paper?", ["55.56%", "180%", "66.67%", "18%"], 3],
     ["[Paper 8 · Q6] Of ₹7,000, some is lent at 6% and the rest at 4% simple interest. Total interest after 5 years is ₹1,600. Find the amount lent at 6%.", ["₹5,000", "₹3,000", "₹2,000", "₹4,000"], 2],
     ["[Paper 8 · Q7] A sum earns ₹300 simple interest at 10% for 3 years. If invested at 8% for 3 years, what is the compound interest?", ["₹289.60", "₹1,460.30", "₹259.71", "₹312.50"], 2],
     ["[Paper 8 · Q8] Average weight of a class is 60 kg. It becomes 60.2 kg when a 65 kg student joins. Find the original number of students.", ["20", "24", "25", "22"], 1],
