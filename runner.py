@@ -69,6 +69,23 @@ DEFAULT_VISIBLE_TESTS = [
         ("5\n0 0 0 0 0\n", "0"),
     ],
 ]
+MOCK6_VISIBLE_TESTS = [
+    [
+        ("aaabccdddd\n", "a3bc2d4"),
+        ("aabb\n", "aabb"),
+        ("zzzzzzzzzzzz\n", "z12"),
+        ("abc\n", "abc"),
+        ("aaaaaaaaaab\n", "a10b"),
+    ],
+    [
+        ("4 7\n1 1\n3 4\n4 5\n5 7\n", "9"),
+        ("3 50\n10 60\n20 100\n30 120\n", "220"),
+        ("2 3\n5 10\n6 20\n", "0"),
+        ("3 5\n2 10\n3 15\n4 30\n", "30"),
+        ("5 10\n2 3\n3 4\n4 5\n5 8\n9 15\n", "15"),
+    ],
+]
+
 MOCK5_VISIBLE_TESTS = [
     [
         ("3\n", "12321\n 121\n  1\n 121\n12321"),
@@ -186,7 +203,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
             test_problem = problem
-            selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
+            selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
             cases = selected_tests[test_problem]
             if JUDGE0_URL:
                 self.run_with_judge0(language, test_problem, source, cases)
