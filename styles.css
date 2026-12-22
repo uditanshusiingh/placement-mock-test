@@ -931,7 +931,10 @@ aside>b{font-size:14px}
 .instructions-pattern th,.instructions-pattern td{padding:12px 14px;border:0;border-bottom:1px solid var(--line)}
 .instructions-pattern thead th{background:var(--side);color:var(--fg);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 .instructions-pattern tbody tr:last-child td{border-bottom:1px solid var(--line)}
-.instructions-pattern .pattern-total th{background:var(--side);font-weight:850}
+.instructions-pattern .pattern-total th{background:var(--side)!important;color:var(--fg)!important;font-weight:850;border-top:2px solid var(--line);border-bottom:1px solid var(--line);text-align:left;opacity:1}
+.instructions-pattern .pattern-total th:nth-child(n){color:var(--fg)!important}
+.instructions-pattern .pattern-total th:last-child{text-align:right}
+:root[data-theme=dark] .instructions-pattern .pattern-total th{background:#1b2b3e!important;color:#f1f5fb!important}
 .part-pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:750;white-space:nowrap}
 .part-pill.foundation{background:#e3f1ff;color:#1b5f99}
 .part-pill.advanced{background:#eee8ff;color:#6543a5}
