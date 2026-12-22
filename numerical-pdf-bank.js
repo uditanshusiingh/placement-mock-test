@@ -152,12 +152,12 @@
     ["[Paper 9 · Q18] Find the difference between the greatest and smallest four-digit numbers divisible by 15, 25, 40 and 75.", ["8600", "8300", "8400", "8500"], 2]
   ];
 
-  if (!Array.isArray(window.MOCK1_NUMERICAL)) {
+  if (!Array.isArray(MOCK1_NUMERICAL)) {
     console.error('PDF Numerical bank: MOCK1_NUMERICAL is unavailable; script must load after nqt-mock.html data.');
     return;
   }
-  const seen = new Set(window.MOCK1_NUMERICAL.map(q => String(q[0]).replace(/^\[[^\]]+\]\s*/, '').trim().toLowerCase()));
+  const seen = new Set(MOCK1_NUMERICAL.map(q => String(q[0]).replace(/^\[[^\]]+\]\s*/, '').trim().toLowerCase()));
   const additions = extracted.filter(q => !seen.has(String(q[0]).replace(/^\[[^\]]+\]\s*/, '').trim().toLowerCase()));
-  window.MOCK1_NUMERICAL.push(...additions);
-  console.info('PDF Numerical Ability bank loaded:', additions.length, 'questions added; total:', window.MOCK1_NUMERICAL.length);
+  MOCK1_NUMERICAL.push(...additions);
+  console.info('PDF Numerical Ability bank loaded:', additions.length, 'questions added; total:', MOCK1_NUMERICAL.length);
 })();
