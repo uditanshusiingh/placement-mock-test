@@ -189,6 +189,34 @@ MOCK10_VISIBLE_TESTS = [
     ],
 ]
 
+PRACTICE_TESTS = [
+    [("level\n", "YES"), ("hello\n", "NO"), ("a\n", "YES")],
+    [("hello world\n", "3 7"), ("aeiou\n", "5 0"), ("bcdf\n", "0 4")],
+    [("5\n", "120"), ("0\n", "1"), ("1\n", "1")],
+    [("10\n", "55"), ("1\n", "1"), ("2\n", "1")],
+    [("29\n", "YES"), ("1\n", "NO"), ("2\n", "YES")],
+    [("12 18\n", "6 36"), ("7 5\n", "1 35"), ("9 9\n", "9 9")],
+    [("153\n", "YES"), ("123\n", "NO"), ("0\n", "YES")],
+    [("1230\n", "6 321"), ("7\n", "7 7"), ("100\n", "1 1")],
+    [("5\n4 9 9 2 7\n", "7"), ("3\n1 2 3\n", "2"), ("4\n5 5 5 5\n", "-1")],
+    [("banana\n", "a3 b1 n2"), ("abc\n", "a1 b1 c1"), ("zzza\n", "a1 z3")],
+    [("listen\nsilent\n", "YES"), ("hello\nworld\n", "NO"), ("aab\naba\n", "YES")],
+    [("5 2\n1 2 3 4 5\n", "3 4 5 1 2"), ("3 0\n7 8 9\n", "7 8 9"), ("4 6\n1 2 3 4\n", "3 4 1 2")],
+    [("5\n1 2 4 5\n", "3"), ("2\n1\n", "2"), ("1\n", "1")],
+    [("5 9\n2 7 11 15 1\n", "YES"), ("3 10\n1 2 3\n", "NO"), ("4 8\n4 4 1 2\n", "YES")],
+    [("9\n-2 1 -3 4 -1 2 1 -5 4\n", "6"), ("5\n-5 -2 -8 -1 -3\n", "-1"), ("3\n1 2 3\n", "6")],
+    [("10\n", "1010"), ("0\n", "0"), ("1\n", "1")],
+    [("4\n", "1\n1 1\n1 2 1\n1 3 3 1"), ("1\n", "1"), ("2\n", "1\n1 1")],
+    [("3\n1 2 3\n4 5 6\n7 8 10\n", "16 15"), ("1\n9\n", "9 9"), ("2\n1 2\n3 4\n", "5 5")],
+    [("the quick brown fox jumped\n", "5 jumped"), ("hello world\n", "2 hello"), ("one\n", "1 one")],
+    [("7\n4 5 4 6 5 7 6\n", "4 5 6 7"), ("5\n1 1 1 1 1\n", "1"), ("4\n3 2 3 2\n", "3 2")],
+    [("{[()]}\n", "YES"), ("([)]\n", "NO"), ("()[]{}\n", "YES")],
+    [("MCMXCIV\n", "1994"), ("III\n", "3"), ("IX\n", "9")],
+    [("6 23\n2 5 8 12 16 23\n", "6"), ("5 7\n1 3 5 9 11\n", "-1"), ("1 4\n4\n", "1")],
+    [("5\n5 1 4 2 8\n", "4"), ("3\n3 2 1\n", "3"), ("4\n1 2 3 4\n", "0")],
+    [("3\nflower\nflow\nflight\n", "fl"), ("2\nabc\nab\n", "ab"), ("2\ncat\ndog\n", "-1")],
+]
+
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
     return "\n".join(line.rstrip() for line in text.split("\n"))
@@ -262,21 +290,33 @@ class Handler(SimpleHTTPRequestHandler):
             request = json.loads(self.rfile.read(length))
             language = request.get("language")
             problem = request.get("problem")
+            practice_problem = request.get("practiceProblem")
             mock = request.get("mock", 0)
             source = request.get("source", "")
-            if language not in LANGUAGES or problem not in (0, 1) or not isinstance(mock, int) or isinstance(mock, bool) or not 0 <= mock <= 9 or not isinstance(source, str):
+            is_practice = practice_problem is not None
+            if language not in LANGUAGES or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
+            if is_practice:
+                if not isinstance(practice_problem, int) or isinstance(practice_problem, bool) or not 0 <= practice_problem < len(PRACTICE_TESTS):
+                    self.send_json(400, {"error": "Choose a valid practice problem."})
+                    return
+                cases = PRACTICE_TESTS[practice_problem]
+            else:
+                if problem not in (0, 1) or not isinstance(mock, int) or isinstance(mock, bool) or not 0 <= mock <= 9:
+                    self.send_json(400, {"error": "Choose a supported language and coding problem."})
+                    return
             if not source.strip() or len(source) > 64_000:
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
-            test_problem = problem
-            selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS, 9: MOCK10_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
-            cases = selected_tests[test_problem]
+            if not is_practice:
+                test_problem = problem
+                selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS, 9: MOCK10_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
+                cases = selected_tests[test_problem]
             if JUDGE0_URL:
-                self.run_with_judge0(language, test_problem, source, cases)
+                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=len(cases))
             else:
-                self.run_solution(language, test_problem, source, cases)
+                self.run_solution(language, problem if not is_practice else 0, source, cases)
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self.send_json(400, {"error": f"Invalid request: {exc}"})
 
@@ -371,7 +411,7 @@ class Handler(SimpleHTTPRequestHandler):
             raise RuntimeError(f"Judge0 has no active {language} runtime.")
         return max(candidates, key=lambda item: item.get("id", 0))["id"]
 
-    def run_with_judge0(self, language: str, problem: int, source: str, cases):
+    def run_with_judge0(self, language: str, problem: int, source: str, cases, visible_count=None):
         try:
             language_id = self.judge0_language_id(language)
             submissions = [{"language_id": language_id, "source_code": source, "stdin": test_input, "expected_output": expected, "cpu_time_limit": 2, "wall_time_limit": 5, "memory_limit": 128000} for test_input, expected in cases]
@@ -394,7 +434,7 @@ class Handler(SimpleHTTPRequestHandler):
             output_rows = []
             for index, token in enumerate(tokens):
                 item = submissions_by_token[token]
-                hidden = index >= len(VISIBLE_TESTS[problem])
+                hidden = index >= (visible_count if visible_count is not None else len(VISIBLE_TESTS[problem]))
                 status_id = item.get("status", {}).get("id")
                 row = {"case": index + 1, "hidden": hidden, "passed": status_id == 3}
                 if not hidden:
