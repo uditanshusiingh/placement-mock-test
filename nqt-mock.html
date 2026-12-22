@@ -1453,6 +1453,43 @@ body{
 @media(max-width:600px){
   body{background-attachment:scroll}
 }
+
+/* Clearly visible premium background treatment */
+:root{
+  --surface:rgba(255,255,255,.84);
+}
+:root[data-theme=dark]{
+  --surface:rgba(17,28,44,.86);
+}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 620px 520px at 0% 0%,rgba(37,145,224,.27),transparent 72%),
+    radial-gradient(ellipse 650px 560px at 100% 12%,rgba(139,92,246,.22),transparent 70%),
+    radial-gradient(ellipse 720px 520px at 52% 100%,rgba(20,184,166,.18),transparent 72%),
+    linear-gradient(135deg,#eaf3ff 0%,#f7f4ff 48%,#eaf8f5 100%);
+  background-attachment:fixed;
+}
+:root[data-theme=dark] body{
+  background:
+    radial-gradient(ellipse 650px 540px at 0% 0%,rgba(14,116,190,.30),transparent 72%),
+    radial-gradient(ellipse 700px 580px at 100% 12%,rgba(109,65,190,.25),transparent 70%),
+    radial-gradient(ellipse 760px 560px at 52% 100%,rgba(13,130,119,.19),transparent 72%),
+    linear-gradient(135deg,#081525 0%,#111326 52%,#091b20 100%);
+  background-attachment:fixed;
+}
+.box,.results{background:transparent}
+.mock-card,.tracker,.formula-guide,.q,aside,.result-card,.result-section,
+.coding-problem-panel,.coding-workspace,.learning-hub-card{
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+}
+.mock-card,.tracker,.formula-guide,.q,aside,.result-card,.result-section{
+  background:var(--surface);
+}
+@media(max-width:600px){
+  body,:root[data-theme=dark] body{background-attachment:scroll}
+}
 </style></head><body><h1>Mock Test ${selectedMock+1} · Result</h1><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h2>Section results and answer review</h2>${content}</body></html>`;const url=URL.createObjectURL(new Blob([report],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=`mock-test-${selectedMock+1}-result.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};app.querySelector('#r').onclick=()=>{clearCodingAnswers();prepareMock(selectedMock);instructions()};app.querySelector('#all').onclick=home}
 window.addEventListener('pagehide',clearCodingAnswers);
 theme();
