@@ -222,6 +222,49 @@ def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
     return "\n".join(line.rstrip() for line in text.split("\n"))
 
+
+def load_hidden_cases():
+    """Load four private problem test sets: two from each of the first two mocks."""
+    raw = os.environ.get("NQT_HIDDEN_CASES_JSON")
+    if raw:
+        data = json.loads(raw)
+    else:
+        configured_path = os.environ.get("NQT_HIDDEN_CASES_FILE")
+        path = Path(configured_path) if configured_path else ROOT / "hidden_cases.json"
+        if not path.is_absolute():
+            path = ROOT / path
+        if not path.is_file():
+            return [[], [], [], []]
+        data = json.loads(path.read_text(encoding="utf-8"))
+
+    if not isinstance(data, list) or len(data) != 4:
+        raise ValueError("Hidden test configuration must be an array containing exactly four problem arrays.")
+
+    validated = []
+    for problem_index, problem_cases in enumerate(data):
+        if not isinstance(problem_cases, list) or len(problem_cases) > 100:
+            raise ValueError(f"Hidden test set {problem_index + 1} must be an array of at most 100 cases.")
+        cases = []
+        for case_index, case in enumerate(problem_cases):
+            if (
+                not isinstance(case, dict)
+                or not isinstance(case.get("input"), str)
+                or not isinstance(case.get("output"), str)
+                or len(case["input"]) > 16_000
+                or len(case["output"]) > 16_000
+            ):
+                raise ValueError(
+                    f"Hidden test case {case_index + 1} in set {problem_index + 1} "
+                    "must contain string input/output values up to 16 KB each."
+                )
+            cases.append((case["input"], case["output"]))
+        validated.append(cases)
+    return validated
+
+
+HIDDEN_TESTS = load_hidden_cases()
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -329,14 +372,19 @@ class Handler(SimpleHTTPRequestHandler):
             if not source.strip() or len(source) > 64_000:
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
+            visible_count = 1 if is_practice else 0
             if not is_practice:
                 test_problem = problem
                 selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS, 9: MOCK10_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
-                cases = selected_tests[test_problem]
+                cases = list(selected_tests[test_problem])
+                visible_count = len(cases)
+                hidden_set_index = mock * 2 + test_problem if mock in (0, 1) else None
+                if hidden_set_index is not None:
+                    cases.extend(HIDDEN_TESTS[hidden_set_index])
             if JUDGE0_URL:
-                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases), submit_mode=submit_mode, custom_mode=is_custom)
+                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=visible_count, submit_mode=submit_mode, custom_mode=is_custom)
             else:
-                self.run_solution(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases), submit_mode=submit_mode, custom_mode=is_custom)
+                self.run_solution(language, problem if not is_practice else 0, source, cases, visible_count=visible_count, submit_mode=submit_mode, custom_mode=is_custom)
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self.send_json(400, {"error": f"Invalid request: {exc}"})
 
