@@ -19,6 +19,14 @@ A browser-based placement preparation platform with mock tests for aptitude, ver
 | `nqt-mock.html` | Main mock-test interface, questions, answer options, answer keys, and coding-problem definitions. |
 | `runner.py` | Local HTTP server and coding execution API, including visible test cases for the mock tests. |
 
+## Extended practice features
+
+The browser app includes a local Learning Hub with study targets, flashcards, bookmarks, personal question notes, streak tracking, adaptive section-level recommendations, and JSON backup/restore. These records are stored in the current browser profile. A backup export can be used to move them manually to another browser.
+
+Mock exam enhancements include configurable section durations, section countdown alerts, next-unanswered and next-marked navigation, a pre-submit answer summary, and section/question timing analytics. Coding practice includes difficulty/topic filters, random problem selection, progressive hint reveal, custom input execution, hidden-test submission verdicts, code version history, and run history.
+
+**Deployment boundary:** Google authentication, secure user accounts, cross-device cloud sync, a global leaderboard, and a role-protected question-admin service require a configured backend, database, OAuth credentials, and authorization rules. They are not simulated with client-side localStorage. The current practice runner's test definitions are part of the repository; production-grade hidden tests should be stored server-side outside the public source tree.
+
 ## Requirements
 
 - Python 3.9 or newer
