@@ -155,6 +155,23 @@ MOCK8_VISIBLE_TESTS = [
     ],
 ]
 
+MOCK9_VISIBLE_TESTS = [
+    [
+        ("6\n6 8 0 1 3 9\n", "8 9 1 3 9 -1"),
+        ("4\n9 7 5 3\n", "-1 -1 -1 -1"),
+        ("5\n3 3 4 3 3\n", "4 4 -1 -1 -1"),
+        ("1\n1000000000\n", "-1"),
+        ("5\n2 2 2 3 1\n", "3 3 3 -1 -1"),
+    ],
+    [
+        ("3\n10 20\n20 30\n31 40\n", "2"),
+        ("4\n1 10\n2 3\n4 5\n6 7\n", "2"),
+        ("1\n5 5\n", "1"),
+        ("3\n1 2\n3 4\n5 6\n", "1"),
+        ("4\n1 5\n2 5\n5 8\n6 7\n", "3"),
+    ],
+]
+
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
     return "\n".join(line.rstrip() for line in text.split("\n"))
@@ -237,7 +254,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
             test_problem = problem
-            selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
+            selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
             cases = selected_tests[test_problem]
             if JUDGE0_URL:
                 self.run_with_judge0(language, test_problem, source, cases)
