@@ -314,13 +314,13 @@ class Handler(SimpleHTTPRequestHandler):
                 selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS, 9: MOCK10_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
                 cases = selected_tests[test_problem]
             if JUDGE0_URL:
-                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=len(cases))
+                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases))
             else:
-                self.run_solution(language, problem if not is_practice else 0, source, cases)
+                self.run_solution(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases))
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self.send_json(400, {"error": f"Invalid request: {exc}"})
 
-    def run_solution(self, language: str, problem: int, source: str, cases):
+    def run_solution(self, language: str, problem: int, source: str, cases, visible_count=None):
         with tempfile.TemporaryDirectory(prefix="nqt-run-") as temp:
             work = Path(temp)
             if language == "python":
@@ -366,7 +366,7 @@ class Handler(SimpleHTTPRequestHandler):
                     completed = subprocess.run(run_command, input=test_input, cwd=work, capture_output=True, text=True, timeout=2)
                     output = completed.stdout[:4000]
                     passed = completed.returncode == 0 and normalized(completed.stdout) == normalized(expected)
-                    hidden = False
+                    hidden = index >= (visible_count if visible_count is not None else len(cases))
                     row = {"case": index + 1, "hidden": hidden, "passed": passed}
                     if not hidden:
                         row.update({"input": test_input, "expected": expected, "actual": output, "error": completed.stderr[-2000:]})
@@ -374,8 +374,8 @@ class Handler(SimpleHTTPRequestHandler):
                         row["error"] = "Program failed on a hidden test case."
                     results.append(row)
                 except subprocess.TimeoutExpired:
-                    hidden = False
-                    row = {"case": index + 1, "hidden": hidden, "passed": False, "error": "Time limit exceeded (2 seconds)."}
+                    hidden = index >= (visible_count if visible_count is not None else len(cases))
+                    row = {"case": index + 1, "hidden": hidden, "passed": False, "error": "Time limit exceeded (2 seconds)." }
                     if not hidden:
                         row.update({"input": test_input, "expected": expected, "actual": ""})
                     results.append(row)
