@@ -34,6 +34,8 @@ Use the host's start command `python runner.py`. Keep the Judge0 token in the se
 
 The runner submits each visible and hidden input to Judge0 with CPU, wall-time and memory limits. It returns visible outputs and only pass/fail for hidden tests. Judge0 documents its submission API, execution limits and batch submission endpoints in its [official API documentation](https://ce.judge0.com/docs). The `ce.judge0.com` public service may have its own availability and usage rules; use a Judge0 instance you control or are authorized to use for a public site.
 
+**Startup safety check:** the runner refuses to bind its local compiler-based execution mode to a non-loopback host. If you set `RUNNER_HOST=0.0.0.0` (as required by many hosting providers), you must also configure `JUDGE0_URL`. This prevents an accidental public deployment from executing visitor-submitted programs directly on the web server.
+
 Hidden test data is deliberately excluded from Git. For local use, `hidden_cases.json` is read from the project folder and ignored by `.gitignore`. For deployment, provide the equivalent four-problem JSON through the private `NQT_HIDDEN_CASES_JSON` environment setting or a secret file configured with `NQT_HIDDEN_CASES_FILE`. The order is Mock Test 1's two coding problems, then Mock Test 2's two coding problems. Each problem needs five objects with string `input` and `output` fields.
 
 ## Public service notes
