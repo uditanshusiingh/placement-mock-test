@@ -95,3 +95,14 @@ The coding runner executes submitted source code. Use it only with code you trus
 Copyright © 2026 Uditanshu Kumar. All rights reserved.
 
 The project and its contents remain the property of Uditanshu Kumar. No permission is granted to copy, modify, redistribute, publish, or use this project for commercial purposes without prior written permission from the copyright owner.
+
+
+## Additional dashboard enhancements
+
+- Daily Challenge: one existing mock question is selected per local calendar day; the answer is stored locally after submission.
+- Performance Analytics: recent mock score trend is visualized from the browser's saved performance history.
+- Topic-wise Practice Arena: topic shortcuts filter the existing coding warm-up library.
+- Mock & Paper Archive: quick links to the mock tests already included in the project. These are practice mocks, not verified official previous-year papers.
+- Dashboard cards use lightweight entrance motion and respect reduced-motion preferences.
+
+These features use browser localStorage. They do not provide accounts, cloud synchronization, verified official previous-year paper content, or global leaderboards.
