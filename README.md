@@ -84,4 +84,6 @@ The coding runner executes submitted source code. Use it only with code you trus
 
 ## License
 
-No license is specified in this repository. Unless a license is added, the default copyright rules apply.
+Copyright © 2026 Uditanshu Kumar. All rights reserved.
+
+The project and its contents remain the property of Uditanshu Kumar. No permission is granted to copy, modify, redistribute, publish, or use this project for commercial purposes without prior written permission from the copyright owner.
