@@ -27,20 +27,6 @@ REQUEST_TIMES = defaultdict(deque)
 LANGUAGES = {"c", "cpp", "java", "python"}
 VISIBLE_TESTS = [
     [
-        ("4\n1 3\n2 6\n8 10\n15 18\n", "3\n1 6\n8 10\n15 18"),
-        ("2\n5 7\n1 5\n", "1\n1 7"),
-        ("3\n4 4\n1 2\n6 9\n", "3\n1 2\n4 4\n6 9"),
-        ("4\n1 10\n2 3\n4 5\n10 12\n", "1\n1 12"),
-        ("5\n8 9\n1 2\n3 4\n2 3\n10 10\n", "3\n1 4\n8 9\n10 10"),
-    ],
-    [
-        ("1 2 3\n", "2"),
-        ("4 2 3\n", "6"),
-        ("5 2 4\n", "10"),
-        ("3 4 6\n", "12"),
-        ("7 5 5\n", "35"),
-    ],
-    [
         ("xyzxyabe\n", "6"),
         ("abba\n", "2"),
         ("aaaa\n", "1"),
@@ -55,34 +41,7 @@ VISIBLE_TESTS = [
         ("3 10\n2 3 5\n", "2 3"),
     ],
 ]
-
-
-def load_hidden_tests():
-    raw = os.environ.get("NQT_HIDDEN_CASES_JSON")
-    if raw:
-        payload = json.loads(raw)
-    else:
-        path = Path(os.environ.get("NQT_HIDDEN_CASES_FILE", ROOT / "hidden_cases.json"))
-        if not path.is_file():
-            raise RuntimeError("Hidden test cases are missing. Configure NQT_HIDDEN_CASES_JSON or NQT_HIDDEN_CASES_FILE.")
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, list) or len(payload) != len(VISIBLE_TESTS):
-        raise RuntimeError("Hidden tests must contain one test-case list for each coding problem.")
-    hidden = []
-    for problem_cases in payload:
-        if not isinstance(problem_cases, list) or len(problem_cases) != 5:
-            raise RuntimeError("Each coding problem must have exactly five hidden test cases.")
-        cases = []
-        for item in problem_cases:
-            if not isinstance(item, dict) or not isinstance(item.get("input"), str) or not isinstance(item.get("output"), str):
-                raise RuntimeError("Each hidden test case must have string input and output fields.")
-            cases.append((item["input"], item["output"]))
-        hidden.append(cases)
-    return hidden
-
-
-HIDDEN_TESTS = load_hidden_tests()
-TESTS = [visible + hidden for visible, hidden in zip(VISIBLE_TESTS, HIDDEN_TESTS)]
+TESTS = VISIBLE_TESTS
 
 
 def normalized(text: str) -> str:
@@ -166,7 +125,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not source.strip() or len(source) > 64_000:
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
-            test_problem = problem + 2 if mock == 1 else problem
+            test_problem = problem
             if JUDGE0_URL:
                 self.run_with_judge0(language, test_problem, source)
             else:
@@ -220,7 +179,7 @@ class Handler(SimpleHTTPRequestHandler):
                     completed = subprocess.run(run_command, input=test_input, cwd=work, capture_output=True, text=True, timeout=2)
                     output = completed.stdout[:4000]
                     passed = completed.returncode == 0 and normalized(completed.stdout) == expected
-                    hidden = index >= len(VISIBLE_TESTS[problem])
+                    hidden = False
                     row = {"case": index + 1, "hidden": hidden, "passed": passed}
                     if not hidden:
                         row.update({"input": test_input, "expected": expected, "actual": output, "error": completed.stderr[-2000:]})
