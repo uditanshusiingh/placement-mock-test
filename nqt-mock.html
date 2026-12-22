@@ -1171,7 +1171,7 @@ function drawPracticeCoding(problemIndex){
   window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
   window.require(['vs/editor/editor.main'],boot,()=>{host.textContent='Monaco Editor could not load. Refresh and try again.'});
  }else host.textContent='Monaco Editor loader is unavailable. Refresh and try again.';
- app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor){saved[lang]=editor.getValue();editor.dispose();editor=null}savePracticeDrafts();lang=btn.dataset.practiceLang;if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];drawPracticeCoding(problemIndex)});
+ app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor){saved[lang]=editor.getValue();editor.dispose();editor=null}savePracticeDrafts();lang=btn.dataset.practiceLang;editorLanguage=lang;if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];drawPracticeCoding(problemIndex)});
  reset.onclick=()=>{if(!editor)return;editor.setValue(CODE_TEMPLATES[lang]);saved[lang]=editor.getValue();savePracticeDrafts()};
  run.onclick=async()=>{
   if(!editor)return;
