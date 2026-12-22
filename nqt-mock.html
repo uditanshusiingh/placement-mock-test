@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NQT Practice Mock Test</title>
+<meta name="claude:search" content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout.">
+<meta name="runner-api" content="">
+<style>
+:root{--bg:#fff;--fg:#1b2430;--bar:#1f3a5f;--side:#e8f1fa;--line:#c3d0de;--ok:#2e8b57;--no:#c0392b;--mk:#6c4aa1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{--bg:#121820;--fg:#e6ebf2;--side:#1a2430;--line:#34465a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Arial,sans-serif}
+header{background:var(--bar);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:bold}
+.tabs{display:flex;gap:4px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs span{padding:5px 12px;border:1px solid var(--line);white-space:nowrap}.tabs .on{background:var(--bar);color:#fff}
+main{display:flex;flex-wrap:wrap}.q{flex:3 1 420px;padding:16px;min-width:0}aside{flex:1 1 240px;background:var(--side);padding:14px;border-left:1px solid var(--line)}
+label{display:block;border:1px solid var(--line);padding:9px 12px;margin:8px 0;cursor:pointer}
+button{font:inherit;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;border-radius:3px}
+button.p{background:var(--bar);color:#fff}button:focus-visible{outline:3px solid #e8a317}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.nv{}.na{background:var(--no);color:#fff}.an{background:var(--ok);color:#fff}.mr{background:var(--mk);color:#fff}.cur{outline:3px solid #e8a317}
+.box{max-width:900px;margin:auto;padding:20px}small i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin:0 4px 0 10px}.pattern{width:100%;border-collapse:collapse;margin:12px 0 18px}.pattern th,.pattern td{border:1px solid var(--line);padding:8px;text-align:left}.note{background:var(--side);padding:12px;border-left:4px solid var(--bar)}
+.theme-toggle{margin-left:0}.time-left{margin-left:auto}
+.mock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}.mock-card{padding:16px;text-align:left}.mock-card b{display:block;font-size:17px;margin-bottom:5px}
+.passage{padding:12px;margin:10px 0;background:var(--side);border-left:4px solid var(--bar)}
+.question-image{display:block;width:min(100%,640px);height:auto;margin:12px 0;border:1px solid var(--line)}
+.data-table{border-collapse:collapse;width:min(100%,640px);margin:10px 0}.data-table th,.data-table td{border:1px solid var(--line);padding:7px 10px;text-align:left}.data-table th{background:var(--bar);color:#fff}
+.coding-problem{max-height:38vh;overflow:auto;padding:12px;background:var(--side);border:1px solid var(--line)}.coding-problem h4{margin:12px 0 4px}.test-cases{width:100%;border-collapse:collapse;margin:12px 0}.test-cases th,.test-cases td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.test-cases pre{margin:0;white-space:pre-wrap}.language-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.language-tabs button.selected{background:var(--bar);color:#fff}.code-editor{display:block;width:100%;min-height:280px;resize:vertical;margin:8px 0;padding:12px;background:#101820;color:#e6ebf2;border:1px solid var(--line);font:14px/1.5 Consolas,monospace;tab-size:4}.compiler-note{padding:10px;background:var(--side);border-left:4px solid #e8a317}
+.results{max-width:1100px;margin:auto}.result-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.result-card{padding:16px;background:var(--side);border:1px solid var(--line);border-radius:8px}.result-card b{display:block;font-size:22px}.result-section{border:1px solid var(--line);border-radius:8px;margin:12px 0;overflow:hidden}.result-section summary{cursor:pointer;list-style:none;padding:14px;background:var(--side);font-weight:bold}.result-section summary::-webkit-details-marker{display:none}.result-section summary:after{content:'＋';float:right}.result-section[open] summary:after{content:'−'}.result-details{padding:14px}.review-item{padding:12px;margin:10px 0;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px}.review-item.correct{border-left-color:var(--ok)}.review-item.wrong{border-left-color:var(--no)}.review-item.unanswered{border-left-color:#738093}.review-item h4{margin:0 0 8px}.review-item p{margin:6px 0}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+</style></head><body><div id="app"></div>
+<script>
+// [question, [options], correct index]
+const S=[
+{n:"Numerical Ability",q:[
+["A train 150 m long moving at 54 km/h crosses a pole in how many seconds?",["8","10","12","15"],1],
+["20% of 450 + 30% of 200 = ?",["140","150","160","170"],1],
+["A does a work in 12 days, B in 24 days. Together they take:",["6 days","8 days","9 days","18 days"],1],
+["An item bought for ₹800 is sold at 25% profit. Selling price?",["₹950","₹975","₹1000","₹1025"],2],
+["Average of the first 10 natural numbers is:",["5","5.5","6","10"],1]]},
+{n:"Verbal Ability",q:[
+["Choose the synonym of “abundant”.",["Scarce","Plentiful","Tiny","Rigid"],1],
+["Choose the antonym of “expand”.",["Stretch","Widen","Contract","Grow"],2],
+["She ___ here since 2022.",["works","is working","has worked","worked"],2],
+["Choose the correct spelling.",["Occurence","Occurrence","Ocurrence","Occurrance"],1],
+["“Break the ice” means:",["Start a conversation","Cause damage","Feel cold","End a friendship"],0]]},
+{n:"Reasoning Ability",q:[
+["2, 6, 12, 20, 30, ?",["36","40","42","44"],2],
+["If CAT is coded DBU, then DOG is:",["EPH","ENH","FQI","CNF"],0],
+["Ravi walks 3 km north, then 4 km east. Distance from start?",["7 km","5 km","1 km","6 km"],1],
+["Odd one out:",["Square","Rectangle","Triangle","Rhombus"],2],
+["All roses are flowers. Some flowers fade quickly. Which must be true?",["All roses fade quickly","Some roses fade quickly","All roses are flowers","No rose fades"],2]]}];
+S[0].q.push(
+["A sum of ₹5,000 earns simple interest at 8% per year for 2 years. Interest?",["₹600","₹700","₹800","₹900"],2],
+["A price of ₹1,200 is discounted by 15%. Sale price?",["₹1,000","₹1,020","₹1,040","₹1,080"],1],
+["If 3x + 7 = 28, find x.",["5","6","7","8"],2],
+["A car travels 180 km in 3 hours. Average speed?",["50 km/h","55 km/h","60 km/h","65 km/h"],2],
+["The ratio of boys to girls is 3:5. If there are 40 students, how many boys?",["12","15","18","25"],1],
+["A number increases from 80 to 100. Percentage increase?",["20%","25%","30%","40%"],1],
+["The HCF of 36 and 48 is:",["6","8","12","16"],2],
+["A shop buys an item for ₹600 and sells it for ₹690. Profit percentage?",["10%","12%","15%","18%"],2],
+["What is 3/4 of 240?",["160","170","180","190"],2],
+["A can complete a job in 10 days. What fraction is completed in 4 days at the same rate?",["1/5","2/5","1/2","3/5"],1],
+["Find the median of 3, 7, 9, 12, 15.",["7","9","10","12"],1],
+["A 40-litre mixture has milk and water in the ratio 3:1. How much water is in it?",["8 L","10 L","12 L","15 L"],0],
+["If 5 pens cost ₹75, what is the cost of 8 pens at the same rate?",["₹100","₹110","₹120","₹125"],2],
+["A square has side 9 cm. Its area is:",["18 cm²","36 cm²","72 cm²","81 cm²"],3],
+["A 2.5 kg bag of rice costs ₹180. What is the cost per kilogram?",["₹65","₹70","₹72","₹75"],2]
+);
+S[1].q.push(
+["Choose the synonym of ‘brief’.",["Lengthy","Concise","Unclear","Casual"],1],
+["Choose the antonym of ‘generous’.",["Kind","Helpful","Stingy","Polite"],2],
+["They ___ the report before the meeting began.",["complete","had completed","will complete","are completing"],1],
+["Choose the correctly spelled word.",["Separate","Seperate","Sepparate","Separrate"],0],
+["The phrase ‘once in a blue moon’ means:",["Every month","Very rarely","At night","Unexpectedly"],1],
+["Choose the synonym of ‘adapt’.",["Adjust","Reject","Prevent","Remove"],0],
+["Choose the antonym of ‘temporary’.",["Brief","Short","Permanent","Limited"],2],
+["Neither the manager nor the employees ___ available.",["is","was","are","has"],2],
+["Choose the correct spelling.",["Accomodate","Acommodate","Accommodate","Acomoddate"],2],
+["The word ‘reluctant’ means:",["Eager","Unwilling","Certain","Cheerful"],1],
+["She is interested ___ learning Python.",["at","on","in","for"],2],
+["Choose the antonym of ‘ancient’.",["Old","Historic","Modern","Past"],2],
+["By next June, he ___ here for five years.",["works","will have worked","worked","has working"],1],
+["Choose the correctly spelled word.",["Privilege","Privilage","Priviledge","Privelege"],0],
+["‘Hit the nail on the head’ means:",["Work as a carpenter","Be exactly right","Make a mistake","Avoid a problem"],1],
+["Choose the synonym of ‘scarce’.",["Rare","Plentiful","Common","Enough"],0],
+["If I ___ about the delay, I would have called you.",["know","knew","had known","have known"],2],
+["Choose the antonym of ‘victory’.",["Success","Triumph","Defeat","Achievement"],2],
+["The meeting was postponed ___ the storm.",["because","although","due to","unless"],2],
+["Choose the correctly spelled word.",["Necessary","Neccessary","Necesary","Necessery"],0]
+);
+S[2].q.push(
+["Find the next number: 5, 11, 19, 29, 41, ?",["53","55","57","59"],1],
+["If TABLE is coded UBCMF, how is CHAIR coded?",["DIBJS","DIBIR","DGAJS","EJCKT"],0],
+["Maya faces east, turns left, then right. Which direction is she facing?",["North","South","East","West"],2],
+["A is B’s sister. B is C’s father. How is A related to C?",["Mother","Aunt","Sister","Cousin"],1],
+["Choose the odd one out.",["8","27","64","100"],3],
+["If today is Wednesday, what day will it be 10 days later?",["Friday","Saturday","Sunday","Monday"],1],
+["Complete the series: AZ, BY, CX, DW, ?",["EU","EV","FV","EW"],1],
+["In a row, Sam is 7th from the left and 9th from the right. How many people are there?",["14","15","16","17"],1],
+["If P > Q and Q > R, which statement must be true?",["R > P","P > R","P = R","Cannot be determined"],1],
+["Find the next number: 81, 27, 9, 3, ?",["0","1","2","6"],1],
+["A person walks 5 km south and then 12 km west. How far from the starting point?",["13 km","15 km","17 km","7 km"],0],
+["If each letter is replaced by the next letter, MIND becomes:",["NJOD","NJME","MJOE","OKPE"],0],
+["Which number does not belong?",["16","25","36","47"],3],
+["Rita is older than Neha but younger than Asha. Who is the oldest?",["Rita","Neha","Asha","Cannot be determined"],2],
+["Complete the series: 2, 3, 5, 8, 12, 17, ?",["21","22","23","24"],2]
+);
+S.push({n:"Advanced Quantitative & Reasoning Ability",q:[
+["A can finish a task in 12 days and B in 18 days. How long together?",["6 days","7.2 days","8 days","9 days"],1],
+["A principal of ₹10,000 becomes ₹12,100 in 2 years at compound interest. Annual rate?",["8%","10%","11%","12%"],1],
+["Solve: x² − 7x + 12 = 0.",["2, 6","3, 4","−3, −4","1, 12"],1],
+["A bag has 4 red and 3 blue balls. Probability of drawing a red ball?",["3/7","4/7","1/2","2/3"],1],
+["A 20% discount followed by a 10% discount is equivalent to:",["28%","30%","32%","25%"],0],
+["The average of 6 numbers is 14. If 20 is added, the new average is:",["14","14 6/7","15","16"],1],
+["If 2x + 3y = 18 and x = 3, find y.",["2","3","4","5"],1],
+["A pipe fills a tank in 6 hours and a drain empties it in 9 hours. If both are open, how long to fill?",["12 hours","15 hours","18 hours","24 hours"],2],
+["Find the next term: 3, 8, 18, 38, ?",["68","76","78","80"],2],
+["In a group of 60, 35 like tea, 30 like coffee, and 10 like neither. How many like both?",["10","15","20","25"],1],
+["A 150 m train crosses a 250 m bridge at 72 km/h. Time taken?",["15 sec","20 sec","25 sec","30 sec"],1],
+["If log₂(x) = 5, find x.",["10","16","25","32"],3],
+["A number is increased by 25% and then reduced by 20%. Net change?",["5% increase","No change","5% decrease","10% increase"],1],
+["Five people sit in a row. P is left of Q, R is right of Q, and S is left of P. Which is definitely true?",["S is left of R","R is left of P","Q is left of S","P is right of R"],0],
+["Find the next number: 1, 4, 10, 22, 46, ?",["90","92","94","96"],2]
+]});
+S.push({n:"Advanced Coding 1",coding:0,q:[]},{n:"Advanced Coding 2",coding:1,q:[]});
+const QUESTION_BANK=S.map(section=>section.q.slice());
+const SALES_TABLE_SVG=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="215" viewBox="0 0 640 215"><rect width="640" height="215" fill="#f2f6f9"/><text x="16" y="24" font-family="Arial,sans-serif" font-size="16" fill="#1b2430">The table shows the number of units (in thousands) sold by four</text><text x="16" y="44" font-family="Arial,sans-serif" font-size="16" fill="#1b2430">branches of a company in three years.</text><rect x="16" y="56" width="608" height="34" fill="#0d2347"/><path d="M168 56v148M320 56v148M472 56v148M16 90h608M16 118h608M16 146h608M16 174h608M16 204h608" stroke="#cfdae3" fill="none"/><g font-family="Arial,sans-serif" font-size="15" text-anchor="middle"><g fill="#fff" font-weight="bold"><text x="92" y="78">Branch</text><text x="244" y="78">2022</text><text x="396" y="78">2023</text><text x="548" y="78">2024</text></g><g fill="#1b2430"><text x="92" y="109">Pune</text><text x="244" y="109">40</text><text x="396" y="109">48</text><text x="548" y="109">54</text><text x="92" y="137">Chennai</text><text x="244" y="137">36</text><text x="396" y="137">42</text><text x="548" y="137">45</text><text x="92" y="165">Kolkata</text><text x="244" y="165">30</text><text x="396" y="165">33</text><text x="548" y="165">42</text><text x="92" y="194">Jaipur</text><text x="244" y="194">24</text><text x="396" y="194">27</text><text x="548" y="194">30</text></g></g></svg>`;
+const MOCK1_NUMERICAL=[
+["Find the unit digit of 7<sup>95</sup> + 3<sup>47</sup>.",["2","0","4","6"],1],
+["In an election between two candidates, 10% of the votes polled were invalid. The winner got 55% of the valid votes and won by 1,800 votes. How many votes were polled in total?",["19,800","18,000","20,000","22,000"],2],
+["The price of an article is first raised by 20% and later reduced by 15%. What is the net change in the original price?",["2% increase","5% increase","3% decrease","1% increase"],0],
+["A shopkeeper marks goods 40% above the cost price and then allows two successive discounts of 10% each. What is the profit percentage?",["13.4%","14%","12.6%","13%"],0],
+["The simple interest on a sum at 8% per annum for 5 years is ₹3,200. What is the principal?",["₹6,400","₹8,000","₹10,000","₹7,200"],1],
+["What is the difference between compound interest (compounded annually) and simple interest on ₹10,000 at 12% per annum for 3 years?",["₹432.00","₹404.93","₹449.28","₹360.00"],2],
+["A can complete a job in 12 days and B in 18 days. Working together, how long will they take?",["7.5 days","7.2 days","8 days","6.5 days"],1],
+["12 men can complete a job in 20 days. After working for 5 days, 6 men leave. In how many more days will the remaining men complete the work?",["30","25","36","40"],0],
+["A train 100 m long passes a pole in 5 seconds. How long will it take to cross a 300 m platform at the same speed?",["20 s","15 s","25 s","16 s"],0],
+["A man travels from A to B at 40 km/h and returns along the same route at 60 km/h. What is his average speed for the whole journey?",["50 km/h","45 km/h","52 km/h","48 km/h"],3],
+["The present ages of A and B are in the ratio 4:5. Six years from now, the ratio will be 5:6. What is A's present age?",["20 years","24 years","28 years","32 years"],1],
+["The average of five numbers is 27. If one number is removed, the average of the remaining four is 25. What number was removed?",["35","30","32","40"],0],
+["In what ratio must water be mixed with milk costing ₹60 per litre so that the mixture costs ₹45 per litre?",["1:4","1:3","3:1","2:3"],1],
+["How many even four-digit numbers can be formed using digits 1, 2, 3, 4 and 5 if no digit is repeated?",["60","72","24","48"],3],
+["Two fair dice are thrown together. What is the probability that the sum is 9?",["1/6","5/36","1/12","1/9"],3],
+["The length of a rectangle is three times its breadth and its perimeter is 64 m. What is its area?",["256 m²","144 m²","168 m²","192 m²"],3],
+["A solid metal sphere of radius 6 cm is melted and recast into small spheres of radius 2 cm each. How many small spheres are obtained?",["9","18","36","27"],3],
+["What was the total number of units sold by all four branches in 2023?",["148","150","156","144"],1,null,SALES_TABLE_SVG],
+["What was the percentage growth in Kolkata's sales from 2022 to 2024?",["35%","42%","40%","30%"],2,null,SALES_TABLE_SVG],
+["In 2024, what was Pune's share of the total sales of all four branches, to one decimal place?",["29.5%","33.3%","35.2%","31.6%"],3,null,SALES_TABLE_SVG]
+];
+const STEP_WELL_PASSAGE="Urban planners in several Indian cities are rediscovering an old idea: the stepwell. Built centuries ago to store monsoon rainwater, stepwells fell out of use once piped supply arrived, and many became dumping grounds. Recently, however, groundwater levels in several cities have fallen sharply, and municipal bodies have begun restoring these structures. Engineers caution that restored stepwells cannot replace modern infrastructure, since their capacity is limited and their water needs treatment before drinking. Yet they recharge nearby aquifers, reduce flooding by absorbing runoff, and offer public space that cities increasingly lack. The lesson, according to one conservation architect, is not nostalgia but pragmatism: traditional systems were designed for local conditions and deserve a place beside new technology rather than beneath it.";
+const MOCK1_VERBAL=[
+["Which of the following best expresses the central idea of the passage?",["Stepwells are a better source of drinking water than piped supply.","Cities should abandon modern infrastructure in favour of traditional systems.","Stepwells were never useful and should be demolished.","Restored stepwells can usefully support, but not replace, modern water infrastructure."],3,STEP_WELL_PASSAGE],
+["According to the passage, which of the following is NOT a benefit of restored stepwells?",["They help recharge nearby aquifers.","They help reduce flooding.","They provide public space.","They can fully supply treated drinking water to a city."],3,STEP_WELL_PASSAGE],
+["Why did stepwells fall out of use, according to the passage?",["They were destroyed by floods.","Piped water supply became available.","Engineers declared them unsafe.","Monsoon rains stopped."],1,STEP_WELL_PASSAGE],
+["The architect's call for ‘pragmatism, not nostalgia’ suggests that traditional systems should be:",["Retained where they work well, alongside new technology.","Preserved only as tourist attractions.","Valued mainly because they are old.","Replaced entirely by modern systems."],0,STEP_WELL_PASSAGE],
+["Despite repeated warnings from the safety team, the managers _____ the risks and launched the product early.",["acknowledged","calculated","ignored","rehearsed"],2],
+["The new leave policy was widely welcomed because it was both _____ and easy to implement.",["equitable","arbitrary","ambiguous","unworkable"],0],
+["Her argument was so _____ that even her harshest critics had to concede the point.",["feeble","verbose","tentative","compelling"],3],
+["Find the part that contains an error:<br><b>(A)</b> The number of applicants for the scholarship<br><b>(B)</b> have increased significantly<br><b>(C)</b> compared with last year.",["Part A","Part B","Part C","No error"],1],
+["Find the part that contains an error:<br><b>(A)</b> She prefers tea<br><b>(B)</b> than coffee<br><b>(C)</b> in the morning.",["Part A","Part B","Part C","No error"],1],
+["Find the part that contains an error:<br><b>(A)</b> If I would have known<br><b>(B)</b> about the delay, I<br><b>(C)</b> would have informed you.",["Part A","Part B","Part C","No error"],0],
+["By the time the manager arrived, the meeting ____.",["has already ended","is already ended","had already ended","already ending"],2],
+["The news about the mergers _____ shocking to the employees.",["were","was","are","have been"],1],
+["Choose the correct articles: She is _____ honest woman who works at _____ university.",["a / an","an / an","the / a","an / a"],3],
+["Choose the word closest in meaning to METICULOUS.",["careful","careless","hasty","generous"],0],
+["Choose the word closest in meaning to CANDID.",["secretive","polite","frank","rude"],2],
+["Choose the word opposite in meaning to SCARCE.",["rare","limited","costly","abundant"],3],
+["Choose the word opposite in meaning to BENEVOLENT.",["kind","malicious","generous","charitable"],1],
+["Arrange the sentences in the correct order:<br><br><b>P:</b> Buses became faster, and more commuters began to prefer them.<br><b>Q:</b> To reduce congestion, the city introduced a dedicated bus lane.<br><b>R:</b> Traffic in the city had been getting worse every year.<br><b>S:</b> This shift eventually reduced the number of private cars on the road.",["RQPS","QRPS","RPQS","RQSP"],0],
+["Arrange the sentences in the correct order:<br><br><b>P:</b> However, the experiment showed that students also became more dependent on the device.<br><b>Q:</b> A school introduced tablets in every classroom to improve engagement.<br><b>R:</b> At first, attendance and homework completion improved.<br><b>S:</b> Teachers now plan to use the tablets only for selected tasks.",["QPRS","RQPS","QRPS","QRSP"],2],
+["Which word means ‘to make a problem less severe’?",["aggravate","alienate","alleviate","allocate"],2],
+["The idiom ‘to burn the midnight oil’ means:",["to waste resources","to start a fire at night","to sleep very early","to work late into the night"],3],
+["Choose the option that corrects the underlined part:<br>The teacher, along with her students, <u>are</u> going on a trip.",["is going","were going","have gone","No improvement needed"],0],
+["Choose the option that corrects the underlined part:<br>Hardly had he reached the station when the train <u>had left</u>.",["left","has left","leaves","No improvement needed"],0],
+["She has been working in this company _____ 2019.",["for","from","since","by"],2],
+["The flight was delayed _____ heavy fog over the airport.",["because","because of","despite","although"],1]
+];
+const SEATING_CLUES="Six persons P, Q, R, S, T and U sit in a row facing north. Read the clues:<br>(1) P sits third from the left end.<br>(2) R sits at one of the extreme ends.<br>(3) S sits immediately to the right of P.<br>(4) Q sits second to the left of S.<br>(5) U does not sit at either end.<br>(6) T does not sit next to U.";
+const MOCK1_REASONING=[
+["Who sits at the extreme left end of the row?",["Q","T","R","U"],1,SEATING_CLUES],
+["Who sits second to the right of Q?",["P","U","R","S"],3,SEATING_CLUES],
+["How many persons sit between T and S?",["One","Three","Four","Two"],3,SEATING_CLUES],
+["Which pair sits at the two extreme ends?",["Q and R","T and U","T and R","P and R"],2,SEATING_CLUES],
+["Who sits immediately to the left of R?",["S","P","U","Q"],2,SEATING_CLUES],
+["Pointing to a man, Rohan said, ‘His mother is the only daughter of my mother.’ How is the man related to Rohan?",["Son","Nephew","Brother","Cousin"],1],
+["A is the brother of B. B is the sister of C. C is the father of D. How is A related to D?",["Uncle","Father","Grandfather","Brother"],0],
+["If COMPUTER is written as DPNQVUFS in a certain code, how is MONITOR written in that code?",["NPOJSPT","LNMHSNQ","NPOJUPS","NPKJUPS"],2],
+["In a code language, ‘sun moon star’ is written as ‘ka lu ma’, ‘moon rain cloud’ as ‘lu pa ni’, and ‘star cloud wind’ as ‘ma ni ve’. What is the code for ‘sun’?",["ka","lu","ma","pa"],0],
+["Find the next term: 3, 8, 18, 38, 78, ?",["158","156","160","148"],0],
+["Find the next term: 2, 6, 12, 20, 30, 42, ?",["54","56","58","52"],1],
+["In a row of 40 students, Ravi is 13th from the left and Suma is 18th from the right. How many students are between Ravi and Suma?",["10","8","9","11"],2],
+["A man walks 8 m east, turns left and walks 6 m, then turns left again and walks 8 m. How far and in which direction is he from his starting point?",["6 m south","8 m north","6 m north","10 m north-east"],2],
+["Meera walks 5 km south from her house, then 12 km west. What is the shortest distance between her house and her final position?",["17 km","7 km","11 km","13 km"],3],
+["Statements: All pens are books. Some books are tables.<br><br><b>Conclusions:</b><br><b>I.</b> Some pens are tables.<br><b>II.</b> Some tables are books.",["Only conclusion I follows","Only conclusion II follows","Both I and II follow","Neither I nor II follows"],1],
+["Statements: Some cats are dogs. All dogs are birds.<br><br><b>Conclusions:</b><br><b>I.</b> Some cats are birds.<br><b>II.</b> Some birds are cats.",["Only conclusion I follows","Only conclusion II follows","Both I and II follow","Neither I nor II follows"],2],
+["Statement: The government has decided to provide free broadband connections to all rural schools.<br><br><b>Conclusions:</b><br><b>I.</b> The literacy rate in rural areas will rise immediately.<br><b>II.</b> Rural schools will get better access to online resources.",["Only conclusion I follows","Only conclusion II follows","Both I and II follow","Neither I nor II follows"],1],
+["What is the value of x?<br>Statement I: 2x + 3 = 11.<br>Statement II: x is a positive even integer less than 6.",["Statement I alone is sufficient, but II alone is not","Statement II alone is sufficient, but I alone is not","Both statements together are needed","Even both together are not sufficient"],0],
+["What is Priya’s age?<br>Statement I: Priya is 4 years older than Rina.<br>Statement II: Rina’s age is half of Priya’s age.",["Statement I alone is sufficient, but II alone is not","Statement II alone is sufficient, but I alone is not","Both statements together are needed","Even both together are not sufficient"],2],
+["A farmer keeps only hens and cows. Together they have 30 heads and 84 legs. How many cows are there?",["14","10","12","18"],2]
+];
+const FLOOR_CLUES="Five colleagues — Arun, Bela, Chirag, Divya and Esha — work on five different floors (1 to 5, one person per floor). Each uses a different language: Java, Python, C++, Go and SQL.<br>(1) Bela works on the top (5th) floor.<br>(2) Divya works on a lower floor than Arun, and Arun works on a lower floor than Esha.<br>(3) Chirag works on the floor immediately above Esha.<br>(4) Esha is the Java developer.<br>(5) The Python developer works exactly one floor below the Java developer.<br>(6) The C++ developer works on a higher floor than the Java developer.<br>(7) The Go developer works on the top floor.";
+const REVENUE_TABLE=`<p>Revenue and expenditure (₹ crore):</p><table class="data-table"><thead><tr><th>Year</th><th>Revenue</th><th>Expenditure</th></tr></thead><tbody><tr><td>2020</td><td>240</td><td>200</td></tr><tr><td>2021</td><td>300</td><td>250</td></tr><tr><td>2022</td><td>360</td><td>288</td></tr><tr><td>2023</td><td>420</td><td>350</td></tr><tr><td>2024</td><td>480</td><td>380</td></tr></tbody></table><p>Profit = Revenue − Expenditure. Profit percentage = Profit / Expenditure × 100.</p>`;
+const MOCK1_ADVANCED=[
+["A, B and C can complete a job alone in 20, 30 and 60 days respectively. They work on alternate days in the order A, B, C, A, B, C, …, starting with A. On which day is the job completed?",["29th day","28th day","27th day","30th day"],3],
+["A vessel contains 80 litres of pure milk. 16 litres are drawn off and replaced with water. The same operation is repeated once more. How much milk is left?",["51.2 litres","48 litres","54.4 litres","56 litres"],0],
+["A boat takes 6 hours to go 24 km upstream and 36 km downstream, and 6.5 hours to go 36 km upstream and 24 km downstream. What is the speed of the stream?",["3 km/h","4 km/h","1.5 km/h","2 km/h"],3],
+["At simple interest, a sum doubles itself in 5 years. In how many years will it become four times itself?",["15 years","10 years","20 years","12 years"],0],
+["The average of 11 numbers is 60. The average of the first six is 58 and the average of the last six is 63. What is the sixth number?",["65","68","70","66"],3],
+["Who is the SQL developer?",["Arun","Chirag","Esha","Divya"],3,FLOOR_CLUES],
+["On which floor does the Python developer work?",["1st","3rd","2nd","4th"],2,FLOOR_CLUES],
+["Who works on the floor immediately above the Python developer?",["Divya","Chirag","Bela","Esha"],3,FLOOR_CLUES],
+["How many employees work on floors below the Go developer?",["Two","Four","Three","Five"],1,FLOOR_CLUES],
+["What is the total profit (₹ crore) of the company over the five years?",["328","340","332","322"],2,REVENUE_TABLE],
+["In which year was the profit percentage the highest?",["2024","2022","2021","2023"],0,REVENUE_TABLE],
+["By what percentage did the revenue increase from 2020 to 2024?",["80%","120%","100%","125%"],2,REVENUE_TABLE],
+["Suppose in 2025 the expenditure is 10% higher than in 2024 and the revenue gives a profit of 30% on that expenditure. What will the 2025 revenue (₹ crore) be?",["536.6","543.4","494.0","524.4"],1,REVENUE_TABLE],
+["All managers in the firm attended the workshop. Some attendees received certificates. No certificate holder is on probation. Which must be true?",["Some people who attended the workshop are not on probation.","Some managers received certificates.","No manager is on probation.","All certificate holders are managers."],0],
+["If the day before yesterday was Thursday, what day of the week will it be 100 days after tomorrow?",["Monday","Tuesday","Wednesday","Sunday"],1]
+];
+const MIN=25,DURATION=[25,26,25,25,35,55],app=document.getElementById('app');
+const configuredRunner=document.querySelector('meta[name="runner-api"]')?.content.trim();
+const RUNNER_BASE_URL=(configuredRunner||(location.protocol==='file:'?'http://127.0.0.1:8765':'')).replace(/\/+$/,'');
+let s=0,i=0,ans=[],mark=[],seen=[],end=0,timer=null,selectedMock=0,sectionElapsed=[],sectionStarted=0;
+const CODING_PROBLEMS=[
+{title:"Matching Pairs",description:`A warehouse keeps N parcels, and the i-th parcel has weight a[i] grams. A loading machine can carry exactly two parcels at a time, and it works only when their total weight is exactly K grams. Count the number of pairs of parcels (i, j), with i < j, such that a[i] + a[j] = K.<h4>Input format</h4><p>The first line contains two integers N and K. The second line contains N space-separated integers a1, a2, …, aN.</p><h4>Output format</h4><p>Print one integer: the number of valid pairs.</p><h4>Constraints</h4><ul><li>2 ≤ N ≤ 2 × 10<sup>5</sup></li><li>0 ≤ a[i] ≤ 10<sup>9</sup></li><li>0 ≤ K ≤ 2 × 10<sup>9</sup></li></ul>`,tests:[{input:"6 8\n1 7 3 5 4 4",output:"3"},{input:"5 10\n5 5 5 5 5",output:"10"},{input:"4 6\n1 2 3 4",output:"1"},{input:"5 0\n0 0 1 0 2",output:"3"},{input:"6 7\n1 6 2 5 3 4",output:"3"}],hidden:5},
+{title:"Festival Street",description:`A circular street has N shops numbered 1 to N, with shop N next to shop 1. Shop i is sponsoring a festival giveaway worth v[i] rupees. A volunteer may collect the giveaway from any set of shops, but two adjacent shops cannot both be chosen, including shops N and 1. Find the maximum total value that can be collected.<h4>Input format</h4><p>The first line contains an integer N. The second line contains N space-separated integers v1, v2, …, vN.</p><h4>Output format</h4><p>Print the maximum total value.</p><h4>Constraints</h4><ul><li>1 ≤ N ≤ 10<sup>5</sup></li><li>0 ≤ v[i] ≤ 10<sup>9</sup></li></ul>`,tests:[{input:"4\n1 2 3 1",output:"4"},{input:"5\n2 7 9 3 1",output:"11"},{input:"1\n5",output:"5"},{input:"3\n2 4 5",output:"5"},{input:"6\n2 1 2 1 2 1",output:"6"}],hidden:5}
+];
+const CODE_TEMPLATES={c:`#include <stdio.h>\n\nint main(void) {\n    // Read input, solve the problem, and print the answer.\n    return 0;\n}`,cpp:`#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Read input, solve the problem, and print the answer.\n    return 0;\n}`,java:`import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Read input, solve the problem, and print the answer.\n    }\n}`,python:`import sys\n\ndef main():\n    # Read input, solve the problem, and print the answer.\n    pass\n\nif __name__ == "__main__":\n    main()\n`};
+let editorLanguage='python',codingAnswers=[{},{}];
+function theme(){let t=localStorage.getItem('nqt-theme')||'light';document.documentElement.dataset.theme=t;return t}
+function addThemeToggle(){const h=app.querySelector('header');if(!h)return;const b=document.createElement('button');b.className='theme-toggle';b.type='button';const sync=()=>{const dark=theme()==='dark';b.textContent=dark?'☀':'☾';b.title=dark?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',b.title)};b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nqt-theme',t);document.documentElement.dataset.theme=t;sync()};sync();h.appendChild(b)}
+function home(){clearInterval(timer);app.innerHTML=`<header><span>NQT Practice Mock Tests</span></header><div class="box"><h2>Choose a mock test</h2><p>Choose one of the 10 timed practice versions. Each includes the same sections, question counts, timer, question palette, review controls, coding editors and score report. Question order varies by version.</p><div class="mock-list">${Array.from({length:10},(_,k)=>`<button class="mock-card" data-mock="${k}"><b>Mock Test ${k+1}</b><span>80 aptitude questions · 2 coding problems · 6 sections</span></button>`).join('')}</div></div>`;addThemeToggle();app.querySelectorAll('[data-mock]').forEach(b=>b.onclick=()=>{selectedMock=+b.dataset.mock;prepareMock(selectedMock);instructions()})}
+function prepareMock(version){S.forEach((section,k)=>{const source=version===0&&k===0?MOCK1_NUMERICAL:version===0&&k===1?MOCK1_VERBAL:version===0&&k===2?MOCK1_REASONING:version===0&&k===3?MOCK1_ADVANCED:QUESTION_BANK[k];const q=source.slice();if(version!==0){let seed=(version+1)*7919+k*104729;for(let j=q.length-1;j>0;j--){seed=(seed*48271)%2147483647;const at=seed%(j+1);[q[j],q[at]]=[q[at],q[j]]}}section.q=q})}
+function instructions(){app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Instructions</span></header><div class="box"><button id="back">Back to mock list</button><h2>Test instructions</h2><p class="note"><b>Practice mock:</b> This is an unofficial browser-based practice test, not the actual TCS exam. It includes Foundation, Advanced Quantitative &amp; Reasoning, and two Advanced Coding sections. Follow the latest TCS/TCS iON invite and instructions for your exam.</p>
+<h3>Test pattern</h3><table class="pattern"><thead><tr><th>Part</th><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody><tr><td>Foundation</td><td>Numerical Ability</td><td>20</td><td>25 min</td></tr><tr><td>Foundation</td><td>Verbal Ability</td><td>25</td><td>26 min</td></tr><tr><td>Foundation</td><td>Reasoning Ability</td><td>20</td><td>25 min</td></tr><tr><td>Advanced</td><td>Advanced Quantitative &amp; Reasoning Ability</td><td>15</td><td>25 min</td></tr><tr><td>Advanced</td><td>Advanced Coding 1</td><td>1 problem</td><td>35 min</td></tr><tr><td>Advanced</td><td>Advanced Coding 2</td><td>1 problem</td><td>55 min</td></tr><tr><th colspan="2">Total</th><th>80 + 2 coding</th><th>191 min</th></tr></tbody></table>
+<h3>How to take this mock</h3><ul><li>This mock has 20 Numerical, 25 Verbal, 20 Reasoning and 15 Advanced Quantitative &amp; Reasoning questions, followed by two coding problems. The coding timers are 35 and 55 minutes. Each section has its own timer.</li><li>After you submit a section or its timer expires, the next section opens. You cannot return to a completed section.</li><li>Select an option and choose <b>Save &amp; next</b>. Use the question palette to jump to any question in the current section.</li><li>Use <b>Mark for review &amp; next</b> to revisit a question later. Your selected answer remains saved when you mark it.</li><li><b>Clear response</b> removes the current answer. Before submitting, check the palette for unanswered or marked questions.</li><li>Each coding problem has five visible and five hidden test cases. The editor keeps separate code drafts for C, C++, Java and Python. This standalone file has no compiler, so coding submissions are not executed or graded.</li><li>When the timer reaches zero, the section is submitted automatically. Your score and answer review appear after the final section. Coding sections are not included in the automatic score.</li><li>This practice mock has no negative marking. Check your official test instructions for the marking rules that apply to your exam.</li></ul>
+<h3>On the actual exam day</h3><ul><li>Read your TCS iON test invite and admit details carefully. Confirm the reporting time, test centre, accepted identification and other requirements there.</li><li>Arrive on time and follow the invigilator's instructions for login, seating and rough work.</li><li>Bring a phone, smartwatch, notes, calculator or other restricted item only if the official instructions explicitly allow it.</li><li>Read the exam software prompts for saving answers and moving between sections. Tell the invigilator promptly if you have a technical issue.</li><li>Question counts, marking, calculator access and section navigation can vary by drive or test slot. Follow the official on-screen instructions.</li></ul>
+<label><input type="checkbox" id="c"> I have read the instructions</label><button class="p" id="go" disabled>Start mock</button></div>`;addThemeToggle();
+app.querySelector('#back').onclick=home;app.querySelector('#c').onchange=e=>app.querySelector('#go').disabled=!e.target.checked;app.querySelector('#go').onclick=()=>{ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);sectionElapsed=Array(DURATION.length).fill(0);start(0)}}
+function start(n){s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
+function left(){const t=Math.max(0,Math.ceil((end-Date.now())/1000));return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function tick(){const e=document.getElementById('t');if(e)e.textContent=left();if(Date.now()>=end)next()}
+function next(){sectionElapsed[s]=Math.min(DURATION[s]*60,Math.max(0,Math.floor((Date.now()-sectionStarted)/1000)));clearInterval(timer);s<S.length-1?start(s+1):result()}
+const cls=k=>mark[s][k]?'mr':ans[s][k]!=null?'an':seen[s][k]?'na':'nv';
+function drawCoding(ask){const p=CODING_PROBLEMS[S[s].coding],ci=S[s].coding;app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · ${S[s].n}</span><span class="time-left">Time left: <span id="t">${left()}</span></span></header><div class="tabs">${S.map((x,k)=>`<span class="${k==s?'on':''}">${x.n}</span>`).join('')}</div><main><div class="q"><h3>Problem ${ci+1}: ${p.title}</h3><div class="coding-problem">${p.description}</div><h4>Visible test cases (5)</h4><table class="test-cases"><thead><tr><th>#</th><th>Input</th><th>Expected output</th></tr></thead><tbody>${p.tests.map((t,k)=>`<tr><td>${k+1}</td><td><pre>${t.input}</pre></td><td><pre>${t.output}</pre></td></tr>`).join('')}</tbody></table><p><b>Hidden test cases:</b> ${p.hidden}</p><div class="compiler-note">Code runs through the configured coding service. Only run code you trust.</div><h4>Choose language</h4><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-lang="${id}" class="${editorLanguage===id?'selected':''}">${name}</button>`).join('')}</div><textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="${editorLanguage} code editor"></textarea><div class="row"><button class="p" id="run-code">Run tests</button><button id="reset-code">Reset editor</button>${ask?`<span>Submit this coding section?</span><button class="p" id="coding-yes">Yes, submit</button><button id="coding-no">Cancel</button>`:`<button class="p" id="coding-submit">Submit section</button>`}</div><div id="run-results" aria-live="polite"></div></div></main>`;addThemeToggle();const editor=app.querySelector('#code-editor');if(codingAnswers[ci][editorLanguage]===undefined)codingAnswers[ci][editorLanguage]=CODE_TEMPLATES[editorLanguage];editor.value=codingAnswers[ci][editorLanguage];editor.oninput=()=>codingAnswers[ci][editorLanguage]=editor.value;app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{codingAnswers[ci][editorLanguage]=editor.value;editorLanguage=b.dataset.lang;drawCoding(ask)});app.querySelector('#reset-code').onclick=()=>{editor.value=CODE_TEMPLATES[editorLanguage];codingAnswers[ci][editorLanguage]=editor.value};app.querySelector('#run-code').onclick=async e=>{codingAnswers[ci][editorLanguage]=editor.value;const button=e.currentTarget,resultsBox=app.querySelector('#run-results');button.disabled=true;resultsBox.textContent='Compiling and running 10 test cases…';try{const response=await fetch(`${RUNNER_BASE_URL}/api/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problem:ci,language:editorLanguage,source:editor.value})});const data=await response.json();resultsBox.replaceChildren();if(!response.ok||data.error||data.compileError){resultsBox.textContent=data.error||`Compilation failed:\n${data.compileError||'Runner error.'}`;return}const passed=data.results.filter(r=>r.passed).length;const summary=document.createElement('h4');summary.textContent=`${passed} / ${data.results.length} test cases passed`;resultsBox.appendChild(summary);data.results.forEach(r=>{const row=document.createElement('div');row.className=`review-item ${r.passed?'correct':'wrong'}`;const title=document.createElement('b');title.textContent=`${r.hidden?'Hidden':'Visible'} test ${r.hidden?r.case-5:r.case}: ${r.passed?'Passed':'Failed'}`;row.appendChild(title);if(!r.hidden){const info=document.createElement('pre');info.textContent=`Input:\n${r.input}\nExpected:\n${r.expected}\nYour output:\n${r.actual||'(no output)'}`+(r.error?`\nError:\n${r.error}`:'');row.appendChild(info)}else if(r.error){const info=document.createElement('p');info.textContent=r.error;row.appendChild(info)}resultsBox.appendChild(row)})}catch(error){resultsBox.textContent='Could not connect to the coding service. Check the local runner or configured remote runner URL.';}finally{button.disabled=false}};if(ask){app.querySelector('#coding-yes').onclick=next;app.querySelector('#coding-no').onclick=()=>drawCoding(false)}else app.querySelector('#coding-submit').onclick=()=>drawCoding(true)}
+function draw(ask){if(S[s].coding!==undefined){drawCoding(ask);return}seen[s][i]=1;const q=S[s].q[i];
+app.innerHTML=`<header><span>Mock Test ${selectedMock+1}</span><span class="time-left">Time left: <span id="t">${left()}</span></span></header><div class="tabs">${S.map((x,k)=>`<span class="${k==s?'on':''}">${x.n}</span>`).join('')}</div><main><div class="q"><h3>Question ${i+1}</h3>${q[3]?`<div class="passage"><b>${s===1?'Reading passage':'Shared information'}</b><div>${q[3]}</div></div>`:''}${q[4]?`<img class="question-image" alt="Sales table showing branch units sold in 2022, 2023 and 2024" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(q[4])}">`:''}<p>${q[0]}</p>${q[1].map((o,k)=>`<label><input type="radio" name="o" value="${k}" ${ans[s][i]===k?'checked':''}> ${o}</label>`).join('')}<div class="row"><button id="m">Mark for review & next</button><button id="x">Clear response</button><button id="b">Previous</button><button class="p" id="n">Save & next</button></div></div><aside><b>Candidate: Practice User</b><br><small><i class="an"></i>Answered<i class="na"></i>Not answered<i></i>Not visited<i class="mr"></i>Marked</small><div class="pal">${S[s].q.map((_,k)=>`<button data-k="${k}" class="${cls(k)} ${k==i?'cur':''}">${k+1}</button>`).join('')}</div>${ask?`<p>Submit this section?</p><button class="p" id="y">Yes, submit</button> <button id="no">Cancel</button>`:`<button class="p" id="sub">Submit section</button>`}</aside></main>`;addThemeToggle();
+const save=()=>{const r=app.querySelector('input:checked');if(r)ans[s][i]=+r.value};
+const to=k=>{i=(k+S[s].q.length)%S[s].q.length;draw()};
+n.onclick=()=>{save();mark[s][i]=0;to(i+1)};
+m.onclick=()=>{save();mark[s][i]=1;to(i+1)};
+x.onclick=()=>{delete ans[s][i];mark[s][i]=0;draw()};
+b.onclick=()=>to(i-1);
+app.querySelectorAll('.pal button').forEach(e=>e.onclick=()=>to(+e.dataset.k));
+if(ask){y.onclick=next;no.onclick=()=>draw()}else sub.onclick=()=>draw(1)}
+function fmtTime(seconds){const t=Math.max(0,seconds||0);return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function result(){let totalCorrect=0,totalWrong=0,totalUnanswered=0,max=0,sections='';
+S.forEach((section,a)=>{const time=fmtTime(sectionElapsed[a]);if(section.coding!==undefined){const ci=section.coding, drafts=codingAnswers[ci], languages=Object.keys(drafts).filter(k=>drafts[k]&&drafts[k]!==CODE_TEMPLATES[k]);sections+=`<details class="result-section"><summary>${section.n} · ${time} used · Coding tests run in editor</summary><div class="result-details"><h4>Problem: ${CODING_PROBLEMS[ci].title}</h4><p>Five visible and five hidden test cases are available. Use the Run tests result panel in the coding section to review pass/fail status.</p><p>Saved editor drafts: ${languages.length?languages.map(k=>k.toUpperCase()).join(', '):'No edited drafts'}.</p>${languages.map(k=>`<h4>${k.toUpperCase()} draft</h4><pre>${escapeHtml(drafts[k])}</pre>`).join('')}</div></details>`;return}
+let correct=0,wrong=0,unanswered=0,items='';section.q.forEach((q,k)=>{const picked=ans[a][k],status=picked==null?'unanswered':picked===q[2]?'correct':'wrong';if(status==='correct')correct++;else if(status==='wrong')wrong++;else unanswered++;const selected=picked==null?'Not answered':`${String.fromCharCode(65+picked)}. ${q[1][picked]}`,expected=`${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}`;items+=`<article class="review-item ${status}"><h4>Question ${k+1} · ${status==='correct'?'Correct':status==='wrong'?'Incorrect':'Not answered'}</h4>${q[3]?`<div class="passage"><b>Shared information</b><div>${q[3]}</div></div>`:''}${q[4]?`<img class="question-image" alt="Question data table" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(q[4])}">`:''}<p>${q[0]}</p><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${expected}</p></article>`});totalCorrect+=correct;totalWrong+=wrong;totalUnanswered+=unanswered;max+=section.q.length;sections+=`<details class="result-section"><summary>${section.n} · ${time} used · ${correct} correct · ${wrong} incorrect · ${unanswered} unanswered</summary><div class="result-details"><p><b>Section score:</b> ${correct}/${section.q.length}</p>${items}</div></details>`});
+const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0));app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Results</span></header><div class="box results"><h2>Test complete</h2><p>Here is your section-by-section result and answer review.</p><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h3>Section results</h3><p>Select a section to expand its questions and review your answers.</p><div class="result-content">${sections}</div><div class="result-actions"><button class="p" id="download-result">Download result report</button><button id="r">Retake this mock</button><button id="all">Choose another mock</button></div></div>`;addThemeToggle();app.querySelector('#download-result').onclick=()=>{const content=app.querySelector('.result-content').innerHTML;const report=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock Test ${selectedMock+1} Result</title><style>body{font:15px/1.5 Arial,sans-serif;max-width:1000px;margin:32px auto;padding:0 16px;color:#1b2430}.result-section{border:1px solid #c3d0de;border-radius:7px;margin:12px 0}.result-section summary{padding:14px;background:#e8f1fa;font-weight:bold}.result-details{padding:14px}.review-item{padding:12px;margin:10px 0;border:1px solid #c3d0de;border-left:5px solid #738093;border-radius:6px}.correct{border-left-color:#2e8b57}.wrong{border-left-color:#c0392b}.passage{padding:12px;background:#e8f1fa}.question-image{max-width:100%;height:auto}.result-card{display:inline-block;vertical-align:top;min-width:130px;padding:12px;margin:5px;background:#e8f1fa}.result-card b{display:block;font-size:22px}.result-summary{margin:16px 0}.data-table{border-collapse:collapse}.data-table td,.data-table th{border:1px solid #aaa;padding:6px 9px}.data-table th{background:#1f3a5f;color:#fff}pre{white-space:pre-wrap}</style></head><body><h1>Mock Test ${selectedMock+1} · Result</h1><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h2>Section results and answer review</h2>${content}</body></html>`;const url=URL.createObjectURL(new Blob([report],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=`mock-test-${selectedMock+1}-result.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};app.querySelector('#r').onclick=()=>{prepareMock(selectedMock);instructions()};app.querySelector('#all').onclick=home}
+theme();
+home();
+</script></body></html>
