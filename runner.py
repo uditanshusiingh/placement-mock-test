@@ -25,6 +25,7 @@ RUNS_PER_MINUTE = max(1, int(os.environ.get("RUNS_PER_MINUTE", "10")))
 RATE_LOCK = threading.Lock()
 REQUEST_TIMES = defaultdict(deque)
 LANGUAGES = {"c", "cpp", "java", "python"}
+STATIC_ASSETS = {"/styles.css", "/platform-features.js", "/platform-enhancements.js"}
 VISIBLE_TESTS = [
     [
         ("xyzxyabe\n", "6"),
@@ -233,15 +234,22 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
-        route = urllib.parse.urlsplit(self.path).path
+        parsed = urllib.parse.urlsplit(self.path)
+        route = parsed.path
         if route == "/health":
             self.send_json(200, {"ok": True, "mode": "judge0" if JUDGE0_URL else "local"})
             return
-        if route not in ("/", "/nqt-mock.html"):
-            self.send_error(404)
+        if route in ("/", "/nqt-mock.html"):
+            self.path = "/nqt-mock.html"
+            super().do_GET()
             return
-        self.path = "/nqt-mock.html"
-        super().do_GET()
+        if route in STATIC_ASSETS:
+            # Serve only the assets required by the single-page app. The
+            # base handler still performs its normal path normalization.
+            self.path = route + (("?" + parsed.query) if parsed.query else "")
+            super().do_GET()
+            return
+        self.send_error(404)
 
     def do_OPTIONS(self):
         origin = self.headers.get("Origin")
@@ -288,6 +296,9 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json(413, {"error": "Request too large."})
                 return
             request = json.loads(self.rfile.read(length))
+            if not isinstance(request, dict):
+                self.send_json(400, {"error": "Request body must be a JSON object."})
+                return
             language = request.get("language")
             problem = request.get("problem")
             practice_problem = request.get("practiceProblem")
@@ -297,17 +308,7 @@ class Handler(SimpleHTTPRequestHandler):
             submit_mode = request.get("submit") is True
             is_custom = custom_input is not None
             is_practice = practice_problem is not None
-            print(
-                "DEBUG:",
-                "language =", repr(language),
-                "supported =", language in LANGUAGES,
-                "source_type =", type(source).__name__,
-                "practice_problem =", repr(practice_problem),
-                "is_practice =", is_practice,
-                "practice_tests =", len(PRACTICE_TESTS),
-                flush=True,
-            )
-            if language not in LANGUAGES or not isinstance(source, str):
+            if not isinstance(language, str) or language not in LANGUAGES or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
             if is_practice:
@@ -322,7 +323,7 @@ class Handler(SimpleHTTPRequestHandler):
                 else:
                     cases = PRACTICE_TESTS[practice_problem]
             else:
-                if problem not in (0, 1) or not isinstance(mock, int) or isinstance(mock, bool) or not 0 <= mock <= 9:
+                if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
                     self.send_json(400, {"error": "Choose a supported language and coding problem."})
                     return
             if not source.strip() or len(source) > 64_000:
@@ -494,6 +495,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if not JUDGE0_URL and HOST not in {"127.0.0.1", "localhost", "::1"}:
+        raise SystemExit(
+            "Refusing to expose the local code runner on a non-loopback host. "
+            "Configure JUDGE0_URL to use an isolated remote execution service."
+        )
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"NQT local coding runner: http://{HOST}:{PORT}", flush=True)
     server.serve_forever()
