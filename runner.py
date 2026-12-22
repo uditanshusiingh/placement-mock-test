@@ -293,6 +293,9 @@ class Handler(SimpleHTTPRequestHandler):
             practice_problem = request.get("practiceProblem")
             mock = request.get("mock", 0)
             source = request.get("source", "")
+            custom_input = request.get("customInput")
+            submit_mode = request.get("submit") is True
+            is_custom = custom_input is not None
             is_practice = practice_problem is not None
             if language not in LANGUAGES or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
@@ -301,7 +304,13 @@ class Handler(SimpleHTTPRequestHandler):
                 if not isinstance(practice_problem, int) or isinstance(practice_problem, bool) or not 0 <= practice_problem < len(PRACTICE_TESTS):
                     self.send_json(400, {"error": "Choose a valid practice problem."})
                     return
-                cases = PRACTICE_TESTS[practice_problem]
+                if is_custom:
+                    if not isinstance(custom_input, str) or len(custom_input) > 16_000:
+                        self.send_json(400, {"error": "Custom input must be text up to 16 KB."})
+                        return
+                    cases = [(custom_input, None)]
+                else:
+                    cases = PRACTICE_TESTS[practice_problem]
             else:
                 if problem not in (0, 1) or not isinstance(mock, int) or isinstance(mock, bool) or not 0 <= mock <= 9:
                     self.send_json(400, {"error": "Choose a supported language and coding problem."})
@@ -314,13 +323,13 @@ class Handler(SimpleHTTPRequestHandler):
                 selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS, 9: MOCK10_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
                 cases = selected_tests[test_problem]
             if JUDGE0_URL:
-                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases))
+                self.run_with_judge0(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases), submit_mode=submit_mode, custom_mode=is_custom)
             else:
-                self.run_solution(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases))
+                self.run_solution(language, problem if not is_practice else 0, source, cases, visible_count=1 if is_practice else len(cases), submit_mode=submit_mode, custom_mode=is_custom)
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self.send_json(400, {"error": f"Invalid request: {exc}"})
 
-    def run_solution(self, language: str, problem: int, source: str, cases, visible_count=None):
+    def run_solution(self, language: str, problem: int, source: str, cases, visible_count=None, submit_mode=False, custom_mode=False):
         with tempfile.TemporaryDirectory(prefix="nqt-run-") as temp:
             work = Path(temp)
             if language == "python":
@@ -354,10 +363,10 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     compiled = subprocess.run(compile_command, cwd=work, capture_output=True, text=True, timeout=20)
                 except subprocess.TimeoutExpired:
-                    self.send_json(200, {"compileError": "Compilation timed out."})
+                    self.send_json(200, {"compileError": "Compilation timed out.", **({"verdict": "Compilation Error", "passed": 0, "total": len(cases)} if submit_mode else {})})
                     return
                 if compiled.returncode != 0:
-                    self.send_json(200, {"compileError": (compiled.stderr or compiled.stdout)[-6000:]})
+                    self.send_json(200, {"compileError": (compiled.stderr or compiled.stdout)[-6000:], **({"verdict": "Compilation Error", "passed": 0, "total": len(cases)} if submit_mode else {})})
                     return
 
             results = []
@@ -365,7 +374,7 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     completed = subprocess.run(run_command, input=test_input, cwd=work, capture_output=True, text=True, timeout=2)
                     output = completed.stdout[:4000]
-                    passed = completed.returncode == 0 and normalized(completed.stdout) == normalized(expected)
+                    passed = completed.returncode == 0 and (expected is None or normalized(completed.stdout) == normalized(expected))
                     hidden = index >= (visible_count if visible_count is not None else len(cases))
                     row = {"case": index + 1, "hidden": hidden, "passed": passed}
                     if not hidden:
@@ -379,7 +388,29 @@ class Handler(SimpleHTTPRequestHandler):
                     if not hidden:
                         row.update({"input": test_input, "expected": expected, "actual": ""})
                     results.append(row)
-            self.send_json(200, {"results": results})
+            payload = {"results": results}
+            if custom_mode:
+                payload["custom"] = True
+            if submit_mode:
+                payload.update(self.submission_summary(results))
+            self.send_json(200, payload)
+
+    @staticmethod
+    def submission_summary(results):
+        passed = sum(1 for row in results if row.get("passed"))
+        total = len(results)
+        errors = " ".join(str(row.get("error", "")) for row in results).lower()
+        if total and passed == total:
+            verdict = "Accepted"
+        elif "time limit" in errors or "timed out" in errors:
+            verdict = "Time Limit Exceeded"
+        elif "compilation" in errors or "compiler" in errors:
+            verdict = "Compilation Error"
+        elif "runtime" in errors or "program failed" in errors or "exception" in errors:
+            verdict = "Runtime Error"
+        else:
+            verdict = "Wrong Answer"
+        return {"verdict": verdict, "passed": passed, "total": total}
 
     def judge0_request(self, path: str, method: str = "GET", payload=None, timeout: float = 15):
         body = None if payload is None else json.dumps(payload).encode("utf-8")
@@ -411,10 +442,10 @@ class Handler(SimpleHTTPRequestHandler):
             raise RuntimeError(f"Judge0 has no active {language} runtime.")
         return max(candidates, key=lambda item: item.get("id", 0))["id"]
 
-    def run_with_judge0(self, language: str, problem: int, source: str, cases, visible_count=None):
+    def run_with_judge0(self, language: str, problem: int, source: str, cases, visible_count=None, submit_mode=False, custom_mode=False):
         try:
             language_id = self.judge0_language_id(language)
-            submissions = [{"language_id": language_id, "source_code": source, "stdin": test_input, "expected_output": expected, "cpu_time_limit": 2, "wall_time_limit": 5, "memory_limit": 128000} for test_input, expected in cases]
+            submissions = [{"language_id": language_id, "source_code": source, "stdin": test_input, **({} if custom_mode else {"expected_output": expected}), "cpu_time_limit": 2, "wall_time_limit": 5, "memory_limit": 128000} for test_input, expected in cases]
             created = self.judge0_request("/submissions/batch?base64_encoded=false", "POST", {"submissions": submissions}, timeout=25)
             tokens = [item.get("token") for item in created if item.get("token")]
             if len(tokens) != len(cases):
@@ -436,13 +467,18 @@ class Handler(SimpleHTTPRequestHandler):
                 item = submissions_by_token[token]
                 hidden = index >= (visible_count if visible_count is not None else len(VISIBLE_TESTS[problem]))
                 status_id = item.get("status", {}).get("id")
-                row = {"case": index + 1, "hidden": hidden, "passed": status_id == 3}
+                row = {"case": index + 1, "hidden": hidden, "passed": (status_id in (3, 4) if custom_mode else status_id == 3)}
                 if not hidden:
                     row.update({"input": cases[index][0], "expected": cases[index][1], "actual": item.get("stdout") or "", "error": item.get("compile_output") or item.get("stderr") or item.get("message") or ""})
                 elif status_id in (5, 6, 7, 8, 9, 10, 11, 12, 13):
                     row["error"] = item.get("status", {}).get("description", "Execution failed.")
                 output_rows.append(row)
-            self.send_json(200, {"results": output_rows})
+            payload = {"results": output_rows}
+            if custom_mode:
+                payload["custom"] = True
+            if submit_mode:
+                payload.update(self.submission_summary(output_rows))
+            self.send_json(200, payload)
         except (RuntimeError, urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError) as exc:
             self.send_json(502, {"error": f"Remote code runner error: {exc}"})
 
