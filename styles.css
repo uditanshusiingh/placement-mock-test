@@ -1036,3 +1036,10 @@ aside>b{font-size:14px}
 .pl-results .review-item{margin:12px 0;padding:18px}
 @media(max-width:800px){.pl-practice-layout{grid-template-columns:1fr}.pl-palette{order:-1}.pl-palette .pal{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:520px){.pl-practice-layout{padding:0 10px}.pl-palette .pal{grid-template-columns:repeat(6,minmax(0,1fr))}.pl-question-text{font-size:15px}.pl-controls button{flex:1 1 auto}}
+
+/* Clickable Test Sections cards */
+.test-section-card[role="button"]{cursor:pointer;position:relative;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.test-section-card[role="button"]:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px rgba(25,76,120,.10)}
+.test-section-card[role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.test-section-card[role="button"]::after{content:"Open section →";position:absolute;right:16px;bottom:12px;font-size:12px;font-weight:700;color:var(--accent);opacity:.85}
+.test-section-card[role="button"] .test-section-meta{padding-bottom:18px}
