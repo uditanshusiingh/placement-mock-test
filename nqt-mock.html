@@ -849,6 +849,22 @@ const MOCK8_CODING_PROBLEMS=[
  {input:"2 3\n#..\n...",output:"0"}
  ],hidden:5}
 ];
+const MOCK10_CODING_PROBLEMS=[
+ {title:"Locate the Batch",description:`<p>A warehouse stores N parcels in non-decreasing order of their batch numbers. For each query x, report the 1-based position of the first parcel and the last parcel belonging to batch x. If x does not occur, print <code>-1 -1</code>.</p><h4>Input Format</h4><p>First line: N. Second line: N non-decreasing integers. Third line: Q. Each of the next Q lines contains one integer x.</p><h4>Output Format</h4><p>For each query, print the first and last positions of x, or <code>-1 -1</code>.</p><h4>Constraints</h4><ul><li>1 ≤ N, Q ≤ 2 × 10⁵</li><li>1 ≤ bᵢ, x ≤ 10⁹</li></ul><h4>Sample Input 1</h4><pre>7\n1 2 2 2 4 4 9\n4\n2\n4\n3\n9</pre><h4>Sample Output 1</h4><pre>2 4\n5 6\n-1 -1\n7 7</pre><h4>Sample Input 2</h4><pre>1\n5\n2\n5\n6</pre><h4>Sample Output 2</h4><pre>1 1\n-1 -1</pre><h4>Expected Complexity</h4><p>O(log N) per query using lower_bound and upper_bound (or two binary searches).</p>`,tests:[
+ {input:"7\n1 2 2 2 4 4 9\n4\n2\n4\n3\n9",output:"2 4\n5 6\n-1 -1\n7 7"},
+ {input:"1\n5\n2\n5\n6",output:"1 1\n-1 -1"},
+ {input:"5\n1 1 1 1 1\n3\n1\n2\n0",output:"1 5\n-1 -1\n-1 -1"},
+ {input:"6\n1 2 3 4 5 6\n3\n1\n6\n4",output:"1 1\n6 6\n4 4"},
+ {input:"8\n2 2 2 3 3 5 5 5\n4\n2\n3\n5\n4",output:"1 3\n4 5\n6 8\n-1 -1"}
+ ],hidden:5},
+ {title:"Mirror Word",description:`<p>Given a string S, find its longest palindromic substring (a substring that reads the same from left to right and right to left). If multiple longest substrings exist, print the one that starts first (the leftmost).</p><h4>Input Format</h4><p>A single line containing the string S.</p><h4>Output Format</h4><p>Print the leftmost longest palindromic substring.</p><h4>Constraints</h4><ul><li>1 ≤ |S| ≤ 2000</li><li>S contains only lowercase English letters.</li></ul><h4>Sample Input 1</h4><pre>babad</pre><h4>Sample Output 1</h4><pre>bab</pre><h4>Sample Input 2</h4><pre>cbbd</pre><h4>Sample Output 2</h4><pre>bb</pre><h4>Sample Input 3</h4><pre>abc</pre><h4>Sample Output 3</h4><pre>a</pre><h4>Expected Complexity</h4><p>O(N²) time and O(N²) space with dynamic programming, or O(N²) time and O(1) extra space by expanding around each centre. On equal lengths, retain the smaller starting index.</p>`,tests:[
+ {input:"babad",output:"bab"},
+ {input:"cbbd",output:"bb"},
+ {input:"abc",output:"a"},
+ {input:"aaaa",output:"aaaa"},
+ {input:"forgeeksskeegfor",output:"geeksskeeg"}
+ ],hidden:5}
+];
 const MOCK9_CODING_PROBLEMS=[
  {title:"Next Taller Student",description:`<p>N students stand in a line, and the i-th student has height hᵢ. For every student, find the height of the first student standing to the right who is strictly taller. If there is no such student, print -1 for that student.</p><h4>Input Format</h4><p>First line: N. Second line: N space-separated integers h₁, ..., hₙ.</p><h4>Output Format</h4><p>Print N space-separated integers.</p><h4>Constraints</h4><ul><li>1 ≤ N ≤ 2 × 10⁵</li><li>1 ≤ hᵢ ≤ 10⁹</li></ul><h4>Sample Input 1</h4><pre>6\n6 8 0 1 3 9</pre><h4>Sample Output 1</h4><pre>8 9 1 3 9 -1</pre><h4>Sample Input 2</h4><pre>4\n9 7 5 3</pre><h4>Sample Output 2</h4><pre>-1 -1 -1 -1</pre><h4>Sample Input 3</h4><pre>5\n3 3 4 3 3</pre><h4>Sample Output 3</h4><pre>4 4 -1 -1 -1</pre><p><b>Note:</b> The third sample output is corrected: the student of height 4 has no strictly taller student to the right.</p><h4>Expected Complexity</h4><p>O(N) time using a monotonic stack.</p>`,tests:[
  {input:"6\n6 8 0 1 3 9",output:"8 9 1 3 9 -1"},
@@ -865,7 +881,7 @@ const MOCK9_CODING_PROBLEMS=[
  {input:"4\n1 5\n2 5\n5 8\n6 7",output:"3"}
  ],hidden:5}
 ];
-function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS:version===1?MOCK2_CODING_PROBLEMS:version===2?MOCK3_CODING_PROBLEMS:version===3?MOCK4_CODING_PROBLEMS:version===4?MOCK5_CODING_PROBLEMS:version===5?MOCK6_CODING_PROBLEMS:version===6?MOCK7_CODING_PROBLEMS:version===7?MOCK8_CODING_PROBLEMS:version===8?MOCK9_CODING_PROBLEMS:MOCK3_CODING_PROBLEMS}
+function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS:version===1?MOCK2_CODING_PROBLEMS:version===2?MOCK3_CODING_PROBLEMS:version===3?MOCK4_CODING_PROBLEMS:version===4?MOCK5_CODING_PROBLEMS:version===5?MOCK6_CODING_PROBLEMS:version===6?MOCK7_CODING_PROBLEMS:version===7?MOCK8_CODING_PROBLEMS:version===8?MOCK9_CODING_PROBLEMS:version===9?MOCK10_CODING_PROBLEMS:MOCK3_CODING_PROBLEMS}
 const MIN=25,DURATION=[25,26,25,25,35,55],app=document.getElementById('app');
 const configuredRunner=document.querySelector('meta[name="runner-api"]')?.content.trim();
 const RUNNER_BASE_URL=(configuredRunner||(location.protocol==='file:'?'http://127.0.0.1:8765':'')).replace(/\/+$/,'');
