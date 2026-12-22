@@ -53,6 +53,38 @@ MOCK3_VISIBLE_TESTS = [
         ("5 2 4\n", "10"),
     ],
 ]
+DEFAULT_VISIBLE_TESTS = [
+    [
+        ("4\n1 3\n2 6\n8 10\n15 18\n", "3\n1 6\n8 10\n15 18"),
+        ("2\n5 7\n1 5\n", "1\n1 7"),
+        ("3\n4 4\n1 2\n6 9\n", "3\n1 2\n4 4\n6 9"),
+        ("4\n1 10\n2 3\n4 5\n10 12\n", "1\n1 12"),
+        ("5\n8 9\n1 2\n3 4\n2 3\n10 10\n", "3\n1 4\n8 9\n10 10"),
+    ],
+    [
+        ("1 2 3\n", "2"),
+        ("4 2 3\n", "6"),
+        ("5 2 4\n", "10"),
+        ("3 4 6\n", "12"),
+        ("7 5 5\n", "35"),
+    ],
+]
+MOCK4_VISIBLE_TESTS = [
+    [
+        ("3\n", "5\n((()))\n(()())\n(())()\n()(())\n()()()"),
+        ("1\n", "1\n()"),
+        ("2\n", "2\n(())\n()()"),
+        ("4\n", "14\n(((())))\n((()()))\n((())())\n((()))()\n(()(()))\n(()()())\n(()())()\n(())(())\n(())()()\n()((()))\n()(()())\n()(())()\n()()(())\n()()()()"),
+        ("3\n", "5\n((()))\n(()())\n(())()\n()(())\n()()()"),
+    ],
+    [
+        ("kitten\nsitting\n", "3"),
+        ("sunday\nsaturday\n", "3"),
+        ("abc\nabc\n", "0"),
+        ("a\nb\n", "1"),
+        ("book\nback\n", "2"),
+    ],
+]
 
 
 def normalized(text: str) -> str:
@@ -137,7 +169,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
             test_problem = problem
-            selected_tests = MOCK3_VISIBLE_TESTS if mock == 2 else VISIBLE_TESTS
+            selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
             cases = selected_tests[test_problem]
             if JUDGE0_URL:
                 self.run_with_judge0(language, test_problem, source, cases)
