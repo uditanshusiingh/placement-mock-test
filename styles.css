@@ -959,3 +959,39 @@ aside>b{font-size:14px}
 .instructions-start-button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
 @media(max-width:760px){.instructions-section-heading{flex-direction:column}.instructions-summary{width:100%}.instructions-summary>div{flex:1}.instructions-guides{grid-template-columns:1fr}.exam-day-list{grid-template-columns:1fr}}
 @media(max-width:520px){.instructions-page{padding:14px 12px 38px}.instructions-nav{align-items:flex-start;flex-direction:column}.instructions-hero{padding:19px}.instructions-hero-icon{flex-basis:54px;width:54px;height:54px;font-size:25px;border-radius:16px}.instructions-notice{padding:12px}.instructions-section{padding:16px;margin:16px 0}.instructions-summary>div{min-width:0;padding:9px}.instructions-summary b{font-size:16px}.instructions-start{align-items:stretch;flex-direction:column;bottom:8px}.instructions-start-button{width:100%}}
+
+
+/* Coding practice: keep sample and hint content visually neutral across every problem */
+.practice-editor-panel:first-child pre{
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.practice-editor-panel:first-child h4{
+  margin-top:20px;
+}
+.practice-editor-panel:first-child button{
+  background:transparent;
+  box-shadow:none;
+}
+.practice-extra-panel{
+  margin:12px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.practice-extra-panel>button{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.practice-extra-panel #practice-approach{
+  margin-top:10px;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.practice-extra-panel #practice-approach p{
+  margin:8px 0;
+}
