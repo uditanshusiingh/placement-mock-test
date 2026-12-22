@@ -363,7 +363,7 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     compiled = subprocess.run(compile_command, cwd=work, capture_output=True, text=True, timeout=20)
                 except subprocess.TimeoutExpired:
-                    self.send_json(200, {"compileError": "Compilation timed out.", **({"verdict": "Compilation Error", "passed": 0, "total": len(cases)} if submit_mode else {})})
+                    self.send_json(200, {"compileError": "Compilation timed out.", **({"verdict": "Time Limit Exceeded", "passed": 0, "total": len(cases)} if submit_mode else {})})
                     return
                 if compiled.returncode != 0:
                     self.send_json(200, {"compileError": (compiled.stderr or compiled.stdout)[-6000:], **({"verdict": "Compilation Error", "passed": 0, "total": len(cases)} if submit_mode else {})})
