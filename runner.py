@@ -43,6 +43,20 @@ VISIBLE_TESTS = [
 ]
 TESTS = VISIBLE_TESTS
 
+MOCK3_VISIBLE_TESTS = [
+    [
+        ("4\n1 3\n2 6\n8 10\n15 18\n", "3\n1 6\n8 10\n15 18"),
+        ("2\n5 7\n1 5\n", "1\n1 7"),
+        ("3\n4 4\n1 2\n6 9\n", "3\n1 2\n4 4\n6 9"),
+    ],
+    [
+        ("1 2 3\n", "2"),
+        ("4 2 3\n", "6"),
+        ("5 2 4\n", "10"),
+    ],
+]
+TESTS = MOCK3_VISIBLE_TESTS if mock == 2 else VISIBLE_TESTS
+
 
 def normalized(text: str) -> str:
     return " ".join(text.split())
