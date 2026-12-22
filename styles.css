@@ -673,3 +673,178 @@ aside>b{font-size:14px}
   #app>.box{width:calc(100% - 40px) !important;max-width:1100px !important}
   .mock-list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
 }
+
+
+/* Coding Practice workspace — full-width desktop layout */
+.practice-editor-shell{
+  width:min(100% - 48px, 1500px);
+  max-width:1500px;
+  margin:0 auto;
+  padding:clamp(18px,2.2vw,32px) 0 48px;
+}
+.practice-editor-top{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 20px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+  box-shadow:0 5px 18px #15395b0b;
+}
+#practice-back{
+  min-height:42px;
+  padding:9px 15px;
+  border-radius:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.practice-timer-controls{
+  gap:9px;
+  padding:0;
+}
+.practice-timer-controls label{
+  color:var(--muted);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  font-size:11px;
+}
+.practice-timer-controls input,
+.practice-timer-controls #practice-timer-display,
+.practice-timer-controls button{min-height:40px;border-radius:10px}
+.practice-timer-controls #practice-timer-display{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:82px;
+  padding:0 12px;
+  background:var(--side);
+  color:var(--accent);
+  border:1px solid var(--line);
+  font-size:18px;
+  font-weight:800;
+}
+.practice-timer-controls #practice-timer-start{
+  background:linear-gradient(135deg,#2379b7,#174a7e);
+  color:#fff;
+  border-color:transparent;
+}
+.practice-editor-grid{
+  grid-template-columns:minmax(340px,.82fr) minmax(0,1.18fr);
+  gap:20px;
+  align-items:stretch;
+}
+.practice-editor-panel{
+  padding:clamp(20px,2vw,28px);
+  border-radius:18px;
+  box-shadow:0 8px 26px #15395b0c;
+}
+.practice-editor-panel:first-child{
+  align-self:start;
+  position:sticky;
+  top:82px;
+  max-height:calc(100vh - 110px);
+  overflow:auto;
+}
+.practice-editor-panel:first-child .tracker-kicker{
+  display:inline-block;
+  margin-bottom:7px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:800;
+}
+.practice-editor-panel:first-child h2{
+  margin:0 0 12px;
+  font-size:clamp(21px,2vw,27px);
+  line-height:1.25;
+}
+.practice-editor-panel:first-child h4{
+  margin:22px 0 7px;
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.practice-editor-panel:first-child p{line-height:1.7}
+.practice-editor-panel:first-child pre{
+  margin:8px 0;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--bg);
+  font-size:13px;
+}
+.practice-editor-panel:last-child h2{
+  margin:0;
+  font-size:21px;
+}
+.practice-editor-panel .language-tabs{
+  display:flex;
+  gap:8px;
+  margin:12px 0 10px;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--bg);
+}
+.practice-editor-panel .language-tabs button{
+  min-width:72px;
+  padding:9px 15px;
+  border-radius:9px;
+}
+.practice-editor-panel .language-tabs button.selected{
+  background:var(--bar);
+  color:#fff;
+  border-color:var(--bar);
+  box-shadow:0 4px 12px #174a7e25;
+}
+.practice-editor-panel .monaco-editor-host{
+  height:clamp(460px,66vh,820px);
+  min-height:420px;
+  margin:0;
+  border:1px solid #26394e;
+  border-radius:12px;
+  box-shadow:0 5px 18px #0c1c2d12;
+}
+.practice-editor-actions{
+  gap:10px;
+  margin:14px 0 4px;
+}
+.practice-editor-actions button{
+  min-height:40px;
+  padding:9px 16px;
+  border-radius:10px;
+}
+.practice-editor-actions #practice-run{
+  background:linear-gradient(135deg,#2379b7,#174a7e);
+}
+.practice-editor-results{margin-top:16px}
+@media(min-width:1500px){
+  .practice-editor-shell{width:calc(100% - 72px)}
+}
+@media(max-width:1050px){
+  .practice-editor-shell{width:calc(100% - 32px)}
+  .practice-editor-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+}
+@media(max-width:850px){
+  .practice-editor-shell{width:calc(100% - 28px);padding-top:16px}
+  .practice-editor-top{align-items:flex-start;flex-direction:column}
+  .practice-timer-controls{justify-content:flex-start;width:100%}
+  .practice-editor-grid{grid-template-columns:minmax(0,1fr)}
+  .practice-editor-panel:first-child{position:static;max-height:none}
+  .practice-editor-panel .monaco-editor-host{height:58vh;min-height:360px}
+}
+@media(max-width:520px){
+  .practice-editor-shell{width:calc(100% - 20px);padding-top:10px}
+  .practice-editor-top,.practice-editor-panel{padding:14px}
+  .practice-timer-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .practice-timer-controls label{grid-column:1/-1}
+  .practice-timer-controls input,.practice-timer-controls #practice-timer-display,.practice-timer-controls button{width:100%;min-width:0;padding:8px 5px;font-size:12px}
+  .practice-timer-controls #practice-timer-display{font-size:15px}
+  .practice-editor-panel .language-tabs{gap:5px;padding:6px}
+  .practice-editor-panel .language-tabs button{min-width:0;flex:1;padding:8px 5px;font-size:12px}
+  .practice-editor-panel .monaco-editor-host{height:54vh;min-height:300px}
+}
