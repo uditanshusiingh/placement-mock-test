@@ -1043,3 +1043,43 @@ aside>b{font-size:14px}
 .test-section-card[role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .test-section-card[role="button"]::after{content:"Open section →";position:absolute;right:16px;bottom:12px;font-size:12px;font-weight:700;color:var(--accent);opacity:.85}
 .test-section-card[role="button"] .test-section-meta{padding-bottom:18px}
+
+
+/* Responsive mock-test workspace: no forced fullscreen or section tab strip */
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);align-items:start;gap:20px;padding:clamp(12px,2vw,24px);max-width:1600px;margin:0 auto}
+.exam-layout>.q{min-width:0;padding:clamp(16px,2vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 28px #132b4810}
+.exam-layout>aside{width:100%;min-width:0;min-height:280px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 28px #132b4810;border-left:1px solid var(--line);font-size:15px}
+.exam-layout>aside>b{display:block;font-size:18px;margin-bottom:12px}
+.exam-layout>aside>small{display:flex;flex-wrap:wrap;gap:8px 12px;line-height:1.8;color:var(--muted);font-size:12px}
+.exam-layout>aside>small i{margin:0 4px 0 0;vertical-align:middle}
+.exam-layout .pal{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}
+.exam-layout .pal button{min-width:0;min-height:44px;border-radius:10px;font-weight:700}
+.exam-layout>aside>#sub,.exam-layout>aside>#y{width:100%;min-height:46px;margin-top:6px}
+.exam-layout .q>label{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-radius:12px;line-height:1.55;min-height:48px}
+.exam-layout .q>label input{flex:0 0 auto;margin-top:4px;accent-color:var(--bar)}
+.exam-layout .row{gap:10px}
+.exam-layout .row button{min-height:42px;border-radius:9px}
+.device-notice-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.device-notice-actions button{margin:0;min-width:130px}
+@media(max-width:900px){.exam-layout{grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:12px}.exam-layout>aside{padding:16px}.exam-layout .pal{gap:6px}}
+@media(max-width:680px){
+ .exam-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px}
+ .exam-layout>.q{padding:15px;border-radius:14px}
+ .exam-layout>aside{order:2;min-height:0;padding:16px;border-radius:14px}
+ .exam-layout>aside>b{font-size:17px}
+ .exam-layout .pal{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .exam-layout .pal button{min-height:46px;font-size:14px}
+ .exam-layout .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exam-layout .row button{width:100%;min-height:44px;padding:9px 8px;font-size:13px}
+ body.exam-active{overflow-x:hidden}
+ #app>header{position:sticky;top:0;z-index:20;gap:10px;padding:12px 14px;font-size:14px}
+ #app>header .time-left{font-size:13px;white-space:nowrap}
+ .device-notice-card{padding:22px 18px}
+}
+@media(max-width:380px){
+ .exam-layout{padding:7px}
+ .exam-layout>.q,.exam-layout>aside{padding:12px}
+ .exam-layout .pal{gap:6px}
+ .exam-layout .pal button{min-height:42px}
+ .exam-layout .row{grid-template-columns:1fr 1fr;gap:7px}
+}
