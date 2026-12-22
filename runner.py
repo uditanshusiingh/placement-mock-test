@@ -542,12 +542,16 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_json(502, {"error": f"Remote code runner error: {exc}"})
 
 
-if __name__ == "__main__":
+def validate_runner_host():
     if not JUDGE0_URL and HOST not in {"127.0.0.1", "localhost", "::1"}:
         raise SystemExit(
             "Refusing to expose the local code runner on a non-loopback host. "
             "Configure JUDGE0_URL to use an isolated remote execution service."
         )
+
+
+if __name__ == "__main__":
+    validate_runner_host()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"NQT local coding runner: http://{HOST}:{PORT}", flush=True)
     server.serve_forever()
