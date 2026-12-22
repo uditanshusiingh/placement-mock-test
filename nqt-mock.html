@@ -244,6 +244,7 @@ aside small i{border-radius:4px;vertical-align:middle}
 .practice-editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .practice-editor-results{margin-top:14px}
 @media(max-width:850px){.practice-editor-grid{grid-template-columns:1fr}.practice-editor-panel .monaco-editor-host{height:390px}}
+.practice-timer-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.practice-timer-controls label{font-size:12px;color:var(--muted);font-weight:700}.practice-timer-controls input{width:72px;min-height:34px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}.practice-timer-controls #practice-timer-display{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;min-width:58px}.practice-timer-controls button{min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}.practice-timer-controls button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:650px){.practice-editor-top{align-items:flex-start;flex-direction:column}.practice-timer-controls{justify-content:flex-start}}
 
 /* Phase 2 — student-friendly UI polish */
 .home-header{box-shadow:0 5px 20px #102c4a24}
@@ -253,7 +254,7 @@ aside small i{border-radius:4px;vertical-align:middle}
 .mock-card-meta{line-height:1.55}
 .mock-card-foot{flex-wrap:wrap;row-gap:7px}
 .mock-card:focus-visible{outline-offset:4px}
-.mock-card:after{content:"Open practice  →";display:block;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);color:var(--accent);font-size:12px;font-weight:800}
+/* Removed the redundant hover-only Open practice label from mock cards. */
 .mock-card:hover{transform:translateY(-4px) scale(1.008)}
 .tracker-history{padding-top:12px}
 .tracker-row{align-items:center}
@@ -1254,8 +1255,11 @@ const PRACTICE_DRAFT_KEY='nqt-practice-coding-drafts-v1';
 let practiceDrafts={};
 try{practiceDrafts=JSON.parse(localStorage.getItem(PRACTICE_DRAFT_KEY)||'{}')||{}}catch(error){practiceDrafts={}}
 function savePracticeDrafts(){try{localStorage.setItem(PRACTICE_DRAFT_KEY,JSON.stringify(practiceDrafts))}catch(error){}}
+let practiceClock=null;
+const practiceTimerStates={};
 function drawPracticeCoding(problemIndex){
  clearInterval(timer);
+ if(practiceClock){clearInterval(practiceClock);practiceClock=null;}
  const p=CODING_WARMUPS[problemIndex];
  let lang=editorLanguage,editor=null;
  const saved=practiceDrafts[problemIndex]||{};
@@ -1263,9 +1267,34 @@ function drawPracticeCoding(problemIndex){
  practiceDrafts[problemIndex]=saved;
  const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const sampleText=p[4];
- app.innerHTML=`<header><span>Coding Practice · Problem ${problemIndex+1}</span></header><div class="practice-editor-shell"><div class="practice-editor-top"><button id="practice-back">← Back to problems</button><span class="mock-card-meta">Practice mode · No timer</span></div><div class="practice-editor-grid"><section class="practice-editor-panel"><span class="tracker-kicker">${p[1]}</span><h2>${p[0]}</h2><p>${p[2]}</p><h4>Input / Output</h4><p>${p[3]}</p><h4>Sample</h4><pre>${esc(sampleText)}</pre><h4>Hint</h4><p>${p[5]}</p></section><section class="practice-editor-panel"><h2>Code Editor</h2><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-practice-lang="${id}" class="${lang===id?'selected':''}">${name}</button>`).join('')}</div><div id="practice-code-editor" class="monaco-editor-host" aria-label="${lang} code editor"></div><div class="practice-editor-actions"><button class="p" id="practice-run" disabled>Run test cases</button><button id="practice-reset" disabled>Reset code</button></div><div id="practice-results" class="practice-editor-results" aria-live="polite"></div></section></div></div>`;
+ app.innerHTML=`<header><span>Coding Practice · Problem ${problemIndex+1}</span></header><div class="practice-editor-shell"><div class="practice-editor-top"><button id="practice-back">← Back to problems</button><div class="practice-timer-controls"><label for="practice-timer-minutes">Set timer</label><input id="practice-timer-minutes" type="number" min="1" max="300" step="1" value="30" aria-label="Timer duration in minutes"><span id="practice-timer-display" role="timer">30:00</span><button type="button" id="practice-timer-start">Start</button><button type="button" id="practice-timer-pause" disabled>Pause</button><button type="button" id="practice-timer-reset">Reset</button></div></div><div class="practice-editor-grid"><section class="practice-editor-panel"><span class="tracker-kicker">${p[1]}</span><h2>${p[0]}</h2><p>${p[2]}</p><h4>Input / Output</h4><p>${p[3]}</p><h4>Sample</h4><pre>${esc(sampleText)}</pre><h4>Hint</h4><p>${p[5]}</p></section><section class="practice-editor-panel"><h2>Code Editor</h2><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-practice-lang="${id}" class="${lang===id?'selected':''}">${name}</button>`).join('')}</div><div id="practice-code-editor" class="monaco-editor-host" aria-label="${lang} code editor"></div><div class="practice-editor-actions"><button class="p" id="practice-run" disabled>Run test cases</button><button id="practice-reset" disabled>Reset code</button></div><div id="practice-results" class="practice-editor-results" aria-live="polite"></div></section></div></div>`;
  addThemeToggle();
- app.querySelector('#practice-back').onclick=home;
+ const clockState=practiceTimerStates[problemIndex]||(practiceTimerStates[problemIndex]={remaining:0,deadline:0,running:false});
+ const minutesInput=app.querySelector('#practice-timer-minutes'),clockDisplay=app.querySelector('#practice-timer-display');
+ const startClock=app.querySelector('#practice-timer-start'),pauseClock=app.querySelector('#practice-timer-pause'),resetClock=app.querySelector('#practice-timer-reset');
+ const formatClock=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+ const updateClock=()=>{
+  if(clockState.running)clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));
+  clockDisplay.textContent=formatClock(clockState.remaining);
+  startClock.textContent=clockState.running?'Running':'Start / Resume';
+  pauseClock.disabled=!clockState.running;
+  if(clockState.running&&clockState.remaining<=0){clockState.running=false;clearInterval(practiceClock);practiceClock=null;startClock.textContent='Start';}
+ };
+ if(clockState.running&&clockState.deadline<=Date.now()){clockState.running=false;clockState.remaining=0;}
+ if(clockState.remaining>0)minutesInput.value=Math.max(1,Math.ceil(clockState.remaining/60));
+ updateClock();
+ if(clockState.running)practiceClock=setInterval(updateClock,250);
+ startClock.onclick=()=>{
+  if(!clockState.running){
+   if(clockState.remaining<=0){const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;clockState.remaining=mins*60;}
+   clockState.deadline=Date.now()+clockState.remaining*1000;clockState.running=true;
+   if(practiceClock)clearInterval(practiceClock);practiceClock=setInterval(updateClock,250);updateClock();
+  }
+ };
+ pauseClock.onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;if(practiceClock){clearInterval(practiceClock);practiceClock=null;}updateClock();}};
+ resetClock.onclick=()=>{if(practiceClock){clearInterval(practiceClock);practiceClock=null;}clockState.running=false;const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;clockState.remaining=mins*60;clockState.deadline=0;updateClock();};
+ minutesInput.onchange=()=>{const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;if(!clockState.running){clockState.remaining=mins*60;clockState.deadline=0;updateClock();}};
+ app.querySelector('#practice-back').onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;}if(practiceClock){clearInterval(practiceClock);practiceClock=null;}home()};
  const host=app.querySelector('#practice-code-editor'),run=app.querySelector('#practice-run'),reset=app.querySelector('#practice-reset');
  const boot=()=>{
   if(!host.isConnected||!window.monaco)return;
