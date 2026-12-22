@@ -229,6 +229,17 @@ aside small i{border-radius:4px;vertical-align:middle}
   .mock-card,.result-card,.tracker-stats>div,.formula-grid details,.review-item,.q,aside,.mock-card:after,.result-card:after,.tracker-stats>div:after,.formula-grid details:after{transition:none}
 }
 
+
+/* Coding practice editor layout */
+.practice-editor-shell{max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,28px)}
+.practice-editor-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.practice-editor-grid{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.practice-editor-panel{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 24px #15395b0b}
+.practice-editor-panel h2{margin-top:0}.practice-editor-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:8px;background:var(--bg)}
+.practice-editor-panel .monaco-editor-host{height:440px;min-height:320px}
+.practice-editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.practice-editor-results{margin-top:14px}
+@media(max-width:850px){.practice-editor-grid{grid-template-columns:1fr}.practice-editor-panel .monaco-editor-host{height:390px}}
 </style><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
 <script>
 // [question, [options], correct index]
@@ -1129,9 +1140,61 @@ const CODING_WARMUPS=[
 ["Bubble Sort Swaps","Sorting","Count adjacent swaps used by bubble sort to order distinct values.","N (1?1000), then N distinct integers.","5 / 5 1 4 2 8 ? 4","Simulate swaps; count inversions."],
 ["Longest Common Prefix","Strings","Find the longest prefix shared by every lowercase word, or ?1.","N, then N words on separate lines.","flower / flow / flight ? fl","Start with the first word and shorten until all words match it."]
 ];
-function codingPracticeSection(){return `<section class="formula-guide coding-warmups"><div class="formula-heading"><span class="tracker-kicker">PRACTICE BEFORE THE MOCK</span><h2>Coding Practice Problems</h2><p>Warm-up problems for the coding section. Try each one in your own language, then open its hint.</p></div><div class="warmup-grid">${CODING_WARMUPS.map((p,i)=>`<details><summary><span class="warmup-number">${String(i+1).padStart(2,'0')}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="warmup-level">${i<13||i===15||i===17||i===18?'Easy':'Medium'}</span></summary><div class="warmup-body"><p>${p[2]}</p><p><b>Input and output:</b> ${p[3]}</p><p class="warmup-sample"><b>Sample:</b> ${p[4]}</p><p><b>Hint:</b> ${p[5]}</p></div></details>`).join('')}</div><p class="warmup-note">Solutions are not shown here. Try each problem first in C, C++, Java, or Python.</p></section>`}
-function home(){clearInterval(timer);clearCodingAnswers();app.innerHTML=`<header class="home-header"><span>NQT Practice Mock Tests</span></header><div class="box"><h2>Choose a mock test</h2><p>Choose one of the 10 timed practice versions. Each includes the same sections, question counts, timer, question palette, review controls, coding editors and score report. Question order varies by version.</p>${performanceTracker()}<div class="mock-list">${Array.from({length:10},(_,k)=>`<button class="mock-card" data-mock="${k}"><span class="mock-card-top"><span class="mock-index">${String(k+1).padStart(2,'0')}</span></span><b>Mock Test ${k+1}</b><span class="mock-card-meta">80 aptitude questions</span><span class="mock-card-foot">2 coding problems <i></i> 6 sections</span></button>`).join('')}</div>${aptitudeFormulas()}${codingPracticeSection()}</div>`;addThemeToggle();app.querySelectorAll('[data-mock]').forEach(b=>b.onclick=()=>{selectedMock=+b.dataset.mock;prepareMock(selectedMock);instructions()})}
+function codingPracticeSection(){return `<section class="formula-guide coding-warmups"><div class="formula-heading"><span class="tracker-kicker">PRACTICE BEFORE THE MOCK</span><h2>Coding Practice Problems</h2><p>Click any problem to open the full coding editor, run test cases and review results.</p></div><div class="warmup-grid">${CODING_WARMUPS.map((p,i)=>`<details data-warmup-card="${i}"><summary><span class="warmup-number">${String(i+1).padStart(2,'0')}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="warmup-level">${i<13||i===15||i===17||i===18?'Easy':'Medium'}</span></summary><div class="warmup-body"><p>${p[2]}</p><p><b>Input and output:</b> ${p[3]}</p><p class="warmup-sample"><b>Sample:</b> ${p[4]}</p><p><b>Hint:</b> ${p[5]}</p><button type="button" class="p" data-open-practice="${i}">Open Coding Editor</button></div></details>`).join('')}</div><p class="warmup-note">Write and run your solution in C, C++, Java or Python. Your practice drafts are saved separately from mock-test drafts.</p></section>`}
+function home(){clearInterval(timer);clearCodingAnswers();app.innerHTML=`<header class="home-header"><span>NQT Practice Mock Tests</span></header><div class="box"><h2>Choose a mock test</h2><p>Choose one of the 10 timed practice versions. Each includes the same sections, question counts, timer, question palette, review controls, coding editors and score report. Question order varies by version.</p>${performanceTracker()}<div class="mock-list">${Array.from({length:10},(_,k)=>`<button class="mock-card" data-mock="${k}"><span class="mock-card-top"><span class="mock-index">${String(k+1).padStart(2,'0')}</span></span><b>Mock Test ${k+1}</b><span class="mock-card-meta">80 aptitude questions</span><span class="mock-card-foot">2 coding problems <i></i> 6 sections</span></button>`).join('')}</div>${aptitudeFormulas()}${codingPracticeSection()}</div>`;addThemeToggle();app.querySelectorAll('[data-mock]').forEach(b=>b.onclick=()=>{selectedMock=+b.dataset.mock;prepareMock(selectedMock);instructions()});app.querySelectorAll('[data-open-practice]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();drawPracticeCoding(+b.dataset.openPractice)})}
 function prepareMock(version){S.forEach((section,k)=>{const source=version===0&&k===0?MOCK1_NUMERICAL:version===0&&k===1?MOCK1_VERBAL:version===0&&k===2?MOCK1_REASONING:version===0&&k===3?MOCK1_ADVANCED:version===1&&k===0?MOCK2_NUMERICAL:version===1&&k===1?MOCK2_VERBAL:version===1&&k===2?MOCK2_REASONING:version===1&&k===3?MOCK2_ADVANCED:version===2&&k===0?MOCK3_NUMERICAL:version===2&&k===1?MOCK3_VERBAL:version===2&&k===2?MOCK3_REASONING:version===2&&k===3?MOCK3_ADVANCED:version===3&&k===0?MOCK4_NUMERICAL:version===3&&k===1?MOCK4_VERBAL:version===3&&k===2?MOCK4_REASONING:version===3&&k===3?MOCK4_ADVANCED:version===4&&k===0?MOCK5_NUMERICAL:version===4&&k===1?MOCK5_VERBAL:version===4&&k===2?MOCK5_REASONING:version===4&&k===3?MOCK5_ADVANCED:version===5&&k===0?MOCK6_NUMERICAL:version===5&&k===1?MOCK6_VERBAL:version===5&&k===2?MOCK6_REASONING:version===5&&k===3?MOCK6_ADVANCED:version===6&&k===0?MOCK7_NUMERICAL:version===6&&k===1?MOCK7_VERBAL:version===6&&k===2?MOCK7_REASONING:version===6&&k===3?MOCK7_ADVANCED:version===7&&k===0?MOCK8_NUMERICAL:version===7&&k===1?MOCK8_VERBAL:version===7&&k===2?MOCK8_REASONING:version===7&&k===3?MOCK8_ADVANCED:version===8&&k===0?MOCK9_NUMERICAL:version===8&&k===1?MOCK9_VERBAL:version===8&&k===2?MOCK9_REASONING:version===8&&k===3?MOCK9_ADVANCED:version===9&&k===0?MOCK10_NUMERICAL:version===9&&k===1?MOCK10_VERBAL:version===9&&k===2?MOCK10_REASONING:version===9&&k===3?MOCK10_ADVANCED:QUESTION_BANK[k];const q=source.slice();if(version>6){let seed=(version+1)*7919+k*104729;for(let j=q.length-1;j>0;j--){seed=(seed*48271)%2147483647;const at=seed%(j+1);[q[j],q[at]]=[q[at],q[j]]}}section.q=q})}
+
+const PRACTICE_DRAFT_KEY='nqt-practice-coding-drafts-v1';
+let practiceDrafts={};
+try{practiceDrafts=JSON.parse(localStorage.getItem(PRACTICE_DRAFT_KEY)||'{}')||{}}catch(error){practiceDrafts={}}
+function savePracticeDrafts(){try{localStorage.setItem(PRACTICE_DRAFT_KEY,JSON.stringify(practiceDrafts))}catch(error){}}
+function drawPracticeCoding(problemIndex){
+ clearInterval(timer);
+ const p=CODING_WARMUPS[problemIndex];
+ let lang=editorLanguage,editor=null;
+ const saved=practiceDrafts[problemIndex]||{};
+ if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];
+ practiceDrafts[problemIndex]=saved;
+ const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const sampleParts=p[4].split(' ? ');
+ const sampleText=p[4];
+ app.innerHTML=`<header><span>Coding Practice · Problem ${problemIndex+1}</span></header><div class="practice-editor-shell"><div class="practice-editor-top"><button id="practice-back">← Back to problems</button><span class="mock-card-meta">Practice mode · No timer</span></div><div class="practice-editor-grid"><section class="practice-editor-panel"><span class="tracker-kicker">${p[1]}</span><h2>${p[0]}</h2><p>${p[2]}</p><h4>Input / Output</h4><p>${p[3]}</p><h4>Sample</h4><pre>${esc(sampleText)}</pre><h4>Hint</h4><p>${p[5]}</p></section><section class="practice-editor-panel"><h2>Code Editor</h2><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-practice-lang="${id}" class="${lang===id?'selected':''}">${name}</button>`).join('')}</div><div id="practice-code-editor" class="monaco-editor-host" aria-label="${lang} code editor"></div><div class="practice-editor-actions"><button class="p" id="practice-run" disabled>Run test cases</button><button id="practice-reset" disabled>Reset code</button></div><div id="practice-results" class="practice-editor-results" aria-live="polite"></div></section></div></div>`;
+ addThemeToggle();
+ app.querySelector('#practice-back').onclick=home;
+ const host=app.querySelector('#practice-code-editor'),run=app.querySelector('#practice-run'),reset=app.querySelector('#practice-reset');
+ const boot=()=>{
+  if(!host.isConnected||!window.monaco)return;
+  editor=window.monaco.editor.create(host,{value:saved[lang],language:lang,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:15,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:lang+' coding practice editor'});
+  editor.onDidChangeModelContent(()=>{saved[lang]=editor.getValue();savePracticeDrafts()});
+  run.disabled=false;reset.disabled=false;
+ };
+ if(typeof window.require==='function'){
+  window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
+  window.require(['vs/editor/editor.main'],boot,()=>{host.textContent='Monaco Editor could not load. Refresh and try again.'});
+ }else host.textContent='Monaco Editor loader is unavailable. Refresh and try again.';
+ app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor)saved[lang]=editor.getValue();savePracticeDrafts();lang=btn.dataset.practiceLang;if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];drawPracticeCoding(problemIndex)});
+ reset.onclick=()=>{if(!editor)return;editor.setValue(CODE_TEMPLATES[lang]);saved[lang]=editor.getValue();savePracticeDrafts()};
+ run.onclick=async()=>{
+  if(!editor)return;
+  saved[lang]=editor.getValue();savePracticeDrafts();
+  run.disabled=true;const out=app.querySelector('#practice-results');out.textContent='Compiling and running visible + hidden test cases…';
+  try{
+   const response=await fetch(`${RUNNER_BASE_URL}/api/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({practiceProblem:problemIndex,language:lang,source:saved[lang]})});
+   const data=await response.json();out.replaceChildren();
+   if(!response.ok||data.error||data.compileError){out.textContent=data.error||data.compileError||'Runner error.';return}
+   const passed=data.results.filter(x=>x.passed).length;
+   const heading=document.createElement('h3');heading.textContent=`${passed} / ${data.results.length} test cases passed`;out.appendChild(heading);
+   data.results.forEach(row=>{
+    const card=document.createElement('div');card.className=`review-item ${row.passed?'correct':'wrong'}`;
+    const title=document.createElement('b');title.textContent=`Test ${row.case}: ${row.passed?'Passed':'Failed'}${row.hidden?' · Hidden':''}`;card.appendChild(title);
+    if(!row.hidden){const details=document.createElement('pre');details.textContent=`Input:\n${row.input}\nExpected:\n${row.expected}\nYour output:\n${row.actual||'(no output)'}${row.error?'\nError: '+row.error:''}`;card.appendChild(details)}
+    out.appendChild(card);
+   });
+  }catch(error){out.textContent='Could not connect to the coding runner. Check that the runner service is running.'}
+  finally{run.disabled=false}
+ };
+}
+
 function instructions(){app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Instructions</span></header><div class="box"><button id="back">Back to mock list</button><h2>Test instructions</h2><p class="note"><b>Practice mock:</b> This is an unofficial browser-based practice test, not the actual TCS exam. It includes Foundation, Advanced Quantitative &amp; Reasoning, and two Advanced Coding sections. Follow the latest TCS/TCS iON invite and instructions for your exam.</p>
 <h3>Test pattern</h3><table class="pattern"><thead><tr><th>Part</th><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody><tr><td>Foundation</td><td>Numerical Ability</td><td>20</td><td>25 min</td></tr><tr><td>Foundation</td><td>Verbal Ability</td><td>25</td><td>25 min</td></tr><tr><td>Foundation</td><td>Reasoning Ability</td><td>20</td><td>25 min</td></tr><tr><td>Advanced</td><td>Advanced Quantitative &amp; Reasoning Ability</td><td>15</td><td>25 min</td></tr><tr><td>Advanced</td><td>Advanced Coding 1</td><td>1 problem</td><td>35 min</td></tr><tr><td>Advanced</td><td>Advanced Coding 2</td><td>1 problem</td><td>55 min</td></tr><tr><th colspan="2">Total</th><th>80 + 2 coding</th><th>190 min</th></tr></tbody></table>
 <h3>How to take this mock</h3><ul><li>This mock has 20 Numerical, 25 Verbal, 20 Reasoning and 15 Advanced Quantitative &amp; Reasoning questions, followed by two coding problems. The coding timers are 35 and 55 minutes. Each section has its own timer.</li><li>After you submit a section or its timer expires, the next section opens. You cannot return to a completed section.</li><li>Select an option and choose <b>Save &amp; next</b>. Use the question palette to jump to any question in the current section.</li><li>Use <b>Mark for review &amp; next</b> to revisit a question later. Your selected answer remains saved when you mark it.</li><li><b>Clear response</b> removes the current answer. Before submitting, check the palette for unanswered or marked questions.</li><li>Each coding problem has five visible and five hidden test cases. The Monaco code editor keeps separate drafts for C, C++, Java and Python and saves them in this browser. Use Run tests to send your code to the configured coding service.</li><li>When the timer reaches zero, the section is submitted automatically. Your score and answer review appear after the final section. Coding sections are not included in the automatic score.</li><li>This practice mock has no negative marking. Check your official test instructions for the marking rules that apply to your exam.</li></ul>
