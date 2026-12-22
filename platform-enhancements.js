@@ -44,6 +44,7 @@ function dashboard(){
  const questions=getQuestions(),key=dateKey(),daily=read(STORE.daily,{});
  if(daily.date!==key&&questions.length){const seed=Number(key.replaceAll('-',''));const item=questions[(seed*17)%questions.length];daily.date=key;daily.section=item.section;daily.index=item.index;daily.question=item.q;daily.done=false;daily.selected=null;localStorage.setItem(STORE.daily,JSON.stringify(daily))}
  const q=daily.question;
+ if(daily.done&&daily.selected!==q?.[2]){daily.done=false;daily.selected=null;localStorage.setItem(STORE.daily,JSON.stringify(daily))}
  const history=read(STORE.history,[]),latest=history.slice(-6);
  const coding=typeof CODING_WARMUPS!=='undefined'&&Array.isArray(CODING_WARMUPS)?CODING_WARMUPS:[];
  const topics=[...new Set(coding.map(x=>x[1]).filter(Boolean))];
