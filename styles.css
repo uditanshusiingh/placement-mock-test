@@ -902,3 +902,57 @@ aside>b{font-size:14px}
   .practice-timer-controls{gap:7px;padding:9px}
   .practice-timer-controls button{font-size:11px;padding:8px 5px}
 }
+
+
+/* Structured Test Instructions page */
+.instructions-page{max-width:1120px;padding-top:22px;padding-bottom:54px}
+.instructions-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.instructions-nav #back{font-weight:700}
+.instructions-step,.instructions-kicker{font-size:11px;font-weight:850;letter-spacing:1.35px;color:var(--accent)}
+.instructions-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,var(--surface),var(--side));box-shadow:0 8px 24px #163b600c}
+.instructions-hero h2{margin:5px 0 8px;font-size:clamp(28px,4vw,38px);letter-spacing:-1px}
+.instructions-hero p{max-width:650px;margin:0;color:var(--muted);font-size:15px}
+.instructions-hero-icon{display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border-radius:22px;background:#dcecff;font-size:34px}
+:root[data-theme=dark] .instructions-hero-icon{background:#203b59}
+.instructions-notice{display:flex;align-items:flex-start;gap:12px;margin:18px 0 28px;padding:15px 17px;border:1px solid #b8d5ee;border-left:4px solid var(--accent);border-radius:13px;background:var(--side)}
+.instructions-notice-icon{font-size:21px;font-weight:900;color:var(--accent)}
+.instructions-notice p{margin:0;color:var(--fg);line-height:1.65}
+.instructions-section{margin:24px 0;padding:clamp(18px,2.5vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 6px 22px #163b6008}
+.instructions-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.instructions-section-heading h3{margin:4px 0 5px;font-size:22px}
+.instructions-section-heading p{margin:0;color:var(--muted);font-size:14px}
+.instructions-summary{display:flex;flex-wrap:wrap;gap:8px}
+.instructions-summary>div{min-width:105px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.instructions-summary b,.instructions-summary span{display:block}
+.instructions-summary b{font-size:18px;color:var(--accent)}
+.instructions-summary span{font-size:11px;color:var(--muted)}
+.instructions-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.instructions-pattern{min-width:620px;margin:0;border:0}
+.instructions-pattern th,.instructions-pattern td{padding:12px 14px;border:0;border-bottom:1px solid var(--line)}
+.instructions-pattern thead th{background:var(--side);color:var(--fg);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.instructions-pattern tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.instructions-pattern .pattern-total th{background:var(--side);font-weight:850}
+.part-pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:750;white-space:nowrap}
+.part-pill.foundation{background:#e3f1ff;color:#1b5f99}
+.part-pill.advanced{background:#eee8ff;color:#6543a5}
+:root[data-theme=dark] .part-pill.foundation{background:#183b5b;color:#acd8ff}
+:root[data-theme=dark] .part-pill.advanced{background:#342852;color:#d2bcff}
+.instructions-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.instruction-guide{display:flex;align-items:flex-start;gap:13px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.instruction-guide-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--side);font-size:19px}
+.instruction-guide h4{margin:1px 0 5px;font-size:15px}
+.instruction-guide p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.exam-day-section{background:linear-gradient(135deg,var(--surface),var(--side))}
+.exam-day-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0;padding-left:20px}
+.exam-day-list li{padding-left:4px;color:var(--fg);font-size:13px;line-height:1.65}
+.exam-day-list li::marker{color:var(--accent);font-weight:800}
+.instructions-start{position:sticky;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 10px 30px #102c4a20}
+.instructions-ack{display:flex;align-items:center;gap:11px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.instructions-ack input{width:18px;height:18px;accent-color:var(--accent)}
+.instructions-ack span b,.instructions-ack small{display:block}
+.instructions-ack span b{font-size:13px}
+.instructions-ack small{margin-top:2px;color:var(--muted);font-size:11px}
+.instructions-start-button{min-width:175px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:12px}
+.instructions-start-button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+@media(max-width:760px){.instructions-section-heading{flex-direction:column}.instructions-summary{width:100%}.instructions-summary>div{flex:1}.instructions-guides{grid-template-columns:1fr}.exam-day-list{grid-template-columns:1fr}}
+@media(max-width:520px){.instructions-page{padding:14px 12px 38px}.instructions-nav{align-items:flex-start;flex-direction:column}.instructions-hero{padding:19px}.instructions-hero-icon{flex-basis:54px;width:54px;height:54px;font-size:25px;border-radius:16px}.instructions-notice{padding:12px}.instructions-section{padding:16px;margin:16px 0}.instructions-summary>div{min-width:0;padding:9px}.instructions-summary b{font-size:16px}.instructions-start{align-items:stretch;flex-direction:column;bottom:8px}.instructions-start-button{width:100%}}
