@@ -1086,3 +1086,18 @@ aside>b{font-size:14px}
 
 @media(min-width:901px){.exam-layout.coding-layout{grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr)}}
 @media(max-width:900px){.exam-layout.coding-layout{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Custom Numerical Ability test setup */
+.section-setup-wrap{display:flex;justify-content:center;align-items:flex-start;width:100%;padding:clamp(16px,4vw,42px)}
+.section-setup-card{width:min(100%,620px);padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:20px;background:var(--side);box-shadow:0 14px 40px #142b4512}
+.section-setup-card h2{margin:8px 0 10px;font-size:clamp(22px,3vw,30px)}
+.section-setup-card>p{color:var(--muted);margin:0 0 24px}
+#numerical-setup-form{display:grid;gap:10px}
+#numerical-setup-form label{border:0;padding:0;background:none;font-weight:700}
+#numerical-setup-form input{width:100%;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit}
+#numerical-setup-form small{color:var(--muted);margin:-5px 0 10px}
+.section-setup-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:12px}
+.section-setup-actions button{min-height:46px;padding:10px 18px}
+.section-setup-error{color:var(--no);font-weight:600;min-height:1.5em;margin:0}
+@media(max-width:520px){.section-setup-wrap{padding:12px}.section-setup-card{padding:18px;border-radius:15px}.section-setup-actions{display:grid;grid-template-columns:1fr 1fr}.section-setup-actions button{width:100%;padding:9px}}
