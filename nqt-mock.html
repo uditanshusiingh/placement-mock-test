@@ -1,8 +1,27 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NQT Practice Mock Test</title>
-<meta name="claude:search" content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout.">
-<meta name="runner-api" content="">
-<link rel="stylesheet" href="styles.css"><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NQT Practice Mock Test</title>
+  <meta
+    name="claude:search"
+    content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout."
+  >
+  <meta name="runner-api" content="">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.MonacoEnvironment = {
+      getWorkerUrl: function () {
+        const code = "self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";
+        return "data:text/javascript;charset=utf-8," + encodeURIComponent(code);
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+</head>
+<body>
+  <div id="app"></div>
 <script>
 // [question, [options], correct index]
 const S=[
@@ -1087,4 +1106,7 @@ window.addEventListener('pagehide',clearCodingAnswers);
 theme();
 home();
 if(isMobileDevice())showMobileDeviceNotice();window.addEventListener('resize',()=>{if(isMobileDevice())showMobileDeviceNotice()});
-</script><script src="platform-features.js"></script></body></html>
+</script>
+  <script src="platform-features.js"></script>
+</body>
+</html>
