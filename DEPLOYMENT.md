@@ -12,6 +12,10 @@ Set the runner service's public HTTPS origin in the page metadata before publish
 
 When the page and API share one origin, leave the value empty and route `/api/run` to the Python service.
 
+## Browser code editor
+
+The coding sections load Monaco Editor 0.52.2 from jsDelivr. The static frontend does not need an npm build step or a React dependency for the editor. Browsers must be able to load `cdn.jsdelivr.net` over HTTPS; if that CDN is blocked or unavailable, the coding editor will show a load error. Drafts for each coding problem and language are saved in the visitor's browser local storage.
+
 ## Runner service configuration
 
 Deploy `runner.py` as a Python web service and set these environment variables in the host dashboard:
