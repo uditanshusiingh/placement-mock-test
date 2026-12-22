@@ -2,7 +2,30 @@
 <title>NQT Practice Mock Test</title>
 <meta name="claude:search" content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout.">
 <meta name="runner-api" content="">
-<link rel="stylesheet" href="styles.css"><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
+<style>
+:root{--bg:#fff;--fg:#1b2430;--bar:#1f3a5f;--side:#e8f1fa;--line:#c3d0de;--ok:#2e8b57;--no:#c0392b;--mk:#6c4aa1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{--bg:#121820;--fg:#e6ebf2;--side:#1a2430;--line:#34465a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Arial,sans-serif}
+header{background:var(--bar);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:bold}
+.tabs{display:flex;gap:4px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs span{padding:5px 12px;border:1px solid var(--line);white-space:nowrap}.tabs .on{background:var(--bar);color:#fff}
+main{display:flex;flex-wrap:wrap}.q{flex:3 1 420px;padding:16px;min-width:0}aside{flex:1 1 240px;background:var(--side);padding:14px;border-left:1px solid var(--line)}
+label{display:block;border:1px solid var(--line);padding:9px 12px;margin:8px 0;cursor:pointer}
+button{font:inherit;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;border-radius:3px}
+button.p{background:var(--bar);color:#fff}button:focus-visible{outline:3px solid #e8a317}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.nv{}.na{background:var(--no);color:#fff}.an{background:var(--ok);color:#fff}.mr{background:var(--mk);color:#fff}.cur{outline:3px solid #e8a317}
+.box{max-width:900px;margin:auto;padding:20px}small i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin:0 4px 0 10px}.pattern{width:100%;border-collapse:collapse;margin:12px 0 18px}.pattern th,.pattern td{border:1px solid var(--line);padding:8px;text-align:left}.note{background:var(--side);padding:12px;border-left:4px solid var(--bar)}
+.theme-toggle{margin-left:0}.time-left{margin-left:auto}
+.mock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}.mock-card{padding:16px;text-align:left}.mock-card b{display:block;font-size:17px;margin-bottom:5px}
+.passage{padding:12px;margin:10px 0;background:var(--side);border-left:4px solid var(--bar)}
+.question-image{display:block;width:min(100%,640px);height:auto;margin:12px 0;border:1px solid var(--line)}
+.data-table{border-collapse:collapse;width:min(100%,640px);margin:10px 0}.data-table th,.data-table td{border:1px solid var(--line);padding:7px 10px;text-align:left}.data-table th{background:var(--bar);color:#fff}
+.coding-problem{max-height:38vh;overflow:auto;padding:12px;background:var(--side);border:1px solid var(--line)}.coding-problem h4{margin:12px 0 4px}.test-cases{width:100%;border-collapse:collapse;margin:12px 0}.test-cases th,.test-cases td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.test-cases pre{margin:0;white-space:pre-wrap}.language-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.language-tabs button.selected{background:var(--bar);color:#fff}.monaco-editor-host{width:100%;height:min(58vh,620px);min-height:360px;margin:8px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#1e1e1e}.monaco-loading{padding:16px;color:#aeb8c5;font:14px Arial,sans-serif}@media(max-width:600px){.monaco-editor-host{height:55vh;min-height:300px}.q{padding:12px}}.compiler-note{padding:10px;background:var(--side);border-left:4px solid #e8a317}
+.results{max-width:1100px;margin:auto}.result-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.result-card{padding:16px;background:var(--side);border:1px solid var(--line);border-radius:8px}.result-card b{display:block;font-size:22px}.result-section{border:1px solid var(--line);border-radius:8px;margin:12px 0;overflow:hidden}.result-section summary{cursor:pointer;list-style:none;padding:14px;background:var(--side);font-weight:bold}.result-section summary::-webkit-details-marker{display:none}.result-section summary:after{content:'＋';float:right}.result-section[open] summary:after{content:'−'}.result-details{padding:14px}.review-item{padding:12px;margin:10px 0;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px}.review-item.correct{border-left-color:var(--ok)}.review-item.wrong{border-left-color:var(--no)}.review-item.unanswered{border-left-color:#738093}.review-item h4{margin:0 0 8px}.review-item p{margin:6px 0}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+</style><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
 <script>
 // [question, [options], correct index]
 const S=[
