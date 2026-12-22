@@ -848,3 +848,57 @@ aside>b{font-size:14px}
   .practice-editor-panel .language-tabs button{min-width:0;flex:1;padding:8px 5px;font-size:12px}
   .practice-editor-panel .monaco-editor-host{height:54vh;min-height:300px}
 }
+
+
+/* Timer controls: prevent cramped controls and preserve touch targets */
+.practice-editor-top{align-items:center;gap:14px}
+.practice-timer-controls{
+  box-sizing:border-box;
+  display:flex;
+  flex:0 1 auto;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:10px 12px;
+}
+.practice-timer-controls label{margin-right:2px}
+.practice-timer-controls input{flex:0 0 76px;width:76px}
+.practice-timer-controls #practice-timer-display{flex:0 0 82px}
+.practice-timer-controls button{flex:0 0 auto;min-width:68px;padding-inline:14px}
+.practice-timer-controls #practice-timer-start{min-width:112px}
+@media(max-width:900px){
+  .practice-editor-top{align-items:stretch}
+  .practice-timer-controls{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
+    width:100%;
+    flex:1 1 100%;
+    padding:12px;
+  }
+  .practice-timer-controls label{
+    grid-column:1;
+    align-self:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .practice-timer-controls input,
+  .practice-timer-controls #practice-timer-display,
+  .practice-timer-controls button{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    min-height:42px;
+    margin:0;
+  }
+  .practice-timer-controls input{grid-column:2;flex:none}
+  .practice-timer-controls #practice-timer-display{grid-column:3;flex:none}
+  .practice-timer-controls #practice-timer-start{grid-column:1;min-width:0}
+  .practice-timer-controls #practice-timer-pause{grid-column:2}
+  .practice-timer-controls #practice-timer-reset{grid-column:3}
+}
+@media(max-width:420px){
+  .practice-timer-controls{gap:7px;padding:9px}
+  .practice-timer-controls button{font-size:11px;padding:8px 5px}
+}
