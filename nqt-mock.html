@@ -421,7 +421,23 @@ const MOCK4_CODING_PROBLEMS=[
 {title:"Bracket Templates",description:`Print every well-formed arrangement of N pairs of round brackets in lexicographic order, where “(” comes before “)”. A string is well-formed when every opening bracket is closed later and no prefix has more closing than opening brackets.<h4>Input format</h4><p>A single integer N.</p><h4>Output format</h4><p>Print the number of strings first, followed by each string on its own line.</p><h4>Constraints</h4><ul><li>1 ≤ N ≤ 10</li></ul>`,tests:[{input:"3",output:"5\n((()))\n(()())\n(())()\n()(())\n()()()"},{input:"1",output:"1\n()"},{input:"2",output:"2\n(())\n()()"},{input:"4",output:"14\n(((())))\n((()()))\n((())())\n((()))()\n(()(()))\n(()()())\n(()())()\n(())(())\n(())()()\n()((()))\n()(()())\n()(())()\n()()(())\n()()()()"},{input:"3",output:"5\n((()))\n(()())\n(())()\n()(())\n()()()"}],hidden:5},
 {title:"Spell Fixer",description:`Given two lowercase words A and B, find the minimum number of operations needed to turn A into B. Each operation costs one step: insert a letter anywhere, delete any letter, or replace any letter by another letter.<h4>Input format</h4><p>The first line contains A and the second line contains B.</p><h4>Output format</h4><p>Print the minimum number of operations.</p><h4>Constraints</h4><ul><li>1 ≤ |A|, |B| ≤ 1000</li><li>Both strings contain only lowercase English letters</li></ul>`,tests:[{input:"kitten\nsitting",output:"3"},{input:"sunday\nsaturday",output:"3"},{input:"abc\nabc",output:"0"},{input:"a\nb",output:"1"},{input:"book\nback",output:"2"}],hidden:5}
 ];
-function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS:version===1?MOCK2_CODING_PROBLEMS:version===2?MOCK3_CODING_PROBLEMS:version===3?MOCK4_CODING_PROBLEMS:MOCK3_CODING_PROBLEMS}
+const MOCK5_CODING_PROBLEMS=[
+{title:"Number Hourglass",description:`Given an integer N, print a number hourglass pattern containing 2N − 1 rows. The widest row contains the numbers 1 through N and then N − 1 down to 1. Each next row is indented by one additional space and contains a sequence ending at a smaller number. After the single-number middle row, print the rows in reverse order.<h4>Input format</h4><p>A single integer N.</p><h4>Output format</h4><p>Print the hourglass pattern exactly as shown in the sample. Do not print extra spaces at the end of a line.</p><h4>Constraints</h4><ul><li>1 ≤ N ≤ 9</li></ul><h4>Sample input</h4><pre>3</pre><h4>Sample output</h4><pre>12321\n 121\n  1\n 121\n12321</pre>`,tests:[
+{input:"3",output:"12321\n 121\n  1\n 121\n12321"},
+{input:"1",output:"1"},
+{input:"2",output:"121\n 1\n121"},
+{input:"4",output:"1234321\n 12321\n  121\n   1\n  121\n 12321\n1234321"},
+{input:"5",output:"123454321\n 1234321\n  12321\n   121\n    1\n   121\n  12321\n 1234321\n123454321"}
+],hidden:5},
+{title:"Balanced Shifts",description:`You are given an array containing only 0s and 1s. Find the length of the longest contiguous subarray that contains an equal number of 0s and 1s. If no such non-empty subarray exists, print 0.<h4>Input format</h4><p>The first line contains an integer N. The second line contains N space-separated integers, each either 0 or 1.</p><h4>Output format</h4><p>Print one integer: the maximum length of a contiguous subarray with an equal number of 0s and 1s.</p><h4>Constraints</h4><ul><li>1 ≤ N ≤ 2 × 10<sup>5</sup></li><li>Each array element is either 0 or 1.</li></ul><h4>Sample input 1</h4><pre>6\n0 1 1 0 1 1</pre><h4>Sample output 1</h4><pre>4</pre><h4>Sample input 2</h4><pre>3\n1 1 1</pre><h4>Sample output 2</h4><pre>0</pre><h4>Sample input 3</h4><pre>8\n1 1 0 1 0 0 0 1</pre><h4>Sample output 3</h4><pre>8</pre>`,tests:[
+{input:"6\n0 1 1 0 1 1",output:"4"},
+{input:"3\n1 1 1",output:"0"},
+{input:"8\n1 1 0 1 0 0 0 1",output:"8"},
+{input:"2\n0 1",output:"2"},
+{input:"8\n0 0 1 1 0 1 1 0",output:"8"}
+],hidden:5}
+];
+function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS:version===1?MOCK2_CODING_PROBLEMS:version===2?MOCK3_CODING_PROBLEMS:version===3?MOCK4_CODING_PROBLEMS:version===4?MOCK5_CODING_PROBLEMS:MOCK3_CODING_PROBLEMS}
 const MIN=25,DURATION=[25,26,25,25,35,55],app=document.getElementById('app');
 const configuredRunner=document.querySelector('meta[name="runner-api"]')?.content.trim();
 const RUNNER_BASE_URL=(configuredRunner||(location.protocol==='file:'?'http://127.0.0.1:8765':'')).replace(/\/+$/,'');
