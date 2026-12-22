@@ -346,6 +346,38 @@ button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 .coding-workspace .row{margin-top:6px}
 @media(max-width:900px){.coding-layout{grid-template-columns:minmax(0,1fr)}.coding-problem-panel{position:static;max-height:42vh;resize:vertical}.coding-font-toolbar,.coding-workspace .language-tabs{position:static}}
 @media(max-width:600px){.coding-problem-panel,.coding-workspace{padding:13px}.coding-workspace .monaco-editor-host{height:54vh;min-height:300px}}
+
+/* Decorative study-themed artwork in the page background */
+body{position:relative;isolation:isolate;overflow-x:hidden}
+body::before,body::after{
+  position:fixed;z-index:-1;pointer-events:none;display:grid;place-items:center;
+  width:clamp(150px,19vw,280px);height:clamp(150px,19vw,280px);
+  border-radius:42% 58% 63% 37% / 44% 42% 58% 56%;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:clamp(76px,10vw,148px);line-height:1;
+  opacity:.20;filter:saturate(.9);
+  content:"";
+}
+body::before{
+  content:"📚";top:17%;right:-58px;
+  background:radial-gradient(circle at 35% 30%,rgba(91,160,230,.22),rgba(112,91,202,.09) 62%,transparent 72%);
+  transform:rotate(12deg);
+}
+body::after{
+  content:"✏️";left:-72px;bottom:9%;
+  background:radial-gradient(circle at 55% 45%,rgba(27,184,165,.20),rgba(65,139,205,.08) 62%,transparent 72%);
+  transform:rotate(-17deg);
+}
+:root[data-theme=dark] body::before,:root[data-theme=dark] body::after{opacity:.16}
+@media(max-width:650px){
+  body::before{top:20%;right:-105px;opacity:.12}
+  body::after{left:-110px;bottom:7%;opacity:.12}
+}
+@media(prefers-reduced-motion:no-preference){
+  body::before{animation:study-art-float 11s ease-in-out infinite alternate}
+  body::after{animation:study-art-float 13s ease-in-out infinite alternate-reverse}
+  @keyframes study-art-float{from{margin-top:-8px}to{margin-top:12px}}
+}
 </style><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
 <script>
 // [question, [options], correct index]
