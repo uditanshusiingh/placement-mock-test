@@ -328,6 +328,23 @@ button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 .section-performance .progress-track{grid-column:1/-1}
 .section-performance .progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2786c8,#6a68c8)}
 @media(max-width:600px){.result-overview{padding:15px}.result-score-ring{width:80px;height:80px;flex-basis:80px;border-width:6px}.result-insight-grid{grid-template-columns:1fr 1fr}.result-insight-grid article:last-child{grid-column:1/-1}}
+
+/* Advanced coding split workspace */
+.coding-layout{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);align-items:start;gap:16px;max-width:1500px}
+.coding-problem-panel,.coding-workspace{min-width:0;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 5px 18px #15395b0a}
+.coding-problem-panel{position:sticky;top:82px;max-height:calc(100vh - 104px);overflow:auto;resize:vertical}
+.coding-problem-panel>h3{margin-top:0}
+.coding-problem-panel .coding-problem{max-height:48vh;min-height:180px;resize:vertical}
+.coding-workspace{display:flex;flex-direction:column;gap:9px}
+.coding-font-toolbar{position:sticky;top:70px;z-index:7;display:flex;align-items:center;gap:8px;padding:7px 0;background:var(--surface)}
+.coding-font-toolbar>b{margin-right:auto;font-size:13px}
+.coding-font-toolbar button{padding:5px 9px;font-size:11px}
+.coding-font-value{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.coding-workspace .language-tabs{position:sticky;top:112px;z-index:6;margin:0;padding:7px 0;background:var(--surface)}
+.coding-workspace .monaco-editor-host{height:clamp(420px,62vh,760px);min-height:360px;margin:0}
+.coding-workspace .row{margin-top:6px}
+@media(max-width:900px){.coding-layout{grid-template-columns:minmax(0,1fr)}.coding-problem-panel{position:static;max-height:42vh;resize:vertical}.coding-font-toolbar,.coding-workspace .language-tabs{position:static}}
+@media(max-width:600px){.coding-problem-panel,.coding-workspace{padding:13px}.coding-workspace .monaco-editor-host{height:54vh;min-height:300px}}
 </style><script>window.MonacoEnvironment={getWorkerUrl:function(){const code="self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');";return 'data:text/javascript;charset=utf-8,'+encodeURIComponent(code)}};</script><script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script></head><body><div id="app"></div>
 <script>
 // [question, [options], correct index]
@@ -1310,6 +1327,8 @@ const cls=k=>mark[s][k]?'mr':ans[s][k]!=null?'an':seen[s][k]?'na':'nv';
 function drawCoding(ask){
 const ci=S[s].coding,p=codingProblemsForMock(selectedMock)[ci];
 app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · ${S[s].n}</span><span class="time-left">Time left: <span id="t">${left()}</span></span></header><div class="tabs">${S.map((x,k)=>`<span class="${k==s?'on':''}">${x.n}</span>`).join('')}</div><main><div class="q"><h3>Problem ${ci+1}: ${p.title}</h3><div class="coding-problem">${p.description}</div><h4>Sample test cases (${p.tests.length})</h4><table class="test-cases"><thead><tr><th>#</th><th>Input</th><th>Expected output</th></tr></thead><tbody>${p.tests.map((t,k)=>`<tr><td>${k+1}</td><td><pre>${t.input}</pre></td><td><pre>${t.output}</pre></td></tr>`).join('')}</tbody></table><h4>Choose language</h4><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-lang="${id}" class="${editorLanguage===id?'selected':''}">${name}</button>`).join('')}</div><div id="code-editor" class="monaco-editor-host" aria-label="${editorLanguage} code editor"></div><div class="row"><button class="p" id="run-code" disabled>Run tests</button><button id="reset-code" disabled>Reset editor</button>${ask?`<span>Submit this coding section?</span><button class="p" id="coding-yes">Yes, submit</button><button id="coding-no">Cancel</button>`:`<button class="p" id="coding-submit">Submit section</button>`}</div><div id="run-results" aria-live="polite"></div></div></main>`;
+const codingMain=app.querySelector('main'),codingCard=app.querySelector('.q');if(codingMain&&codingCard){const nodes=[...codingCard.children],problemPanel=document.createElement('section'),workspace=document.createElement('section');problemPanel.className='coding-problem-panel';workspace.className='coding-workspace';nodes.forEach((node,index)=>{if(index<=3)problemPanel.appendChild(node);else workspace.appendChild(node)});codingCard.remove();codingMain.classList.add('coding-layout');codingMain.append(problemPanel,workspace)}
+const fontToolbar=document.createElement('div');fontToolbar.className='coding-font-toolbar';fontToolbar.innerHTML='<b>Code editor</b><span class="coding-font-value">16px</span><button type="button" id="editor-font-down" aria-label="Decrease editor font size">A−</button><button type="button" id="editor-font-up" aria-label="Increase editor font size">A+</button>';app.querySelector('.coding-workspace')?.insertBefore(fontToolbar,app.querySelector('.language-tabs'));
 addThemeToggle();
 const host=app.querySelector('#code-editor');
 if(codingAnswers[ci][editorLanguage]===undefined)codingAnswers[ci][editorLanguage]=CODE_TEMPLATES[editorLanguage];
@@ -1322,9 +1341,9 @@ if(typeof window.require==='function'){
 window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
 window.require(['vs/editor/editor.main'],function(){
 if(!host.isConnected)return;
-editorInstance=window.monaco.editor.create(host,{value:initialCode,language:editorLanguage,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:16,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,renderLineHighlight:'all',smoothScrolling:true,cursorBlinking:'smooth',padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:editorLanguage+' code editor'});
+let codingFontSize=16;editorInstance=window.monaco.editor.create(host,{value:initialCode,language:editorLanguage,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:codingFontSize,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,renderLineHighlight:'all',smoothScrolling:true,cursorBlinking:'smooth',padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:editorLanguage+' code editor'});
 editorInstance.onDidChangeModelContent(()=>{codingAnswers[ci][editorLanguage]=editorInstance.getValue();saveCodingAnswers()});
-runButton.disabled=false;resetButton.disabled=false;
+runButton.disabled=false;resetButton.disabled=false;const fontValue=app.querySelector('.coding-font-value'),adjustFont=delta=>{codingFontSize=Math.max(12,Math.min(24,codingFontSize+delta));editorInstance.updateOptions({fontSize:codingFontSize});fontValue.textContent=codingFontSize+'px'};app.querySelector('#editor-font-down').onclick=()=>adjustFont(-1);app.querySelector('#editor-font-up').onclick=()=>adjustFont(1);
 },function(){if(host.isConnected)host.innerHTML='<div class="monaco-loading">Monaco Editor could not load. Check your internet connection and refresh this page.</div>'});
 }else{
 host.innerHTML='<div class="monaco-loading">Monaco Editor loader is unavailable. Check your internet connection and refresh this page.</div>';
