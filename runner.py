@@ -105,9 +105,8 @@ MOCK4_VISIBLE_TESTS = [
 
 
 def normalized(text: str) -> str:
-    text = text.replace("\\r\\n", "\\n").replace("\\r", "\\n").strip("\\n")
-    return "\\n".join(line.rstrip() for line in text.split("\\n"))
-
+    text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
+    return "\n".join(line.rstrip() for line in text.split("\n"))
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
