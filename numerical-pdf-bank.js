@@ -43,10 +43,10 @@
     ["[Paper 3 · Q4] If a person increases average speed by 12%, by what percentage does travel time decrease?", ["10.34%", "11.02%", "10.71%", "12.00%"], 2],
     ["[Paper 3 · Q5] A dealer buys 15 kg rice at ₹22/kg, 12 kg at ₹25/kg, 18 kg at ₹35/kg and 8 kg at ₹45/kg. He sells 28 kg at ₹28/kg. At what rate must he sell the remaining rice to earn 15% profit?", ["₹35.15/kg", "₹38.65/kg", "₹43.16/kg", "₹40.35/kg"], 2],
     ["[Paper 3 · Q6] Average age of Raghu and Bagha is 60, which is 15 more than the average of Bagha and Tanmay. Average age of Raghu and Tanmay is 65. Daya is 12.5% older than Bagha. Find Daya's age.", ["45", "35", "30", "40"], 0],
-    ["[Paper 3 · Q7] A university gives fee relaxation of 30% to scores above 90%, 20% to scores 81–90% and 10% to scores 70–80%. In a class of 80, 5% score 95%, 10% score 90% and 20% score 80%; annual total fee is ₹1 lakh. Find the fee-relaxation percentage.", ["14.6%", "15.7%", "16.4%", "15.71%"], 3],
-    ["[Paper 3 · Q8] A sum invested for 4 years at 5% simple interest amounts to ₹150. Find the principal.", ["₹125", "₹130", "₹120", "₹135"], 0],
+    ["[Paper 3 · Q7] A university gives 30% fee relaxation to students scoring above 90%, 20% for 81–90% and 10% for 70–80%. In a class of 80, 5% score 95%, 10% score 90% and 20% score 80%; annual total fee is ₹1 lakh. Find the percentage fee relaxation.", ["14.6%", "15.7%", "13.5%", "16.8%"], 1],
+    ["[Paper 3 · Q8] A sum invested for 4 years at 5% simple interest amounts to ₹150. Find the principal.", ["₹120", "₹180", "₹176", "₹125"], 3],
     ["[Paper 3 · Q9] Sangeetha completes work in 16 days working 10 hours/day; Sahithya in 18 days working 8 hours/day. Working together 9 hours/day, how many days will they take?", ["160/19 days", "18 days", "19 days", "17 days"], 0],
-    ["[Paper 3 · Q10] Boys and girls are in the ratio 9:16. If girls are 64% of the class, what is the number of boys per 100 students?", ["9", "36", "64", "25"], 0],
+    ["[Paper 3 · Q10] In a class, boys and girls are in the ratio 9:16. If girls are 64% of the class, what is the number of boys?", ["10", "9", "16", "11"], 1],
     ["[Paper 3 · Q12] A person invests at 12.5% compound interest annually. If the compound interest earned in the third year is ₹10,850, what was the original principal?", ["₹25,600", "₹26,600", "₹25,000", "₹25,500"], 0],
     ["[Paper 3 · Q14] Previous-year incomes of A and B are in ratio 3:5; their previous-to-current income ratios are 2:3 and 5:7. Their current incomes total ₹12,900. Find their current incomes.", ["₹7,200 and ₹5,700", "₹3,600 and ₹9,300", "₹8,100 and ₹4,800", "₹5,400 and ₹7,500"], 3],
     ["[Paper 3 · Q15] A person completes a journey in 12 hours, travelling half the distance at 19 km/h and half at 21 km/h. Find the total distance.", ["217.8 km", "208.4 km", "239.4 km", "226.2 km"], 2],
@@ -68,7 +68,6 @@
     ["[Paper 4 · Q18] Find the range of 215, 312, 227, 206, 209, 318, 321 and 408.", ["202", "204", "205", "203"], 0],
 
     // TCS NQT Paper 5 (PDF pages 129-134)
-    ["[Paper 5 · Q1] Find the reciprocal of (12 + 1/3 − 10/3 ÷ 64)^(1/6).", ["1/3", "3/2", "2/3", "3"], 2],
     ["[Paper 5 · Q2] HCF and LCM of the numbers of Khejri and Babul trees are 7 and 245. If Khejri trees number 49, find the difference between the counts.", ["14", "25", "18", "35"], 0],
     ["[Paper 5 · Q3] If x/y = (a²+b²)/(a²−b²), where a and b are the first and second numbers, find (x²+y²)/(x²−y²).", ["1/HM", "1/AM", "HM/GM", "GM/AM"], 0],
     ["[Paper 5 · Q4] Marked price is ₹550. After a 10% first discount, the article sells for ₹451. Find the second successive discount.", ["9.09%", "8.09%", "10.1%", "11.09%"], 1],
@@ -82,13 +81,12 @@
     ["[Paper 5 · Q12] Seven of eight students have average marks 82. The eighth scored 14 less than the overall average. Find the total marks.", ["616", "600", "640", "656"], 2],
     ["[Paper 5 · Q13] A and B run at 8 km/h and 12 km/h on a 6 km circular track. After how many rounds will B meet A?", ["4", "3", "5", "2"], 1],
     ["[Paper 5 · Q14] A boy walking at 9 km/h crosses a bridge in 32 minutes. Find the bridge length.", ["4160 m", "4800 m", "4000 m", "4480 m"], 1],
-    ["[Paper 5 · Q18] A cylinder has curved surface area 1320 cm². Its total surface area is 130% of its curved surface area. Find the approximate radius (π=22/7).", ["8.28 cm", "9.04 cm", "7.94 cm", "7.62 cm"], 2],
+    ["[Paper 5 · Q18] Roohi sells a radio for ₹1,952 at 39% loss, a phone for ₹8,777 at 31% profit and a TV for ₹13,104 at 22% loss. Her LCD costs ₹45,872. What profit percentage must she make on the LCD to break even overall?", ["5.25%", "4.25%", "3.25%", "6.25%"], 3],
 
     // TCS NQT Paper 6 (PDF pages 157-160)
     ["[Paper 6 · Q1] How many numbers between 6000 and 8000 are exactly divisible by 40, 48, 60 and 72?", ["2", "3", "5", "4"], 1],
     ["[Paper 6 · Q2] The average of a number and its reciprocal is 1. Find the average of its fifth power and the reciprocal of its fifth power.", ["1", "1.5", "2.5", "2"], 3],
     ["[Paper 6 · Q3] A car travels one way at 120 km/h and returns at 80 km/h. A train travels equal times at 60 km/h and 40 km/h. Find the average speeds of car and train, respectively.", ["96 and 48 km/h", "100 and 48 km/h", "100 and 50 km/h", "96 and 50 km/h"], 0],
-    ["[Paper 6 · Q4] Find the simplified value of the expression printed in the paper.", ["12882881", "0", "136361", "11441441"], 1],
     ["[Paper 6 · Q5] The average of eleven numbers is what percentage of half their sum?", ["55%", "18.18%", "182.82%", "550%"], 1],
     ["[Paper 6 · Q6] Eight of nine people spend ₹30 each. The ninth spends ₹30 more than the average of all nine. Find the total spent.", ["₹283.75", "₹303.75", "₹273.75", "₹293.75"], 1],
     ["[Paper 6 · Q7] Simple-interest rates are 4.5% for first 2 years, 6.25% for next 4 years and 8% for next 3 years. Total interest is ₹5,394. Find the principal.", ["₹9,000", "₹9,900", "₹9,500", "₹9,300"], 3],
@@ -112,14 +110,14 @@
     ["[Paper 7 · Q11] If a is the percentage corresponding to 24/25 and 30 km is b% of 40 km, find b as a percentage of a².", ["0.81", "78.13", "7.81", "8.13"], 0],
     ["[Paper 7 · Q12] A car travels half its journey at 40 km/h and the remaining half at 60 km/h. Total time is 12 hours. Find the distance.", ["432 km", "144 km", "576 km", "288 km"], 2],
     ["[Paper 7 · Q13] A person travels part of a 2,160 km journey at 120 km/h and the rest at 180 km/h, taking 15 hours total. Find the time spent on the first part.", ["8 h", "9 h", "7 h", "10 h"], 1],
+    ["[Paper 7 · Q18] A cylinder has curved surface area 1320 cm² and total surface area equal to 130% of curved surface area. Find approximate radius (π=22/7).", ["8.28 cm", "9.04 cm", "7.94 cm", "7.62 cm"], 2],
     ["[Paper 7 · Q18] A cylinder has curved surface area 1320 cm² and total surface area equal to 130% of curved surface area. Find approximate radius.", ["8.28 cm", "9.04 cm", "7.94 cm", "7.62 cm"], 2],
-    ["[Paper 7 · Q20] Given 0<a<1, b>2 and c<0, which statement about x in the printed expression is correct?", ["x < 1 always", "x < 0", "x > 1 always", "x > 0"], 0],
 
     // TCS NQT Paper 8 (PDF pages 227-232)
     ["[Paper 8 · Q1] Six bells ring at intervals of 10, 15, 30, 50, 60 and 75 seconds. If they ring together at 10 a.m., how many times do they ring together in the next 3 hours, including 10 a.m.?", ["37", "31", "35", "33"], 0],
     ["[Paper 8 · Q2] 0.125 of a number exceeds 0.1 of it by 13.75. Find the number.", ["495", "275", "110", "550"], 3],
     ["[Paper 8 · Q3] Average age in company P is 20; combined average for P and Q is 23. Employee ratio P:Q is 4:7. Find Q's average age.", ["15", "17", "19", "21"], 3],
-    ["[Paper 8 · Q4] Of 2,000 male and female candidates in equal numbers, 20% of males and 30% of females qualify in a written test; then 10% of those males and 12% of those females qualify in interview. What percentage are finally qualified females compared with finally qualified males?", ["55.56%", "180%", "66.67%", "18%"], 0],
+    ["[Paper 8 · Q4] Of 2,000 male and female candidates in equal numbers, 20% of males and 30% of females qualify in a written test; thereafter 10% and 12%, respectively, qualify in interview. What is the percentage of finally qualified females out of finally qualified males, as keyed in the source paper?", ["55.56%", "180%", "66.67%", "18%"], 3],
     ["[Paper 8 · Q6] Of ₹7,000, some is lent at 6% and the rest at 4% simple interest. Total interest after 5 years is ₹1,600. Find the amount lent at 6%.", ["₹5,000", "₹3,000", "₹2,000", "₹4,000"], 2],
     ["[Paper 8 · Q7] A sum earns ₹300 simple interest at 10% for 3 years. If invested at 8% for 3 years, what is the compound interest?", ["₹289.60", "₹1,460.30", "₹259.71", "₹312.50"], 2],
     ["[Paper 8 · Q8] Average weight of a class is 60 kg. It becomes 60.2 kg when a 65 kg student joins. Find the original number of students.", ["20", "24", "25", "22"], 1],
@@ -131,7 +129,6 @@
     ["[Paper 8 · Q16] If a girl travelled at 6 km/h faster, she would take 45 minutes less; at 5 km/h slower, 45 minutes more. Find the distance.", ["495 km", "462 km", "425 km", "518 km"], 0],
     ["[Paper 8 · Q17] Previous-year incomes of A, B and C are in ratio 7:9:6. Previous-to-current ratios are 3:5, 2:3 and 4:5; current incomes total ₹15,680. Find the sum of A's previous- and current-year incomes.", ["₹9,840", "₹9,640", "₹9,820", "₹9,730"], 0],
     ["[Paper 8 · Q18] A bike wheel has radius 70 cm. At 90 km/h, how many revolutions per minute does it make? (π=22/7)", ["312", "341", "357", "325"], 1],
-    ["[Paper 8 · Q19] Simplify the expression shown in the source paper.", ["2", "0", "3", "1"], 3],
 
     // TCS NQT Paper 9 (PDF pages 271-276)
     ["[Paper 9 · Q1] Sum of n observations is 11,280 and their mean is 705. Find n.", ["15", "16", "14", "13"], 1],
