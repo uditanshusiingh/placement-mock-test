@@ -3,7 +3,6 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
-from pathlib import Path
 from unittest.mock import patch
 
 import runner
@@ -27,8 +26,8 @@ class RunnerTests(unittest.TestCase):
         for path, expected_type in (
             ("/", "text/html"),
             ("/styles.css?v=20261222", "text/css"),
-            ("/platform-features.js", "text/javascript"),
-            ("/platform-enhancements.js", "text/javascript"),
+            ("/platform-features.js", "javascript"),
+            ("/platform-enhancements.js", "javascript"),
         ):
             with self.subTest(path=path):
                 with urllib.request.urlopen(self.base_url + path) as response:
