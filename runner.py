@@ -376,7 +376,7 @@ class Handler(SimpleHTTPRequestHandler):
                     output = completed.stdout[:4000]
                     passed = completed.returncode == 0 and (expected is None or normalized(completed.stdout) == normalized(expected))
                     hidden = index >= (visible_count if visible_count is not None else len(cases))
-                    row = {"case": index + 1, "hidden": hidden, "passed": passed}
+                    row = {"case": index + 1, "hidden": hidden, "passed": passed, "runtime_error": completed.returncode != 0}
                     if not hidden:
                         row.update({"input": test_input, "expected": expected, "actual": output, "error": completed.stderr[-2000:]})
                     elif completed.returncode != 0:
@@ -406,7 +406,7 @@ class Handler(SimpleHTTPRequestHandler):
             verdict = "Time Limit Exceeded"
         elif "compilation" in errors or "compiler" in errors:
             verdict = "Compilation Error"
-        elif "runtime" in errors or "program failed" in errors or "exception" in errors:
+        elif any(row.get("runtime_error") for row in results) or "runtime" in errors or "program failed" in errors or "exception" in errors:
             verdict = "Runtime Error"
         else:
             verdict = "Wrong Answer"
@@ -467,7 +467,7 @@ class Handler(SimpleHTTPRequestHandler):
                 item = submissions_by_token[token]
                 hidden = index >= (visible_count if visible_count is not None else len(VISIBLE_TESTS[problem]))
                 status_id = item.get("status", {}).get("id")
-                row = {"case": index + 1, "hidden": hidden, "passed": (status_id in (3, 4) if custom_mode else status_id == 3)}
+                row = {"case": index + 1, "hidden": hidden, "passed": (status_id in (3, 4) if custom_mode else status_id == 3), "runtime_error": status_id in (7, 8, 9, 10, 11, 12, 13)}
                 if not hidden:
                     row.update({"input": cases[index][0], "expected": cases[index][1], "actual": item.get("stdout") or "", "error": item.get("compile_output") or item.get("stderr") or item.get("message") or ""})
                 elif status_id in (5, 6, 7, 8, 9, 10, 11, 12, 13):
