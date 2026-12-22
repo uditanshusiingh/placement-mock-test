@@ -80,6 +80,9 @@ button.p:hover{background:linear-gradient(135deg,#287dbd,#1b568c);box-shadow:0 7
 .tracker-stats>div{border-radius:12px;background:var(--bg);border-color:var(--line)}
 .tracker-stats b{color:var(--accent)}
 .formula-guide{padding:clamp(16px,2.5vw,24px)}
+/* Keep each formula card at its own content height; grid neighbors must not stretch. */
+.formula-grid{align-items:start;grid-auto-rows:max-content}
+.formula-grid>details{align-self:start;height:max-content;min-height:0}
 .formula-grid details{border-radius:12px;border-color:var(--line);background:var(--bg)}
 .formula-grid summary{color:var(--accent)}
 .tabs{position:relative;z-index:2;gap:7px;padding:10px clamp(12px,2vw,22px);background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 3px 12px #132f4a0a}
