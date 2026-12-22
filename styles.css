@@ -1010,3 +1010,29 @@ aside>b{font-size:14px}
 .test-section-card-coding{border-color:var(--accent)}
 @media(max-width:850px){.test-section-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.test-sections-overview{padding:15px;margin:16px 0 20px}.test-section-cards{grid-template-columns:1fr;gap:9px}.test-section-card{padding:13px}}
+
+
+/* Profit & Loss standalone mock-style practice */
+.test-section-practice-button{grid-column:1/-1;justify-self:start;margin-top:8px;padding:10px 14px;font-weight:700}
+.pl-practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;max-width:1180px;margin:22px auto;padding:0 20px}
+.pl-question-card{min-width:0}
+.pl-question-text{font-size:17px;line-height:1.7}
+.pl-options{display:grid;gap:10px;margin:22px 0}
+.pl-options label{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--bg);cursor:pointer;line-height:1.5}
+.pl-options label.selected{border-color:var(--accent);background:var(--side)}
+.pl-options input{margin-top:4px;accent-color:var(--accent)}
+.pl-options label span{font-weight:750;color:var(--accent)}
+.pl-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pl-palette{align-self:start;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.pl-palette-legend{display:grid;gap:8px;margin:14px 0;font-size:12px;color:var(--muted)}
+.pl-palette-legend span{display:flex;align-items:center;gap:8px}
+.pl-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.pl-dot.answered{background:#26865b}.pl-dot.marked{background:#c58a24}
+.pl-palette .pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.pl-palette .pal button{min-width:0;aspect-ratio:1;padding:0}
+.pl-palette #pl-submit{width:100%}
+.pl-explanation{padding:12px;border-radius:10px;background:var(--side);line-height:1.65}
+.pl-results{max-width:1100px;margin:24px auto}
+.pl-results .review-item{margin:12px 0;padding:18px}
+@media(max-width:800px){.pl-practice-layout{grid-template-columns:1fr}.pl-palette{order:-1}.pl-palette .pal{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:520px){.pl-practice-layout{padding:0 10px}.pl-palette .pal{grid-template-columns:repeat(6,minmax(0,1fr))}.pl-question-text{font-size:15px}.pl-controls button{flex:1 1 auto}}
