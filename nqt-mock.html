@@ -969,7 +969,7 @@ function drawPracticeCoding(problemIndex){
  pauseClock.onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;if(practiceClock){clearInterval(practiceClock);practiceClock=null;}updateClock();}};
  resetClock.onclick=()=>{if(practiceClock){clearInterval(practiceClock);practiceClock=null;}clockState.running=false;const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;clockState.remaining=mins*60;clockState.deadline=0;updateClock();};
  minutesInput.onchange=()=>{const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;if(!clockState.running){clockState.remaining=mins*60;clockState.deadline=0;updateClock();}};
- app.querySelector('#practice-back').onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;}if(practiceClock){clearInterval(practiceClock);practiceClock=null;}home()};
+ app.querySelector('#practice-back').onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;}if(practiceClock){clearInterval(practiceClock);practiceClock=null;}delete practiceDrafts[problemIndex];savePracticeDrafts();home()};
  const host=app.querySelector('#practice-code-editor'),run=app.querySelector('#practice-run'),reset=app.querySelector('#practice-reset');
  const boot=()=>{
   if(!host.isConnected||!window.monaco)return;
