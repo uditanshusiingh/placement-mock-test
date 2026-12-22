@@ -470,3 +470,38 @@ aside{align-self:flex-start}
 }
 @media(max-width:380px){.tracker-stats,.result-summary,.quick-dashboard-stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Compact typography pass — slightly smaller, more balanced reading scale */
+body{font-size:13px;line-height:1.48}
+header{font-size:13px}
+h1{font-size:1.8em}
+h2{font-size:1.55em}
+h3{font-size:18px}
+h4{font-size:15px}
+p,li{font-size:13px}
+button,input,select,textarea{font-size:13px}
+label{font-size:13px}
+.box{font-size:13px}
+.box>h2,.results>h2{font-size:23px}
+.mock-card b{font-size:17px}
+.mock-card-meta{font-size:13px}
+.mock-card-foot{font-size:11px}
+.q h3{font-size:18px}
+.q>p{font-size:14px}
+.q label{font-size:13px}
+.row button{font-size:12px}
+.tabs span{font-size:12px}
+aside{font-size:13px}
+aside>b{font-size:14px}
+.pal button{font-size:11px}
+.result-card b{font-size:21px}
+.result-overview h2{font-size:26px}
+.result-insight-grid b{font-size:19px}
+.quick-dashboard-heading h3{font-size:19px}
+.quick-dashboard-stats b{font-size:19px}
+.tracker h2{font-size:20px}
+.tracker-stats b{font-size:17px}
+.formula-heading h2{font-size:20px}
+.device-notice-card h2{font-size:21px}
+.report-page{font-size:14px}
