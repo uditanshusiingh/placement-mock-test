@@ -41,8 +41,6 @@ VISIBLE_TESTS = [
         ("3 10\n2 3 5\n", "2 3"),
     ],
 ]
-TESTS = VISIBLE_TESTS
-
 MOCK3_VISIBLE_TESTS = [
     [
         ("4\n1 3\n2 6\n8 10\n15 18\n", "3\n1 6\n8 10\n15 18"),
@@ -55,7 +53,6 @@ MOCK3_VISIBLE_TESTS = [
         ("5 2 4\n", "10"),
     ],
 ]
-TESTS = MOCK3_VISIBLE_TESTS if mock == 2 else VISIBLE_TESTS
 
 
 def normalized(text: str) -> str:
@@ -140,14 +137,16 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
             test_problem = problem
+            selected_tests = MOCK3_VISIBLE_TESTS if mock == 2 else VISIBLE_TESTS
+            cases = selected_tests[test_problem]
             if JUDGE0_URL:
-                self.run_with_judge0(language, test_problem, source)
+                self.run_with_judge0(language, test_problem, source, cases)
             else:
-                self.run_solution(language, test_problem, source)
+                self.run_solution(language, test_problem, source, cases)
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self.send_json(400, {"error": f"Invalid request: {exc}"})
 
-    def run_solution(self, language: str, problem: int, source: str):
+    def run_solution(self, language: str, problem: int, source: str, cases):
         with tempfile.TemporaryDirectory(prefix="nqt-run-") as temp:
             work = Path(temp)
             if language == "python":
@@ -188,7 +187,7 @@ class Handler(SimpleHTTPRequestHandler):
                     return
 
             results = []
-            for index, (test_input, expected) in enumerate(TESTS[problem]):
+            for index, (test_input, expected) in enumerate(cases):
                 try:
                     completed = subprocess.run(run_command, input=test_input, cwd=work, capture_output=True, text=True, timeout=2)
                     output = completed.stdout[:4000]
@@ -201,7 +200,7 @@ class Handler(SimpleHTTPRequestHandler):
                         row["error"] = "Program failed on a hidden test case."
                     results.append(row)
                 except subprocess.TimeoutExpired:
-                    hidden = index >= len(VISIBLE_TESTS[problem])
+                    hidden = False
                     row = {"case": index + 1, "hidden": hidden, "passed": False, "error": "Time limit exceeded (2 seconds)."}
                     if not hidden:
                         row.update({"input": test_input, "expected": expected, "actual": ""})
@@ -238,10 +237,9 @@ class Handler(SimpleHTTPRequestHandler):
             raise RuntimeError(f"Judge0 has no active {language} runtime.")
         return max(candidates, key=lambda item: item.get("id", 0))["id"]
 
-    def run_with_judge0(self, language: str, problem: int, source: str):
+    def run_with_judge0(self, language: str, problem: int, source: str, cases):
         try:
             language_id = self.judge0_language_id(language)
-            cases = TESTS[problem]
             submissions = [{"language_id": language_id, "source_code": source, "stdin": test_input, "expected_output": expected, "cpu_time_limit": 2, "wall_time_limit": 5, "memory_limit": 128000} for test_input, expected in cases]
             created = self.judge0_request("/submissions/batch?base64_encoded=false", "POST", {"submissions": submissions}, timeout=25)
             tokens = [item.get("token") for item in created if item.get("token")]
