@@ -105,7 +105,8 @@ MOCK4_VISIBLE_TESTS = [
 
 
 def normalized(text: str) -> str:
-    return " ".join(text.split())
+    text = text.replace("\\r\\n", "\\n").replace("\\r", "\\n").strip("\\n")
+    return "\\n".join(line.rstrip() for line in text.split("\\n"))
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -240,7 +241,7 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     completed = subprocess.run(run_command, input=test_input, cwd=work, capture_output=True, text=True, timeout=2)
                     output = completed.stdout[:4000]
-                    passed = completed.returncode == 0 and normalized(completed.stdout) == expected
+                    passed = completed.returncode == 0 and normalized(completed.stdout) == normalized(expected)
                     hidden = False
                     row = {"case": index + 1, "hidden": hidden, "passed": passed}
                     if not hidden:
