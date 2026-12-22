@@ -297,6 +297,16 @@ class Handler(SimpleHTTPRequestHandler):
             submit_mode = request.get("submit") is True
             is_custom = custom_input is not None
             is_practice = practice_problem is not None
+            print(
+                "DEBUG:",
+                "language =", repr(language),
+                "supported =", language in LANGUAGES,
+                "source_type =", type(source).__name__,
+                "practice_problem =", repr(practice_problem),
+                "is_practice =", is_practice,
+                "practice_tests =", len(PRACTICE_TESTS),
+                flush=True,
+            )
             if language not in LANGUAGES or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
