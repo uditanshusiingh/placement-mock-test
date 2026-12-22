@@ -635,7 +635,23 @@ const MOCK5_CODING_PROBLEMS=[
 {input:"8\n0 0 1 1 0 1 1 0",output:"8"}
 ],hidden:5}
 ];
-function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS:version===1?MOCK2_CODING_PROBLEMS:version===2?MOCK3_CODING_PROBLEMS:version===3?MOCK4_CODING_PROBLEMS:version===4?MOCK5_CODING_PROBLEMS:version===5?MOCK6_CODING_PROBLEMS:version===6?MOCK7_CODING_PROBLEMS:MOCK3_CODING_PROBLEMS}
+const MOCK8_CODING_PROBLEMS=[
+ {title:"Spiral Notice Board",description:`<p>A notice board has R rows and C columns of notes, each showing an integer. Read the notes in clockwise spiral order, starting at the top-left cell and moving right, down, left and up repeatedly until every cell has been visited exactly once. Print the values in that order.</p><h4>Input Format</h4><p>The first line contains two integers R and C. Each of the next R lines contains C space-separated integers.</p><h4>Output Format</h4><p>Print all R × C numbers in spiral order on one line, separated by spaces.</p><h4>Constraints</h4><ul><li>1 ≤ R, C ≤ 500</li><li>1 ≤ each number ≤ 10<sup>9</sup></li></ul><h4>Sample Input 1</h4><pre>3 3\n1 2 3\n4 5 6\n7 8 9</pre><h4>Sample Output 1</h4><pre>1 2 3 6 9 8 7 4 5</pre><h4>Sample Input 2</h4><pre>3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12</pre><h4>Sample Output 2</h4><pre>1 2 3 4 8 12 11 10 9 5 6 7</pre><h4>Expected Complexity</h4><p>O(R × C) time. Visit each cell exactly once.</p>`,tests:[
+ {input:"3 3\n1 2 3\n4 5 6\n7 8 9",output:"1 2 3 6 9 8 7 4 5"},
+ {input:"3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",output:"1 2 3 4 8 12 11 10 9 5 6 7"},
+ {input:"1 5\n1 2 3 4 5",output:"1 2 3 4 5"},
+ {input:"4 1\n1\n2\n3\n4",output:"1 2 3 4"},
+ {input:"2 2\n1 2\n3 4",output:"1 2 4 3"}
+ ],hidden:5},
+ {title:"Delivery Route",description:`<p>A delivery robot starts at the top-left cell of an R × C grid and must reach the bottom-right cell. In one move it may go one cell right or one cell down. Free cells are marked “.” and blocked cells are marked “#”. The robot cannot enter blocked cells. Count the different valid routes modulo 10<sup>9</sup> + 7. If the start or destination is blocked, print 0.</p><h4>Input Format</h4><p>The first line contains R and C. Each of the next R lines is a string of C characters (“.” or “#”).</p><h4>Output Format</h4><p>Print the number of valid routes modulo 10<sup>9</sup> + 7.</p><h4>Constraints</h4><ul><li>1 ≤ R, C ≤ 1000</li></ul><h4>Sample Input 1</h4><pre>3 3\n...\n.#.\n...</pre><h4>Sample Output 1</h4><pre>2</pre><h4>Sample Input 2</h4><pre>2 2\n.#\n#.</pre><h4>Sample Output 2</h4><pre>0</pre><h4>Sample Input 3</h4><pre>3 4\n....\n....\n....</pre><h4>Sample Output 3</h4><pre>10</pre><h4>Expected Complexity</h4><p>O(R × C) time and O(C) extra space using dynamic programming.</p>`,tests:[
+ {input:"3 3\n...\n.#.\n...",output:"2"},
+ {input:"2 2\n.#\n#.",output:"0"},
+ {input:"3 4\n....\n....\n....",output:"10"},
+ {input:"1 1\n.",output:"1"},
+ {input:"2 3\n#..\n...",output:"0"}
+ ],hidden:5}
+];
+function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS:version===1?MOCK2_CODING_PROBLEMS:version===2?MOCK3_CODING_PROBLEMS:version===3?MOCK4_CODING_PROBLEMS:version===4?MOCK5_CODING_PROBLEMS:version===5?MOCK6_CODING_PROBLEMS:version===6?MOCK7_CODING_PROBLEMS:version===7?MOCK8_CODING_PROBLEMS:MOCK3_CODING_PROBLEMS}
 const MIN=25,DURATION=[25,26,25,25,35,55],app=document.getElementById('app');
 const configuredRunner=document.querySelector('meta[name="runner-api"]')?.content.trim();
 const RUNNER_BASE_URL=(configuredRunner||(location.protocol==='file:'?'http://127.0.0.1:8765':'')).replace(/\/+$/,'');
