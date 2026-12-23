@@ -2470,5 +2470,186 @@
     "hint": "Use either Dijkstra's, or binary search for the best time T for which you can reach the end if you only step on squares at most T.",
     "time": "",
     "space": ""
+  },
+  "Reconstruct Itinerary": {
+    "examples": [
+      {
+        "input": "tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]",
+        "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]",
+        "explanation": ""
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]",
+        "output": "[\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]",
+        "explanation": "Another possible reconstruction is [\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"] but it is larger in lexical order."
+      }
+    ],
+    "constraints": [
+      "1 <= tickets.length <= 300",
+      "tickets[i].length == 2",
+      "fromi.length == 3",
+      "toi.length == 3",
+      "fromi and toi consist of uppercase English letters.",
+      "fromi != toi"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Climbing Stairs": {
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "2",
+        "explanation": "There are two ways to climb to the top. 1. 1 step + 1 step 2. 2 steps"
+      },
+      {
+        "input": "n = 3",
+        "output": "3",
+        "explanation": "There are three ways to climb to the top. 1. 1 step + 1 step + 1 step 2. 1 step + 2 steps 3. 2 steps + 1 step"
+      }
+    ],
+    "constraints": [
+      "1 <= n <= 45"
+    ],
+    "hint": "To reach nth step, what could have been your previous steps? (Think about the step sizes)",
+    "time": "",
+    "space": ""
+  },
+  "Min Cost Climbing Stairs": {
+    "examples": [
+      {
+        "input": "cost = [10,15,20]",
+        "output": "15",
+        "explanation": "You will start at index 1. - Pay 15 and climb two steps to reach the top. The total cost is 15."
+      },
+      {
+        "input": "cost = [1,100,1,1,1,100,1,1,100,1]",
+        "output": "6",
+        "explanation": "You will start at index 0. - Pay 1 and climb two steps to reach index 2. - Pay 1 and climb two steps to reach index 4. - Pay 1 and climb two steps to reach index 6. - Pay 1 and climb one step to reach index 7. - Pay 1 and climb two steps to reach index 9. - Pay 1 and climb one step to reach the top. The total cost is 6."
+      }
+    ],
+    "constraints": [
+      "2 <= cost.length <= 1000",
+      "0 <= cost[i] <= 999"
+    ],
+    "hint": "Build an array dp where dp[i] is the minimum cost to climb to the top starting from the ith staircase.",
+    "time": "",
+    "space": ""
+  },
+  "House Robber": {
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "4",
+        "explanation": "Rob house 1 (money = 1) and then rob house 3 (money = 3). Total amount you can rob = 1 + 3 = 4."
+      },
+      {
+        "input": "nums = [2,7,9,3,1]",
+        "output": "12",
+        "explanation": "Rob house 1 (money = 2), rob house 3 (money = 9) and rob house 5 (money = 1). Total amount you can rob = 2 + 9 + 1 = 12."
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 400"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "House Robber II": {
+    "examples": [
+      {
+        "input": "nums = [2,3,2]",
+        "output": "3",
+        "explanation": "You cannot rob house 1 (money = 2) and then rob house 3 (money = 2), because they are adjacent houses."
+      },
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "4",
+        "explanation": "Rob house 1 (money = 1) and then rob house 3 (money = 3). Total amount you can rob = 1 + 3 = 4."
+      },
+      {
+        "input": "nums = [1,2,3]",
+        "output": "3",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 1000"
+    ],
+    "hint": "Since House[1] and House[n] are adjacent, they cannot be robbed together. Therefore, the problem becomes to rob either House[1]-House[n-1] or House[2]-House[n], depending on which choice offers more money. Now the problem has degenerated to the House Robber , which is already been solved.",
+    "time": "",
+    "space": ""
+  },
+  "Longest Palindromic Substring": {
+    "examples": [
+      {
+        "input": "s = \"babad\"",
+        "output": "\"bab\"",
+        "explanation": "\"aba\" is also a valid answer."
+      },
+      {
+        "input": "s = \"cbbd\"",
+        "output": "\"bb\"",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s consist of only digits and English letters."
+    ],
+    "hint": "How can we reuse a previously computed palindrome to compute a larger palindrome?",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "Palindromic Substrings": {
+    "examples": [
+      {
+        "input": "s = \"abc\"",
+        "output": "3",
+        "explanation": "Three palindromic strings: \"a\", \"b\", \"c\"."
+      },
+      {
+        "input": "s = \"aaa\"",
+        "output": "6",
+        "explanation": "Six palindromic strings: \"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\"."
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s consists of lowercase English letters."
+    ],
+    "hint": "How can we reuse a previously computed palindrome to compute a larger palindrome?",
+    "time": "",
+    "space": ""
+  },
+  "Decode Ways": {
+    "examples": [
+      {
+        "input": "s = \"12\"",
+        "output": "2",
+        "explanation": "\"12\" could be decoded as \"AB\" (1 2) or \"L\" (12)."
+      },
+      {
+        "input": "s = \"226\"",
+        "output": "3",
+        "explanation": "\"226\" could be decoded as \"BZ\" (2 26), \"VF\" (22 6), or \"BBF\" (2 2 6)."
+      },
+      {
+        "input": "s = \"06\"",
+        "output": "0",
+        "explanation": "\"06\" cannot be mapped to \"F\" because of the leading zero (\"6\" is different from \"06\"). In this case, the string is not a valid encoding, so return 0."
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s contains only digits and may contain leading zero(s)."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
   }
 }
