@@ -1,1 +1,198 @@
-{}
+{
+  "Two Sum": {
+    "examples": [
+      {
+        "input": "nums = [2,7,11,15], target = 9",
+        "output": "[0,1]",
+        "explanation": "Because nums[0] + nums[1] == 9, we return [0, 1]."
+      },
+      {
+        "input": "nums = [3,2,4], target = 6",
+        "output": "[1,2]",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [3,3], target = 6",
+        "output": "[0,1]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "2 <= nums.length <= 104",
+      "-109 <= nums[i] <= 109",
+      "-109 <= target <= 109",
+      "Only one valid answer exists."
+    ],
+    "hint": "A really brute force way would be to search for all possible pairs of numbers but that would be too slow. Again, it's best to try out brute force solutions for just for completeness. It is from these brute force solutions that you can come up with optimizations.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "Contains Duplicate": {
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "true",
+        "explanation": "The element 1 occurs at the indices 0 and 3."
+      },
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "false",
+        "explanation": "All elements are distinct."
+      },
+      {
+        "input": "nums = [1,1,1,3,3,4,3,2,4,2]",
+        "output": "true",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 105",
+      "-109 <= nums[i] <= 109"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Valid Anagram": {
+    "examples": [
+      {
+        "input": "s = \"anagram\", t = \"nagaram\"",
+        "output": "true",
+        "explanation": ""
+      },
+      {
+        "input": "s = \"rat\", t = \"car\"",
+        "output": "false",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= s.length, t.length <= 5 * 104",
+      "s and t consist of lowercase English letters."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Group Anagrams": {
+    "examples": [
+      {
+        "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+        "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]",
+        "explanation": ""
+      },
+      {
+        "input": "strs = [\"\"]",
+        "output": "[[\"\"]]",
+        "explanation": ""
+      },
+      {
+        "input": "strs = [\"a\"]",
+        "output": "[[\"a\"]]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= strs.length <= 104",
+      "0 <= strs[i].length <= 100",
+      "strs[i] consists of lowercase English letters."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Top K Frequent Elements": {
+    "examples": [
+      {
+        "input": "nums = [1,1,1,2,2,3], k = 2",
+        "output": "[1,2]",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [1], k = 1",
+        "output": "[1]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 105",
+      "-104 <= nums[i] <= 104",
+      "k is in the range [1, the number of unique elements in the array].",
+      "It is guaranteed that the answer is unique."
+    ],
+    "hint": "",
+    "time": "\\mathcal{O}(N)",
+    "space": "up to"
+  },
+  "Product of Array Except Self": {
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "[24,12,8,6]",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [-1,1,0,-3,3]",
+        "output": "[0,0,9,0,0]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "2 <= nums.length <= 105",
+      "-30 <= nums[i] <= 30",
+      "The input is generated such that answer[i] is guaranteed to fit in a 32-bit integer."
+    ],
+    "hint": "Think how you can efficiently utilize prefix and suffix products to calculate the product of all elements except self for each index. Can you pre-compute the prefix and suffix products in linear time to avoid redundant calculations?",
+    "time": "",
+    "space": ""
+  },
+  "Longest Consecutive Sequence": {
+    "examples": [
+      {
+        "input": "nums = [100,4,200,1,3,2]",
+        "output": "4",
+        "explanation": "The longest consecutive elements sequence is [1, 2, 3, 4]. Therefore its length is 4."
+      },
+      {
+        "input": "nums = [0,3,7,2,5,8,4,6,0,1]",
+        "output": "9",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [1,0,1,2]",
+        "output": "3",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "0 <= nums.length <= 105",
+      "-109 <= nums[i] <= 109"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Binary Search": {
+    "examples": [
+      {
+        "input": "nums = [-1,0,3,5,9,12], target = 9",
+        "output": "4",
+        "explanation": "9 exists in nums and its index is 4"
+      },
+      {
+        "input": "nums = [-1,0,3,5,9,12], target = 2",
+        "output": "-1",
+        "explanation": "2 does not exist in nums so return -1"
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 104",
+      "-104 < nums[i], target < 104",
+      "All the integers in nums are unique.",
+      "nums is sorted in ascending order."
+    ],
+    "hint": "",
+    "time": "O(\\log n)",
+    "space": "O(1)"
+  }
+}
