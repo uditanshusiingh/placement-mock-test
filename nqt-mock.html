@@ -973,13 +973,15 @@ const CODING_WARMUPS=[
 ["Longest Common Prefix","Strings","Find the longest prefix shared by every lowercase word, or ?1.","N, then N words on separate lines.","flower / flow / flight ? fl","Start with the first word and shorten until all words match it."]
 ];
 function codingPracticeSection(){return `<section class="formula-guide coding-warmups"><div class="formula-heading"><span class="tracker-kicker">PRACTICE BEFORE THE MOCK</span><h2>Coding Practice Problems</h2><p>Click any problem to open the full coding editor, run test cases and review results.</p></div><div class="warmup-grid">${CODING_WARMUPS.map((p,i)=>`<details data-warmup-card="${i}"><summary><span class="warmup-number">${String(i+1).padStart(2,'0')}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="warmup-level">${i<13||i===15||i===17||i===18?'Easy':'Medium'}</span></summary><div class="warmup-body"><p>${p[2]}</p><p><b>Input and output:</b> ${p[3]}</p><p class="warmup-sample"><b>Sample:</b> ${p[4]}</p><p><b>Hint:</b> ${p[5]}</p><button type="button" class="p" data-open-practice="${i}">Open Coding Editor</button></div></details>`).join('')}</div></section>`}
+let advancedCodingReturn=false;
 function drawAdvancedCodingPractice(){
+ advancedCodingReturn=false;
  clearInterval(timer);
  if(practiceClock){clearInterval(practiceClock);practiceClock=null;}
- app.innerHTML=`<header><span>Test Sections · Advanced Coding</span></header><main class="section-setup-wrap"><section class="section-setup-card coding-library-card"><span class="tracker-kicker">ADVANCED CODING PRACTICE</span><h2>Choose a coding problem</h2><p>All ${CODING_WARMUPS.length} practice problems are available here. Select any problem to open the coding editor, run test cases and review your solution.</p><div class="warmup-grid advanced-coding-grid">${CODING_WARMUPS.map((p,i)=>`<article class="advanced-coding-problem"><div class="advanced-coding-problem-heading"><span class="warmup-number">${String(i+1).padStart(2,'0')}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="warmup-level">${i<13||i===15||i===17||i===18?'Easy':'Medium'}</span></div><p>${p[2]}</p><button type="button" class="p" data-advanced-problem="${i}">Open Coding Editor</button></article>`).join('')}</div><div class="section-setup-actions"><button type="button" id="advanced-coding-back">Back to sections</button></div></section></main>`;
+ app.innerHTML=`<header><span>Test Sections · Advanced Coding</span></header><main class="section-setup-wrap advanced-coding-wrap"><section class="section-setup-card coding-library-card"><div class="advanced-coding-toolbar"><div><span class="tracker-kicker">ADVANCED CODING PRACTICE</span><h2>Choose a coding problem</h2><p>Browse all ${CODING_WARMUPS.length} problems. Each problem is shown in a single horizontal row.</p></div><button type="button" id="advanced-coding-back">← Back to sections</button></div><div class="advanced-coding-list">${CODING_WARMUPS.map((p,i)=>`<article class="advanced-coding-problem"><div class="advanced-coding-problem-heading"><span class="warmup-number">${String(i+1).padStart(2,'0')}</span><span class="advanced-coding-title"><b>${p[0]}</b><small>${p[1]}</small></span><span class="warmup-level">${i<13||i===15||i===17||i===18?'Easy':'Medium'}</span></div><p>${p[2]}</p><button type="button" class="p" data-advanced-problem="${i}">Open Coding Editor →</button></article>`).join('')}</div></section></main>`;
  addThemeToggle();
  app.querySelector('#advanced-coding-back').onclick=()=>home();
- app.querySelectorAll('[data-advanced-problem]').forEach(button=>button.addEventListener('click',()=>drawPracticeCoding(Number(button.dataset.advancedProblem))));
+ app.querySelectorAll('[data-advanced-problem]').forEach(button=>button.addEventListener('click',()=>{advancedCodingReturn=true;drawPracticeCoding(Number(button.dataset.advancedProblem))}));
 }
 let sectionOnlyMode=false,sectionOnlyIndex=-1;
 function startSectionPractice(sectionIndex){
@@ -1047,7 +1049,7 @@ function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;clearInterval(timer);c
   <p class="test-section-description">Higher-level quantitative aptitude and advanced logical reasoning.</p>
   <div class="test-section-meta"><span class="test-section-stat"><b>15</b><small>Questions</small></span></div>
 </article>
-<article class="test-section-card test-section-card-coding" data-section-card="4" role="button" tabindex="0" aria-label="Open Advanced Coding mock test">
+<article class="test-section-card" data-section-card="4" role="button" tabindex="0" aria-label="Open Advanced Coding mock test">
   <div class="test-section-card-heading"><span class="test-section-number">05</span><h3>Advanced Coding</h3></div>
   <p class="test-section-description">Programming challenges with dedicated coding editors and test cases.</p>
   <div class="test-section-meta"><span class="test-section-stat"><b>${CODING_WARMUPS.length}</b><small>Coding problems</small></span></div>
@@ -1100,7 +1102,7 @@ function drawPracticeCoding(problemIndex){
  pauseClock.onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;if(practiceClock){clearInterval(practiceClock);practiceClock=null;}updateClock();}};
  resetClock.onclick=()=>{if(practiceClock){clearInterval(practiceClock);practiceClock=null;}clockState.running=false;const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;clockState.remaining=mins*60;clockState.deadline=0;updateClock();};
  minutesInput.onchange=()=>{const mins=Math.max(1,Math.min(300,Math.floor(Number(minutesInput.value)||30)));minutesInput.value=mins;if(!clockState.running){clockState.remaining=mins*60;clockState.deadline=0;updateClock();}};
- app.querySelector('#practice-back').onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;}if(practiceClock){clearInterval(practiceClock);practiceClock=null;}delete practiceDrafts[problemIndex];savePracticeDrafts();home()};
+ app.querySelector('#practice-back').onclick=()=>{if(clockState.running){clockState.remaining=Math.max(0,Math.ceil((clockState.deadline-Date.now())/1000));clockState.running=false;}if(practiceClock){clearInterval(practiceClock);practiceClock=null;}delete practiceDrafts[problemIndex];savePracticeDrafts();if(advancedCodingReturn){drawAdvancedCodingPractice()}else{home()}};
  const host=app.querySelector('#practice-code-editor'),run=app.querySelector('#practice-run'),reset=app.querySelector('#practice-reset');
  const boot=()=>{
   if(!host.isConnected||!window.monaco)return;
