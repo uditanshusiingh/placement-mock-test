@@ -574,5 +574,196 @@
     "hint": "If the temperature is say, 70 today, then in the future a warmer temperature must be either 71, 72, 73, ..., 99, or 100. We could remember when all of them occur next.",
     "time": "",
     "space": ""
+  },
+  "Car Fleet": {
+    "examples": [
+      {
+        "input": "target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]",
+        "output": "3",
+        "explanation": ""
+      },
+      {
+        "input": "target = 10, position = [3], speed = [3]",
+        "output": "1",
+        "explanation": ""
+      },
+      {
+        "input": "target = 100, position = [0,2,4], speed = [4,2,1]",
+        "output": "1",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "n == position.length == speed.length",
+      "1 <= n <= 105",
+      "0 < target <= 106",
+      "0 <= position[i] < target",
+      "All the values of position are unique.",
+      "0 < speed[i] <= 106"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Largest Rectangle in Histogram": {
+    "examples": [
+      {
+        "input": "heights = [2,1,5,6,2,3]",
+        "output": "10",
+        "explanation": "The above is a histogram where width of each bar is 1. The largest rectangle is shown in the red area, which has an area = 10 units."
+      },
+      {
+        "input": "heights = [2,4]",
+        "output": "4",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= heights.length <= 105",
+      "0 <= heights[i] <= 104"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Best Time to Buy and Sell Stock": {
+    "examples": [
+      {
+        "input": "prices = [7,1,5,3,6,4]",
+        "output": "5",
+        "explanation": "Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5. Note that buying on day 2 and selling on day 1 is not allowed because you must buy before you sell."
+      },
+      {
+        "input": "prices = [7,6,4,3,1]",
+        "output": "0",
+        "explanation": "In this case, no transactions are done and the max profit = 0."
+      }
+    ],
+    "constraints": [
+      "1 <= prices.length <= 105",
+      "0 <= prices[i] <= 104"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Longest Substring Without Repeating Characters": {
+    "examples": [
+      {
+        "input": "s = \"abcabcbb\"",
+        "output": "3",
+        "explanation": "The answer is \"abc\", with the length of 3."
+      },
+      {
+        "input": "s = \"bbbbb\"",
+        "output": "1",
+        "explanation": "The answer is \"b\", with the length of 1."
+      },
+      {
+        "input": "s = \"pwwkew\"",
+        "output": "3",
+        "explanation": "The answer is \"wke\", with the length of 3. Notice that the answer must be a substring, \"pwke\" is a subsequence and not a substring."
+      }
+    ],
+    "constraints": [
+      "0 <= s.length <= 5 * 104",
+      "s consists of English letters, digits, symbols and spaces."
+    ],
+    "hint": "Generate all possible substrings & check for each substring if it's valid and keep updating maxLen accordingly.",
+    "time": "",
+    "space": ""
+  },
+  "Longest Repeating Character Replacement": {
+    "examples": [
+      {
+        "input": "s = \"ABAB\", k = 2",
+        "output": "4",
+        "explanation": "Replace the two 'A's with two 'B's or vice versa."
+      },
+      {
+        "input": "s = \"AABABBA\", k = 1",
+        "output": "4",
+        "explanation": "Replace the one 'A' in the middle with 'B' and form \"AABBBBA\". The substring \"BBBB\" has the longest repeating letters, which is 4. There may exists other ways to achieve this answer too."
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 105",
+      "s consists of only uppercase English letters.",
+      "0 <= k <= s.length"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Permutation in String": {
+    "examples": [
+      {
+        "input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+        "output": "true",
+        "explanation": "s2 contains one permutation of s1 (\"ba\")."
+      },
+      {
+        "input": "s1 = \"ab\", s2 = \"eidboaoo\"",
+        "output": "false",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= s1.length, s2.length <= 104",
+      "s1 and s2 consist of lowercase English letters."
+    ],
+    "hint": "Obviously, brute force will result in TLE. Think of something else.",
+    "time": "O(l_1 + (l_2 - l_1)) \\approx O(l_2)",
+    "space": "O(1)"
+  },
+  "Minimum Window Substring": {
+    "examples": [
+      {
+        "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+        "output": "\"BANC\"",
+        "explanation": "The minimum window substring \"BANC\" includes 'A', 'B', and 'C' from string t."
+      },
+      {
+        "input": "s = \"a\", t = \"a\"",
+        "output": "\"a\"",
+        "explanation": "The entire string s is the minimum window."
+      },
+      {
+        "input": "s = \"a\", t = \"aa\"",
+        "output": "\"\"",
+        "explanation": "Both 'a's from t must be included in the window. Since the largest window of s only has one 'a', return empty string."
+      }
+    ],
+    "constraints": [
+      "m == s.length",
+      "n == t.length",
+      "1 <= m, n <= 105",
+      "s and t consist of uppercase and lowercase English letters."
+    ],
+    "hint": "Use two pointers to create a window of letters in s, which would have all the characters from t.",
+    "time": "",
+    "space": ""
+  },
+  "Sliding Window Maximum": {
+    "examples": [
+      {
+        "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+        "output": "[3,3,5,5,6,7]",
+        "explanation": "Window position Max --------------- ----- [1 3 -1] -3 5 3 6 7 3 1 [3 -1 -3] 5 3 6 7 3 1 3 [-1 -3 5] 3 6 7 5 1 3 -1 [-3 5 3] 6 7 5 1 3 -1 -3 [5 3 6] 7 6 1 3 -1 -3 5 [3 6 7] 7"
+      },
+      {
+        "input": "nums = [1], k = 1",
+        "output": "[1]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 105",
+      "-104 <= nums[i] <= 104",
+      "1 <= k <= nums.length"
+    ],
+    "hint": "How about using a data structure such as deque (double-ended queue)?",
+    "time": "",
+    "space": ""
   }
 }
