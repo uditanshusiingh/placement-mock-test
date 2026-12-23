@@ -3416,7 +3416,7 @@
         "explanation": "The first and last characters differ."
       }
     ],
-    "inputFormat": "One word (1?10? characters)",
+    "inputFormat": "One word containing 1 to 100000 characters.",
     "outputFormat": "Print YES or NO.",
     "constraints": [
       "1 <= word.length <= 100000",
@@ -3447,8 +3447,8 @@
       "0 <= line.length <= 100000",
       "Input contains lowercase English letters and spaces."
     ],
-    "hint": "Consonants = total letters ? vowels.",
-    "approach": "Consonants = total letters ? vowels. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "hint": "Consonants = total letters minus vowels.",
+    "approach": "Consonants = total letters minus vowels. Apply the stated technique, preserve its invariant, and handle boundary cases before returning the result.",
     "time": "O(n)",
     "space": "O(1)"
   },
@@ -3466,7 +3466,7 @@
         "explanation": "By definition, 0! equals 1."
       }
     ],
-    "inputFormat": "One integer N (0?20)",
+    "inputFormat": "One integer N, where 0 <= N <= 20.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "0 <= N <= 20",
@@ -3478,7 +3478,7 @@
     "space": "O(1)"
   },
   "N-th Fibonacci Number": {
-    "statement": "Sequence: 1, 1, 2, 3, 5, ? Print term N. Using the sequence 1, 1, 2, 3, 5, ... where each term after the first two is the sum of the previous two, find term N.",
+    "statement": "Given the sequence 1, 1, 2, 3, 5, ... in which each term after the first two is the sum of the previous two, print term N.",
     "examples": [
       {
         "input": "10",
@@ -3491,7 +3491,7 @@
         "explanation": "The first term is 1."
       }
     ],
-    "inputFormat": "One integer N (1?90)",
+    "inputFormat": "One integer N, where 1 <= N <= 90.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "1 <= N <= 90",
@@ -3516,13 +3516,13 @@
         "explanation": "1 is not a prime number."
       }
     ],
-    "inputFormat": "One integer N (1?10?)",
+    "inputFormat": "One integer N, where 1 <= N <= 1000000000.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "1 <= N <= 1000000000"
     ],
-    "hint": "Check divisors only through ?N; 1 is not prime.",
-    "approach": "Check divisors only through ?N; 1 is not prime. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "hint": "Check possible divisors only up to the square root of N; remember that 1 is not prime.",
+    "approach": "Check possible divisors only up to the square root of N; remember that 1 is not prime. Apply the stated technique, preserve its invariant, and handle boundary cases before returning the result.",
     "time": "O(√n)",
     "space": "O(1)"
   },
@@ -3540,14 +3540,14 @@
         "explanation": "The numbers are coprime, so their GCD is 1 and LCM is 35."
       }
     ],
-    "inputFormat": "Two integers A and B (1?10?)",
+    "inputFormat": "Two positive integers A and B, each at most 1000000000.",
     "outputFormat": "Print GCD and LCM.",
     "constraints": [
       "1 <= A, B <= 1000000000",
       "Use a 64-bit type for the LCM."
     ],
-    "hint": "Use Euclid?s algorithm; LCM = (A/GCD) ? B.",
-    "approach": "Use Euclid?s algorithm; LCM = (A/GCD) ? B. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "hint": "Use Euclid's algorithm; calculate LCM as (A / GCD) * B.",
+    "approach": "Use Euclid's algorithm; calculate LCM as (A / GCD) * B. Apply the stated technique, preserve its invariant, and handle boundary cases before returning the result.",
     "time": "O(log(min(a,b)))",
     "space": "O(1)"
   },
@@ -3565,7 +3565,7 @@
         "explanation": "1³ + 2³ + 3³ is not equal to 123."
       }
     ],
-    "inputFormat": "One integer N (1?10?)",
+    "inputFormat": "One non-negative integer N, where 0 <= N <= 1000000000.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "0 <= N <= 1000000000"
@@ -3589,7 +3589,7 @@
         "explanation": "The digit sum is 13 and the reversed numeric value is 805."
       }
     ],
-    "inputFormat": "One integer N (1?10?)",
+    "inputFormat": "One non-negative integer N that fits in a signed 64-bit integer.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "0 <= N <= 1000000000000000000",
@@ -3601,7 +3601,7 @@
     "space": "O(1)"
   },
   "Second Largest": {
-    "statement": "Find the second-largest distinct array value, or ?1 if none exists. Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
+    "statement": "Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
     "examples": [
       {
         "input": "5 / 4 9 9 2 7",
@@ -3714,7 +3714,7 @@
         "explanation": "When N is 1, the only value in the range is missing."
       }
     ],
-    "inputFormat": "N, then N?1 integers",
+    "inputFormat": "Read N, followed by N-1 distinct integers from the range 1 through N.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "1 <= N <= 1000000",
@@ -3745,8 +3745,8 @@
       "1 <= N <= 100000",
       "-1000000000 <= array[i], K <= 1000000000"
     ],
-    "hint": "Keep seen values in a set; check K?x.",
-    "approach": "Keep seen values in a set; check K?x. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "hint": "Keep previously seen values in a set; for each value x, check whether K - x has already appeared.",
+    "approach": "Keep previously seen values in a set; for each value x, check whether K - x has already appeared. Apply the stated technique, preserve its invariant, and handle boundary cases before returning the result.",
     "time": "O(n) expected",
     "space": "O(n)"
   },
@@ -3789,7 +3789,7 @@
         "explanation": "Zero is represented as a single zero digit."
       }
     ],
-    "inputFormat": "One integer N (0?10?)",
+    "inputFormat": "One non-negative integer N, where 0 <= N <= 1000000000.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "0 <= N <= 1000000000"
@@ -3813,7 +3813,7 @@
         "explanation": "The first row contains only 1."
       }
     ],
-    "inputFormat": "One integer N (1?15)",
+    "inputFormat": "One integer N, where 1 <= N <= 15.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "1 <= N <= 15"
@@ -3843,8 +3843,8 @@
       "1 <= N <= 100",
       "-1000000000 <= matrix[i][j] <= 1000000000"
     ],
-    "hint": "Use (i,i) and (i,N?1?i).",
-    "approach": "Use (i,i) and (i,N?1?i). Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "hint": "For each row i, add matrix[i][i] to the main diagonal and matrix[i][N-1-i] to the opposite diagonal.",
+    "approach": "For each row i, add matrix[i][i] to the main diagonal and matrix[i][N-1-i] to the opposite diagonal. Apply the stated technique, preserve its invariant, and handle boundary cases before returning the result.",
     "time": "O(n²) to read; O(n) to sum",
     "space": "O(n²) to store matrix"
   },
@@ -3912,7 +3912,7 @@
         "explanation": "The closing bracket does not match the most recent unmatched opening bracket."
       }
     ],
-    "inputFormat": "One bracket string (1?10? characters)",
+    "inputFormat": "One string of bracket characters, with length from 1 to 100000.",
     "outputFormat": "Print YES or NO.",
     "constraints": [
       "0 <= s.length <= 100000",
@@ -3924,7 +3924,7 @@
     "space": "O(n)"
   },
   "Roman to Integer": {
-    "statement": "Convert a valid Roman numeral to an integer (1?3999). Convert a valid Roman numeral into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
+    "statement": "Convert a valid uppercase Roman numeral representing a value from 1 through 3999 into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
     "examples": [
       {
         "input": "MCMXCIV",
@@ -3949,7 +3949,7 @@
     "space": "O(1)"
   },
   "Binary Search Position": {
-    "statement": "Find X?s 1-based position in a sorted distinct array, or ?1 in O(log N). In a sorted array of distinct integers, find the 1-based position of X. Print -1 if X is absent. The required running time is logarithmic.",
+    "statement": "Find the 1-based position of X in a sorted array of distinct integers. Print -1 if X is absent. The search must run in O(log N) time.",
     "examples": [
       {
         "input": "6 23 / 2 5 8 12 16 23",
@@ -3987,7 +3987,7 @@
         "explanation": "The input is already sorted, so no swaps are needed."
       }
     ],
-    "inputFormat": "N (1?1000), then N distinct integers",
+    "inputFormat": "Read N, where 1 <= N <= 1000, followed by N distinct integers.",
     "outputFormat": "Print the result requested in the problem statement.",
     "constraints": [
       "1 <= N <= 1000",
@@ -3999,7 +3999,7 @@
     "space": "O(1)"
   },
   "Longest Common Prefix": {
-    "statement": "Find the longest prefix shared by every lowercase word, or ?1. Find the longest string that is a prefix of every input word. If no non-empty prefix is shared, print an empty result marker.",
+    "statement": "Find the longest prefix shared by every input word. If no non-empty prefix is shared, print the designated empty-result marker.",
     "examples": [
       {
         "input": "flower / flow / flight",
