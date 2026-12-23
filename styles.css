@@ -1245,3 +1245,17 @@ aside>b{font-size:14px}
 /* Advanced Coding: category-local numbering and cross-topic marker */
 .multi-topic-badge{display:inline-flex;align-items:center;align-self:flex-start;margin-top:4px;padding:2px 8px;border:1px solid #b7d8f2;border-radius:999px;background:#edf6ff;color:#245d88;font-size:10px;font-weight:750;line-height:1.5;letter-spacing:.02em}
 :root[data-theme=dark] .multi-topic-badge{border-color:#315a7c;background:#142b40;color:#a8d5f5}
+
+/* LeetCode-style structured problem statement */
+.leetcode-problem-panel h3{margin:22px 0 8px;font-size:15px;letter-spacing:.01em}
+.leetcode-problem-panel>h2{font-size:26px;letter-spacing:-.5px}
+.leetcode-problem-panel p{line-height:1.75}
+.leetcode-example{margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.leetcode-example h4{margin:0 0 10px;color:var(--fg)}
+.leetcode-example>div{margin:8px 0}
+.leetcode-example pre{margin:5px 0 10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.leetcode-example p{margin:8px 0 0}
+.leetcode-constraints{padding-left:22px;line-height:1.8}
+.leetcode-reveal{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.leetcode-reveal summary{cursor:pointer;font-weight:700}
+.leetcode-reveal p{margin:12px 0 0}
