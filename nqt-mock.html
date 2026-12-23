@@ -962,7 +962,7 @@ const CODING_WARMUPS=[
 ["Rotate Left","Arrays","Rotate an array left by K positions.","First line N K; second line N integers.","5 2 / 1 2 3 4 5 ? 3 4 5 1 2","Reduce K modulo N before rotating."],
 ["Missing Number","Arrays, Math","One value is missing from distinct integers 1 through N. Find it.","N, then N?1 integers.","5 / 1 2 4 5 ? 3","Subtract the given sum from N(N+1)/2."],
 ["Pair With Given Sum","Hashing","Decide if two different array positions sum to K.","First line N K; then N integers.","5 9 / 2 7 11 15 1 ? YES","Keep seen values in a set; check K?x."],
-["Maximum Subarray Sum","Arrays, DP","Find the largest sum of a non-empty contiguous subarray.","N, then N integers.","9 / ?2 1 ?3 4 ?1 2 1 ?5 4 ? 6","Kadane: best ending here = max(x, previous + x)."],
+["Maximum Subarray Sum","Dynamic Programming","Find the largest sum of a non-empty contiguous subarray.","N, then N integers.","9 / ?2 1 ?3 4 ?1 2 1 ?5 4 ? 6","Kadane: best ending here = max(x, previous + x)."],
 ["Decimal to Binary","Number systems","Convert a non-negative integer to binary without leading zeroes.","One integer N (0?10?).","10 ? 1010","Repeatedly divide by 2 and reverse the remainders."],
 ["Pascal?s Triangle","Patterns, Loops","Print the first N rows; each interior value sums the two above it.","One integer N (1?15).","4 ? rows: 1 / 1 1 / 1 2 1 / 1 3 3 1","Build each row from the previous row."],
 ["Diagonal Sums","Matrix","Print main-diagonal and anti-diagonal sums of a square matrix.","N, then N rows of N integers.","3 / 1 2 3 / 4 5 6 / 7 8 10 ? 16 15","Use (i,i) and (i,N?1?i)."],
