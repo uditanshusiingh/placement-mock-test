@@ -1121,6 +1121,7 @@ aside>b{font-size:14px}
 .advanced-problems-heading button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
 .advanced-topic-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;line-height:1.5}
 .advanced-coding-problem[hidden]{display:none!important}
+.advanced-coding-list[hidden],.advanced-problems-heading[hidden],.advanced-topic-empty[hidden]{display:none!important}
 @media(max-width:600px){.advanced-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.advanced-topic-card{min-height:96px;padding:11px}.advanced-problems-heading{align-items:flex-start;flex-direction:column}}
 /* Advanced Coding: horizontal problem rows and responsive editor */
 .test-section-card-coding{border-color:var(--line)}
