@@ -1044,7 +1044,6 @@ aside>b{font-size:14px}
 .test-section-card[role="button"]{cursor:pointer;position:relative;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .test-section-card[role="button"]:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px rgba(25,76,120,.10)}
 .test-section-card[role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.test-section-card[role="button"]::after{content:"Open section →";position:absolute;right:16px;bottom:12px;font-size:12px;font-weight:700;color:var(--accent);opacity:.85}
 .test-section-card[role="button"] .test-section-meta{padding-bottom:18px}
 
 
