@@ -1157,3 +1157,21 @@ aside>b{font-size:14px}
 
 /* Exam mode layout: keep the countdown immediately to the right of the theme/mode toggle. */
 .section-practice-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.section-practice-header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}.section-practice-header .theme-toggle,.section-practice-header header .theme-toggle{flex:0 0 auto}.section-practice-header .time-left{margin-left:0;white-space:nowrap;font-variant-numeric:tabular-nums}.section-practice-header .theme-toggle+.time-left{margin-left:0}.exam-timer-header{display:flex;align-items:center;gap:12px}.exam-timer-header>.theme-toggle{margin-left:auto}.exam-timer-header>.time-left{white-space:nowrap;margin-left:0;font-variant-numeric:tabular-nums}
+
+
+/* Mobile-only usability for Test Sections cards; company mock-test UI is intentionally unchanged. */
+@media(max-width:767px){
+ .test-sections-overview{width:100%;min-width:0;box-sizing:border-box;overflow:visible;padding:14px;margin:16px 0 20px}
+ .test-section-cards{grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+ .test-section-card[role="button"]{width:100%;min-width:0;min-height:116px;box-sizing:border-box;padding:16px;gap:10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .test-section-card-heading{align-items:flex-start;gap:11px}
+ .test-section-card h3{font-size:16px;line-height:1.35}
+ .test-section-description{min-height:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+ .test-section-meta{grid-template-columns:minmax(0,1fr);padding-top:10px;padding-bottom:4px}
+ .test-section-card[role="button"]:active{transform:scale(.99);border-color:var(--accent)}
+}
+@media(max-width:380px){
+ .test-sections-overview{padding:11px}
+ .test-section-card[role="button"]{padding:14px}
+ .test-section-card h3{font-size:15px}
+}
