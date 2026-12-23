@@ -1150,3 +1150,6 @@ aside>b{font-size:14px}
 .section-practice-header-actions #section-practice-back{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);font-weight:700;cursor:pointer}
 @media(max-width:950px){.company-mock-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.company-mock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.company-mock-card{min-height:125px;padding:13px}.company-mock-panel-heading{align-items:flex-start;flex-direction:column}.section-practice-header{align-items:flex-start;flex-direction:column}.section-practice-header-actions{width:100%;justify-content:space-between;flex-wrap:wrap}}
+
+/* Keep company navigation and mock-list hidden states reliable when grid display rules apply. */
+.company-mock-grid[hidden],.company-mock-panel[hidden],.mock-list[hidden]{display:none!important}
