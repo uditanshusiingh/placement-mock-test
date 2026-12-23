@@ -216,6 +216,14 @@ PRACTICE_TESTS = [
     [("6 23\n2 5 8 12 16 23\n", "6"), ("5 7\n1 3 5 9 11\n", "-1"), ("1 4\n4\n", "1")],
     [("5\n5 1 4 2 8\n", "4"), ("3\n3 2 1\n", "3"), ("4\n1 2 3 4\n", "0")],
     [("3\nflower\nflow\nflight\n", "fl"), ("2\nabc\nab\n", "ab"), ("2\ncat\ndog\n", "-1")],
+
+    [("4 9\n2 7 11 15\n", "0 1"), ("3 6\n3 2 4\n", "1 2"), ("2 6\n3 3\n", "0 1")],
+    [("4\n1 2 3 1\n", "true"), ("3\n1 2 3\n", "false"), ("1\n5\n", "false")],
+    [("anagram\nnagaram\n", "true"), ("rat\ncar\n", "false"), ("aacc\nccac\n", "false")],
+    [("6\neat\ntea\ntan\nate\nnat\nbat\n", "ate eat tea\nbat\nnat tan"), ("3\nabc\nbca\ncab\n", "abc bca cab"), ("2\nhello\nworld\n", "hello\nworld")],
+    [("6 2\n1 1 1 2 2 3\n", "1 2"), ("5 1\n4 4 1 2 3\n", "4"), ("6 3\n4 4 1 1 2 2\n", "1 2 4")],
+    [("4\n1 2 3 4\n", "24 12 8 6"), ("3\n-1 1 0\n", "0 0 -1"), ("2\n3 4\n", "4 3")],
+    [("6\n100 4 200 1 3 2\n", "4"), ("9\n0 3 7 2 5 8 4 6 1\n", "9"), ("5\n1 9 3 10 4\n", "3")],
 ]
 
 def normalized(text: str) -> str:
