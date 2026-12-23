@@ -1191,3 +1191,27 @@ aside>b{font-size:14px}
 .gate-submit-button{width:100%}
 .gate-question-actions{flex-wrap:wrap}
 @media(max-width:800px){.gate-exam-layout{grid-template-columns:minmax(0,1fr)}.gate-palette{position:static;min-width:0}.gate-palette .pal{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+
+/* GATE mock: keyboard guidance and thumb-friendly mobile controls */
+.gate-shortcut-hint{margin:18px 0 0;padding:10px 12px;border-radius:9px;background:var(--side);color:var(--muted);font-size:12px;line-height:1.5}
+.gate-mobile-toolbar{display:none}
+.gate-palette .pal button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gate-option{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:800px){
+ .gate-exam-layout{padding:10px 10px 94px}
+ .gate-exam-layout .gate-question-panel{padding:16px}
+ .gate-palette{display:none}
+ .gate-palette.is-open{display:block}
+ .gate-palette.is-open .pal{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .gate-mobile-toolbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -8px 24px #102c4a18}
+ .gate-mobile-toolbar button{min-width:0;min-height:42px;padding:8px 6px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font-size:12px;font-weight:750;touch-action:manipulation}
+ .gate-mobile-toolbar button[data-gate-action="next"],.gate-mobile-toolbar button[data-gate-action="submit"]{background:var(--accent);border-color:var(--accent);color:#fff}
+ .gate-mobile-toolbar button:disabled{opacity:.45}
+ .gate-question-actions{display:none!important}
+ .gate-shortcut-hint{display:none}
+}
+@media(max-width:380px){
+ .gate-mobile-toolbar{gap:5px;padding-left:7px;padding-right:7px}
+ .gate-mobile-toolbar button{font-size:11px;min-height:40px}
+}
