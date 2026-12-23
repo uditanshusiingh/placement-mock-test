@@ -354,14 +354,14 @@
   "Time Based Key-Value Store": {
     "examples": [
       {
-        "input": "6\\nset foo bar 1\\nget foo 1\\nget foo 3\\nset foo baz 4\\nget foo 4\\nget foo 0",
-        "output": "bar\\nbar\\nbaz\\n-1",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"TimeMap\",\"set\",\"get\",\"get\",\"set\",\"get\",\"get\"]\\n[[],[\"foo\",\"bar\",1],[\"foo\",1],[\"foo\",3],[\"foo\",\"bar2\",4],[\"foo\",4],[\"foo\",5]]",
+        "output": "[null,null,\"bar\",\"\",null,\"bar2\",\"bar2\"]",
+        "explanation": "Each get returns the value stored at the greatest timestamp not exceeding the requested timestamp, or an empty string if none exists."
       },
       {
-        "input": "6\\nset foo bar 1\\nget foo 1\\nget foo 3\\nset foo baz 4\\nget foo 4\\nget foo 0",
-        "output": "bar\\nbar\\nbaz\\n-1",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"TimeMap\",\"set\",\"get\"]\\n[[],[\"love\",\"high\",10],[\"love\",5]]",
+        "output": "[null,null,\"\"]",
+        "explanation": "No value has been stored for the key at or before timestamp 5."
       }
     ],
     "constraints": [
@@ -586,14 +586,14 @@
   "Min Stack": {
     "examples": [
       {
-        "input": "7\\npush -2\\npush 0\\npush -3\\ngetMin\\npop\\ntop\\ngetMin",
-        "output": "-3\\n0\\n-2",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]\\n[[],[-2],[0],[-3],[],[],[],[]]",
+        "output": "[null,null,null,null,-3,null,0,-2]",
+        "explanation": "The minimum changes to -3 after the third push, then returns to -2 after that value is removed."
       },
       {
-        "input": "7\\npush -2\\npush 0\\npush -3\\ngetMin\\npop\\ntop\\ngetMin",
-        "output": "-3\\n0\\n-2",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"MinStack\",\"push\",\"getMin\",\"top\"]\\n[[],[5],[],[]]",
+        "output": "[null,null,5,5]",
+        "explanation": "With one value in the stack, that value is both the top and the minimum."
       }
     ],
     "constraints": [
@@ -1435,14 +1435,14 @@
   "LRU Cache": {
     "examples": [
       {
-        "input": "2 5\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2",
-        "output": "1 -1",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"LRUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"put\",\"get\",\"get\",\"get\"]\\n[[2],[1,1],[2,2],[1],[3,3],[2],[4,4],[1],[3],[4]]",
+        "output": "[null,null,null,1,null,-1,null,-1,3,4]",
+        "explanation": "The cache has capacity two. Recently accessed keys become most-recently used; insertion evicts the least-recently used key."
       },
       {
-        "input": "2 5\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2",
-        "output": "1 -1",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"LRUCache\",\"put\",\"get\"]\\n[[1],[1,10],[1]]",
+        "output": "[null,null,10]",
+        "explanation": "The inserted key is present and its value is returned."
       }
     ],
     "constraints": [
@@ -2185,14 +2185,14 @@
   "Design Twitter": {
     "examples": [
       {
-        "input": "post 1 5; get 1",
-        "output": "[5]",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"Twitter\",\"postTweet\",\"getNewsFeed\",\"follow\",\"postTweet\",\"getNewsFeed\"]\\n[[],[1,5],[1],[1,2],[2,6],[1]]",
+        "output": "[null,null,[5],null,null,[6,5]]",
+        "explanation": "The feed contains the user's own tweets and followed users' tweets, ordered from newest to oldest."
       },
       {
-        "input": "post 1 5; get 1",
-        "output": "[5]",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"Twitter\",\"postTweet\",\"follow\",\"getNewsFeed\",\"unfollow\",\"getNewsFeed\"]\\n[[],[1,8],[1,2],[1],[1,2],[1]]",
+        "output": "[null,null,null,[8],null,[8]]",
+        "explanation": "After unfollowing user 2, that user's posts no longer appear in user 1's feed."
       }
     ],
     "constraints": [
@@ -2213,14 +2213,14 @@
   "Find Median from Data Stream": {
     "examples": [
       {
-        "input": "add 1 add 2 median add 3 median",
-        "output": "1.5 2",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"MedianFinder\",\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"]\\n[[],[1],[2],[],[3],[]]",
+        "output": "[null,null,null,1.5,null,2.0]",
+        "explanation": "The median of [1,2] is 1.5; after inserting 3, the middle value is 2."
       },
       {
-        "input": "add 1 add 2 median add 3 median",
-        "output": "1.5 2",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"MedianFinder\",\"addNum\",\"findMedian\"]\\n[[],[7],[]]",
+        "output": "[null,null,7.0]",
+        "explanation": "A stream containing one value has that value as its median."
       }
     ],
     "constraints": [
@@ -2491,14 +2491,14 @@
   "Implement Trie (Prefix Tree)": {
     "examples": [
       {
-        "input": "insert apple; search apple; startsWith app",
-        "output": "true true",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"Trie\",\"insert\",\"search\",\"search\",\"startsWith\",\"insert\",\"search\"]\\n[[],[\"apple\"],[\"apple\"],[\"app\"],[\"app\"],[\"app\"],[\"app\"]]",
+        "output": "[null,null,true,false,true,null,true]",
+        "explanation": "The prefix app exists after inserting apple, but app is not a complete stored word until it is inserted."
       },
       {
-        "input": "insert apple; search apple; startsWith app",
-        "output": "true true",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"Trie\",\"insert\",\"startsWith\",\"search\"]\\n[[],[\"code\"],[\"co\"],[\"co\"]]",
+        "output": "[null,null,true,false]",
+        "explanation": "co is a prefix of code but is not itself a stored word."
       }
     ],
     "constraints": [
@@ -2517,14 +2517,14 @@
   "Design Add and Search Words Data Structure": {
     "examples": [
       {
-        "input": "addWord bad; addWord dad; search .ad",
-        "output": "true",
-        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+        "input": "[\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"]\\n[[],[\"bad\"],[\"dad\"],[\"mad\"],[\"pad\"],[\"bad\"],[\".ad\"],[\"b..\"]]",
+        "output": "[null,null,null,null,false,true,true,true]",
+        "explanation": "The dot wildcard matches any one character, so .ad and b.. match stored words."
       },
       {
-        "input": "addWord bad; addWord dad; search .ad",
-        "output": "true",
-        "explanation": "This sample also illustrates the required output format."
+        "input": "[\"WordDictionary\",\"addWord\",\"search\",\"search\"]\\n[[],[\"a\"],[\".\"],[\"b\"]]",
+        "output": "[null,null,true,false]",
+        "explanation": "A single dot matches the one-letter word a, while b is not stored."
       }
     ],
     "constraints": [
@@ -3424,7 +3424,7 @@
     ],
     "hint": "Compare with the reversed word, or move two pointers inward.",
     "approach": "Compare with the reversed word, or move two pointers inward. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Vowels and Consonants": {
@@ -3449,7 +3449,7 @@
     ],
     "hint": "Consonants = total letters ? vowels.",
     "approach": "Consonants = total letters ? vowels. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Factorial": {
@@ -3474,7 +3474,7 @@
     ],
     "hint": "Multiply in a loop; 20! fits a signed 64-bit integer.",
     "approach": "Multiply in a loop; 20! fits a signed 64-bit integer. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "N-th Fibonacci Number": {
@@ -3499,7 +3499,7 @@
     ],
     "hint": "Keep the last two terms; avoid plain recursion.",
     "approach": "Keep the last two terms; avoid plain recursion. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Prime or Not": {
@@ -3523,7 +3523,7 @@
     ],
     "hint": "Check divisors only through ?N; 1 is not prime.",
     "approach": "Check divisors only through ?N; 1 is not prime. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(√n)",
     "space": "O(1)"
   },
   "GCD and LCM": {
@@ -3548,7 +3548,7 @@
     ],
     "hint": "Use Euclid?s algorithm; LCM = (A/GCD) ? B.",
     "approach": "Use Euclid?s algorithm; LCM = (A/GCD) ? B. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(log(min(a,b)))",
     "space": "O(1)"
   },
   "Armstrong Number": {
@@ -3572,7 +3572,7 @@
     ],
     "hint": "Convert to text to count digits and read each digit.",
     "approach": "Convert to text to count digits and read each digit. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(d²) with repeated multiplication",
     "space": "O(1)"
   },
   "Digit Sum and Reverse": {
@@ -3597,7 +3597,7 @@
     ],
     "hint": "Repeatedly use N % 10 and integer division by 10.",
     "approach": "Repeatedly use N % 10 and integer division by 10. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(d)",
     "space": "O(1)"
   },
   "Second Largest": {
@@ -3622,7 +3622,7 @@
     ],
     "hint": "Track the largest and second-largest distinct values.",
     "approach": "Track the largest and second-largest distinct values. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Character Frequency": {
@@ -3647,7 +3647,7 @@
     ],
     "hint": "Use 26 counters or a map.",
     "approach": "Use 26 counters or a map. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n + 26)",
     "space": "O(1)"
   },
   "Anagram Check": {
@@ -3672,7 +3672,7 @@
     ],
     "hint": "Compare sorted letters or 26-letter counts.",
     "approach": "Compare sorted letters or 26-letter counts. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n + m)",
     "space": "O(1)"
   },
   "Rotate Left": {
@@ -3697,8 +3697,8 @@
     ],
     "hint": "Reduce K modulo N before rotating.",
     "approach": "Reduce K modulo N before rotating. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1) with the reversal method",
-    "space": "O(1) with the reversal method"
+    "time": "O(n)",
+    "space": "O(1)"
   },
   "Missing Number": {
     "statement": "One value is missing from distinct integers 1 through N. Find it. The array contains N-1 distinct integers selected from 1 through N. Find the single missing integer.",
@@ -3722,7 +3722,7 @@
     ],
     "hint": "Subtract the given sum from N(N+1)/2.",
     "approach": "Subtract the given sum from N(N+1)/2. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Pair With Given Sum": {
@@ -3747,7 +3747,7 @@
     ],
     "hint": "Keep seen values in a set; check K?x.",
     "approach": "Keep seen values in a set; check K?x. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(n)",
+    "time": "O(n) expected",
     "space": "O(n)"
   },
   "Maximum Subarray Sum": {
@@ -3772,7 +3772,7 @@
     ],
     "hint": "Kadane: best ending here = max(x, previous + x).",
     "approach": "Kadane: best ending here = max(x, previous + x). Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Decimal to Binary": {
@@ -3796,8 +3796,8 @@
     ],
     "hint": "Repeatedly divide by 2 and reverse the remainders.",
     "approach": "Repeatedly divide by 2 and reverse the remainders. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(log n) for the output string",
-    "space": "O(log n) for the output string"
+    "time": "O(log n)",
+    "space": "O(log n) for output"
   },
   "Pascal?s Triangle": {
     "statement": "Print the first N rows; each interior value sums the two above it. Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
@@ -3820,8 +3820,8 @@
     ],
     "hint": "Build each row from the previous row.",
     "approach": "Build each row from the previous row. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(n²) to store all rows; O(n) if printing row by row",
-    "space": "O(n²) to store all rows; O(n) if printing row by row"
+    "time": "O(n²)",
+    "space": "O(n) row-by-row"
   },
   "Diagonal Sums": {
     "statement": "Print main-diagonal and anti-diagonal sums of a square matrix. Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
@@ -3845,8 +3845,8 @@
     ],
     "hint": "Use (i,i) and (i,N?1?i).",
     "approach": "Use (i,i) and (i,N?1?i). Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(n²) to store the matrix; O(1) extra",
-    "space": "O(n²) to store the matrix; O(1) extra"
+    "time": "O(n²) to read; O(n) to sum",
+    "space": "O(n²) to store matrix"
   },
   "Word Count and Longest Word": {
     "statement": "Print word count and longest word; keep the first in a tie. Read a line of words separated by spaces. Count the words and print the longest word. If multiple words share the maximum length, keep the first one.",
@@ -3870,8 +3870,8 @@
     ],
     "hint": "Split on spaces; replace longest only when strictly longer.",
     "approach": "Split on spaces; replace longest only when strictly longer. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(n) for storing the longest token",
-    "space": "O(n) for storing the longest token"
+    "time": "O(n)",
+    "space": "O(n) for longest token"
   },
   "Remove Duplicates": {
     "statement": "Keep the first occurrence of each array value, preserving order. Remove repeated values while preserving the order in which each distinct value first appears.",
@@ -3895,7 +3895,7 @@
     ],
     "hint": "Track values already emitted in a set.",
     "approach": "Track values already emitted in a set. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(n)",
+    "time": "O(n) expected",
     "space": "O(n)"
   },
   "Valid Brackets": {
@@ -3945,7 +3945,7 @@
     ],
     "hint": "Subtract a symbol when the next symbol is larger; otherwise add.",
     "approach": "Subtract a symbol when the next symbol is larger; otherwise add. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n)",
     "space": "O(1)"
   },
   "Binary Search Position": {
@@ -3970,7 +3970,7 @@
     ],
     "hint": "Use lo, hi, and mid; discard the half that cannot contain X.",
     "approach": "Use lo, hi, and mid; discard the half that cannot contain X. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(log n)",
     "space": "O(1)"
   },
   "Bubble Sort Swaps": {
@@ -3995,7 +3995,7 @@
     ],
     "hint": "Simulate swaps; count inversions.",
     "approach": "Simulate swaps; count inversions. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1)",
+    "time": "O(n²)",
     "space": "O(1)"
   },
   "Longest Common Prefix": {
@@ -4021,7 +4021,7 @@
     ],
     "hint": "Start with the first word and shorten until all words match it.",
     "approach": "Start with the first word and shorten until all words match it. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(1) auxiliary space apart from the prefix string",
-    "space": "O(1) auxiliary space apart from the prefix string"
+    "time": "O(total characters compared)",
+    "space": "O(1) auxiliary"
   }
 }
