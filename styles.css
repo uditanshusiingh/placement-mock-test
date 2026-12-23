@@ -608,11 +608,13 @@ aside>b{font-size:14px}
 .mock-card b{font-size:16px}
 .mock-card-meta{font-size:12px;color:var(--muted)}
 .mock-card-foot{font-size:11px}
-.tracker:not(:has(.tracker-history)){display:none}
-.tracker{margin:0 0 16px;padding:0;border:0;background:transparent;box-shadow:none}
-.tracker>div:first-child,.tracker-stats{display:none}
-.tracker-history{grid-column:1/-1;margin:0;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
-.tracker-history summary{font-size:12px;color:var(--muted)}
+/* Keep the Performance Tracker visible on the dashboard. */
+.tracker{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:18px;align-items:center;margin:18px 0;padding:clamp(16px,2.5vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 7px 24px #163b600b}
+.tracker>div:first-child{display:block}
+.tracker-stats{display:flex;gap:10px;min-width:0;flex-wrap:wrap}
+.tracker-stats>div{display:block;flex:1 1 90px;min-width:90px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tracker-history-link{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.tracker-history-link button{white-space:nowrap}
 .tracker-row{font-size:12px}
 .home-resource-drawer{
   margin:28px 0 0;border:1px solid var(--line);border-radius:16px;
