@@ -224,8 +224,14 @@ PRACTICE_TESTS = [
     [("6 2\n1 1 1 2 2 3\n", "1 2"), ("5 1\n4 4 1 2 3\n", "4"), ("6 3\n4 4 1 1 2 2\n", "1 2 4")],
     [("4\n1 2 3 4\n", "24 12 8 6"), ("3\n-1 1 0\n", "0 0 -1"), ("2\n3 4\n", "4 3")],
     [("6\n100 4 200 1 3 2\n", "4"), ("9\n0 3 7 2 5 8 4 6 1\n", "9"), ("5\n1 9 3 10 4\n", "3")],
+    [("6 9\n1 3 5 7 9 11\n", "4"), ("5 2\n1 3 5 7 9\n", "-1"), ("1 4\n4\n", "0")],
+    [("3 4 3\n1 3 5 7\n10 11 16 20\n23 30 34 60\n", "YES"), ("2 2 13\n1 3\n5 7\n", "NO"), ("1 1 5\n5\n", "YES")],
+    [("4 8\n3 6 7 11\n", "4"), ("5 5\n30 11 23 4 20\n", "30"), ("1 1\n10\n", "10")],
+    [("5\n3 4 5 1 2\n", "1"), ("7\n4 5 6 7 0 1 2\n", "0"), ("3\n11 13 15\n", "11")],
+    [("7 0\n4 5 6 7 0 1 2\n", "4"), ("7 3\n4 5 6 7 0 1 2\n", "-1"), ("1 5\n5\n", "0")],
+    [("6\nset foo bar 1\nget foo 1\nget foo 3\nset foo baz 4\nget foo 4\nget foo 0\n", "bar\nbar\nbaz\n-1"), ("4\nset love high 10\nget love 5\nget love 10\nget love 11\n", "-1\nhigh\nhigh"), ("3\nset a x 2\nset a y 5\nget a 4\n", "x")],
+    [("2 2\n1 3\n2 4\n", "2.5"), ("2 1\n1 2\n3\n", "2"), ("0 1\n\n5\n", "5")],
 ]
-
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
     return "\n".join(line.rstrip() for line in text.split("\n"))
