@@ -1246,7 +1246,8 @@ m.onclick=()=>{save();mark[s][i]=1;to(i+1)};
 x.onclick=()=>{delete ans[s][i];mark[s][i]=0;draw()};
 b.onclick=()=>to(i-1);
 app.querySelectorAll('.pal button').forEach(e=>e.onclick=()=>to(+e.dataset.k));
-// There is no manual section submission; tick() advances when the timer reaches zero.}
+// There is no manual section submission; tick() advances when the timer reaches zero.
+}
 function fmtTime(seconds){const t=Math.max(0,seconds||0);return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function result(){examActive=false;examFinishing=true;document.body.classList.remove('exam-active');const warning=document.getElementById('exam-notice');if(warning)warning.remove();if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});let totalCorrect=0,totalWrong=0,totalUnanswered=0,max=0,sections='';
