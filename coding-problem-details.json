@@ -2252,5 +2252,223 @@
     "hint": "",
     "time": "",
     "space": ""
+  },
+  "Rotting Oranges": {
+    "examples": [
+      {
+        "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+        "output": "4",
+        "explanation": ""
+      },
+      {
+        "input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",
+        "output": "-1",
+        "explanation": "The orange in the bottom left corner (row 2, column 0) is never rotten, because rotting only happens 4-directionally."
+      },
+      {
+        "input": "grid = [[0,2]]",
+        "output": "0",
+        "explanation": "Since there are already no fresh oranges at minute 0, the answer is just 0."
+      }
+    ],
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 10",
+      "grid[i][j] is 0, 1, or 2."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Course Schedule": {
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]]",
+        "output": "true",
+        "explanation": "There are a total of 2 courses to take. To take course 1 you should have finished course 0. So it is possible."
+      },
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+        "output": "false",
+        "explanation": "There are a total of 2 courses to take. To take course 1 you should have finished course 0, and to take course 0 you should also have finished course 1. So it is impossible."
+      }
+    ],
+    "constraints": [
+      "1 <= numCourses <= 2000",
+      "0 <= prerequisites.length <= 5000",
+      "prerequisites[i].length == 2",
+      "0 <= ai, bi < numCourses",
+      "All the pairs prerequisites[i] are unique."
+    ],
+    "hint": "This problem is equivalent to finding if a cycle exists in a directed graph. If a cycle exists, no topological ordering exists and therefore it will be impossible to take all courses.",
+    "time": "",
+    "space": ""
+  },
+  "Course Schedule II": {
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]]",
+        "output": "[0,1]",
+        "explanation": "There are a total of 2 courses to take. To take course 1 you should have finished course 0. So the correct course order is [0,1]."
+      },
+      {
+        "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+        "output": "[0,2,1,3]",
+        "explanation": "There are a total of 4 courses to take. To take course 3 you should have finished both courses 1 and 2. Both courses 1 and 2 should be taken after you finished course 0. So one correct course order is [0,1,2,3]. Another correct ordering is [0,2,1,3]."
+      },
+      {
+        "input": "numCourses = 1, prerequisites = []",
+        "output": "[0]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= numCourses <= 2000",
+      "0 <= prerequisites.length <= numCourses * (numCourses - 1)",
+      "prerequisites[i].length == 2",
+      "0 <= ai, bi < numCourses",
+      "ai != bi",
+      "All the pairs [ai, bi] are distinct."
+    ],
+    "hint": "This problem is equivalent to finding the topological order in a directed graph. If a cycle exists, no topological ordering exists and therefore it will be impossible to take all courses.",
+    "time": "",
+    "space": ""
+  },
+  "Word Ladder": {
+    "examples": [
+      {
+        "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+        "output": "5",
+        "explanation": "One shortest transformation sequence is \"hit\" -> \"hot\" -> \"dot\" -> \"dog\" -> cog\", which is 5 words long."
+      },
+      {
+        "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+        "output": "0",
+        "explanation": "The endWord \"cog\" is not in wordList, therefore there is no valid transformation sequence."
+      }
+    ],
+    "constraints": [
+      "1 <= beginWord.length <= 10",
+      "endWord.length == beginWord.length",
+      "1 <= wordList.length <= 5000",
+      "wordList[i].length == beginWord.length",
+      "beginWord, endWord, and wordList[i] consist of lowercase English letters.",
+      "beginWord != endWord",
+      "All the words in wordList are unique."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Network Delay Time": {
+    "examples": [
+      {
+        "input": "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2",
+        "output": "2",
+        "explanation": ""
+      },
+      {
+        "input": "times = [[1,2,1]], n = 2, k = 1",
+        "output": "1",
+        "explanation": ""
+      },
+      {
+        "input": "times = [[1,2,1]], n = 2, k = 2",
+        "output": "-1",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= k <= n <= 100",
+      "1 <= times.length <= 6000",
+      "times[i].length == 3",
+      "1 <= ui, vi <= n",
+      "ui != vi",
+      "0 <= wi <= 100",
+      "All the pairs (ui, vi) are unique. (i.e., no multiple edges.)"
+    ],
+    "hint": "We visit each node at some time, and if that time is better than the fastest time we've reached this node, we travel along outgoing edges in sorted order. Alternatively, we could use Dijkstra's algorithm.",
+    "time": "",
+    "space": ""
+  },
+  "Min Cost to Connect All Points": {
+    "examples": [
+      {
+        "input": "points = [[0,0],[2,2],[3,10],[5,2],[7,0]]",
+        "output": "20",
+        "explanation": "We can connect the points as shown above to get the minimum cost of 20. Notice that there is a unique path between every pair of points."
+      },
+      {
+        "input": "points = [[3,12],[-2,5],[-4,1]]",
+        "output": "18",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= points.length <= 1000",
+      "-106 <= xi, yi <= 106",
+      "All pairs (xi, yi) are distinct."
+    ],
+    "hint": "Connect each pair of points with a weighted edge, the weight being the manhattan distance between those points.",
+    "time": "",
+    "space": ""
+  },
+  "Cheapest Flights Within K Stops": {
+    "examples": [
+      {
+        "input": "n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1",
+        "output": "700",
+        "explanation": "The graph is shown above. The optimal path with at most 1 stop from city 0 to 3 is marked in red and has cost 100 + 600 = 700. Note that the path through cities [0,1,2,3] is cheaper but is invalid because it uses 2 stops."
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 1",
+        "output": "200",
+        "explanation": "The graph is shown above. The optimal path with at most 1 stop from city 0 to 2 is marked in red and has cost 100 + 100 = 200."
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 0",
+        "output": "500",
+        "explanation": "The graph is shown above. The optimal path with no stops from city 0 to 2 is marked in red and has cost 500."
+      }
+    ],
+    "constraints": [
+      "1 <= n <= 100",
+      "0 <= flights.length <= (n * (n - 1) / 2)",
+      "flights[i].length == 3",
+      "0 <= fromi, toi < n",
+      "fromi != toi",
+      "1 <= pricei <= 104",
+      "There will not be any multiple flights between two cities.",
+      "0 <= src, dst, k < n",
+      "src != dst"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Swim in Rising Water": {
+    "examples": [
+      {
+        "input": "grid = [[0,2],[1,3]]",
+        "output": "3",
+        "explanation": "At time 0, you are in grid location (0, 0). You cannot go anywhere else because 4-directionally adjacent neighbors have a higher elevation than t = 0. You cannot reach point (1, 1) until time 3. When the depth of water is 3, we can swim anywhere inside the grid."
+      },
+      {
+        "input": "grid = [[0,1,2,3,4],[24,23,22,21,5],[12,13,14,15,16],[11,17,18,19,20],[10,9,8,7,6]]",
+        "output": "16",
+        "explanation": "The final route is shown. We need to wait until time 16 so that (0, 0) and (4, 4) are connected."
+      }
+    ],
+    "constraints": [
+      "n == grid.length",
+      "n == grid[i].length",
+      "1 <= n <= 50",
+      "0 <= grid[i][j] < n2",
+      "Each value grid[i][j] is unique."
+    ],
+    "hint": "Use either Dijkstra's, or binary search for the best time T for which you can reach the end if you only step on squares at most T.",
+    "time": "",
+    "space": ""
   }
 }
