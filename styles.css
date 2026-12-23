@@ -1259,3 +1259,5 @@ aside>b{font-size:14px}
 .leetcode-reveal{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .leetcode-reveal summary{cursor:pointer;font-weight:700}
 .leetcode-reveal p{margin:12px 0 0}
+
+.leetcode-example pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.leetcode-problem-panel h3{color:var(--accent,#2876a8)}.leetcode-problem-panel .leetcode-reveal{margin-bottom:12px}
