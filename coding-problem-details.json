@@ -194,5 +194,206 @@
     "hint": "",
     "time": "O(\\log n)",
     "space": "O(1)"
+  },
+  "Search a 2D Matrix": {
+    "examples": [
+      {
+        "input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3",
+        "output": "true",
+        "explanation": ""
+      },
+      {
+        "input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13",
+        "output": "false",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 100",
+      "-104 <= matrix[i][j], target <= 104"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Koko Eating Bananas": {
+    "examples": [
+      {
+        "input": "piles = [3,6,7,11], h = 8",
+        "output": "4",
+        "explanation": ""
+      },
+      {
+        "input": "piles = [30,11,23,4,20], h = 5",
+        "output": "30",
+        "explanation": ""
+      },
+      {
+        "input": "piles = [30,11,23,4,20], h = 6",
+        "output": "23",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= piles.length <= 104",
+      "piles.length <= h <= 109",
+      "1 <= piles[i] <= 109"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Find Minimum in Rotated Sorted Array": {
+    "examples": [
+      {
+        "input": "nums = [3,4,5,1,2]",
+        "output": "1",
+        "explanation": "The original array was [1,2,3,4,5] rotated 3 times."
+      },
+      {
+        "input": "nums = [4,5,6,7,0,1,2]",
+        "output": "0",
+        "explanation": "The original array was [0,1,2,4,5,6,7] and it was rotated 4 times."
+      },
+      {
+        "input": "nums = [11,13,15,17]",
+        "output": "11",
+        "explanation": "The original array was [11,13,15,17] and it was rotated 4 times."
+      }
+    ],
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 5000",
+      "-5000 <= nums[i] <= 5000",
+      "All the integers of nums are unique.",
+      "nums is sorted and rotated between 1 and n times."
+    ],
+    "hint": "Array was originally in ascending order. Now that the array is rotated, there would be a point in the array where there is a small deflection from the increasing sequence. eg. The array would be something like [4, 5, 6, 7, 0, 1, 2].",
+    "time": "",
+    "space": ""
+  },
+  "Search in Rotated Sorted Array": {
+    "examples": [
+      {
+        "input": "nums = [4,5,6,7,0,1,2], target = 0",
+        "output": "4",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [4,5,6,7,0,1,2], target = 3",
+        "output": "-1",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [1], target = 0",
+        "output": "-1",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 5000",
+      "-104 <= nums[i] <= 104",
+      "All values of nums are unique.",
+      "nums is an ascending array that is possibly rotated.",
+      "-104 <= target <= 104"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Time Based Key-Value Store": {
+    "examples": [],
+    "constraints": [
+      "1 <= key.length, value.length <= 100",
+      "key and value consist of lowercase English letters and digits.",
+      "1 <= timestamp <= 107",
+      "All the timestamps timestamp of set are strictly increasing.",
+      "At most 2 * 105 calls will be made to set and get."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Median of Two Sorted Arrays": {
+    "examples": [
+      {
+        "input": "nums1 = [1,3], nums2 = [2]",
+        "output": "2.00000",
+        "explanation": "merged array = [1,2,3] and median is 2."
+      },
+      {
+        "input": "nums1 = [1,2], nums2 = [3,4]",
+        "output": "2.50000",
+        "explanation": "merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5."
+      }
+    ],
+    "constraints": [
+      "nums1.length == m",
+      "nums2.length == n",
+      "0 <= m <= 1000",
+      "0 <= n <= 1000",
+      "1 <= m + n <= 2000",
+      "-106 <= nums1[i], nums2[i] <= 106"
+    ],
+    "hint": "",
+    "time": "O(\\log(\\min(m, n)))",
+    "space": "O(1)"
+  },
+  "Valid Palindrome": {
+    "examples": [
+      {
+        "input": "s = \"A man, a plan, a canal: Panama\"",
+        "output": "true",
+        "explanation": "\"amanaplanacanalpanama\" is a palindrome."
+      },
+      {
+        "input": "s = \"race a car\"",
+        "output": "false",
+        "explanation": "\"raceacar\" is not a palindrome."
+      },
+      {
+        "input": "s = \" \"",
+        "output": "true",
+        "explanation": "s is an empty string \"\" after removing non-alphanumeric characters. Since an empty string reads the same forward and backward, it is a palindrome."
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 2 * 105",
+      "s consists only of printable ASCII characters."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Two Sum II - Input Array Is Sorted": {
+    "examples": [
+      {
+        "input": "numbers = [2,7,11,15], target = 9",
+        "output": "[1,2]",
+        "explanation": "The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2. We return [1, 2]."
+      },
+      {
+        "input": "numbers = [2,3,4], target = 6",
+        "output": "[1,3]",
+        "explanation": "The sum of 2 and 4 is 6. Therefore index1 = 1, index2 = 3. We return [1, 3]."
+      },
+      {
+        "input": "numbers = [-1,0], target = -1",
+        "output": "[1,2]",
+        "explanation": "The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We return [1, 2]."
+      }
+    ],
+    "constraints": [
+      "2 <= numbers.length <= 3 * 104",
+      "-1000 <= numbers[i] <= 1000",
+      "numbers is sorted in non-decreasing order.",
+      "-1000 <= target <= 1000",
+      "The tests are generated such that there is exactly one solution."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
   }
 }
