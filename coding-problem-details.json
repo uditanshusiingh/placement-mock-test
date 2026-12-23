@@ -2844,5 +2844,627 @@
     "hint": "",
     "time": "",
     "space": ""
+  },
+  "Palindrome Check": {
+    "statement": [
+      "Problem: Check whether the complete word is a palindrome.",
+      "One word. Print YES or NO.",
+      [
+        "1 <= word.length <= 100000",
+        "Comparison is case-sensitive."
+      ],
+      "Compare matching characters from both ends and stop at the first mismatch.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "madam",
+        "output": "YES",
+        "explanation": "The word is identical when read from either end."
+      },
+      {
+        "input": "hello",
+        "output": "NO",
+        "explanation": "The first and last characters differ."
+      }
+    ]
+  },
+  "Vowels and Consonants": {
+    "statement": [
+      "Count vowels and consonants in the input line. Ignore spaces; do not count them as letters.",
+      "One line of lowercase letters and spaces. Print vowel count followed by consonant count.",
+      [
+        "0 <= line.length <= 100000",
+        "Input contains lowercase English letters and spaces."
+      ],
+      "Scan each character, ignore spaces, and classify letters using the five-vowel set.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "hello world",
+        "output": "3 7",
+        "explanation": "The letters e, o, o are vowels; the remaining seven letters are consonants."
+      },
+      {
+        "input": "education",
+        "output": "5 4",
+        "explanation": "The vowels are e, u, a, i, o; four letters are consonants."
+      }
+    ]
+  },
+  "Factorial": {
+    "statement": [
+      "Given a non-negative integer N, calculate the product of all integers from 1 through N. The empty product for N = 0 is 1.",
+      "One integer N. Print N factorial.",
+      [
+        "0 <= N <= 20",
+        "The result fits in a signed 64-bit integer."
+      ],
+      "Multiply the integers from 2 through N using a 64-bit accumulator.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "5",
+        "output": "120",
+        "explanation": "5! = 5 × 4 × 3 × 2 × 1."
+      },
+      {
+        "input": "0",
+        "output": "1",
+        "explanation": "By definition, 0! equals 1."
+      }
+    ]
+  },
+  "N-th Fibonacci Number": {
+    "statement": [
+      "Using the sequence 1, 1, 2, 3, 5, ... where each term after the first two is the sum of the previous two, find term N.",
+      "One integer N. Print the N-th term.",
+      [
+        "1 <= N <= 90",
+        "Use a signed 64-bit integer for the answer."
+      ],
+      "Maintain the previous two terms and update them once per position.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "10",
+        "output": "55",
+        "explanation": "The sequence begins 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+      },
+      {
+        "input": "1",
+        "output": "1",
+        "explanation": "The first term is 1."
+      }
+    ]
+  },
+  "Prime or Not": {
+    "statement": [
+      "Determine whether N is a prime number. A prime has exactly two positive divisors: 1 and itself.",
+      "One integer N. Print YES if prime, otherwise NO.",
+      [
+        "1 <= N <= 1000000000"
+      ],
+      "Handle N < 2 first, then test possible divisors only up to the square root of N.",
+      "O(√n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "29",
+        "output": "YES",
+        "explanation": "29 has no positive divisors other than 1 and itself."
+      },
+      {
+        "input": "1",
+        "output": "NO",
+        "explanation": "1 is not a prime number."
+      }
+    ]
+  },
+  "GCD and LCM": {
+    "statement": [
+      "For two positive integers A and B, calculate both their greatest common divisor and least common multiple.",
+      "Two integers A and B. Print GCD(A,B) and LCM(A,B).",
+      [
+        "1 <= A, B <= 1000000000",
+        "Use a 64-bit type for the LCM."
+      ],
+      "Use the Euclidean algorithm for GCD, then calculate LCM as (A / GCD) * B.",
+      "O(log(min(A,B)))",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "12 18",
+        "output": "6 36",
+        "explanation": "The greatest common divisor is 6; the least common multiple is 36."
+      },
+      {
+        "input": "7 5",
+        "output": "1 35",
+        "explanation": "The numbers are coprime, so their GCD is 1 and LCM is 35."
+      }
+    ]
+  },
+  "Armstrong Number": {
+    "statement": [
+      "A non-negative integer is an Armstrong number when the sum of each digit raised to the total number of digits equals the original number.",
+      "One non-negative integer N. Print YES or NO.",
+      [
+        "0 <= N <= 1000000000"
+      ],
+      "Count the digits, then sum each digit raised to that digit count and compare with N.",
+      "O(d²) using repeated multiplication for powers, where d is digit count.",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "153",
+        "output": "YES",
+        "explanation": "1³ + 5³ + 3³ = 153."
+      },
+      {
+        "input": "123",
+        "output": "NO",
+        "explanation": "1³ + 2³ + 3³ is not equal to 123."
+      }
+    ]
+  },
+  "Digit Sum and Reverse": {
+    "statement": [
+      "For a non-negative integer, calculate the sum of its digits and the integer obtained by reversing their order. Leading zeroes in the reversed result are omitted.",
+      "One non-negative integer N. Print digit sum and reversed number.",
+      [
+        "0 <= N <= 1000000000000000000",
+        "The reversed value is assumed to fit in a signed 64-bit integer."
+      ],
+      "Repeatedly take the last digit with modulo 10, add it to the sum, and append it to the reversed value.",
+      "O(d)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "1230",
+        "output": "6 321",
+        "explanation": "The digit sum is 1+2+3+0 = 6; reversing gives 0321, whose numeric value is 321."
+      },
+      {
+        "input": "508",
+        "output": "13 805",
+        "explanation": "The digit sum is 13 and the reversed numeric value is 805."
+      }
+    ]
+  },
+  "Second Largest": {
+    "statement": [
+      "Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
+      "First read N, then N integers. Print the second-largest distinct value or -1.",
+      [
+        "1 <= N <= 100000",
+        "-1000000000 <= array[i] <= 1000000000"
+      ],
+      "Track the largest and second-largest distinct values in one pass.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "5 / 4 9 9 2 7",
+        "output": "7",
+        "explanation": "The largest distinct value is 9 and the second-largest distinct value is 7."
+      },
+      {
+        "input": "4 / 5 5 5 5",
+        "output": "-1",
+        "explanation": "There is no second distinct value."
+      }
+    ]
+  },
+  "Character Frequency": {
+    "statement": [
+      "Count how often each lowercase English letter occurs. Print only letters that appear, in alphabetical order, with their counts.",
+      "One lowercase string. Print letter-frequency pairs in alphabetical order.",
+      [
+        "1 <= s.length <= 100000",
+        "s contains only lowercase English letters."
+      ],
+      "Use an array of 26 counters, then print non-zero counters from a to z.",
+      "O(n + 26)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "banana",
+        "output": "a3 b1 n2",
+        "explanation": "The distinct characters in alphabetical order are a, b, n."
+      },
+      {
+        "input": "mississippi",
+        "output": "i4 m1 p2 s4",
+        "explanation": "Each character is printed once with its frequency."
+      }
+    ]
+  },
+  "Anagram Check": {
+    "statement": [
+      "Given two lowercase words, determine whether one can be rearranged to form the other. Every character must be used exactly once.",
+      "Two lines, one word per line. Print YES or NO.",
+      [
+        "0 <= word.length <= 100000",
+        "Both words contain lowercase English letters."
+      ],
+      "Reject different lengths, then compare their 26-character frequency counts.",
+      "O(n + m)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "listen / silent",
+        "output": "YES",
+        "explanation": "Both words contain the same letters with identical frequencies."
+      },
+      {
+        "input": "rat / car",
+        "output": "NO",
+        "explanation": "The character frequencies differ."
+      }
+    ]
+  },
+  "Rotate Left": {
+    "statement": [
+      "Rotate the array to the left by K positions. Elements shifted past the beginning must wrap around to the end.",
+      "First line contains N and K; second line contains N integers. Print the rotated array.",
+      [
+        "1 <= N <= 100000",
+        "0 <= K <= 1000000000"
+      ],
+      "Reduce K modulo N and use reversal or a temporary array to perform the rotation.",
+      "O(n)",
+      "O(1) with the reversal method"
+    ],
+    "examples": [
+      {
+        "input": "5 2 / 1 2 3 4 5",
+        "output": "3 4 5 1 2",
+        "explanation": "Moving the first two elements to the end produces the required order."
+      },
+      {
+        "input": "4 6 / 10 20 30 40",
+        "output": "30 40 10 20",
+        "explanation": "A rotation by 6 is equivalent to a rotation by 2 when N is 4."
+      }
+    ]
+  },
+  "Missing Number": {
+    "statement": [
+      "The array contains N-1 distinct integers selected from 1 through N. Find the single missing integer.",
+      "Read N, followed by N-1 integers. Print the missing value.",
+      [
+        "1 <= N <= 1000000",
+        "All provided values are distinct and lie in [1,N]."
+      ],
+      "Subtract the sum of the given values from N(N+1)/2, using a wide integer type.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "5 / 1 2 4 5",
+        "output": "3",
+        "explanation": "The only absent value from the range 1 through 5 is 3."
+      },
+      {
+        "input": "1 / (empty list)",
+        "output": "1",
+        "explanation": "When N is 1, the only value in the range is missing."
+      }
+    ]
+  },
+  "Pair With Given Sum": {
+    "statement": [
+      "Determine whether two different array positions contain values whose sum equals K. Each position may be used at most once.",
+      "First line contains N and K; second line contains N integers. Print YES or NO.",
+      [
+        "1 <= N <= 100000",
+        "-1000000000 <= array[i], K <= 1000000000"
+      ],
+      "Maintain a set of values already visited; for each x, check whether K-x is present before inserting x.",
+      "O(n) expected",
+      "O(n)"
+    ],
+    "examples": [
+      {
+        "input": "5 9 / 2 7 11 15 1",
+        "output": "YES",
+        "explanation": "The values 2 and 7 add up to 9."
+      },
+      {
+        "input": "4 10 / 1 2 3 4",
+        "output": "NO",
+        "explanation": "No two different positions contain values whose sum is 10."
+      }
+    ]
+  },
+  "Maximum Subarray Sum": {
+    "statement": [
+      "Find the maximum possible sum among all non-empty contiguous subarrays. The array may contain negative values.",
+      "Read N followed by N integers. Print the maximum subarray sum.",
+      [
+        "1 <= N <= 100000",
+        "-1000000000 <= array[i] <= 1000000000"
+      ],
+      "Use Kadane's algorithm: at each element, choose between starting a new subarray or extending the previous one.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "9 / -2 1 -3 4 -1 2 1 -5 4",
+        "output": "6",
+        "explanation": "The contiguous segment [4,-1,2,1] has the maximum sum 6."
+      },
+      {
+        "input": "5 / -3 -2 -5 -1 -4",
+        "output": "-1",
+        "explanation": "The best non-empty subarray contains only the value -1."
+      }
+    ]
+  },
+  "Decimal to Binary": {
+    "statement": [
+      "Convert a non-negative base-10 integer to its base-2 representation without unnecessary leading zeroes.",
+      "One non-negative integer N. Print its binary representation.",
+      [
+        "0 <= N <= 1000000000"
+      ],
+      "Repeatedly divide by two, collect the remainders, and reverse them; handle zero separately.",
+      "O(log n)",
+      "O(log n) for the output string"
+    ],
+    "examples": [
+      {
+        "input": "10",
+        "output": "1010",
+        "explanation": "10 = 8 + 2, so its binary representation is 1010."
+      },
+      {
+        "input": "0",
+        "output": "0",
+        "explanation": "Zero is represented as a single zero digit."
+      }
+    ]
+  },
+  "Pascal?s Triangle": {
+    "statement": [
+      "Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
+      "One integer N. Print N rows, with values in each row separated by spaces.",
+      [
+        "1 <= N <= 15"
+      ],
+      "Build each row from the previous row, setting its edges to 1 and summing adjacent values for inner positions.",
+      "O(n²)",
+      "O(n²) to store all rows; O(n) if printing row by row"
+    ],
+    "examples": [
+      {
+        "input": "4",
+        "output": "1 / 1 1 / 1 2 1 / 1 3 3 1",
+        "explanation": "Each inner entry is the sum of the two entries directly above it."
+      },
+      {
+        "input": "1",
+        "output": "1",
+        "explanation": "The first row contains only 1."
+      }
+    ]
+  },
+  "Diagonal Sums": {
+    "statement": [
+      "Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
+      "Read N, then N rows containing N integers each. Print the main-diagonal sum followed by the anti-diagonal sum.",
+      [
+        "1 <= N <= 100",
+        "-1000000000 <= matrix[i][j] <= 1000000000"
+      ],
+      "For each row i, add matrix[i][i] to the main sum and matrix[i][N-1-i] to the anti-diagonal sum.",
+      "O(n²) to read the matrix; O(n) to sum after reading",
+      "O(n²) to store the matrix; O(1) extra"
+    ],
+    "examples": [
+      {
+        "input": "3 / 1 2 3 / 4 5 6 / 7 8 10",
+        "output": "16 15",
+        "explanation": "Main diagonal is 1+5+10=16; anti-diagonal is 3+5+7=15."
+      },
+      {
+        "input": "2 / 1 2 / 3 4",
+        "output": "5 5",
+        "explanation": "Main diagonal is 1+4; anti-diagonal is 2+3."
+      }
+    ]
+  },
+  "Word Count and Longest Word": {
+    "statement": [
+      "Read a line of words separated by spaces. Count the words and print the longest word. If multiple words share the maximum length, keep the first one.",
+      "One line of lowercase words separated by spaces. Print word count and longest word.",
+      [
+        "1 <= line.length <= 100000",
+        "Words contain lowercase English letters and are separated by spaces."
+      ],
+      "Scan tokens from left to right, increment the count, and update the longest word only when a strictly longer token appears.",
+      "O(n)",
+      "O(n) for storing the longest token"
+    ],
+    "examples": [
+      {
+        "input": "the quick brown fox jumped",
+        "output": "5 jumped",
+        "explanation": "There are five words; jumped is the longest."
+      },
+      {
+        "input": "code makes practice",
+        "output": "3 practice",
+        "explanation": "There are three words and practice is the longest."
+      }
+    ]
+  },
+  "Remove Duplicates": {
+    "statement": [
+      "Remove repeated values while preserving the order in which each distinct value first appears.",
+      "Read N followed by N integers. Print the remaining distinct values in original order.",
+      [
+        "0 <= N <= 100000",
+        "-1000000000 <= array[i] <= 1000000000"
+      ],
+      "Use a set to test whether a value has already been emitted; append only first occurrences.",
+      "O(n) expected",
+      "O(n)"
+    ],
+    "examples": [
+      {
+        "input": "7 / 4 5 4 6 5 7 6",
+        "output": "4 5 6 7",
+        "explanation": "Keep the first occurrence of each value and preserve the original order."
+      },
+      {
+        "input": "5 / 1 1 1 1 1",
+        "output": "1",
+        "explanation": "All repeated copies are removed, leaving the first value."
+      }
+    ]
+  },
+  "Valid Brackets": {
+    "statement": [
+      "Determine whether a string containing only (), [], and {} is properly balanced and nested. Every opening bracket must be closed by the same type.",
+      "One bracket string. Print YES if valid, otherwise NO.",
+      [
+        "0 <= s.length <= 100000",
+        "s contains only the six bracket characters."
+      ],
+      "Push opening brackets onto a stack; for each closing bracket, verify and remove the matching stack top.",
+      "O(n)",
+      "O(n)"
+    ],
+    "examples": [
+      {
+        "input": "{[()]}",
+        "output": "YES",
+        "explanation": "Every opening bracket is closed by the matching type in the correct nested order."
+      },
+      {
+        "input": "([)]",
+        "output": "NO",
+        "explanation": "The closing bracket does not match the most recent unmatched opening bracket."
+      }
+    ]
+  },
+  "Roman to Integer": {
+    "statement": [
+      "Convert a valid Roman numeral into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
+      "One valid Roman numeral. Print its integer value.",
+      [
+        "1 <= value <= 3999",
+        "Input is a valid uppercase Roman numeral."
+      ],
+      "Scan symbols from left to right; subtract a value when it is smaller than the next symbol, otherwise add it.",
+      "O(n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "MCMXCIV",
+        "output": "1994",
+        "explanation": "The subtractive pairs CM, XC and IV are evaluated as 900, 90 and 4."
+      },
+      {
+        "input": "LVIII",
+        "output": "58",
+        "explanation": "L + V + III = 58."
+      }
+    ]
+  },
+  "Binary Search Position": {
+    "statement": [
+      "In a sorted array of distinct integers, find the 1-based position of X. Print -1 if X is absent. The required running time is logarithmic.",
+      "First line contains N and X; second line contains N sorted integers. Print the 1-based index or -1.",
+      [
+        "1 <= N <= 1000000",
+        "Array values are strictly increasing."
+      ],
+      "Maintain a search interval and discard the half that cannot contain X after each comparison.",
+      "O(log n)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "6 23 / 2 5 8 12 16 23",
+        "output": "6",
+        "explanation": "The target 23 is at the sixth 1-based position."
+      },
+      {
+        "input": "5 4 / 1 3 5 7 9",
+        "output": "-1",
+        "explanation": "The target 4 does not occur in the sorted array."
+      }
+    ]
+  },
+  "Bubble Sort Swaps": {
+    "statement": [
+      "Sort the array into ascending order using adjacent swaps and report the total number of swaps performed. All values are distinct.",
+      "Read N followed by N distinct integers. Print the swap count.",
+      [
+        "1 <= N <= 1000",
+        "All array values are distinct."
+      ],
+      "Simulate bubble sort and increment the counter whenever two adjacent elements are exchanged.",
+      "O(n²)",
+      "O(1)"
+    ],
+    "examples": [
+      {
+        "input": "5 / 5 1 4 2 8",
+        "output": "4",
+        "explanation": "Four adjacent swaps are needed to place the values in ascending order."
+      },
+      {
+        "input": "4 / 1 2 3 4",
+        "output": "0",
+        "explanation": "The input is already sorted, so no swaps are needed."
+      }
+    ]
+  },
+  "Longest Common Prefix": {
+    "statement": [
+      "Find the longest string that is a prefix of every input word. If no non-empty prefix is shared, print an empty result marker.",
+      "Read N followed by N words. Print the longest common prefix, or (empty) if none exists.",
+      [
+        "1 <= N <= 10000",
+        "1 <= word.length <= 200",
+        "Words contain lowercase English letters."
+      ],
+      "Start with the first word as the candidate prefix and shorten it until every other word begins with it.",
+      "O(total characters compared)",
+      "O(1) auxiliary space apart from the prefix string"
+    ],
+    "examples": [
+      {
+        "input": "flower / flow / flight",
+        "output": "fl",
+        "explanation": "The first two words share 'flo', but flight differs at the third character; the common prefix is 'fl'."
+      },
+      {
+        "input": "dog / racecar / car",
+        "output": "(empty)",
+        "explanation": "The words do not share their first character, so the common prefix is empty."
+      }
+    ]
   }
 }
