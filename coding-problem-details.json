@@ -3799,30 +3799,6 @@
     "time": "O(log n)",
     "space": "O(log n) for output"
   },
-  "Pascal?s Triangle": {
-    "statement": "Print the first N rows; each interior value sums the two above it. Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
-    "examples": [
-      {
-        "input": "4",
-        "output": "1 / 1 1 / 1 2 1 / 1 3 3 1",
-        "explanation": "Each inner entry is the sum of the two entries directly above it."
-      },
-      {
-        "input": "1",
-        "output": "1",
-        "explanation": "The first row contains only 1."
-      }
-    ],
-    "inputFormat": "One integer N, where 1 <= N <= 15.",
-    "outputFormat": "Print the result requested in the problem statement.",
-    "constraints": [
-      "1 <= N <= 15"
-    ],
-    "hint": "Build each row from the previous row.",
-    "approach": "Build each row from the previous row. Follow the stated algorithm and handle the boundary cases described in the constraints.",
-    "time": "O(n²)",
-    "space": "O(n) row-by-row"
-  },
   "Diagonal Sums": {
     "statement": "Print main-diagonal and anti-diagonal sums of a square matrix. Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
     "examples": [
@@ -4023,5 +3999,29 @@
     "approach": "Start with the first word and shorten until all words match it. Follow the stated algorithm and handle the boundary cases described in the constraints.",
     "time": "O(total characters compared)",
     "space": "O(1) auxiliary"
+  },
+  "Pascal's Triangle": {
+    "statement": "Print the first N rows; each interior value sums the two above it. Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
+    "examples": [
+      {
+        "input": "4",
+        "output": "1 / 1 1 / 1 2 1 / 1 3 3 1",
+        "explanation": "Each inner entry is the sum of the two entries directly above it."
+      },
+      {
+        "input": "1",
+        "output": "1",
+        "explanation": "The first row contains only 1."
+      }
+    ],
+    "inputFormat": "One integer N, where 1 <= N <= 15.",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
+      "1 <= N <= 15"
+    ],
+    "hint": "Build each row from the previous row.",
+    "approach": "Build each row from the previous row. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n²)",
+    "space": "O(n) row-by-row"
   }
 }
