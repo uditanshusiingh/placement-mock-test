@@ -25,7 +25,11 @@
     ],
     "hint": "A really brute force way would be to search for all possible pairs of numbers but that would be too slow. Again, it's best to try out brute force solutions for just for completeness. It is from these brute force solutions that you can come up with optimizations.",
     "time": "O(n)",
-    "space": "O(n)"
+    "space": "O(n)",
+    "statement": "Given an integer array and a target, return the indices of two distinct elements that add up to the target. Indices are zero-based. Exactly one solution exists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and target. Second line: N integers",
+    "outputFormat": "Print the two indices in ascending order.",
+    "approach": "Store previously seen values in a hash map from value to index; look for target - current. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Contains Duplicate": {
     "examples": [
@@ -49,9 +53,13 @@
       "1 <= nums.length <= 105",
       "-109 <= nums[i] <= 109"
     ],
-    "hint": "",
+    "hint": "Compare the array length with the size of a hash set.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return true if any value appears at least twice in the array; otherwise return false. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N integers",
+    "outputFormat": "Print true or false.",
+    "approach": "Compare the array length with the size of a hash set. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Valid Anagram": {
     "examples": [
@@ -70,9 +78,13 @@
       "1 <= s.length, t.length <= 5 * 104",
       "s and t consist of lowercase English letters."
     ],
-    "hint": "",
+    "hint": "Count character frequencies or sort both strings.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Determine whether the two lowercase strings contain exactly the same characters with the same frequencies. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two lowercase strings on separate lines",
+    "outputFormat": "Print true or false.",
+    "approach": "Count character frequencies or sort both strings. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Group Anagrams": {
     "examples": [
@@ -97,9 +109,13 @@
       "0 <= strs[i].length <= 100",
       "strs[i] consists of lowercase English letters."
     ],
-    "hint": "",
+    "hint": "Use each word's sorted characters as a hash-map key.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Group words that are anagrams. Sort words inside each group and sort the groups by their first word for deterministic output. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Then N lowercase words, one per line",
+    "outputFormat": "Print one group per line; words separated by spaces.",
+    "approach": "Use each word's sorted characters as a hash-map key. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Top K Frequent Elements": {
     "examples": [
@@ -120,9 +136,13 @@
       "k is in the range [1, the number of unique elements in the array].",
       "It is guaranteed that the answer is unique."
     ],
-    "hint": "",
+    "hint": "Count with a hash map, then use a heap or sort by frequency.",
     "time": "\\mathcal{O}(N)",
-    "space": "up to"
+    "space": "up to",
+    "statement": "Return the K most frequent values. For ties, place the smaller value first. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and K. Second line: N integers",
+    "outputFormat": "Print K values in frequency-descending, value-ascending order.",
+    "approach": "Count with a hash map, then use a heap or sort by frequency. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Product of Array Except Self": {
     "examples": [
@@ -144,7 +164,11 @@
     ],
     "hint": "Think how you can efficiently utilize prefix and suffix products to calculate the product of all elements except self for each index. Can you pre-compute the prefix and suffix products in linear time to avoid redundant calculations?",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return an array where each position contains the product of all other elements. Do not use division. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N integers",
+    "outputFormat": "Print N space-separated products.",
+    "approach": "Use prefix products and a running suffix product. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Longest Consecutive Sequence": {
     "examples": [
@@ -168,9 +192,13 @@
       "0 <= nums.length <= 105",
       "-109 <= nums[i] <= 109"
     ],
-    "hint": "",
+    "hint": "Put values in a hash set and only start counting at values with no predecessor.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the length of the longest run of consecutive integers, regardless of their order. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N integers",
+    "outputFormat": "Print the longest consecutive length.",
+    "approach": "Put values in a hash set and only start counting at values with no predecessor. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Binary Search": {
     "examples": [
@@ -191,9 +219,13 @@
       "All the integers in nums are unique.",
       "nums is sorted in ascending order."
     ],
-    "hint": "",
+    "hint": "Use low, high and mid; discard half the search interval each iteration.",
     "time": "O(\\log n)",
-    "space": "O(1)"
+    "space": "O(1)",
+    "statement": "Given a sorted array of distinct integers and a target, return the zero-based index of the target, or -1 if it is absent. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and target. Second line: N sorted integers",
+    "outputFormat": "Print the zero-based index or -1.",
+    "approach": "Use low, high and mid; discard half the search interval each iteration. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Search a 2D Matrix": {
     "examples": [
@@ -214,9 +246,13 @@
       "1 <= m, n <= 100",
       "-104 <= matrix[i][j], target <= 104"
     ],
-    "hint": "",
+    "hint": "Treat the matrix as one sorted array and binary-search its flattened indices.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Search for a target in a matrix where each row is sorted and the first element of each row is greater than the last element of the previous row. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: rows, columns and target. Then the matrix",
+    "outputFormat": "Print true or false.",
+    "approach": "Treat the matrix as one sorted array and binary-search its flattened indices. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Koko Eating Bananas": {
     "examples": [
@@ -241,9 +277,13 @@
       "piles.length <= h <= 109",
       "1 <= piles[i] <= 109"
     ],
-    "hint": "",
+    "hint": "Binary-search the speed; calculate required hours using ceiling division.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum integer eating speed that lets Koko finish all banana piles within H hours. Each hour she eats from only one pile. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and H. Second line: N pile sizes",
+    "outputFormat": "Print the minimum speed.",
+    "approach": "Binary-search the speed; calculate required hours using ceiling division. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Find Minimum in Rotated Sorted Array": {
     "examples": [
@@ -272,7 +312,11 @@
     ],
     "hint": "Array was originally in ascending order. Now that the array is rotated, there would be a point in the array where there is a small deflection from the increasing sequence. eg. The array would be something like [4, 5, 6, 7, 0, 1, 2].",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum element in a strictly increasing array that has been rotated an unknown number of times. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N distinct integers in rotated order",
+    "outputFormat": "Print the minimum.",
+    "approach": "Compare the middle element with the rightmost element to choose the unsorted half. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Search in Rotated Sorted Array": {
     "examples": [
@@ -299,12 +343,27 @@
       "nums is an ascending array that is possibly rotated.",
       "-104 <= target <= 104"
     ],
-    "hint": "",
+    "hint": "At each step identify which half is sorted, then check whether the target lies in that half.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Search for a target in a rotated strictly increasing array of distinct integers. Return its zero-based index, or -1 if absent. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and target. Second line: N distinct integers in rotated order",
+    "outputFormat": "Print the index or -1.",
+    "approach": "At each step identify which half is sorted, then check whether the target lies in that half. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Time Based Key-Value Store": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "6\\nset foo bar 1\\nget foo 1\\nget foo 3\\nset foo baz 4\\nget foo 4\\nget foo 0",
+        "output": "bar\\nbar\\nbaz\\n-1",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "6\\nset foo bar 1\\nget foo 1\\nget foo 3\\nset foo baz 4\\nget foo 4\\nget foo 0",
+        "output": "bar\\nbar\\nbaz\\n-1",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "1 <= key.length, value.length <= 100",
       "key and value consist of lowercase English letters and digits.",
@@ -312,9 +371,13 @@
       "All the timestamps timestamp of set are strictly increasing.",
       "At most 2 * 105 calls will be made to set and get."
     ],
-    "hint": "",
+    "hint": "Store timestamp-value pairs per key; binary-search the last timestamp not greater than the query.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Process set and get operations. For get(key, timestamp), return the value associated with the greatest set timestamp less than or equal to the query timestamp, or -1 if none exists. Set timestamps for a key are strictly increasing. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: Q. Each following line is: set key value timestamp OR get key timestamp",
+    "outputFormat": "Print one result for each get operation.",
+    "approach": "Store timestamp-value pairs per key; binary-search the last timestamp not greater than the query. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Median of Two Sorted Arrays": {
     "examples": [
@@ -337,9 +400,13 @@
       "1 <= m + n <= 2000",
       "-106 <= nums1[i], nums2[i] <= 106"
     ],
-    "hint": "",
+    "hint": "Binary-search a partition in the smaller array so the left halves contain half the elements.",
     "time": "O(\\log(\\min(m, n)))",
-    "space": "O(1)"
+    "space": "O(1)",
+    "statement": "Find the median of two sorted arrays. The combined array is non-empty. Print the median as an integer or with .5 when needed. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and M. Second line: N sorted integers. Third line: M sorted integers",
+    "outputFormat": "Print the median.",
+    "approach": "Binary-search a partition in the smaller array so the left halves contain half the elements. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Valid Palindrome": {
     "examples": [
@@ -363,9 +430,13 @@
       "1 <= s.length <= 2 * 105",
       "s consists only of printable ASCII characters."
     ],
-    "hint": "",
+    "hint": "Use two pointers from both ends; skip non-alphanumeric characters and compare lowercase letters.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Determine whether a string is a palindrome, considering only alphanumeric characters and ignoring case. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One string",
+    "outputFormat": "Print true or false.",
+    "approach": "Use two pointers from both ends; skip non-alphanumeric characters and compare lowercase letters. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Two Sum II - Input Array Is Sorted": {
     "examples": [
@@ -392,9 +463,13 @@
       "-1000 <= target <= 1000",
       "The tests are generated such that there is exactly one solution."
     ],
-    "hint": "",
+    "hint": "Move the left pointer right when the sum is too small and the right pointer left when it is too large.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return the 1-based indices of two numbers in a sorted array that add up to the target. Exactly one solution exists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and target. Second line: N sorted integers",
+    "outputFormat": "Print the two 1-based indices.",
+    "approach": "Move the left pointer right when the sum is too small and the right pointer left when it is too large. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "3Sum": {
     "examples": [
@@ -420,7 +495,11 @@
     ],
     "hint": "So, we essentially need to find three numbers x, y, and z such that they add up to the given value. If we fix one of the numbers say x, we are left with the two-sum problem at hand!",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return all unique triplets whose sum is zero. Sort each triplet and the final list lexicographically. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N integers",
+    "outputFormat": "Print each unique triplet on its own line.",
+    "approach": "Sort the array, fix one value, then use two pointers while skipping duplicates. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Container With Most Water": {
     "examples": [
@@ -442,7 +521,11 @@
     ],
     "hint": "If you simulate the problem, it will be O(n^2) which is not efficient.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find two vertical lines that together with the x-axis form a container holding the maximum water. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N non-negative heights",
+    "outputFormat": "Print the maximum area.",
+    "approach": "Area is width times the shorter height; move the pointer at the shorter line inward. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Trapping Rain Water": {
     "examples": [
@@ -462,9 +545,13 @@
       "1 <= n <= 2 * 104",
       "0 <= height[i] <= 105"
     ],
-    "hint": "",
+    "hint": "Track leftMax and rightMax while moving the side with the smaller boundary.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Given elevation heights, calculate how much rainwater can be trapped after raining. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N non-negative heights",
+    "outputFormat": "Print trapped water.",
+    "approach": "Track leftMax and rightMax while moving the side with the smaller boundary. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Valid Parentheses": {
     "examples": [
@@ -490,10 +577,25 @@
     ],
     "hint": "Use a stack of characters.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Determine whether every opening bracket is closed by the same type of bracket in the correct order. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One string containing brackets",
+    "outputFormat": "Print true or false.",
+    "approach": "Push opening brackets; for each closing bracket, verify and pop the matching opener. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Min Stack": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "7\\npush -2\\npush 0\\npush -3\\ngetMin\\npop\\ntop\\ngetMin",
+        "output": "-3\\n0\\n-2",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "7\\npush -2\\npush 0\\npush -3\\ngetMin\\npop\\ntop\\ngetMin",
+        "output": "-3\\n0\\n-2",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "-231 <= val <= 231 - 1",
       "Methods pop, top and getMin operations will always be called on non-empty stacks.",
@@ -501,7 +603,11 @@
     ],
     "hint": "Consider each node in the stack having a minimum value. (Credits to @aakarshmadhavan)",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Design a stack supporting push, pop, top and retrieving the minimum element in constant time. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: Q. Then operations: push x, pop, top, getMin",
+    "outputFormat": "Print results for top and getMin operations.",
+    "approach": "Maintain an auxiliary stack of minimums or store each value with the minimum so far. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Evaluate Reverse Polish Notation": {
     "examples": [
@@ -525,9 +631,13 @@
       "1 <= tokens.length <= 104",
       "tokens[i] is either an operator: \"+\", \"-\", \"*\", or \"/\", or an integer in the range [-200, 200]."
     ],
-    "hint": "",
+    "hint": "Push numbers; when an operator appears, pop the right and left operands and apply it.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Evaluate an arithmetic expression written in Reverse Polish Notation. Division truncates toward zero. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N tokens",
+    "outputFormat": "Print the integer result.",
+    "approach": "Push numbers; when an operator appears, pop the right and left operands and apply it. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Generate Parentheses": {
     "examples": [
@@ -545,9 +655,13 @@
     "constraints": [
       "1 <= n <= 8"
     ],
-    "hint": "",
+    "hint": "Backtrack; add '(' while opens are below N and ')' while closes are below opens.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Generate all combinations of N pairs of well-formed parentheses in lexicographical order. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One integer N",
+    "outputFormat": "Print each valid combination on a separate line.",
+    "approach": "Backtrack; add '(' while opens are below N and ')' while closes are below opens. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Daily Temperatures": {
     "examples": [
@@ -573,7 +687,11 @@
     ],
     "hint": "If the temperature is say, 70 today, then in the future a warmer temperature must be either 71, 72, 73, ..., 99, or 100. We could remember when all of them occur next.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "For each day, find how many days must pass until a warmer temperature. Use zero if none exists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N temperatures",
+    "outputFormat": "Print N wait values.",
+    "approach": "Use a monotonic decreasing stack of indices and resolve indices when a warmer day appears. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Car Fleet": {
     "examples": [
@@ -601,9 +719,13 @@
       "All the values of position are unique.",
       "0 < speed[i] <= 106"
     ],
-    "hint": "",
+    "hint": "Sort cars by starting position descending and compare arrival times; fleets form when times do not decrease.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count the number of car fleets that arrive at the target. Cars that catch up before the target form one fleet. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and target. Second line: N positions. Third line: N speeds",
+    "outputFormat": "Print fleet count.",
+    "approach": "Sort cars by starting position descending and compare arrival times; fleets form when times do not decrease. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Largest Rectangle in Histogram": {
     "examples": [
@@ -622,9 +744,13 @@
       "1 <= heights.length <= 105",
       "0 <= heights[i] <= 104"
     ],
-    "hint": "",
+    "hint": "Use a monotonic increasing stack to find the nearest smaller bar on each side.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the largest rectangular area that can be formed in a histogram. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N non-negative bar heights",
+    "outputFormat": "Print the maximum area.",
+    "approach": "Use a monotonic increasing stack to find the nearest smaller bar on each side. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Best Time to Buy and Sell Stock": {
     "examples": [
@@ -643,9 +769,13 @@
       "1 <= prices.length <= 105",
       "0 <= prices[i] <= 104"
     ],
-    "hint": "",
+    "hint": "Track the minimum price seen so far and the best difference.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Choose one day to buy and a later day to sell to maximize profit. Return zero if no profit is possible. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N daily prices",
+    "outputFormat": "Print maximum profit.",
+    "approach": "Track the minimum price seen so far and the best difference. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Longest Substring Without Repeating Characters": {
     "examples": [
@@ -671,7 +801,11 @@
     ],
     "hint": "Generate all possible substrings & check for each substring if it's valid and keep updating maxLen accordingly.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the length of the longest substring without repeating characters. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One string",
+    "outputFormat": "Print the maximum length.",
+    "approach": "Use a sliding window and a map of each character's most recent index. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Longest Repeating Character Replacement": {
     "examples": [
@@ -691,9 +825,13 @@
       "s consists of only uppercase English letters.",
       "0 <= k <= s.length"
     ],
-    "hint": "",
+    "hint": "Maintain a window where window length minus the highest character frequency is at most K.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the longest substring that can be made of one repeating character after replacing at most K characters. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: a string. Second line: K",
+    "outputFormat": "Print the maximum length.",
+    "approach": "Maintain a window where window length minus the highest character frequency is at most K. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Permutation in String": {
     "examples": [
@@ -714,7 +852,11 @@
     ],
     "hint": "Obviously, brute force will result in TLE. Think of something else.",
     "time": "O(l_1 + (l_2 - l_1)) \\approx O(l_2)",
-    "space": "O(1)"
+    "space": "O(1)",
+    "statement": "Return true if one string contains a permutation of the other as a substring. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two lowercase strings on separate lines",
+    "outputFormat": "Print true or false.",
+    "approach": "Compare character frequency counts in a fixed-size sliding window. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Minimum Window Substring": {
     "examples": [
@@ -742,7 +884,11 @@
     ],
     "hint": "Use two pointers to create a window of letters in s, which would have all the characters from t.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the smallest substring of S containing every character of T with required multiplicity. Return an empty string if none exists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two strings S and T on separate lines",
+    "outputFormat": "Print the minimum window.",
+    "approach": "Expand until all required characters are covered, then shrink from the left while valid. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Sliding Window Maximum": {
     "examples": [
@@ -764,7 +910,11 @@
     ],
     "hint": "How about using a data structure such as deque (double-ended queue)?",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return the maximum value in every contiguous window of size K. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and K. Second line: N integers",
+    "outputFormat": "Print each window maximum.",
+    "approach": "Maintain a decreasing deque of indices and remove indices outside the current window. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Insert Interval": {
     "examples": [
@@ -789,7 +939,11 @@
     ],
     "hint": "Intervals Array is sorted. Can you use Binary Search to find the correct position to insert the new Interval.?",
     "time": "O(N)",
-    "space": "O(N)"
+    "space": "O(N)",
+    "statement": "Insert a new interval into a sorted, non-overlapping interval list and merge if necessary. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Then N interval pairs. Final line: the new interval",
+    "outputFormat": "Print merged intervals.",
+    "approach": "Append intervals before the new interval, merge overlaps, then append the remaining intervals. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Merge Intervals": {
     "examples": [
@@ -809,9 +963,13 @@
       "intervals[i].length == 2",
       "0 <= starti <= endi <= 104"
     ],
-    "hint": "",
+    "hint": "Sort by start time and merge each interval whose start is not greater than the current end.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Merge all overlapping intervals and return the resulting non-overlapping intervals. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Then N interval pairs",
+    "outputFormat": "Print merged intervals.",
+    "approach": "Sort by start time and merge each interval whose start is not greater than the current end. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Non-overlapping Intervals": {
     "examples": [
@@ -836,9 +994,13 @@
       "intervals[i].length == 2",
       "-5 * 104 <= starti < endi <= 5 * 104"
     ],
-    "hint": "",
+    "hint": "Sort by end time and greedily keep the interval that finishes earliest.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum number of intervals to remove so the remaining intervals do not overlap. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Then N interval pairs",
+    "outputFormat": "Print the minimum removals.",
+    "approach": "Sort by end time and greedily keep the interval that finishes earliest. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Minimum Number of Arrows to Burst Balloons": {
     "examples": [
@@ -863,9 +1025,13 @@
       "points[i].length == 2",
       "-231 <= xstart < xend <= 231 - 1"
     ],
-    "hint": "",
+    "hint": "Sort by interval end and shoot an arrow at the earliest end; reuse it for overlapping intervals.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum number of vertical arrows needed to burst all balloons represented by horizontal intervals. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Then N interval pairs",
+    "outputFormat": "Print the minimum arrows.",
+    "approach": "Sort by interval end and shoot an arrow at the earliest end; reuse it for overlapping intervals. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Interval List Intersections": {
     "examples": [
@@ -888,9 +1054,13 @@
       "0 <= startj < endj <= 109",
       "endj < startj+1"
     ],
-    "hint": "",
+    "hint": "Use two pointers; emit the overlap and advance the interval that ends first.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return the intersections of two lists of sorted, disjoint intervals. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and M. Then N intervals, followed by M intervals",
+    "outputFormat": "Print intersections.",
+    "approach": "Use two pointers; emit the overlap and advance the interval that ends first. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Maximum Subarray": {
     "examples": [
@@ -914,9 +1084,13 @@
       "1 <= nums.length <= 105",
       "-104 <= nums[i] <= 104"
     ],
-    "hint": "",
+    "hint": "Use Kadane's algorithm: extend the current subarray or restart at the current element.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the contiguous subarray with the largest sum and print that sum. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N integers",
+    "outputFormat": "Print the maximum subarray sum.",
+    "approach": "Use Kadane's algorithm: extend the current subarray or restart at the current element. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Jump Game": {
     "examples": [
@@ -935,9 +1109,13 @@
       "1 <= nums.length <= 104",
       "0 <= nums[i] <= 105"
     ],
-    "hint": "",
+    "hint": "Track the farthest reachable index and fail if the current index exceeds it.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Determine whether you can reach the last index, where each value is the maximum jump length from that position. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N non-negative integers",
+    "outputFormat": "Print true or false.",
+    "approach": "Track the farthest reachable index and fail if the current index exceeds it. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Jump Game II": {
     "examples": [
@@ -957,9 +1135,13 @@
       "0 <= nums[i] <= 1000",
       "It's guaranteed that you can reach nums[n - 1]."
     ],
-    "hint": "",
+    "hint": "Expand the current jump range and count a jump whenever its end is reached.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum number of jumps needed to reach the last index. The input guarantees reachability. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N non-negative integers",
+    "outputFormat": "Print the minimum jumps.",
+    "approach": "Expand the current jump range and count a jump whenever its end is reached. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Gas Station": {
     "examples": [
@@ -980,9 +1162,13 @@
       "0 <= gas[i], cost[i] <= 104",
       "The input is generated such that the answer is unique."
     ],
-    "hint": "",
+    "hint": "If total gas is at least total cost, greedily reset the start after any negative running balance.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the starting gas station index to complete the circular route, or -1 if impossible. The solution is unique when it exists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N. Second line: N gas amounts. Third line: N travel costs",
+    "outputFormat": "Print the start index or -1.",
+    "approach": "If total gas is at least total cost, greedily reset the start after any negative running balance. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Hand of Straights": {
     "examples": [
@@ -1002,9 +1188,13 @@
       "0 <= hand[i] <= 109",
       "1 <= groupSize <= hand.length"
     ],
-    "hint": "",
+    "hint": "Count values in an ordered map and repeatedly build groups from the smallest remaining card.",
     "time": "O(n)",
-    "space": "O(n)"
+    "space": "O(n)",
+    "statement": "Determine whether a hand of cards can be rearranged into groups of consecutive cards, each of size groupSize. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: N and groupSize. Second line: N card values",
+    "outputFormat": "Print true or false.",
+    "approach": "Count values in an ordered map and repeatedly build groups from the smallest remaining card. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Partition Labels": {
     "examples": [
@@ -1025,7 +1215,11 @@
     ],
     "hint": "Try to greedily choose the smallest partition that includes the first letter. If you have something like \"abaccbdeffed\", then you might need to add b. You can use an map like \"last['b'] = 5\" to help you expand the width of your partition.",
     "time": "O(n)",
-    "space": "O(k)"
+    "space": "O(k)",
+    "statement": "Partition a string into as many parts as possible so each letter appears in at most one part. Return partition sizes. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One lowercase string",
+    "outputFormat": "Print partition sizes separated by spaces.",
+    "approach": "Record each character's last occurrence and close a partition when the scan reaches the farthest last index. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Reverse Linked List": {
     "examples": [
@@ -1049,9 +1243,13 @@
       "The number of nodes in the list is the range [0, 5000].",
       "-5000 <= Node.val <= 5000"
     ],
-    "hint": "",
+    "hint": "Use previous, current and next pointers.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Reverse a singly linked list. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N, then N node values",
+    "outputFormat": "Print reversed values.",
+    "approach": "Use previous, current and next pointers. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Merge Two Sorted Lists": {
     "examples": [
@@ -1076,9 +1274,13 @@
       "-100 <= Node.val <= 100",
       "Both list1 and list2 are sorted in non-decreasing order."
     ],
-    "hint": "",
+    "hint": "Use a dummy head and attach the smaller current node.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Merge two sorted linked lists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N M, then both sorted lists",
+    "outputFormat": "Print merged values.",
+    "approach": "Use a dummy head and attach the smaller current node. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Linked List Cycle": {
     "examples": [
@@ -1103,9 +1305,13 @@
       "-105 <= Node.val <= 105",
       "pos is -1 or a valid index in the linked-list."
     ],
-    "hint": "",
+    "hint": "Use Floyd's slow and fast pointers.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Determine whether a linked list contains a cycle. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N and cycle position (-1 means none), then N values",
+    "outputFormat": "Print true/false.",
+    "approach": "Use Floyd's slow and fast pointers. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Reorder List": {
     "examples": [
@@ -1124,9 +1330,13 @@
       "The number of nodes in the list is in the range [1, 5 * 104].",
       "1 <= Node.val <= 1000"
     ],
-    "hint": "",
+    "hint": "Find midpoint, reverse second half, then merge alternately.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Reorder L0, Ln, L1, Ln-1, and so on. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N, then N values",
+    "outputFormat": "Print reordered values.",
+    "approach": "Find midpoint, reverse second half, then merge alternately. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Remove Nth Node From End of List": {
     "examples": [
@@ -1154,7 +1364,11 @@
     ],
     "hint": "Maintain two pointers and update one with a delay of n steps.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Remove the Nth node from the end. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N and position, then N values",
+    "outputFormat": "Print remaining values.",
+    "approach": "Use two pointers N nodes apart and a dummy head. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Copy List with Random Pointer": {
     "examples": [
@@ -1181,7 +1395,11 @@
     ],
     "hint": "Just iterate the linked list and create copies of the nodes on the go. Since a node can be referenced from multiple nodes due to the random pointers, ensure you are not making multiple copies of the same node.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Deep-copy a list whose nodes have next and random pointers. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N, then value and random-index pairs (-1 for null)",
+    "outputFormat": "Print copied pairs.",
+    "approach": "Map each original node to its clone, then wire both pointers. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Add Two Numbers": {
     "examples": [
@@ -1206,21 +1424,40 @@
       "0 <= Node.val <= 9",
       "It is guaranteed that the list represents a number that does not have leading zeros."
     ],
-    "hint": "",
+    "hint": "Add corresponding digits while carrying overflow.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Add numbers stored in reverse digit order in linked lists. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N M, then both digit lists",
+    "outputFormat": "Print sum digits in reverse order.",
+    "approach": "Add corresponding digits while carrying overflow. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "LRU Cache": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "2 5\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2",
+        "output": "1 -1",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "2 5\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2",
+        "output": "1 -1",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "1 <= capacity <= 3000",
       "0 <= key <= 104",
       "0 <= value <= 105",
       "At most 2 * 105 calls will be made to get and put."
     ],
-    "hint": "",
+    "hint": "Combine a hash map with a doubly linked list.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Design an LRU cache with O(1) get and put. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Capacity and Q; then get key / put key value operations",
+    "outputFormat": "Print get results.",
+    "approach": "Combine a hash map with a doubly linked list. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Merge K Sorted Lists": {
     "examples": [
@@ -1248,9 +1485,13 @@
       "lists[i] is sorted in ascending order.",
       "The sum of lists[i].length will not exceed 104."
     ],
-    "hint": "",
+    "hint": "Use a min-heap holding each non-empty list's current head.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Merge K sorted linked lists into one sorted list. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "K, then for each list its length and sorted values",
+    "outputFormat": "Print merged values.",
+    "approach": "Use a min-heap holding each non-empty list's current head. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Reverse Nodes in K-Group": {
     "examples": [
@@ -1270,9 +1511,13 @@
       "1 <= k <= n <= 5000",
       "0 <= Node.val <= 1000"
     ],
-    "hint": "",
+    "hint": "Reverse each complete group and reconnect group boundaries.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Reverse nodes in groups of K; keep an incomplete final group unchanged. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N K, then N values",
+    "outputFormat": "Print resulting values.",
+    "approach": "Reverse each complete group and reconnect group boundaries. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Single Number": {
     "examples": [
@@ -1299,7 +1544,11 @@
     ],
     "hint": "Think about the XOR (^) operator's property.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the element appearing once when every other element appears twice. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N, then N integers",
+    "outputFormat": "Print the unique value.",
+    "approach": "XOR all values; duplicate pairs cancel. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Number of 1 Bits": {
     "examples": [
@@ -1322,9 +1571,13 @@
     "constraints": [
       "1 <= n <= 231 - 1"
     ],
-    "hint": "",
+    "hint": "Repeatedly clear the lowest set bit using n &= n-1.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count set bits in a non-negative integer. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One integer",
+    "outputFormat": "Print its Hamming weight.",
+    "approach": "Repeatedly clear the lowest set bit using n &= n-1. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Counting Bits": {
     "examples": [
@@ -1344,7 +1597,11 @@
     ],
     "hint": "You should make use of what you have produced already.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count set bits for every integer from 0 through N. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One integer N",
+    "outputFormat": "Print N+1 counts.",
+    "approach": "Use bits[i] = bits[i >> 1] + (i & 1). Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Sum of Two Integers": {
     "examples": [
@@ -1362,9 +1619,13 @@
     "constraints": [
       "-1000 <= a, b <= 1000"
     ],
-    "hint": "",
+    "hint": "Use XOR for sum bits and shifted AND for carry.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Add two integers without using + or - operators. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two integers A B",
+    "outputFormat": "Print their sum.",
+    "approach": "Use XOR for sum bits and shifted AND for carry. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Invert Binary Tree": {
     "examples": [
@@ -1388,9 +1649,13 @@
       "The number of nodes in the tree is in the range [0, 100].",
       "-100 <= Node.val <= 100"
     ],
-    "hint": "",
+    "hint": "Swap left and right children recursively or iteratively.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Invert a binary tree by swapping every node's left and right children. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print inverted level order.",
+    "approach": "Swap left and right children recursively or iteratively. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Maximum Depth of Binary Tree": {
     "examples": [
@@ -1409,9 +1674,13 @@
       "The number of nodes in the tree is in the range [0, 104].",
       "-100 <= Node.val <= 100"
     ],
-    "hint": "",
+    "hint": "Return one plus the greater child-subtree depth.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the maximum number of nodes on a root-to-leaf path. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print maximum depth.",
+    "approach": "Return one plus the greater child-subtree depth. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Diameter of Binary Tree": {
     "examples": [
@@ -1430,9 +1699,13 @@
       "The number of nodes in the tree is in the range [1, 104].",
       "-100 <= Node.val <= 100"
     ],
-    "hint": "",
+    "hint": "Compute subtree heights and update left-height plus right-height.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the longest path between any two nodes, measured in edges. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print diameter.",
+    "approach": "Compute subtree heights and update left-height plus right-height. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Balanced Binary Tree": {
     "examples": [
@@ -1456,9 +1729,13 @@
       "The number of nodes in the tree is in the range [0, 5000].",
       "-104 <= Node.val <= 104"
     ],
-    "hint": "",
+    "hint": "Postorder traversal returns height or an imbalance sentinel.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Check whether every node's subtree heights differ by at most one. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print true/false.",
+    "approach": "Postorder traversal returns height or an imbalance sentinel. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Same Tree": {
     "examples": [
@@ -1482,9 +1759,13 @@
       "The number of nodes in both trees is in the range [0, 100].",
       "-104 <= Node.val <= 104"
     ],
-    "hint": "",
+    "hint": "Compare corresponding nodes, including null structure.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Check whether two trees have identical structure and values. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two level-order tree descriptions on separate lines",
+    "outputFormat": "Print true/false.",
+    "approach": "Compare corresponding nodes, including null structure. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Subtree of Another Tree": {
     "examples": [
@@ -1507,7 +1788,11 @@
     ],
     "hint": "Which approach is better here- recursive or iterative?",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Check whether subRoot is a subtree of root. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two level-order tree descriptions on separate lines",
+    "outputFormat": "Print true/false.",
+    "approach": "Try a same-tree match at each node of the main tree. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Lowest Common Ancestor of a BST": {
     "examples": [
@@ -1534,9 +1819,13 @@
       "p != q",
       "p and q will exist in the BST."
     ],
-    "hint": "",
+    "hint": "Move left or right while both targets lie on one side.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the lowest common ancestor of two nodes in a BST. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order BST, then two target values",
+    "outputFormat": "Print ancestor value.",
+    "approach": "Move left or right while both targets lie on one side. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Binary Tree Level Order Traversal": {
     "examples": [
@@ -1562,7 +1851,11 @@
     ],
     "hint": "Use a queue to perform BFS.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return tree values grouped by level, left to right. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print each level on a line.",
+    "approach": "Use BFS and process the queue size at each level. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Binary Tree Right Side View": {
     "examples": [
@@ -1586,9 +1879,13 @@
       "The number of nodes in the tree is in the range [0, 100].",
       "-100 <= Node.val <= 100"
     ],
-    "hint": "",
+    "hint": "Record the last node at each BFS level.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return the rightmost visible node at each tree level. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print right-side view.",
+    "approach": "Record the last node at each BFS level. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Count Good Nodes in Binary Tree": {
     "examples": [
@@ -1614,7 +1911,11 @@
     ],
     "hint": "Use DFS (Depth First Search) to traverse the tree, and constantly keep track of the current path maximum.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count nodes no smaller than every value on their root-to-node path. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print count.",
+    "approach": "DFS while carrying the maximum value seen so far. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Validate Binary Search Tree": {
     "examples": [
@@ -1633,9 +1934,13 @@
       "The number of nodes in the tree is in the range [1, 104].",
       "-231 <= Node.val <= 231 - 1"
     ],
-    "hint": "",
+    "hint": "Validate nodes against exclusive lower and upper bounds.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Check whether a binary tree satisfies strict BST ordering. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print true/false.",
+    "approach": "Validate nodes against exclusive lower and upper bounds. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Kth Smallest Element in a BST": {
     "examples": [
@@ -1657,7 +1962,11 @@
     ],
     "hint": "Try to utilize the property of a BST.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the Kth smallest value in a BST. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order BST values, then K",
+    "outputFormat": "Print the Kth value.",
+    "approach": "Inorder traversal visits values in ascending order. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Construct Binary Tree from Preorder and Inorder": {
     "examples": [
@@ -1681,9 +1990,13 @@
       "preorder is guaranteed to be the preorder traversal of the tree.",
       "inorder is guaranteed to be the inorder traversal of the tree."
     ],
-    "hint": "",
+    "hint": "Use preorder's next value as root and split inorder around it.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Construct a binary tree from preorder and inorder traversals. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "N, then preorder and inorder sequences",
+    "outputFormat": "Print level-order traversal.",
+    "approach": "Use preorder's next value as root and split inorder around it. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Binary Tree Maximum Path Sum": {
     "examples": [
@@ -1702,9 +2015,13 @@
       "The number of nodes in the tree is in the range [1, 3 * 104].",
       "-1000 <= Node.val <= 1000"
     ],
-    "hint": "",
+    "hint": "Update best with both positive child gains; return the larger gain.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the maximum sum of any non-empty path in a binary tree. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values, null for missing nodes",
+    "outputFormat": "Print maximum path sum.",
+    "approach": "Update best with both positive child gains; return the larger gain. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Serialize and Deserialize Binary Tree": {
     "examples": [
@@ -1723,9 +2040,13 @@
       "The number of nodes in the tree is in the range [0, 104].",
       "-1000 <= Node.val <= 1000"
     ],
-    "hint": "",
+    "hint": "Use preorder serialization with explicit null markers.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Serialize a tree and reconstruct it with identical structure and values. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Level-order values with null markers",
+    "outputFormat": "Print canonical serialization and restored traversal.",
+    "approach": "Use preorder serialization with explicit null markers. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Kth Largest Element in a Stream": {
     "examples": [
@@ -1747,9 +2068,13 @@
       "-104 <= val <= 104",
       "At most 104 calls will be made to add."
     ],
-    "hint": "",
+    "hint": "Maintain a min-heap of at most k elements.",
     "time": "O((M + N) \\cdot \\log k)",
-    "space": "O(k)"
+    "space": "O(k)",
+    "statement": "Design a stream that returns the kth largest value after each insertion. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: k and initial values. Second line: values to add",
+    "outputFormat": "Print the kth largest after each add.",
+    "approach": "Maintain a min-heap of at most k elements. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Last Stone Weight": {
     "examples": [
@@ -1770,7 +2095,11 @@
     ],
     "hint": "Simulate the process. We can do it with a heap, or by sorting some list of stones every time we take a turn.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Repeatedly smash the two heaviest stones and return the remaining weight. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of positive stone weights",
+    "outputFormat": "Print the final weight.",
+    "approach": "Use a max-heap to repeatedly extract the two largest stones. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "K Closest Points to Origin": {
     "examples": [
@@ -1789,9 +2118,13 @@
       "1 <= k <= points.length <= 104",
       "-104 <= xi, yi <= 104"
     ],
-    "hint": "",
+    "hint": "Compare squared distances; a heap can retain only k points.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return the k points closest to the origin by Euclidean distance. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: k. Remaining pairs are x y coordinates",
+    "outputFormat": "Print the selected k points.",
+    "approach": "Compare squared distances; a heap can retain only k points. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Kth Largest Element in an Array": {
     "examples": [
@@ -1810,9 +2143,13 @@
       "1 <= k <= nums.length <= 105",
       "-104 <= nums[i] <= 104"
     ],
-    "hint": "",
+    "hint": "A min-heap of size k keeps the k largest values seen.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the kth largest element in an unsorted array. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: array values. Second line: k.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "A min-heap of size k keeps the k largest values seen. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Task Scheduler": {
     "examples": [
@@ -1839,10 +2176,25 @@
     ],
     "hint": "There are many different solutions for this problem, including a greedy algorithm.",
     "time": "O(N)",
-    "space": "O(26)"
+    "space": "O(26)",
+    "statement": "Schedule tasks with a cooldown n and minimize total execution intervals. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: task letters separated by spaces. Second line: cooldown n.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Prioritize the most frequent remaining task and track cooldown. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Design Twitter": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "post 1 5; get 1",
+        "output": "[5]",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "post 1 5; get 1",
+        "output": "[5]",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "1 <= userId, followerId, followeeId <= 500",
       "0 <= tweetId <= 104",
@@ -1850,20 +2202,39 @@
       "At most 3 * 104 calls will be made to postTweet, getNewsFeed, follow, and unfollow.",
       "A user cannot follow himself."
     ],
-    "hint": "",
+    "hint": "Merge users' recent tweet streams with a max-heap.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Design postTweet, getNewsFeed, follow and unfollow operations. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Process commands for user IDs and tweet IDs; output each getNewsFeed result.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Merge users' recent tweet streams with a max-heap. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Find Median from Data Stream": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "add 1 add 2 median add 3 median",
+        "output": "1.5 2",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "add 1 add 2 median add 3 median",
+        "output": "1.5 2",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "-105 <= num <= 105",
       "There will be at least one element in the data structure before calling findMedian.",
       "At most 5 * 104 calls will be made to addNum and findMedian."
     ],
-    "hint": "",
+    "hint": "Use a max-heap for the lower half and min-heap for the upper half.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Support adding numbers and returning the current median. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of operations: add x or median",
+    "outputFormat": "Print each median query.",
+    "approach": "Use a max-heap for the lower half and min-heap for the upper half. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Subsets": {
     "examples": [
@@ -1883,9 +2254,13 @@
       "-10 <= nums[i] <= 10",
       "All the numbers of nums are unique."
     ],
-    "hint": "",
+    "hint": "At each index, branch into include and exclude choices.",
     "time": "\\mathcal{O}(N \\times 2^N)",
-    "space": "\\mathcal{O}(N)"
+    "space": "\\mathcal{O}(N)",
+    "statement": "Generate every subset of a set of distinct integers. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of distinct integers",
+    "outputFormat": "Print all subsets.",
+    "approach": "At each index, branch into include and exclude choices. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Combination Sum": {
     "examples": [
@@ -1911,9 +2286,13 @@
       "All elements of candidates are distinct.",
       "1 <= target <= 40"
     ],
-    "hint": "",
+    "hint": "Recurse from the current index to allow reuse without duplicate orderings.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find unique combinations whose values sum to target; each value may be reused. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: candidate integers. Second line: target.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Recurse from the current index to allow reuse without duplicate orderings. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Permutations": {
     "examples": [
@@ -1938,9 +2317,13 @@
       "-10 <= nums[i] <= 10",
       "All the integers of nums are unique."
     ],
-    "hint": "",
+    "hint": "Choose an unused element at each recursion depth.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Generate all permutations of distinct integers. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of distinct integers",
+    "outputFormat": "Print all permutations.",
+    "approach": "Choose an unused element at each recursion depth. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Subsets II": {
     "examples": [
@@ -1959,9 +2342,13 @@
       "1 <= nums.length <= 10",
       "-10 <= nums[i] <= 10"
     ],
-    "hint": "",
+    "hint": "Sort first; skip equal values at the same recursion depth.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Generate unique subsets when the input may contain duplicates. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of integers that may repeat",
+    "outputFormat": "Print unique subsets.",
+    "approach": "Sort first; skip equal values at the same recursion depth. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Combination Sum II": {
     "examples": [
@@ -1981,9 +2368,13 @@
       "1 <= candidates[i] <= 50",
       "1 <= target <= 30"
     ],
-    "hint": "",
+    "hint": "Sort candidates and skip duplicates at each recursion depth.",
     "time": "O(2^N)",
-    "space": "O(N)"
+    "space": "O(N)",
+    "statement": "Find unique combinations summing to target; each candidate can be used once. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: candidate integers. Second line: target.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Sort candidates and skip duplicates at each recursion depth. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Word Search": {
     "examples": [
@@ -2010,9 +2401,13 @@
       "1 <= word.length <= 15",
       "board and word consists of only lowercase and uppercase English letters."
     ],
-    "hint": "",
+    "hint": "Backtrack from matching cells and mark the current path as visited.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Check whether a word can be formed by adjacent horizontal or vertical cells without reusing a cell. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Grid rows followed by the target word.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Backtrack from matching cells and mark the current path as visited. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Palindrome Partitioning": {
     "examples": [
@@ -2031,9 +2426,13 @@
       "1 <= s.length <= 16",
       "s contains only lowercase English letters."
     ],
-    "hint": "",
+    "hint": "Try every palindromic prefix, then recurse on the remaining suffix.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Partition a string so every substring in each partition is a palindrome. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One string",
+    "outputFormat": "Print all valid palindrome partitions.",
+    "approach": "Try every palindromic prefix, then recurse on the remaining suffix. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Letter Combinations of a Phone Number": {
     "examples": [
@@ -2057,9 +2456,13 @@
       "0 <= digits.length <= 4",
       "digits[i] is a digit in the range ['2', '9']."
     ],
-    "hint": "",
+    "hint": "Use a digit-to-letters map and recurse one digit at a time.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return all letter combinations represented by digits 2 through 9. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "A string containing digits 2–9",
+    "outputFormat": "Print all combinations.",
+    "approach": "Use a digit-to-letters map and recurse one digit at a time. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "N-Queens": {
     "examples": [
@@ -2077,23 +2480,53 @@
     "constraints": [
       "1 <= n <= 9"
     ],
-    "hint": "",
+    "hint": "Track occupied columns and both diagonal directions while backtracking.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Place n queens on an n by n board so no two queens attack each other. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One integer n",
+    "outputFormat": "Print all valid board arrangements or their count.",
+    "approach": "Track occupied columns and both diagonal directions while backtracking. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Implement Trie (Prefix Tree)": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "insert apple; search apple; startsWith app",
+        "output": "true true",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "insert apple; search apple; startsWith app",
+        "output": "true true",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "1 <= word.length, prefix.length <= 2000",
       "word and prefix consist only of lowercase English letters.",
       "At most 3 * 104 calls in total will be made to insert, search, and startsWith."
     ],
-    "hint": "",
+    "hint": "Each node stores child links and whether a word ends there.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Implement insert, search and startsWith for a trie. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Process insert, search and startsWith commands with lowercase words.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Each node stores child links and whether a word ends there. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Design Add and Search Words Data Structure": {
-    "examples": [],
+    "examples": [
+      {
+        "input": "addWord bad; addWord dad; search .ad",
+        "output": "true",
+        "explanation": "Process the supplied input according to the problem rules and produce the shown result."
+      },
+      {
+        "input": "addWord bad; addWord dad; search .ad",
+        "output": "true",
+        "explanation": "This sample also illustrates the required output format."
+      }
+    ],
     "constraints": [
       "1 <= word.length <= 25",
       "word in addWord consists of lowercase English letters.",
@@ -2103,7 +2536,11 @@
     ],
     "hint": "You should be familiar with how a Trie works. If not, please work on this problem: Implement Trie (Prefix Tree) first.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Support adding words and searching with '.' matching any single character. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Process addWord and search commands.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use trie traversal; branch over all children when the pattern has a dot. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Word Search II": {
     "examples": [
@@ -2130,7 +2567,11 @@
     ],
     "hint": "You would need to optimize your backtracking to pass the larger test. Could you stop backtracking earlier?",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find all dictionary words that can be formed in a character grid. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Grid rows followed by a list of dictionary words.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Build a trie of words and run board backtracking while pruning empty branches. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Number of Islands": {
     "examples": [
@@ -2151,9 +2592,13 @@
       "1 <= m, n <= 300",
       "grid[i][j] is '0' or '1'."
     ],
-    "hint": "",
+    "hint": "Run DFS or BFS from each unvisited land cell.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count connected groups of land cells in a binary grid. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Grid rows containing 0 and 1.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Run DFS or BFS from each unvisited land cell. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Clone Graph": {
     "examples": [
@@ -2180,9 +2625,13 @@
       "There are no repeated edges and no self-loops in the graph.",
       "The Graph is connected and all nodes can be visited starting from the given node."
     ],
-    "hint": "",
+    "hint": "Use a map from original nodes to cloned nodes during DFS or BFS.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return a deep copy of a connected undirected graph. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Adjacency list, one row per node",
+    "outputFormat": "Print cloned adjacency list.",
+    "approach": "Use a map from original nodes to cloned nodes during DFS or BFS. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Max Area of Island": {
     "examples": [
@@ -2203,9 +2652,13 @@
       "1 <= m, n <= 50",
       "grid[i][j] is either 0 or 1."
     ],
-    "hint": "",
+    "hint": "DFS each unvisited island and count its cells.",
     "time": "O(R",
-    "space": "O(R"
+    "space": "O(R",
+    "statement": "Find the largest connected area of land in a binary grid. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Grid rows containing 0 and 1.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "DFS each unvisited island and count its cells. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Pacific Atlantic Water Flow": {
     "examples": [
@@ -2226,9 +2679,13 @@
       "1 <= m, n <= 200",
       "0 <= heights[r][c] <= 105"
     ],
-    "hint": "",
+    "hint": "Search backward from each ocean, moving only to equal or higher cells.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find cells from which water can flow to both the Pacific and Atlantic oceans. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Matrix of non-negative heights",
+    "outputFormat": "Print qualifying coordinates.",
+    "approach": "Search backward from each ocean, moving only to equal or higher cells. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Surrounded Regions": {
     "examples": [
@@ -2249,9 +2706,13 @@
       "1 <= m, n <= 200",
       "board[i][j] is 'X' or 'O'."
     ],
-    "hint": "",
+    "hint": "Start from boundary O cells; only uncaptured interior O cells flip.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Capture all O regions not connected to the board boundary. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Grid of X and O",
+    "outputFormat": "Print the transformed grid.",
+    "approach": "Start from boundary O cells; only uncaptured interior O cells flip. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Rotting Oranges": {
     "examples": [
@@ -2277,9 +2738,13 @@
       "1 <= m, n <= 10",
       "grid[i][j] is 0, 1, or 2."
     ],
-    "hint": "",
+    "hint": "Use multi-source BFS starting from every initially rotten orange.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find minutes until no fresh orange remains, or return -1 if impossible. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Grid values: 0 empty, 1 fresh, 2 rotten.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use multi-source BFS starting from every initially rotten orange. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Course Schedule": {
     "examples": [
@@ -2303,7 +2768,11 @@
     ],
     "hint": "This problem is equivalent to finding if a cycle exists in a directed graph. If a cycle exists, no topological ordering exists and therefore it will be impossible to take all courses.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Determine whether all courses can be completed given prerequisite pairs. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: course count. Remaining pairs are course prerequisite.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "A directed graph is feasible exactly when it has no cycle. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Course Schedule II": {
     "examples": [
@@ -2333,7 +2802,11 @@
     ],
     "hint": "This problem is equivalent to finding the topological order in a directed graph. If a cycle exists, no topological ordering exists and therefore it will be impossible to take all courses.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Return a valid order to complete all courses, or an empty result if impossible. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: course count. Remaining pairs are course prerequisite.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use topological sorting with indegree counts. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Word Ladder": {
     "examples": [
@@ -2357,9 +2830,13 @@
       "beginWord != endWord",
       "All the words in wordList are unique."
     ],
-    "hint": "",
+    "hint": "Use BFS; generate one-letter neighbors or wildcard-pattern buckets.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the shortest transformation length changing one letter at a time using dictionary words. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Begin word, end word, then dictionary words.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use BFS; generate one-letter neighbors or wildcard-pattern buckets. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Network Delay Time": {
     "examples": [
@@ -2390,7 +2867,11 @@
     ],
     "hint": "We visit each node at some time, and if that time is better than the fastest time we've reached this node, we travel along outgoing edges in sorted order. Alternatively, we could use Dijkstra's algorithm.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Given directed travel times, find how long until every node receives the signal, or return -1. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: n, m, source. Next m lines: from to weight.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use Dijkstra's algorithm with a min-priority queue. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Min Cost to Connect All Points": {
     "examples": [
@@ -2412,7 +2893,11 @@
     ],
     "hint": "Connect each pair of points with a weighted edge, the weight being the manhattan distance between those points.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Connect all points with minimum total Manhattan distance. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: number of points. Next lines: x y coordinates.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Model points as a weighted graph and find a minimum spanning tree using Prim's or Kruskal's algorithm. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Cheapest Flights Within K Stops": {
     "examples": [
@@ -2443,9 +2928,13 @@
       "0 <= src, dst, k < n",
       "src != dst"
     ],
-    "hint": "",
+    "hint": "Use Bellman-Ford-style relaxation for at most k+1 edges, or a state-aware priority queue.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the cheapest route from source to destination using at most k stops. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: n, m, source, destination, k. Next m lines: from to price.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use Bellman-Ford-style relaxation for at most k+1 edges, or a state-aware priority queue. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Swim in Rising Water": {
     "examples": [
@@ -2469,7 +2958,11 @@
     ],
     "hint": "Use either Dijkstra's, or binary search for the best time T for which you can reach the end if you only step on squares at most T.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum water level required to travel from the top-left to bottom-right cell. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "A square grid of elevations.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use a min-heap to expand the path with the smallest maximum elevation so far. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Reconstruct Itinerary": {
     "examples": [
@@ -2492,9 +2985,13 @@
       "fromi and toi consist of uppercase English letters.",
       "fromi != toi"
     ],
-    "hint": "",
+    "hint": "Use Hierholzer's algorithm for an Eulerian path, visiting destinations in lexical order.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Reconstruct an itinerary using every ticket exactly once, choosing the lexicographically smallest valid route. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Each line is a departure and arrival airport; start at JFK.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use Hierholzer's algorithm for an Eulerian path, visiting destinations in lexical order. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Climbing Stairs": {
     "examples": [
@@ -2514,7 +3011,11 @@
     ],
     "hint": "To reach nth step, what could have been your previous steps? (Think about the step sizes)",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count ways to reach step n when each move is one or two steps. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use the Fibonacci recurrence with constant space. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Min Cost Climbing Stairs": {
     "examples": [
@@ -2535,7 +3036,11 @@
     ],
     "hint": "Build an array dp where dp[i] is the minimum cost to climb to the top starting from the ith staircase.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum cost to reach the top, paying the cost of each step landed on. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of step costs.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "For each step, take its cost plus the minimum of the previous one or two states. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "House Robber": {
     "examples": [
@@ -2554,9 +3059,13 @@
       "1 <= nums.length <= 100",
       "0 <= nums[i] <= 400"
     ],
-    "hint": "",
+    "hint": "At each house, choose between skipping it or adding its value to the best result two houses back.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Maximize the amount robbed without robbing adjacent houses. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of non-negative house values.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "At each house, choose between skipping it or adding its value to the best result two houses back. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "House Robber II": {
     "examples": [
@@ -2582,7 +3091,11 @@
     ],
     "hint": "Since House[1] and House[n] are adjacent, they cannot be robbed together. Therefore, the problem becomes to rob either House[1]-House[n-1] or House[2]-House[n], depending on which choice offers more money. Now the problem has degenerated to the House Robber , which is already been solved.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Houses form a circle, so the first and last houses cannot both be robbed. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of non-negative house values.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Solve the linear problem twice: exclude the first house, then exclude the last. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Longest Palindromic Substring": {
     "examples": [
@@ -2603,7 +3116,11 @@
     ],
     "hint": "How can we reuse a previously computed palindrome to compute a larger palindrome?",
     "time": "O(n)",
-    "space": "O(n)"
+    "space": "O(n)",
+    "statement": "Return the longest palindromic substring; if tied, any longest answer is accepted. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One string.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Expand around each possible center, or use a DP table. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Palindromic Substrings": {
     "examples": [
@@ -2624,7 +3141,11 @@
     ],
     "hint": "How can we reuse a previously computed palindrome to compute a larger palindrome?",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count all palindromic substrings in a string, including duplicates by position. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One string.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Expand around every odd and even center and count each palindrome. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Decode Ways": {
     "examples": [
@@ -2648,9 +3169,13 @@
       "1 <= s.length <= 100",
       "s contains only digits and may contain leading zero(s)."
     ],
-    "hint": "",
+    "hint": "Use DP transitions for valid one-digit and two-digit decodings; handle leading zeroes.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count ways to decode a digit string where 1 maps to A through 26 maps to Z. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "A digit string; it may contain zeroes.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use DP transitions for valid one-digit and two-digit decodings; handle leading zeroes. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Coin Change": {
     "examples": [
@@ -2675,9 +3200,13 @@
       "1 <= coins[i] <= 231 - 1",
       "0 <= amount <= 104"
     ],
-    "hint": "",
+    "hint": "Use bottom-up DP where dp[a] is the minimum coins needed for amount a.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the fewest coins needed to make an amount, or -1 if impossible. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: coin denominations. Second line: amount.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use bottom-up DP where dp[a] is the minimum coins needed for amount a. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Maximum Product Subarray": {
     "examples": [
@@ -2697,9 +3226,13 @@
       "-10 <= nums[i] <= 10",
       "The product of any subarray of nums is guaranteed to fit in a 32-bit integer."
     ],
-    "hint": "",
+    "hint": "Track both maximum and minimum products ending at each position because negatives swap them.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the contiguous subarray with the largest product. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of integers, including possible negatives and zeroes.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Track both maximum and minimum products ending at each position because negatives swap them. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Word Break": {
     "examples": [
@@ -2726,9 +3259,13 @@
       "s and wordDict[i] consist of only lowercase English letters.",
       "All the strings of wordDict are unique."
     ],
-    "hint": "",
+    "hint": "Use prefix DP or memoized recursion over valid dictionary prefixes.",
     "time": "O(n^3 + m \\cdot k)",
-    "space": "O(n + m \\cdot k)"
+    "space": "O(n + m \\cdot k)",
+    "statement": "Determine whether a string can be segmented into dictionary words. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "First line: string. Second line: dictionary words.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use prefix DP or memoized recursion over valid dictionary prefixes. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Longest Increasing Subsequence": {
     "examples": [
@@ -2752,9 +3289,13 @@
       "1 <= nums.length <= 2500",
       "-104 <= nums[i] <= 104"
     ],
-    "hint": "",
+    "hint": "Use O(n squared) DP or binary-search tails for O(n log n).",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the length of the longest strictly increasing subsequence. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of integers.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use O(n squared) DP or binary-search tails for O(n log n). Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Unique Paths": {
     "examples": [
@@ -2772,9 +3313,13 @@
     "constraints": [
       "1 <= m, n <= 100"
     ],
-    "hint": "",
+    "hint": "Use a 2D DP grid or a one-dimensional row DP.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Count paths from the top-left to bottom-right of an m by n grid, moving only right or down. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two integers: m n.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use a 2D DP grid or a one-dimensional row DP. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Longest Common Subsequence": {
     "examples": [
@@ -2800,7 +3345,11 @@
     ],
     "hint": "Try dynamic programming. DP[i][j] represents the longest common subsequence of text1[0 ... i] & text2[0 ... j].",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the length of the longest subsequence common to two strings. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two strings, one per line.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use DP over prefixes of both strings. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Edit Distance": {
     "examples": [
@@ -2819,9 +3368,13 @@
       "0 <= word1.length, word2.length <= 500",
       "word1 and word2 consist of lowercase English letters."
     ],
-    "hint": "",
+    "hint": "Use a 2D DP table with insert, delete and replace transitions.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Find the minimum insertions, deletions and replacements needed to convert one word into another. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "Two strings, one per line.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use a 2D DP table with insert, delete and replace transitions. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Burst Balloons": {
     "examples": [
@@ -2841,22 +3394,16 @@
       "1 <= n <= 300",
       "0 <= nums[i] <= 100"
     ],
-    "hint": "",
+    "hint": "Use interval DP: choose the last balloon to burst within each interval.",
     "time": "",
-    "space": ""
+    "space": "",
+    "statement": "Maximize coins earned by bursting balloons; each burst scores the product of its current neighbors and itself. Your task is to determine the required result and return it in the specified format.",
+    "inputFormat": "One line of positive balloon values.",
+    "outputFormat": "Return the result required by the problem statement.",
+    "approach": "Use interval DP: choose the last balloon to burst within each interval. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Palindrome Check": {
-    "statement": [
-      "Problem: Check whether the complete word is a palindrome.",
-      "One word. Print YES or NO.",
-      [
-        "1 <= word.length <= 100000",
-        "Comparison is case-sensitive."
-      ],
-      "Compare matching characters from both ends and stop at the first mismatch.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Problem: Check whether the complete word is a palindrome.",
     "examples": [
       {
         "input": "madam",
@@ -2868,20 +3415,19 @@
         "output": "NO",
         "explanation": "The first and last characters differ."
       }
-    ]
+    ],
+    "inputFormat": "One word. Print YES or NO.",
+    "outputFormat": [
+      "1 <= word.length <= 100000",
+      "Comparison is case-sensitive."
+    ],
+    "constraints": "Compare matching characters from both ends and stop at the first mismatch.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Vowels and Consonants": {
-    "statement": [
-      "Count vowels and consonants in the input line. Ignore spaces; do not count them as letters.",
-      "One line of lowercase letters and spaces. Print vowel count followed by consonant count.",
-      [
-        "0 <= line.length <= 100000",
-        "Input contains lowercase English letters and spaces."
-      ],
-      "Scan each character, ignore spaces, and classify letters using the five-vowel set.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Count vowels and consonants in the input line. Ignore spaces; do not count them as letters.",
     "examples": [
       {
         "input": "hello world",
@@ -2893,20 +3439,19 @@
         "output": "5 4",
         "explanation": "The vowels are e, u, a, i, o; four letters are consonants."
       }
-    ]
+    ],
+    "inputFormat": "One line of lowercase letters and spaces. Print vowel count followed by consonant count.",
+    "outputFormat": [
+      "0 <= line.length <= 100000",
+      "Input contains lowercase English letters and spaces."
+    ],
+    "constraints": "Scan each character, ignore spaces, and classify letters using the five-vowel set.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Factorial": {
-    "statement": [
-      "Given a non-negative integer N, calculate the product of all integers from 1 through N. The empty product for N = 0 is 1.",
-      "One integer N. Print N factorial.",
-      [
-        "0 <= N <= 20",
-        "The result fits in a signed 64-bit integer."
-      ],
-      "Multiply the integers from 2 through N using a 64-bit accumulator.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Given a non-negative integer N, calculate the product of all integers from 1 through N. The empty product for N = 0 is 1.",
     "examples": [
       {
         "input": "5",
@@ -2918,20 +3463,19 @@
         "output": "1",
         "explanation": "By definition, 0! equals 1."
       }
-    ]
+    ],
+    "inputFormat": "One integer N. Print N factorial.",
+    "outputFormat": [
+      "0 <= N <= 20",
+      "The result fits in a signed 64-bit integer."
+    ],
+    "constraints": "Multiply the integers from 2 through N using a 64-bit accumulator.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "N-th Fibonacci Number": {
-    "statement": [
-      "Using the sequence 1, 1, 2, 3, 5, ... where each term after the first two is the sum of the previous two, find term N.",
-      "One integer N. Print the N-th term.",
-      [
-        "1 <= N <= 90",
-        "Use a signed 64-bit integer for the answer."
-      ],
-      "Maintain the previous two terms and update them once per position.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Using the sequence 1, 1, 2, 3, 5, ... where each term after the first two is the sum of the previous two, find term N.",
     "examples": [
       {
         "input": "10",
@@ -2943,19 +3487,19 @@
         "output": "1",
         "explanation": "The first term is 1."
       }
-    ]
+    ],
+    "inputFormat": "One integer N. Print the N-th term.",
+    "outputFormat": [
+      "1 <= N <= 90",
+      "Use a signed 64-bit integer for the answer."
+    ],
+    "constraints": "Maintain the previous two terms and update them once per position.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Prime or Not": {
-    "statement": [
-      "Determine whether N is a prime number. A prime has exactly two positive divisors: 1 and itself.",
-      "One integer N. Print YES if prime, otherwise NO.",
-      [
-        "1 <= N <= 1000000000"
-      ],
-      "Handle N < 2 first, then test possible divisors only up to the square root of N.",
-      "O(√n)",
-      "O(1)"
-    ],
+    "statement": "Determine whether N is a prime number. A prime has exactly two positive divisors: 1 and itself.",
     "examples": [
       {
         "input": "29",
@@ -2967,20 +3511,18 @@
         "output": "NO",
         "explanation": "1 is not a prime number."
       }
-    ]
+    ],
+    "inputFormat": "One integer N. Print YES if prime, otherwise NO.",
+    "outputFormat": [
+      "1 <= N <= 1000000000"
+    ],
+    "constraints": "Handle N < 2 first, then test possible divisors only up to the square root of N.",
+    "hint": "O(√n)",
+    "approach": "O(√n)",
+    "time": "O(1)"
   },
   "GCD and LCM": {
-    "statement": [
-      "For two positive integers A and B, calculate both their greatest common divisor and least common multiple.",
-      "Two integers A and B. Print GCD(A,B) and LCM(A,B).",
-      [
-        "1 <= A, B <= 1000000000",
-        "Use a 64-bit type for the LCM."
-      ],
-      "Use the Euclidean algorithm for GCD, then calculate LCM as (A / GCD) * B.",
-      "O(log(min(A,B)))",
-      "O(1)"
-    ],
+    "statement": "For two positive integers A and B, calculate both their greatest common divisor and least common multiple.",
     "examples": [
       {
         "input": "12 18",
@@ -2992,19 +3534,19 @@
         "output": "1 35",
         "explanation": "The numbers are coprime, so their GCD is 1 and LCM is 35."
       }
-    ]
+    ],
+    "inputFormat": "Two integers A and B. Print GCD(A,B) and LCM(A,B).",
+    "outputFormat": [
+      "1 <= A, B <= 1000000000",
+      "Use a 64-bit type for the LCM."
+    ],
+    "constraints": "Use the Euclidean algorithm for GCD, then calculate LCM as (A / GCD) * B.",
+    "hint": "O(log(min(A,B)))",
+    "approach": "O(log(min(A,B)))",
+    "time": "O(1)"
   },
   "Armstrong Number": {
-    "statement": [
-      "A non-negative integer is an Armstrong number when the sum of each digit raised to the total number of digits equals the original number.",
-      "One non-negative integer N. Print YES or NO.",
-      [
-        "0 <= N <= 1000000000"
-      ],
-      "Count the digits, then sum each digit raised to that digit count and compare with N.",
-      "O(d²) using repeated multiplication for powers, where d is digit count.",
-      "O(1)"
-    ],
+    "statement": "A non-negative integer is an Armstrong number when the sum of each digit raised to the total number of digits equals the original number.",
     "examples": [
       {
         "input": "153",
@@ -3016,20 +3558,18 @@
         "output": "NO",
         "explanation": "1³ + 2³ + 3³ is not equal to 123."
       }
-    ]
+    ],
+    "inputFormat": "One non-negative integer N. Print YES or NO.",
+    "outputFormat": [
+      "0 <= N <= 1000000000"
+    ],
+    "constraints": "Count the digits, then sum each digit raised to that digit count and compare with N.",
+    "hint": "O(d²) using repeated multiplication for powers, where d is digit count.",
+    "approach": "O(d²) using repeated multiplication for powers, where d is digit count.",
+    "time": "O(1)"
   },
   "Digit Sum and Reverse": {
-    "statement": [
-      "For a non-negative integer, calculate the sum of its digits and the integer obtained by reversing their order. Leading zeroes in the reversed result are omitted.",
-      "One non-negative integer N. Print digit sum and reversed number.",
-      [
-        "0 <= N <= 1000000000000000000",
-        "The reversed value is assumed to fit in a signed 64-bit integer."
-      ],
-      "Repeatedly take the last digit with modulo 10, add it to the sum, and append it to the reversed value.",
-      "O(d)",
-      "O(1)"
-    ],
+    "statement": "For a non-negative integer, calculate the sum of its digits and the integer obtained by reversing their order. Leading zeroes in the reversed result are omitted.",
     "examples": [
       {
         "input": "1230",
@@ -3041,20 +3581,19 @@
         "output": "13 805",
         "explanation": "The digit sum is 13 and the reversed numeric value is 805."
       }
-    ]
+    ],
+    "inputFormat": "One non-negative integer N. Print digit sum and reversed number.",
+    "outputFormat": [
+      "0 <= N <= 1000000000000000000",
+      "The reversed value is assumed to fit in a signed 64-bit integer."
+    ],
+    "constraints": "Repeatedly take the last digit with modulo 10, add it to the sum, and append it to the reversed value.",
+    "hint": "O(d)",
+    "approach": "O(d)",
+    "time": "O(1)"
   },
   "Second Largest": {
-    "statement": [
-      "Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
-      "First read N, then N integers. Print the second-largest distinct value or -1.",
-      [
-        "1 <= N <= 100000",
-        "-1000000000 <= array[i] <= 1000000000"
-      ],
-      "Track the largest and second-largest distinct values in one pass.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
     "examples": [
       {
         "input": "5 / 4 9 9 2 7",
@@ -3066,20 +3605,19 @@
         "output": "-1",
         "explanation": "There is no second distinct value."
       }
-    ]
+    ],
+    "inputFormat": "First read N, then N integers. Print the second-largest distinct value or -1.",
+    "outputFormat": [
+      "1 <= N <= 100000",
+      "-1000000000 <= array[i] <= 1000000000"
+    ],
+    "constraints": "Track the largest and second-largest distinct values in one pass.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Character Frequency": {
-    "statement": [
-      "Count how often each lowercase English letter occurs. Print only letters that appear, in alphabetical order, with their counts.",
-      "One lowercase string. Print letter-frequency pairs in alphabetical order.",
-      [
-        "1 <= s.length <= 100000",
-        "s contains only lowercase English letters."
-      ],
-      "Use an array of 26 counters, then print non-zero counters from a to z.",
-      "O(n + 26)",
-      "O(1)"
-    ],
+    "statement": "Count how often each lowercase English letter occurs. Print only letters that appear, in alphabetical order, with their counts.",
     "examples": [
       {
         "input": "banana",
@@ -3091,20 +3629,19 @@
         "output": "i4 m1 p2 s4",
         "explanation": "Each character is printed once with its frequency."
       }
-    ]
+    ],
+    "inputFormat": "One lowercase string. Print letter-frequency pairs in alphabetical order.",
+    "outputFormat": [
+      "1 <= s.length <= 100000",
+      "s contains only lowercase English letters."
+    ],
+    "constraints": "Use an array of 26 counters, then print non-zero counters from a to z.",
+    "hint": "O(n + 26)",
+    "approach": "O(n + 26)",
+    "time": "O(1)"
   },
   "Anagram Check": {
-    "statement": [
-      "Given two lowercase words, determine whether one can be rearranged to form the other. Every character must be used exactly once.",
-      "Two lines, one word per line. Print YES or NO.",
-      [
-        "0 <= word.length <= 100000",
-        "Both words contain lowercase English letters."
-      ],
-      "Reject different lengths, then compare their 26-character frequency counts.",
-      "O(n + m)",
-      "O(1)"
-    ],
+    "statement": "Given two lowercase words, determine whether one can be rearranged to form the other. Every character must be used exactly once.",
     "examples": [
       {
         "input": "listen / silent",
@@ -3116,20 +3653,19 @@
         "output": "NO",
         "explanation": "The character frequencies differ."
       }
-    ]
+    ],
+    "inputFormat": "Two lines, one word per line. Print YES or NO.",
+    "outputFormat": [
+      "0 <= word.length <= 100000",
+      "Both words contain lowercase English letters."
+    ],
+    "constraints": "Reject different lengths, then compare their 26-character frequency counts.",
+    "hint": "O(n + m)",
+    "approach": "O(n + m)",
+    "time": "O(1)"
   },
   "Rotate Left": {
-    "statement": [
-      "Rotate the array to the left by K positions. Elements shifted past the beginning must wrap around to the end.",
-      "First line contains N and K; second line contains N integers. Print the rotated array.",
-      [
-        "1 <= N <= 100000",
-        "0 <= K <= 1000000000"
-      ],
-      "Reduce K modulo N and use reversal or a temporary array to perform the rotation.",
-      "O(n)",
-      "O(1) with the reversal method"
-    ],
+    "statement": "Rotate the array to the left by K positions. Elements shifted past the beginning must wrap around to the end.",
     "examples": [
       {
         "input": "5 2 / 1 2 3 4 5",
@@ -3141,20 +3677,19 @@
         "output": "30 40 10 20",
         "explanation": "A rotation by 6 is equivalent to a rotation by 2 when N is 4."
       }
-    ]
+    ],
+    "inputFormat": "First line contains N and K; second line contains N integers. Print the rotated array.",
+    "outputFormat": [
+      "1 <= N <= 100000",
+      "0 <= K <= 1000000000"
+    ],
+    "constraints": "Reduce K modulo N and use reversal or a temporary array to perform the rotation.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1) with the reversal method"
   },
   "Missing Number": {
-    "statement": [
-      "The array contains N-1 distinct integers selected from 1 through N. Find the single missing integer.",
-      "Read N, followed by N-1 integers. Print the missing value.",
-      [
-        "1 <= N <= 1000000",
-        "All provided values are distinct and lie in [1,N]."
-      ],
-      "Subtract the sum of the given values from N(N+1)/2, using a wide integer type.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "The array contains N-1 distinct integers selected from 1 through N. Find the single missing integer.",
     "examples": [
       {
         "input": "5 / 1 2 4 5",
@@ -3166,20 +3701,19 @@
         "output": "1",
         "explanation": "When N is 1, the only value in the range is missing."
       }
-    ]
+    ],
+    "inputFormat": "Read N, followed by N-1 integers. Print the missing value.",
+    "outputFormat": [
+      "1 <= N <= 1000000",
+      "All provided values are distinct and lie in [1,N]."
+    ],
+    "constraints": "Subtract the sum of the given values from N(N+1)/2, using a wide integer type.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Pair With Given Sum": {
-    "statement": [
-      "Determine whether two different array positions contain values whose sum equals K. Each position may be used at most once.",
-      "First line contains N and K; second line contains N integers. Print YES or NO.",
-      [
-        "1 <= N <= 100000",
-        "-1000000000 <= array[i], K <= 1000000000"
-      ],
-      "Maintain a set of values already visited; for each x, check whether K-x is present before inserting x.",
-      "O(n) expected",
-      "O(n)"
-    ],
+    "statement": "Determine whether two different array positions contain values whose sum equals K. Each position may be used at most once.",
     "examples": [
       {
         "input": "5 9 / 2 7 11 15 1",
@@ -3191,20 +3725,19 @@
         "output": "NO",
         "explanation": "No two different positions contain values whose sum is 10."
       }
-    ]
+    ],
+    "inputFormat": "First line contains N and K; second line contains N integers. Print YES or NO.",
+    "outputFormat": [
+      "1 <= N <= 100000",
+      "-1000000000 <= array[i], K <= 1000000000"
+    ],
+    "constraints": "Maintain a set of values already visited; for each x, check whether K-x is present before inserting x.",
+    "hint": "O(n) expected",
+    "approach": "O(n) expected",
+    "time": "O(n)"
   },
   "Maximum Subarray Sum": {
-    "statement": [
-      "Find the maximum possible sum among all non-empty contiguous subarrays. The array may contain negative values.",
-      "Read N followed by N integers. Print the maximum subarray sum.",
-      [
-        "1 <= N <= 100000",
-        "-1000000000 <= array[i] <= 1000000000"
-      ],
-      "Use Kadane's algorithm: at each element, choose between starting a new subarray or extending the previous one.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Find the maximum possible sum among all non-empty contiguous subarrays. The array may contain negative values.",
     "examples": [
       {
         "input": "9 / -2 1 -3 4 -1 2 1 -5 4",
@@ -3216,19 +3749,19 @@
         "output": "-1",
         "explanation": "The best non-empty subarray contains only the value -1."
       }
-    ]
+    ],
+    "inputFormat": "Read N followed by N integers. Print the maximum subarray sum.",
+    "outputFormat": [
+      "1 <= N <= 100000",
+      "-1000000000 <= array[i] <= 1000000000"
+    ],
+    "constraints": "Use Kadane's algorithm: at each element, choose between starting a new subarray or extending the previous one.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Decimal to Binary": {
-    "statement": [
-      "Convert a non-negative base-10 integer to its base-2 representation without unnecessary leading zeroes.",
-      "One non-negative integer N. Print its binary representation.",
-      [
-        "0 <= N <= 1000000000"
-      ],
-      "Repeatedly divide by two, collect the remainders, and reverse them; handle zero separately.",
-      "O(log n)",
-      "O(log n) for the output string"
-    ],
+    "statement": "Convert a non-negative base-10 integer to its base-2 representation without unnecessary leading zeroes.",
     "examples": [
       {
         "input": "10",
@@ -3240,19 +3773,18 @@
         "output": "0",
         "explanation": "Zero is represented as a single zero digit."
       }
-    ]
+    ],
+    "inputFormat": "One non-negative integer N. Print its binary representation.",
+    "outputFormat": [
+      "0 <= N <= 1000000000"
+    ],
+    "constraints": "Repeatedly divide by two, collect the remainders, and reverse them; handle zero separately.",
+    "hint": "O(log n)",
+    "approach": "O(log n)",
+    "time": "O(log n) for the output string"
   },
   "Pascal?s Triangle": {
-    "statement": [
-      "Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
-      "One integer N. Print N rows, with values in each row separated by spaces.",
-      [
-        "1 <= N <= 15"
-      ],
-      "Build each row from the previous row, setting its edges to 1 and summing adjacent values for inner positions.",
-      "O(n²)",
-      "O(n²) to store all rows; O(n) if printing row by row"
-    ],
+    "statement": "Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
     "examples": [
       {
         "input": "4",
@@ -3264,20 +3796,18 @@
         "output": "1",
         "explanation": "The first row contains only 1."
       }
-    ]
+    ],
+    "inputFormat": "One integer N. Print N rows, with values in each row separated by spaces.",
+    "outputFormat": [
+      "1 <= N <= 15"
+    ],
+    "constraints": "Build each row from the previous row, setting its edges to 1 and summing adjacent values for inner positions.",
+    "hint": "O(n²)",
+    "approach": "O(n²)",
+    "time": "O(n²) to store all rows; O(n) if printing row by row"
   },
   "Diagonal Sums": {
-    "statement": [
-      "Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
-      "Read N, then N rows containing N integers each. Print the main-diagonal sum followed by the anti-diagonal sum.",
-      [
-        "1 <= N <= 100",
-        "-1000000000 <= matrix[i][j] <= 1000000000"
-      ],
-      "For each row i, add matrix[i][i] to the main sum and matrix[i][N-1-i] to the anti-diagonal sum.",
-      "O(n²) to read the matrix; O(n) to sum after reading",
-      "O(n²) to store the matrix; O(1) extra"
-    ],
+    "statement": "Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
     "examples": [
       {
         "input": "3 / 1 2 3 / 4 5 6 / 7 8 10",
@@ -3289,20 +3819,19 @@
         "output": "5 5",
         "explanation": "Main diagonal is 1+4; anti-diagonal is 2+3."
       }
-    ]
+    ],
+    "inputFormat": "Read N, then N rows containing N integers each. Print the main-diagonal sum followed by the anti-diagonal sum.",
+    "outputFormat": [
+      "1 <= N <= 100",
+      "-1000000000 <= matrix[i][j] <= 1000000000"
+    ],
+    "constraints": "For each row i, add matrix[i][i] to the main sum and matrix[i][N-1-i] to the anti-diagonal sum.",
+    "hint": "O(n²) to read the matrix; O(n) to sum after reading",
+    "approach": "O(n²) to read the matrix; O(n) to sum after reading",
+    "time": "O(n²) to store the matrix; O(1) extra"
   },
   "Word Count and Longest Word": {
-    "statement": [
-      "Read a line of words separated by spaces. Count the words and print the longest word. If multiple words share the maximum length, keep the first one.",
-      "One line of lowercase words separated by spaces. Print word count and longest word.",
-      [
-        "1 <= line.length <= 100000",
-        "Words contain lowercase English letters and are separated by spaces."
-      ],
-      "Scan tokens from left to right, increment the count, and update the longest word only when a strictly longer token appears.",
-      "O(n)",
-      "O(n) for storing the longest token"
-    ],
+    "statement": "Read a line of words separated by spaces. Count the words and print the longest word. If multiple words share the maximum length, keep the first one.",
     "examples": [
       {
         "input": "the quick brown fox jumped",
@@ -3314,20 +3843,19 @@
         "output": "3 practice",
         "explanation": "There are three words and practice is the longest."
       }
-    ]
+    ],
+    "inputFormat": "One line of lowercase words separated by spaces. Print word count and longest word.",
+    "outputFormat": [
+      "1 <= line.length <= 100000",
+      "Words contain lowercase English letters and are separated by spaces."
+    ],
+    "constraints": "Scan tokens from left to right, increment the count, and update the longest word only when a strictly longer token appears.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(n) for storing the longest token"
   },
   "Remove Duplicates": {
-    "statement": [
-      "Remove repeated values while preserving the order in which each distinct value first appears.",
-      "Read N followed by N integers. Print the remaining distinct values in original order.",
-      [
-        "0 <= N <= 100000",
-        "-1000000000 <= array[i] <= 1000000000"
-      ],
-      "Use a set to test whether a value has already been emitted; append only first occurrences.",
-      "O(n) expected",
-      "O(n)"
-    ],
+    "statement": "Remove repeated values while preserving the order in which each distinct value first appears.",
     "examples": [
       {
         "input": "7 / 4 5 4 6 5 7 6",
@@ -3339,20 +3867,19 @@
         "output": "1",
         "explanation": "All repeated copies are removed, leaving the first value."
       }
-    ]
+    ],
+    "inputFormat": "Read N followed by N integers. Print the remaining distinct values in original order.",
+    "outputFormat": [
+      "0 <= N <= 100000",
+      "-1000000000 <= array[i] <= 1000000000"
+    ],
+    "constraints": "Use a set to test whether a value has already been emitted; append only first occurrences.",
+    "hint": "O(n) expected",
+    "approach": "O(n) expected",
+    "time": "O(n)"
   },
   "Valid Brackets": {
-    "statement": [
-      "Determine whether a string containing only (), [], and {} is properly balanced and nested. Every opening bracket must be closed by the same type.",
-      "One bracket string. Print YES if valid, otherwise NO.",
-      [
-        "0 <= s.length <= 100000",
-        "s contains only the six bracket characters."
-      ],
-      "Push opening brackets onto a stack; for each closing bracket, verify and remove the matching stack top.",
-      "O(n)",
-      "O(n)"
-    ],
+    "statement": "Determine whether a string containing only (), [], and {} is properly balanced and nested. Every opening bracket must be closed by the same type.",
     "examples": [
       {
         "input": "{[()]}",
@@ -3364,20 +3891,19 @@
         "output": "NO",
         "explanation": "The closing bracket does not match the most recent unmatched opening bracket."
       }
-    ]
+    ],
+    "inputFormat": "One bracket string. Print YES if valid, otherwise NO.",
+    "outputFormat": [
+      "0 <= s.length <= 100000",
+      "s contains only the six bracket characters."
+    ],
+    "constraints": "Push opening brackets onto a stack; for each closing bracket, verify and remove the matching stack top.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(n)"
   },
   "Roman to Integer": {
-    "statement": [
-      "Convert a valid Roman numeral into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
-      "One valid Roman numeral. Print its integer value.",
-      [
-        "1 <= value <= 3999",
-        "Input is a valid uppercase Roman numeral."
-      ],
-      "Scan symbols from left to right; subtract a value when it is smaller than the next symbol, otherwise add it.",
-      "O(n)",
-      "O(1)"
-    ],
+    "statement": "Convert a valid Roman numeral into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
     "examples": [
       {
         "input": "MCMXCIV",
@@ -3389,20 +3915,19 @@
         "output": "58",
         "explanation": "L + V + III = 58."
       }
-    ]
+    ],
+    "inputFormat": "One valid Roman numeral. Print its integer value.",
+    "outputFormat": [
+      "1 <= value <= 3999",
+      "Input is a valid uppercase Roman numeral."
+    ],
+    "constraints": "Scan symbols from left to right; subtract a value when it is smaller than the next symbol, otherwise add it.",
+    "hint": "O(n)",
+    "approach": "O(n)",
+    "time": "O(1)"
   },
   "Binary Search Position": {
-    "statement": [
-      "In a sorted array of distinct integers, find the 1-based position of X. Print -1 if X is absent. The required running time is logarithmic.",
-      "First line contains N and X; second line contains N sorted integers. Print the 1-based index or -1.",
-      [
-        "1 <= N <= 1000000",
-        "Array values are strictly increasing."
-      ],
-      "Maintain a search interval and discard the half that cannot contain X after each comparison.",
-      "O(log n)",
-      "O(1)"
-    ],
+    "statement": "In a sorted array of distinct integers, find the 1-based position of X. Print -1 if X is absent. The required running time is logarithmic.",
     "examples": [
       {
         "input": "6 23 / 2 5 8 12 16 23",
@@ -3414,20 +3939,19 @@
         "output": "-1",
         "explanation": "The target 4 does not occur in the sorted array."
       }
-    ]
+    ],
+    "inputFormat": "First line contains N and X; second line contains N sorted integers. Print the 1-based index or -1.",
+    "outputFormat": [
+      "1 <= N <= 1000000",
+      "Array values are strictly increasing."
+    ],
+    "constraints": "Maintain a search interval and discard the half that cannot contain X after each comparison.",
+    "hint": "O(log n)",
+    "approach": "O(log n)",
+    "time": "O(1)"
   },
   "Bubble Sort Swaps": {
-    "statement": [
-      "Sort the array into ascending order using adjacent swaps and report the total number of swaps performed. All values are distinct.",
-      "Read N followed by N distinct integers. Print the swap count.",
-      [
-        "1 <= N <= 1000",
-        "All array values are distinct."
-      ],
-      "Simulate bubble sort and increment the counter whenever two adjacent elements are exchanged.",
-      "O(n²)",
-      "O(1)"
-    ],
+    "statement": "Sort the array into ascending order using adjacent swaps and report the total number of swaps performed. All values are distinct.",
     "examples": [
       {
         "input": "5 / 5 1 4 2 8",
@@ -3439,21 +3963,19 @@
         "output": "0",
         "explanation": "The input is already sorted, so no swaps are needed."
       }
-    ]
+    ],
+    "inputFormat": "Read N followed by N distinct integers. Print the swap count.",
+    "outputFormat": [
+      "1 <= N <= 1000",
+      "All array values are distinct."
+    ],
+    "constraints": "Simulate bubble sort and increment the counter whenever two adjacent elements are exchanged.",
+    "hint": "O(n²)",
+    "approach": "O(n²)",
+    "time": "O(1)"
   },
   "Longest Common Prefix": {
-    "statement": [
-      "Find the longest string that is a prefix of every input word. If no non-empty prefix is shared, print an empty result marker.",
-      "Read N followed by N words. Print the longest common prefix, or (empty) if none exists.",
-      [
-        "1 <= N <= 10000",
-        "1 <= word.length <= 200",
-        "Words contain lowercase English letters."
-      ],
-      "Start with the first word as the candidate prefix and shorten it until every other word begins with it.",
-      "O(total characters compared)",
-      "O(1) auxiliary space apart from the prefix string"
-    ],
+    "statement": "Find the longest string that is a prefix of every input word. If no non-empty prefix is shared, print an empty result marker.",
     "examples": [
       {
         "input": "flower / flow / flight",
@@ -3465,6 +3987,16 @@
         "output": "(empty)",
         "explanation": "The words do not share their first character, so the common prefix is empty."
       }
-    ]
+    ],
+    "inputFormat": "Read N followed by N words. Print the longest common prefix, or (empty) if none exists.",
+    "outputFormat": [
+      "1 <= N <= 10000",
+      "1 <= word.length <= 200",
+      "Words contain lowercase English letters."
+    ],
+    "constraints": "Start with the first word as the candidate prefix and shorten it until every other word begins with it.",
+    "hint": "O(total characters compared)",
+    "approach": "O(total characters compared)",
+    "time": "O(1) auxiliary space apart from the prefix string"
   }
 }
