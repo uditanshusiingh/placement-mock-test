@@ -985,11 +985,11 @@ function drawAdvancedCodingPractice(){
  app.querySelector('#advanced-coding-back').onclick=()=>home();
  app.querySelectorAll('[data-advanced-problem]').forEach(button=>button.addEventListener('click',()=>{advancedCodingReturn=true;drawPracticeCoding(Number(button.dataset.advancedProblem))}));
 }
-let sectionOnlyMode=false,sectionOnlyIndex=-1;
+let sectionOnlyMode=false,sectionOnlyIndex=-1,sectionMobilePractice=false;
 function startSectionPractice(sectionIndex){
- if(isMobileDevice()){showMobileDeviceNotice();return}
+ sectionMobilePractice=isMobileDevice();
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
- requestExamFullscreen();
+ if(!sectionMobilePractice)requestExamFullscreen();
  if(sectionIndex===0){showNumericalPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
@@ -997,7 +997,6 @@ function startSectionPractice(sectionIndex){
  start(sectionIndex);
 }
 function showNumericalPracticeSetup(){
- if(isMobileDevice()){showMobileDeviceNotice();return}
  const maxQuestions=NUMERICAL_QUESTION_POOL.length;
  app.innerHTML=`<header><span>Numerical Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Numerical Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><label for="numerical-question-count">Number of questions</label><input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Numerical Ability question bank.</small><label for="numerical-time-limit">Time limit (minutes)</label><input id="numerical-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
@@ -1033,7 +1032,7 @@ function sectionPracticeResult(){
  app.querySelector('#section-retry').onclick=()=>startSectionPractice(sectionOnlyIndex);
  app.querySelector('#section-home').onclick=()=>{sectionOnlyMode=false;sectionOnlyIndex=-1;home()};
 }
-function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;clearInterval(timer);clearCodingAnswers();app.innerHTML=`<header class="home-header"><span>NQT Practice Mock Tests</span></header><div class="box"><h2>Choose a mock test</h2>${performanceTracker()}<section class="test-sections-overview" aria-labelledby="test-sections-title"><div class="mock-test-heading"><span class="tracker-kicker">TEST STRUCTURE</span><h2 id="test-sections-title">Test Sections</h2><p>Explore all five sections included across the practice mock tests.</p></div><div class="test-section-cards">
+function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=false;clearInterval(timer);clearCodingAnswers();app.innerHTML=`<header class="home-header"><span>NQT Practice Mock Tests</span></header><div class="box"><h2>Choose a mock test</h2>${performanceTracker()}<section class="test-sections-overview" aria-labelledby="test-sections-title"><div class="mock-test-heading"><span class="tracker-kicker">TEST STRUCTURE</span><h2 id="test-sections-title">Test Sections</h2><p>Explore all five sections included across the practice mock tests.</p></div><div class="test-section-cards">
 <article class="test-section-card" data-section-card="0" role="button" tabindex="0" aria-label="Start Numerical Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-number">01</span><h3>Numerical Ability</h3></div>
   <p class="test-section-description">Quantitative aptitude, arithmetic, algebra, geometry and data interpretation.</p>
@@ -1163,7 +1162,7 @@ function instructions(){app.innerHTML=`<header><span>Mock Test ${selectedMock+1}
  <div class="instructions-start"><label class="instructions-ack"><input type="checkbox" id="c"> <span><b>I have read and understood the instructions.</b><small>Once you start, the section timer will begin.</small></span></label><button class="p instructions-start-button" id="go" disabled>Start mock test <span aria-hidden="true">→</span></button></div>
  </div>`;addThemeToggle();
 app.querySelector('#back').onclick=home;app.querySelector('#c').onchange=e=>app.querySelector('#go').disabled=!e.target.checked;app.querySelector('#go').onclick=()=>{ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);sectionElapsed=Array(DURATION.length).fill(0);start(0)}}
-function start(n){if(n===0){requestExamFullscreen();examActive=true;examViolations=0;examFinishing=false;document.body.classList.add('exam-active')}s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
+function start(n){if(n===0){if(!sectionMobilePractice)requestExamFullscreen();examActive=true;examViolations=0;examFinishing=false;document.body.classList.add('exam-active')}s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
 function left(){const t=Math.max(0,Math.ceil((end-Date.now())/1000));return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function tick(){const e=document.getElementById('t');if(e)e.textContent=left();if(Date.now()>=end)next()}
 function next(){if(examFinishing)return;sectionElapsed[s]=Math.min(DURATION[s]*60,Math.max(0,Math.floor((Date.now()-sectionStarted)/1000)));clearInterval(timer);if(sectionOnlyMode){sectionPracticeResult();return}s<S.length-1?start(s+1):result()}
@@ -1178,12 +1177,12 @@ function showExamNotice(message){pauseExamForWarning();let box=document.getEleme
 function registerExamViolation(reason){if(!examActive||examFinishing||document.getElementById('exam-notice'))return;const now=Date.now();if(now-lastViolationAt<1400)return;lastViolationAt=now;examViolations++;if(examViolations>=3){examFinishing=true;examActive=false;document.body.classList.remove('exam-active');sectionElapsed[s]=Math.min(DURATION[s]*60,Math.max(0,Math.floor((Date.now()-sectionStarted)/1000)));clearInterval(timer);timer=null;examWarningPausedAt=0;const notice=document.getElementById('exam-notice');if(notice)notice.remove();alert('Mock test automatically submitted because 3 exam rules were violated.');result();return}showExamNotice(reason+' This is warning '+examViolations+' of 3. On the third violation, your mock test will be submitted automatically.');}
 // Tab switching no longer triggers an exam warning or automatic submission.
 
-['copy','cut'].forEach(type=>document.addEventListener(type,e=>{if(!examActive)return;e.preventDefault();showExamNotice('Copying and cutting are disabled throughout the mock, including the coding editor.')}));
-document.addEventListener('paste',e=>{if(!examActive)return;e.preventDefault();showExamNotice('Pasting is disabled throughout the mock. Type your code directly in the editor.')});
-document.addEventListener('contextmenu',e=>{if(examActive)e.preventDefault()});
-document.addEventListener('fullscreenchange',()=>{if(examActive&&!document.fullscreenElement)registerExamViolation('Leaving full-screen mode is not allowed during the mock.')});
-window.addEventListener('resize',()=>{if(examActive&&isMobileDevice())registerExamViolation('Mock tests cannot continue in a small or mobile-sized window.')});
-document.addEventListener('selectstart',e=>{if(examActive&&!e.target.closest?.('.monaco-editor,input,textarea,button'))e.preventDefault()});
+['copy','cut'].forEach(type=>document.addEventListener(type,e=>{if(!examActive||sectionMobilePractice)return;e.preventDefault();showExamNotice('Copying and cutting are disabled throughout the mock, including the coding editor.')}));
+document.addEventListener('paste',e=>{if(!examActive||sectionMobilePractice)return;e.preventDefault();showExamNotice('Pasting is disabled throughout the mock. Type your code directly in the editor.')});
+document.addEventListener('contextmenu',e=>{if(examActive&&!sectionMobilePractice)e.preventDefault()});
+document.addEventListener('fullscreenchange',()=>{if(examActive&&!sectionMobilePractice&&!document.fullscreenElement)registerExamViolation('Leaving full-screen mode is not allowed during the mock.')});
+window.addEventListener('resize',()=>{if(examActive&&!sectionMobilePractice&&isMobileDevice())registerExamViolation('Mock tests cannot continue in a small or mobile-sized window.')});
+document.addEventListener('selectstart',e=>{if(examActive&&!sectionMobilePractice&&!e.target.closest?.('.monaco-editor,input,textarea,button'))e.preventDefault()});
 
 const cls=k=>mark[s][k]?'mr':ans[s][k]!=null?'an':seen[s][k]?'na':'nv';
 function drawCoding(ask){
