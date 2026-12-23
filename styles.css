@@ -1109,6 +1109,19 @@ aside>b{font-size:14px}
 @media(max-width:520px){.section-setup-wrap{padding:12px}.section-setup-card{padding:18px;border-radius:15px}.section-setup-actions{display:grid;grid-template-columns:1fr 1fr}.section-setup-actions button{width:100%;padding:9px}}
 
 
+/* Advanced Coding topic browser */
+.advanced-topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:20px 0 26px}
+.advanced-topic-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:104px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.advanced-topic-card:hover,.advanced-topic-card.active{border-color:var(--accent);background:var(--surface-2,var(--bg))}
+.advanced-topic-number{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em}
+.advanced-topic-card b{font-size:14px;line-height:1.35}
+.advanced-topic-card small{color:var(--muted);font-size:11px}
+.advanced-problems-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+.advanced-problems-heading h3{margin:0;font-size:18px}
+.advanced-problems-heading button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
+.advanced-topic-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;line-height:1.5}
+.advanced-coding-problem[hidden]{display:none!important}
+@media(max-width:600px){.advanced-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.advanced-topic-card{min-height:96px;padding:11px}.advanced-problems-heading{align-items:flex-start;flex-direction:column}}
 /* Advanced Coding: horizontal problem rows and responsive editor */
 .test-section-card-coding{border-color:var(--line)}
 .advanced-coding-wrap{max-width:1240px;margin:0 auto;padding:clamp(12px,2.5vw,24px)}
