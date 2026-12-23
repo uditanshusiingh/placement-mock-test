@@ -960,5 +960,200 @@
     "hint": "",
     "time": "",
     "space": ""
+  },
+  "Gas Station": {
+    "examples": [
+      {
+        "input": "gas = [1,2,3,4,5], cost = [3,4,5,1,2]",
+        "output": "3",
+        "explanation": "Start at station 3 (index 3) and fill up with 4 unit of gas. Your tank = 0 + 4 = 4 Travel to station 4. Your tank = 4 - 1 + 5 = 8 Travel to station 0. Your tank = 8 - 2 + 1 = 7 Travel to station 1. Your tank = 7 - 3 + 2 = 6 Travel to station 2. Your tank = 6 - 4 + 3 = 5 Travel to station 3. The cost is 5. Your gas is just enough to travel back to station 3. Therefore, return 3 as the starting index."
+      },
+      {
+        "input": "gas = [2,3,4], cost = [3,4,3]",
+        "output": "-1",
+        "explanation": "You can't start at station 0 or 1, as there is not enough gas to travel to the next station. Let's start at station 2 and fill up with 4 unit of gas. Your tank = 0 + 4 = 4 Travel to station 0. Your tank = 4 - 3 + 2 = 3 Travel to station 1. Your tank = 3 - 3 + 3 = 3 You cannot travel back to station 2, as it requires 4 unit of gas but you only have 3. Therefore, you can't travel around the circuit once no matter where you start."
+      }
+    ],
+    "constraints": [
+      "n == gas.length == cost.length",
+      "1 <= n <= 105",
+      "0 <= gas[i], cost[i] <= 104",
+      "The input is generated such that the answer is unique."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Hand of Straights": {
+    "examples": [
+      {
+        "input": "hand = [1,2,3,6,2,3,4,7,8], groupSize = 3",
+        "output": "true",
+        "explanation": "Alice's hand can be rearranged as [1,2,3],[2,3,4],[6,7,8]"
+      },
+      {
+        "input": "hand = [1,2,3,4,5], groupSize = 4",
+        "output": "false",
+        "explanation": "Alice's hand can not be rearranged into groups of 4."
+      }
+    ],
+    "constraints": [
+      "1 <= hand.length <= 104",
+      "0 <= hand[i] <= 109",
+      "1 <= groupSize <= hand.length"
+    ],
+    "hint": "",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "Partition Labels": {
+    "examples": [
+      {
+        "input": "s = \"ababcbacadefegdehijhklij\"",
+        "output": "[9,7,8]",
+        "explanation": "The partition is \"ababcbaca\", \"defegde\", \"hijhklij\". This is a partition so that each letter appears in at most one part. A partition like \"ababcbacadefegde\", \"hijhklij\" is incorrect, because it splits s into less parts."
+      },
+      {
+        "input": "s = \"eccbbbbdec\"",
+        "output": "[10]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s consists of lowercase English letters."
+    ],
+    "hint": "Try to greedily choose the smallest partition that includes the first letter. If you have something like \"abaccbdeffed\", then you might need to add b. You can use an map like \"last['b'] = 5\" to help you expand the width of your partition.",
+    "time": "O(n)",
+    "space": "O(k)"
+  },
+  "Reverse Linked List": {
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[5,4,3,2,1]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [1,2]",
+        "output": "[2,1]",
+        "explanation": ""
+      },
+      {
+        "input": "head = []",
+        "output": "[]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "The number of nodes in the list is the range [0, 5000].",
+      "-5000 <= Node.val <= 5000"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Merge Two Sorted Lists": {
+    "examples": [
+      {
+        "input": "list1 = [1,2,4], list2 = [1,3,4]",
+        "output": "[1,1,2,3,4,4]",
+        "explanation": ""
+      },
+      {
+        "input": "list1 = [], list2 = []",
+        "output": "[]",
+        "explanation": ""
+      },
+      {
+        "input": "list1 = [], list2 = [0]",
+        "output": "[0]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "The number of nodes in both lists is in the range [0, 50].",
+      "-100 <= Node.val <= 100",
+      "Both list1 and list2 are sorted in non-decreasing order."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Linked List Cycle": {
+    "examples": [
+      {
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "true",
+        "explanation": "There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed)."
+      },
+      {
+        "input": "head = [1,2], pos = 0",
+        "output": "true",
+        "explanation": "There is a cycle in the linked list, where the tail connects to the 0th node."
+      },
+      {
+        "input": "head = [1], pos = -1",
+        "output": "false",
+        "explanation": "There is no cycle in the linked list."
+      }
+    ],
+    "constraints": [
+      "The number of the nodes in the list is in the range [0, 104].",
+      "-105 <= Node.val <= 105",
+      "pos is -1 or a valid index in the linked-list."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Reorder List": {
+    "examples": [
+      {
+        "input": "head = [1,2,3,4]",
+        "output": "[1,4,2,3]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[1,5,2,4,3]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "The number of nodes in the list is in the range [1, 5 * 104].",
+      "1 <= Node.val <= 1000"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Remove Nth Node From End of List": {
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], n = 2",
+        "output": "[1,2,3,5]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [1], n = 1",
+        "output": "[]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [1,2], n = 1",
+        "output": "[1]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "The number of nodes in the list is sz.",
+      "1 <= sz <= 30",
+      "0 <= Node.val <= 100",
+      "1 <= n <= sz"
+    ],
+    "hint": "Maintain two pointers and update one with a delay of n steps.",
+    "time": "",
+    "space": ""
   }
 }
