@@ -1241,3 +1241,7 @@ aside>b{font-size:14px}
  .gate-mobile-toolbar{gap:5px;padding-left:7px;padding-right:7px}
  .gate-mobile-toolbar button{font-size:11px;min-height:40px}
 }
+
+/* Advanced Coding: category-local numbering and cross-topic marker */
+.multi-topic-badge{display:inline-flex;align-items:center;align-self:flex-start;margin-top:4px;padding:2px 8px;border:1px solid #b7d8f2;border-radius:999px;background:#edf6ff;color:#245d88;font-size:10px;font-weight:750;line-height:1.5;letter-spacing:.02em}
+:root[data-theme=dark] .multi-topic-badge{border-color:#315a7c;background:#142b40;color:#a8d5f5}
