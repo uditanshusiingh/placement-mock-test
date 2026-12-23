@@ -1153,3 +1153,7 @@ aside>b{font-size:14px}
 
 /* Keep company navigation and mock-list hidden states reliable when grid display rules apply. */
 .company-mock-grid[hidden],.company-mock-panel[hidden],.mock-list[hidden]{display:none!important}
+
+
+/* Exam mode layout: keep the countdown immediately to the right of the theme/mode toggle. */
+.section-practice-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.section-practice-header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}.section-practice-header .theme-toggle,.section-practice-header header .theme-toggle{flex:0 0 auto}.section-practice-header .time-left{margin-left:0;white-space:nowrap;font-variant-numeric:tabular-nums}.section-practice-header .theme-toggle+.time-left{margin-left:0}.exam-timer-header{display:flex;align-items:center;gap:12px}.exam-timer-header>.theme-toggle{margin-left:auto}.exam-timer-header>.time-left{white-space:nowrap;margin-left:0;font-variant-numeric:tabular-nums}
