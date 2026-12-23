@@ -395,5 +395,184 @@
     "hint": "",
     "time": "",
     "space": ""
+  },
+  "3Sum": {
+    "examples": [
+      {
+        "input": "nums = [-1,0,1,2,-1,-4]",
+        "output": "[[-1,-1,2],[-1,0,1]]",
+        "explanation": "nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0. nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0. nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0. The distinct triplets are [-1,0,1] and [-1,-1,2]. Notice that the order of the output and the order of the triplets does not matter."
+      },
+      {
+        "input": "nums = [0,1,1]",
+        "output": "[]",
+        "explanation": "The only possible triplet does not sum up to 0."
+      },
+      {
+        "input": "nums = [0,0,0]",
+        "output": "[[0,0,0]]",
+        "explanation": "The only possible triplet sums up to 0."
+      }
+    ],
+    "constraints": [
+      "3 <= nums.length <= 3000",
+      "-105 <= nums[i] <= 105"
+    ],
+    "hint": "So, we essentially need to find three numbers x, y, and z such that they add up to the given value. If we fix one of the numbers say x, we are left with the two-sum problem at hand!",
+    "time": "",
+    "space": ""
+  },
+  "Container With Most Water": {
+    "examples": [
+      {
+        "input": "height = [1,8,6,2,5,4,8,3,7]",
+        "output": "49",
+        "explanation": "The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water (blue section) the container can contain is 49."
+      },
+      {
+        "input": "height = [1,1]",
+        "output": "1",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "n == height.length",
+      "2 <= n <= 105",
+      "0 <= height[i] <= 104"
+    ],
+    "hint": "If you simulate the problem, it will be O(n^2) which is not efficient.",
+    "time": "",
+    "space": ""
+  },
+  "Trapping Rain Water": {
+    "examples": [
+      {
+        "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+        "output": "6",
+        "explanation": "The above elevation map (black section) is represented by array [0,1,0,2,1,0,1,3,2,1,2,1]. In this case, 6 units of rain water (blue section) are being trapped."
+      },
+      {
+        "input": "height = [4,2,0,3,2,5]",
+        "output": "9",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "n == height.length",
+      "1 <= n <= 2 * 104",
+      "0 <= height[i] <= 105"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Valid Parentheses": {
+    "examples": [
+      {
+        "input": "s = \"()\"",
+        "output": "true",
+        "explanation": ""
+      },
+      {
+        "input": "s = \"()[]{}\"",
+        "output": "true",
+        "explanation": ""
+      },
+      {
+        "input": "s = \"(]\"",
+        "output": "false",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 104",
+      "s consists of parentheses only '()[]{}'."
+    ],
+    "hint": "Use a stack of characters.",
+    "time": "",
+    "space": ""
+  },
+  "Min Stack": {
+    "examples": [],
+    "constraints": [
+      "-231 <= val <= 231 - 1",
+      "Methods pop, top and getMin operations will always be called on non-empty stacks.",
+      "At most 3 * 104 calls will be made to push, pop, top, and getMin."
+    ],
+    "hint": "Consider each node in the stack having a minimum value. (Credits to @aakarshmadhavan)",
+    "time": "",
+    "space": ""
+  },
+  "Evaluate Reverse Polish Notation": {
+    "examples": [
+      {
+        "input": "tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]",
+        "output": "9",
+        "explanation": "((2 + 1) * 3) = 9"
+      },
+      {
+        "input": "tokens = [\"4\",\"13\",\"5\",\"/\",\"+\"]",
+        "output": "6",
+        "explanation": "(4 + (13 / 5)) = 6"
+      },
+      {
+        "input": "tokens = [\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]",
+        "output": "22",
+        "explanation": "((10 * (6 / ((9 + 3) * -11))) + 17) + 5 = ((10 * (6 / (12 * -11))) + 17) + 5 = ((10 * (6 / -132)) + 17) + 5 = ((10 * 0) + 17) + 5 = (0 + 17) + 5 = 17 + 5 = 22"
+      }
+    ],
+    "constraints": [
+      "1 <= tokens.length <= 104",
+      "tokens[i] is either an operator: \"+\", \"-\", \"*\", or \"/\", or an integer in the range [-200, 200]."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Generate Parentheses": {
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]",
+        "explanation": ""
+      },
+      {
+        "input": "n = 1",
+        "output": "[\"()\"]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= n <= 8"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Daily Temperatures": {
+    "examples": [
+      {
+        "input": "temperatures = [73,74,75,71,69,72,76,73]",
+        "output": "[1,1,4,2,1,1,0,0]",
+        "explanation": ""
+      },
+      {
+        "input": "temperatures = [30,40,50,60]",
+        "output": "[1,1,1,0]",
+        "explanation": ""
+      },
+      {
+        "input": "temperatures = [30,60,90]",
+        "output": "[1,1,0]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= temperatures.length <= 105",
+      "30 <= temperatures[i] <= 100"
+    ],
+    "hint": "If the temperature is say, 70 today, then in the future a warmer temperature must be either 71, 72, 73, ..., 99, or 100. We could remember when all of them occur next.",
+    "time": "",
+    "space": ""
   }
 }
