@@ -1202,6 +1202,21 @@ try{practiceDrafts=JSON.parse(localStorage.getItem(PRACTICE_DRAFT_KEY)||'{}')||{
 function savePracticeDrafts(){try{localStorage.setItem(PRACTICE_DRAFT_KEY,JSON.stringify(practiceDrafts))}catch(error){}}
 let practiceClock=null;
 const practiceTimerStates={};
+const CODING_PROBLEM_DETAILS={
+ "Partition Labels":{
+  inputFormat:"A single string s containing only lowercase English letters.",
+  outputFormat:"Print the size of each partition in left-to-right order, separated by spaces.",
+  examples:[
+   {input:"ababcbacadefegdehijhklij",output:"9 7 8",explanation:'The string can be split into "ababcbaca", "defegde", and "hijhklij". Each letter occurs in only one of these parts. Their lengths are 9, 7, and 8.'},
+   {input:"eccbbbbdec",output:"10",explanation:'Every character belongs to the same partition, so the entire string forms one part of length 10.'}
+  ],
+  constraints:["1 <= s.length <= 500","s consists of lowercase English letters ('a' to 'z')."],
+  hint:"First record the last index at which each character appears. While scanning the string, keep extending the current partition to include the last occurrence of every character you have seen. Close the partition when the scan reaches that boundary.",
+  approach:"Precompute last[s[i]] for every character. Scan the string while maintaining end = max(end, last[s[i]]). When i == end, the current partition is complete; record its length and begin the next partition.",
+  time:"O(n), where n is the length of s. Each character is processed a constant number of times.",
+  space:"O(1) auxiliary space because the last-occurrence table has a fixed size of 26."
+ }
+};
 function drawPracticeCoding(problemIndex){
  clearInterval(timer);
  if(practiceClock){clearInterval(practiceClock);practiceClock=null;}
@@ -1211,8 +1226,13 @@ function drawPracticeCoding(problemIndex){
  if(!saved[lang])saved[lang]=CODE_TEMPLATES[lang];
  practiceDrafts[problemIndex]=saved;
  const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- const sampleText=p[4];
- app.innerHTML=`<header><span>Coding Practice · Problem ${problemIndex+1}</span></header><div class="practice-editor-shell"><div class="practice-editor-top"><button id="practice-back">← Back to problems</button><div class="practice-timer-controls"><label for="practice-timer-minutes">Set timer</label><input id="practice-timer-minutes" type="number" min="1" max="300" step="1" value="30" aria-label="Timer duration in minutes"><span id="practice-timer-display" role="timer">30:00</span><button type="button" id="practice-timer-start">Start</button><button type="button" id="practice-timer-pause" disabled>Pause</button><button type="button" id="practice-timer-reset">Reset</button></div></div><div class="practice-editor-grid"><section class="practice-editor-panel"><span class="tracker-kicker">${p[1]}</span><h2>${p[0]}</h2><p>${p[2]}</p><h4>Input / Output</h4><p>${p[3]}</p><h4>Sample</h4><pre>${esc(sampleText)}</pre><h4>Hint</h4><p>${p[5]}</p></section><section class="practice-editor-panel"><h2>Code Editor</h2><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-practice-lang="${id}" class="${lang===id?'selected':''}">${name}</button>`).join('')}</div><div id="practice-code-editor" class="monaco-editor-host" aria-label="${lang} code editor"></div><div class="practice-editor-actions"><button class="p" id="practice-run" disabled>Run test cases</button><button id="practice-reset" disabled>Reset code</button></div><div id="practice-results" class="practice-editor-results" aria-live="polite"></div></section></div></div>`;
+ const sampleText=p[4],detail=CODING_PROBLEM_DETAILS[p[0]]||null;
+ const fallbackParts=String(sampleText).split(' ? ');
+ const examples=detail?.examples||[];
+ const exampleMarkup=examples.length?examples.map((example,i)=>`<section class="leetcode-example"><h4>Example ${i+1}</h4><div><b>Input:</b><pre>${esc(example.input)}</pre></div><div><b>Output:</b><pre>${esc(example.output)}</pre></div><p><b>Explanation:</b> ${esc(example.explanation)}</p></section>`).join(''):fallbackParts.length===2?`<section class="leetcode-example"><h4>Example 1</h4><div><b>Input:</b><pre>${esc(fallbackParts[0])}</pre></div><div><b>Output:</b><pre>${esc(fallbackParts[1])}</pre></div></section>`:`<section class="leetcode-example"><h4>Example 1</h4><div><b>Sample:</b><pre>${esc(sampleText)}</pre></div></section>`;
+ const constraintsMarkup=detail?.constraints?.length?`<h3>Constraints</h3><ul class="leetcode-constraints">${detail.constraints.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:'';
+ const solutionMarkup=detail?.approach?`<details class="leetcode-reveal"><summary>Solution approach &amp; complexity</summary><p>${esc(detail.approach)}</p><p><b>Time Complexity:</b> ${esc(detail.time)}</p><p><b>Space Complexity:</b> ${esc(detail.space)}</p></details>`:'';
+ app.innerHTML=`<header><span>Coding Practice · Problem ${problemIndex+1}</span></header><div class="practice-editor-shell"><div class="practice-editor-top"><button id="practice-back">← Back to problems</button><div class="practice-timer-controls"><label for="practice-timer-minutes">Set timer</label><input id="practice-timer-minutes" type="number" min="1" max="300" step="1" value="30" aria-label="Timer duration in minutes"><span id="practice-timer-display" role="timer">30:00</span><button type="button" id="practice-timer-start">Start</button><button type="button" id="practice-timer-pause" disabled>Pause</button><button type="button" id="practice-timer-reset">Reset</button></div></div><div class="practice-editor-grid"><section class="practice-editor-panel leetcode-problem-panel"><span class="tracker-kicker">${p[1]}</span><h2>${p[0]}</h2><h3>Problem Statement</h3><p>${p[2]}</p><h3>Input Format</h3><p>${esc(detail?.inputFormat||p[3])}</p>${detail?.outputFormat?`<h3>Output Format</h3><p>${esc(detail.outputFormat)}</p>`:''}<h3>Examples</h3>${exampleMarkup}${constraintsMarkup}<details class="leetcode-reveal"><summary>Hint</summary><p>${esc(detail?.hint||p[5])}</p></details>${solutionMarkup}</section><section class="practice-editor-panel"><h2>Code Editor</h2><div class="language-tabs">${[['c','C'],['cpp','C++'],['java','Java'],['python','Python']].map(([id,name])=>`<button type="button" data-practice-lang="${id}" class="${lang===id?'selected':''}">${name}</button>`).join('')}</div><div id="practice-code-editor" class="monaco-editor-host" aria-label="${lang} code editor"></div><div class="practice-editor-actions"><button class="p" id="practice-run" disabled>Run test cases</button><button id="practice-reset" disabled>Reset code</button></div><div id="practice-results" class="practice-editor-results" aria-live="polite"></div></section></div></div>`;
  addThemeToggle();
  const clockState=practiceTimerStates[problemIndex]||(practiceTimerStates[problemIndex]={remaining:0,deadline:0,running:false});
  const minutesInput=app.querySelector('#practice-timer-minutes'),clockDisplay=app.querySelector('#practice-timer-display');
