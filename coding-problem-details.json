@@ -3403,7 +3403,7 @@
     "approach": "Use interval DP: choose the last balloon to burst within each interval. Apply this idea to the full input, taking care of duplicates, boundary conditions, and any required ordering."
   },
   "Palindrome Check": {
-    "statement": "Problem: Check whether the complete word is a palindrome.",
+    "statement": "Check if a case-sensitive word reads the same forwards and backwards. Problem: Check whether the complete word is a palindrome.",
     "examples": [
       {
         "input": "madam",
@@ -3416,18 +3416,19 @@
         "explanation": "The first and last characters differ."
       }
     ],
-    "inputFormat": "One word. Print YES or NO.",
-    "outputFormat": [
+    "inputFormat": "One word (1?10? characters)",
+    "outputFormat": "Print YES or NO.",
+    "constraints": [
       "1 <= word.length <= 100000",
       "Comparison is case-sensitive."
     ],
-    "constraints": "Compare matching characters from both ends and stop at the first mismatch.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Compare with the reversed word, or move two pointers inward.",
+    "approach": "Compare with the reversed word, or move two pointers inward. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Vowels and Consonants": {
-    "statement": "Count vowels and consonants in the input line. Ignore spaces; do not count them as letters.",
+    "statement": "Count vowels (a, e, i, o, u) and consonants in lowercase text; ignore spaces. Count vowels and consonants in the input line. Ignore spaces; do not count them as letters.",
     "examples": [
       {
         "input": "hello world",
@@ -3440,18 +3441,19 @@
         "explanation": "The vowels are e, u, a, i, o; four letters are consonants."
       }
     ],
-    "inputFormat": "One line of lowercase letters and spaces. Print vowel count followed by consonant count.",
-    "outputFormat": [
+    "inputFormat": "One line of lowercase letters and spaces",
+    "outputFormat": "Print vowel and consonant counts.",
+    "constraints": [
       "0 <= line.length <= 100000",
       "Input contains lowercase English letters and spaces."
     ],
-    "constraints": "Scan each character, ignore spaces, and classify letters using the five-vowel set.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Consonants = total letters ? vowels.",
+    "approach": "Consonants = total letters ? vowels. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Factorial": {
-    "statement": "Given a non-negative integer N, calculate the product of all integers from 1 through N. The empty product for N = 0 is 1.",
+    "statement": "Print N!; define 0! = 1. Given a non-negative integer N, calculate the product of all integers from 1 through N. The empty product for N = 0 is 1.",
     "examples": [
       {
         "input": "5",
@@ -3464,18 +3466,19 @@
         "explanation": "By definition, 0! equals 1."
       }
     ],
-    "inputFormat": "One integer N. Print N factorial.",
-    "outputFormat": [
+    "inputFormat": "One integer N (0?20)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "0 <= N <= 20",
       "The result fits in a signed 64-bit integer."
     ],
-    "constraints": "Multiply the integers from 2 through N using a 64-bit accumulator.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Multiply in a loop; 20! fits a signed 64-bit integer.",
+    "approach": "Multiply in a loop; 20! fits a signed 64-bit integer. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "N-th Fibonacci Number": {
-    "statement": "Using the sequence 1, 1, 2, 3, 5, ... where each term after the first two is the sum of the previous two, find term N.",
+    "statement": "Sequence: 1, 1, 2, 3, 5, ? Print term N. Using the sequence 1, 1, 2, 3, 5, ... where each term after the first two is the sum of the previous two, find term N.",
     "examples": [
       {
         "input": "10",
@@ -3488,18 +3491,19 @@
         "explanation": "The first term is 1."
       }
     ],
-    "inputFormat": "One integer N. Print the N-th term.",
-    "outputFormat": [
+    "inputFormat": "One integer N (1?90)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 90",
       "Use a signed 64-bit integer for the answer."
     ],
-    "constraints": "Maintain the previous two terms and update them once per position.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Keep the last two terms; avoid plain recursion.",
+    "approach": "Keep the last two terms; avoid plain recursion. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Prime or Not": {
-    "statement": "Determine whether N is a prime number. A prime has exactly two positive divisors: 1 and itself.",
+    "statement": "Print YES if N is prime, otherwise NO. Determine whether N is a prime number. A prime has exactly two positive divisors: 1 and itself.",
     "examples": [
       {
         "input": "29",
@@ -3512,17 +3516,18 @@
         "explanation": "1 is not a prime number."
       }
     ],
-    "inputFormat": "One integer N. Print YES if prime, otherwise NO.",
-    "outputFormat": [
+    "inputFormat": "One integer N (1?10?)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 1000000000"
     ],
-    "constraints": "Handle N < 2 first, then test possible divisors only up to the square root of N.",
-    "hint": "O(√n)",
-    "approach": "O(√n)",
-    "time": "O(1)"
+    "hint": "Check divisors only through ?N; 1 is not prime.",
+    "approach": "Check divisors only through ?N; 1 is not prime. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "GCD and LCM": {
-    "statement": "For two positive integers A and B, calculate both their greatest common divisor and least common multiple.",
+    "statement": "Find the greatest common divisor and least common multiple. For two positive integers A and B, calculate both their greatest common divisor and least common multiple.",
     "examples": [
       {
         "input": "12 18",
@@ -3535,18 +3540,19 @@
         "explanation": "The numbers are coprime, so their GCD is 1 and LCM is 35."
       }
     ],
-    "inputFormat": "Two integers A and B. Print GCD(A,B) and LCM(A,B).",
-    "outputFormat": [
+    "inputFormat": "Two integers A and B (1?10?)",
+    "outputFormat": "Print GCD and LCM.",
+    "constraints": [
       "1 <= A, B <= 1000000000",
       "Use a 64-bit type for the LCM."
     ],
-    "constraints": "Use the Euclidean algorithm for GCD, then calculate LCM as (A / GCD) * B.",
-    "hint": "O(log(min(A,B)))",
-    "approach": "O(log(min(A,B)))",
-    "time": "O(1)"
+    "hint": "Use Euclid?s algorithm; LCM = (A/GCD) ? B.",
+    "approach": "Use Euclid?s algorithm; LCM = (A/GCD) ? B. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Armstrong Number": {
-    "statement": "A non-negative integer is an Armstrong number when the sum of each digit raised to the total number of digits equals the original number.",
+    "statement": "A number equals the sum of its digits raised to the number of digits. Print YES or NO. A non-negative integer is an Armstrong number when the sum of each digit raised to the total number of digits equals the original number.",
     "examples": [
       {
         "input": "153",
@@ -3559,17 +3565,18 @@
         "explanation": "1³ + 2³ + 3³ is not equal to 123."
       }
     ],
-    "inputFormat": "One non-negative integer N. Print YES or NO.",
-    "outputFormat": [
+    "inputFormat": "One integer N (1?10?)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "0 <= N <= 1000000000"
     ],
-    "constraints": "Count the digits, then sum each digit raised to that digit count and compare with N.",
-    "hint": "O(d²) using repeated multiplication for powers, where d is digit count.",
-    "approach": "O(d²) using repeated multiplication for powers, where d is digit count.",
-    "time": "O(1)"
+    "hint": "Convert to text to count digits and read each digit.",
+    "approach": "Convert to text to count digits and read each digit. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Digit Sum and Reverse": {
-    "statement": "For a non-negative integer, calculate the sum of its digits and the integer obtained by reversing their order. Leading zeroes in the reversed result are omitted.",
+    "statement": "Print the digit sum and reversed number; drop leading zeroes in reverse. For a non-negative integer, calculate the sum of its digits and the integer obtained by reversing their order. Leading zeroes in the reversed result are omitted.",
     "examples": [
       {
         "input": "1230",
@@ -3582,18 +3589,19 @@
         "explanation": "The digit sum is 13 and the reversed numeric value is 805."
       }
     ],
-    "inputFormat": "One non-negative integer N. Print digit sum and reversed number.",
-    "outputFormat": [
+    "inputFormat": "One integer N (1?10?)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "0 <= N <= 1000000000000000000",
       "The reversed value is assumed to fit in a signed 64-bit integer."
     ],
-    "constraints": "Repeatedly take the last digit with modulo 10, add it to the sum, and append it to the reversed value.",
-    "hint": "O(d)",
-    "approach": "O(d)",
-    "time": "O(1)"
+    "hint": "Repeatedly use N % 10 and integer division by 10.",
+    "approach": "Repeatedly use N % 10 and integer division by 10. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Second Largest": {
-    "statement": "Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
+    "statement": "Find the second-largest distinct array value, or ?1 if none exists. Find the second-largest distinct value in the array. If fewer than two distinct values exist, print -1.",
     "examples": [
       {
         "input": "5 / 4 9 9 2 7",
@@ -3606,18 +3614,19 @@
         "explanation": "There is no second distinct value."
       }
     ],
-    "inputFormat": "First read N, then N integers. Print the second-largest distinct value or -1.",
-    "outputFormat": [
+    "inputFormat": "N, then N integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 100000",
       "-1000000000 <= array[i] <= 1000000000"
     ],
-    "constraints": "Track the largest and second-largest distinct values in one pass.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Track the largest and second-largest distinct values.",
+    "approach": "Track the largest and second-largest distinct values. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Character Frequency": {
-    "statement": "Count how often each lowercase English letter occurs. Print only letters that appear, in alphabetical order, with their counts.",
+    "statement": "Count lowercase letters; print distinct letter-count pairs alphabetically. Count how often each lowercase English letter occurs. Print only letters that appear, in alphabetical order, with their counts.",
     "examples": [
       {
         "input": "banana",
@@ -3630,18 +3639,19 @@
         "explanation": "Each character is printed once with its frequency."
       }
     ],
-    "inputFormat": "One lowercase string. Print letter-frequency pairs in alphabetical order.",
-    "outputFormat": [
+    "inputFormat": "One lowercase string",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= s.length <= 100000",
       "s contains only lowercase English letters."
     ],
-    "constraints": "Use an array of 26 counters, then print non-zero counters from a to z.",
-    "hint": "O(n + 26)",
-    "approach": "O(n + 26)",
-    "time": "O(1)"
+    "hint": "Use 26 counters or a map.",
+    "approach": "Use 26 counters or a map. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Anagram Check": {
-    "statement": "Given two lowercase words, determine whether one can be rearranged to form the other. Every character must be used exactly once.",
+    "statement": "Print YES if two lowercase words use exactly the same letters. Given two lowercase words, determine whether one can be rearranged to form the other. Every character must be used exactly once.",
     "examples": [
       {
         "input": "listen / silent",
@@ -3654,18 +3664,19 @@
         "explanation": "The character frequencies differ."
       }
     ],
-    "inputFormat": "Two lines, one word per line. Print YES or NO.",
-    "outputFormat": [
+    "inputFormat": "Two lines, one word per line",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "0 <= word.length <= 100000",
       "Both words contain lowercase English letters."
     ],
-    "constraints": "Reject different lengths, then compare their 26-character frequency counts.",
-    "hint": "O(n + m)",
-    "approach": "O(n + m)",
-    "time": "O(1)"
+    "hint": "Compare sorted letters or 26-letter counts.",
+    "approach": "Compare sorted letters or 26-letter counts. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Rotate Left": {
-    "statement": "Rotate the array to the left by K positions. Elements shifted past the beginning must wrap around to the end.",
+    "statement": "Rotate an array left by K positions. Rotate the array to the left by K positions. Elements shifted past the beginning must wrap around to the end.",
     "examples": [
       {
         "input": "5 2 / 1 2 3 4 5",
@@ -3678,18 +3689,19 @@
         "explanation": "A rotation by 6 is equivalent to a rotation by 2 when N is 4."
       }
     ],
-    "inputFormat": "First line contains N and K; second line contains N integers. Print the rotated array.",
-    "outputFormat": [
+    "inputFormat": "First line N K; second line N integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 100000",
       "0 <= K <= 1000000000"
     ],
-    "constraints": "Reduce K modulo N and use reversal or a temporary array to perform the rotation.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1) with the reversal method"
+    "hint": "Reduce K modulo N before rotating.",
+    "approach": "Reduce K modulo N before rotating. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1) with the reversal method",
+    "space": "O(1) with the reversal method"
   },
   "Missing Number": {
-    "statement": "The array contains N-1 distinct integers selected from 1 through N. Find the single missing integer.",
+    "statement": "One value is missing from distinct integers 1 through N. Find it. The array contains N-1 distinct integers selected from 1 through N. Find the single missing integer.",
     "examples": [
       {
         "input": "5 / 1 2 4 5",
@@ -3702,18 +3714,19 @@
         "explanation": "When N is 1, the only value in the range is missing."
       }
     ],
-    "inputFormat": "Read N, followed by N-1 integers. Print the missing value.",
-    "outputFormat": [
+    "inputFormat": "N, then N?1 integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 1000000",
       "All provided values are distinct and lie in [1,N]."
     ],
-    "constraints": "Subtract the sum of the given values from N(N+1)/2, using a wide integer type.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Subtract the given sum from N(N+1)/2.",
+    "approach": "Subtract the given sum from N(N+1)/2. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Pair With Given Sum": {
-    "statement": "Determine whether two different array positions contain values whose sum equals K. Each position may be used at most once.",
+    "statement": "Decide if two different array positions sum to K. Determine whether two different array positions contain values whose sum equals K. Each position may be used at most once.",
     "examples": [
       {
         "input": "5 9 / 2 7 11 15 1",
@@ -3726,18 +3739,19 @@
         "explanation": "No two different positions contain values whose sum is 10."
       }
     ],
-    "inputFormat": "First line contains N and K; second line contains N integers. Print YES or NO.",
-    "outputFormat": [
+    "inputFormat": "First line N K; then N integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 100000",
       "-1000000000 <= array[i], K <= 1000000000"
     ],
-    "constraints": "Maintain a set of values already visited; for each x, check whether K-x is present before inserting x.",
-    "hint": "O(n) expected",
-    "approach": "O(n) expected",
-    "time": "O(n)"
+    "hint": "Keep seen values in a set; check K?x.",
+    "approach": "Keep seen values in a set; check K?x. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n)",
+    "space": "O(n)"
   },
   "Maximum Subarray Sum": {
-    "statement": "Find the maximum possible sum among all non-empty contiguous subarrays. The array may contain negative values.",
+    "statement": "Find the largest sum of a non-empty contiguous subarray. Find the maximum possible sum among all non-empty contiguous subarrays. The array may contain negative values.",
     "examples": [
       {
         "input": "9 / -2 1 -3 4 -1 2 1 -5 4",
@@ -3750,18 +3764,19 @@
         "explanation": "The best non-empty subarray contains only the value -1."
       }
     ],
-    "inputFormat": "Read N followed by N integers. Print the maximum subarray sum.",
-    "outputFormat": [
+    "inputFormat": "N, then N integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 100000",
       "-1000000000 <= array[i] <= 1000000000"
     ],
-    "constraints": "Use Kadane's algorithm: at each element, choose between starting a new subarray or extending the previous one.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Kadane: best ending here = max(x, previous + x).",
+    "approach": "Kadane: best ending here = max(x, previous + x). Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Decimal to Binary": {
-    "statement": "Convert a non-negative base-10 integer to its base-2 representation without unnecessary leading zeroes.",
+    "statement": "Convert a non-negative integer to binary without leading zeroes. Convert a non-negative base-10 integer to its base-2 representation without unnecessary leading zeroes.",
     "examples": [
       {
         "input": "10",
@@ -3774,17 +3789,18 @@
         "explanation": "Zero is represented as a single zero digit."
       }
     ],
-    "inputFormat": "One non-negative integer N. Print its binary representation.",
-    "outputFormat": [
+    "inputFormat": "One integer N (0?10?)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "0 <= N <= 1000000000"
     ],
-    "constraints": "Repeatedly divide by two, collect the remainders, and reverse them; handle zero separately.",
-    "hint": "O(log n)",
-    "approach": "O(log n)",
-    "time": "O(log n) for the output string"
+    "hint": "Repeatedly divide by 2 and reverse the remainders.",
+    "approach": "Repeatedly divide by 2 and reverse the remainders. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(log n) for the output string",
+    "space": "O(log n) for the output string"
   },
   "Pascal?s Triangle": {
-    "statement": "Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
+    "statement": "Print the first N rows; each interior value sums the two above it. Print the first N rows of Pascal's Triangle. Every row begins and ends with 1; each interior value is formed from the two adjacent values in the previous row.",
     "examples": [
       {
         "input": "4",
@@ -3797,17 +3813,18 @@
         "explanation": "The first row contains only 1."
       }
     ],
-    "inputFormat": "One integer N. Print N rows, with values in each row separated by spaces.",
-    "outputFormat": [
+    "inputFormat": "One integer N (1?15)",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 15"
     ],
-    "constraints": "Build each row from the previous row, setting its edges to 1 and summing adjacent values for inner positions.",
-    "hint": "O(n²)",
-    "approach": "O(n²)",
-    "time": "O(n²) to store all rows; O(n) if printing row by row"
+    "hint": "Build each row from the previous row.",
+    "approach": "Build each row from the previous row. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n²) to store all rows; O(n) if printing row by row",
+    "space": "O(n²) to store all rows; O(n) if printing row by row"
   },
   "Diagonal Sums": {
-    "statement": "Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
+    "statement": "Print main-diagonal and anti-diagonal sums of a square matrix. Given an N by N matrix, calculate the sum of its main diagonal and its opposite (anti-) diagonal. For odd N, the centre cell belongs to both sums.",
     "examples": [
       {
         "input": "3 / 1 2 3 / 4 5 6 / 7 8 10",
@@ -3820,18 +3837,19 @@
         "explanation": "Main diagonal is 1+4; anti-diagonal is 2+3."
       }
     ],
-    "inputFormat": "Read N, then N rows containing N integers each. Print the main-diagonal sum followed by the anti-diagonal sum.",
-    "outputFormat": [
+    "inputFormat": "N, then N rows of N integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 100",
       "-1000000000 <= matrix[i][j] <= 1000000000"
     ],
-    "constraints": "For each row i, add matrix[i][i] to the main sum and matrix[i][N-1-i] to the anti-diagonal sum.",
-    "hint": "O(n²) to read the matrix; O(n) to sum after reading",
-    "approach": "O(n²) to read the matrix; O(n) to sum after reading",
-    "time": "O(n²) to store the matrix; O(1) extra"
+    "hint": "Use (i,i) and (i,N?1?i).",
+    "approach": "Use (i,i) and (i,N?1?i). Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n²) to store the matrix; O(1) extra",
+    "space": "O(n²) to store the matrix; O(1) extra"
   },
   "Word Count and Longest Word": {
-    "statement": "Read a line of words separated by spaces. Count the words and print the longest word. If multiple words share the maximum length, keep the first one.",
+    "statement": "Print word count and longest word; keep the first in a tie. Read a line of words separated by spaces. Count the words and print the longest word. If multiple words share the maximum length, keep the first one.",
     "examples": [
       {
         "input": "the quick brown fox jumped",
@@ -3844,18 +3862,19 @@
         "explanation": "There are three words and practice is the longest."
       }
     ],
-    "inputFormat": "One line of lowercase words separated by spaces. Print word count and longest word.",
-    "outputFormat": [
+    "inputFormat": "One line of lowercase words separated by spaces",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= line.length <= 100000",
       "Words contain lowercase English letters and are separated by spaces."
     ],
-    "constraints": "Scan tokens from left to right, increment the count, and update the longest word only when a strictly longer token appears.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(n) for storing the longest token"
+    "hint": "Split on spaces; replace longest only when strictly longer.",
+    "approach": "Split on spaces; replace longest only when strictly longer. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n) for storing the longest token",
+    "space": "O(n) for storing the longest token"
   },
   "Remove Duplicates": {
-    "statement": "Remove repeated values while preserving the order in which each distinct value first appears.",
+    "statement": "Keep the first occurrence of each array value, preserving order. Remove repeated values while preserving the order in which each distinct value first appears.",
     "examples": [
       {
         "input": "7 / 4 5 4 6 5 7 6",
@@ -3868,18 +3887,19 @@
         "explanation": "All repeated copies are removed, leaving the first value."
       }
     ],
-    "inputFormat": "Read N followed by N integers. Print the remaining distinct values in original order.",
-    "outputFormat": [
+    "inputFormat": "N, then N integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "0 <= N <= 100000",
       "-1000000000 <= array[i] <= 1000000000"
     ],
-    "constraints": "Use a set to test whether a value has already been emitted; append only first occurrences.",
-    "hint": "O(n) expected",
-    "approach": "O(n) expected",
-    "time": "O(n)"
+    "hint": "Track values already emitted in a set.",
+    "approach": "Track values already emitted in a set. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n)",
+    "space": "O(n)"
   },
   "Valid Brackets": {
-    "statement": "Determine whether a string containing only (), [], and {} is properly balanced and nested. Every opening bracket must be closed by the same type.",
+    "statement": "Check whether (), [], and {} brackets are correctly matched and nested. Determine whether a string containing only (), [], and {} is properly balanced and nested. Every opening bracket must be closed by the same type.",
     "examples": [
       {
         "input": "{[()]}",
@@ -3892,18 +3912,19 @@
         "explanation": "The closing bracket does not match the most recent unmatched opening bracket."
       }
     ],
-    "inputFormat": "One bracket string. Print YES if valid, otherwise NO.",
-    "outputFormat": [
+    "inputFormat": "One bracket string (1?10? characters)",
+    "outputFormat": "Print YES or NO.",
+    "constraints": [
       "0 <= s.length <= 100000",
       "s contains only the six bracket characters."
     ],
-    "constraints": "Push opening brackets onto a stack; for each closing bracket, verify and remove the matching stack top.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(n)"
+    "hint": "Push openings; each closing bracket must match stack top.",
+    "approach": "Push openings; each closing bracket must match stack top. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(n)",
+    "space": "O(n)"
   },
   "Roman to Integer": {
-    "statement": "Convert a valid Roman numeral into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
+    "statement": "Convert a valid Roman numeral to an integer (1?3999). Convert a valid Roman numeral into its integer value. Subtractive pairs such as IV and IX must be interpreted correctly.",
     "examples": [
       {
         "input": "MCMXCIV",
@@ -3916,18 +3937,19 @@
         "explanation": "L + V + III = 58."
       }
     ],
-    "inputFormat": "One valid Roman numeral. Print its integer value.",
-    "outputFormat": [
+    "inputFormat": "One Roman numeral",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= value <= 3999",
       "Input is a valid uppercase Roman numeral."
     ],
-    "constraints": "Scan symbols from left to right; subtract a value when it is smaller than the next symbol, otherwise add it.",
-    "hint": "O(n)",
-    "approach": "O(n)",
-    "time": "O(1)"
+    "hint": "Subtract a symbol when the next symbol is larger; otherwise add.",
+    "approach": "Subtract a symbol when the next symbol is larger; otherwise add. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Binary Search Position": {
-    "statement": "In a sorted array of distinct integers, find the 1-based position of X. Print -1 if X is absent. The required running time is logarithmic.",
+    "statement": "Find X?s 1-based position in a sorted distinct array, or ?1 in O(log N). In a sorted array of distinct integers, find the 1-based position of X. Print -1 if X is absent. The required running time is logarithmic.",
     "examples": [
       {
         "input": "6 23 / 2 5 8 12 16 23",
@@ -3940,18 +3962,19 @@
         "explanation": "The target 4 does not occur in the sorted array."
       }
     ],
-    "inputFormat": "First line contains N and X; second line contains N sorted integers. Print the 1-based index or -1.",
-    "outputFormat": [
+    "inputFormat": "First line N X; second line sorted integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 1000000",
       "Array values are strictly increasing."
     ],
-    "constraints": "Maintain a search interval and discard the half that cannot contain X after each comparison.",
-    "hint": "O(log n)",
-    "approach": "O(log n)",
-    "time": "O(1)"
+    "hint": "Use lo, hi, and mid; discard the half that cannot contain X.",
+    "approach": "Use lo, hi, and mid; discard the half that cannot contain X. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Bubble Sort Swaps": {
-    "statement": "Sort the array into ascending order using adjacent swaps and report the total number of swaps performed. All values are distinct.",
+    "statement": "Count adjacent swaps used by bubble sort to order distinct values. Sort the array into ascending order using adjacent swaps and report the total number of swaps performed. All values are distinct.",
     "examples": [
       {
         "input": "5 / 5 1 4 2 8",
@@ -3964,18 +3987,19 @@
         "explanation": "The input is already sorted, so no swaps are needed."
       }
     ],
-    "inputFormat": "Read N followed by N distinct integers. Print the swap count.",
-    "outputFormat": [
+    "inputFormat": "N (1?1000), then N distinct integers",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 1000",
       "All array values are distinct."
     ],
-    "constraints": "Simulate bubble sort and increment the counter whenever two adjacent elements are exchanged.",
-    "hint": "O(n²)",
-    "approach": "O(n²)",
-    "time": "O(1)"
+    "hint": "Simulate swaps; count inversions.",
+    "approach": "Simulate swaps; count inversions. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1)",
+    "space": "O(1)"
   },
   "Longest Common Prefix": {
-    "statement": "Find the longest string that is a prefix of every input word. If no non-empty prefix is shared, print an empty result marker.",
+    "statement": "Find the longest prefix shared by every lowercase word, or ?1. Find the longest string that is a prefix of every input word. If no non-empty prefix is shared, print an empty result marker.",
     "examples": [
       {
         "input": "flower / flow / flight",
@@ -3988,15 +4012,16 @@
         "explanation": "The words do not share their first character, so the common prefix is empty."
       }
     ],
-    "inputFormat": "Read N followed by N words. Print the longest common prefix, or (empty) if none exists.",
-    "outputFormat": [
+    "inputFormat": "N, then N words on separate lines",
+    "outputFormat": "Print the result requested in the problem statement.",
+    "constraints": [
       "1 <= N <= 10000",
       "1 <= word.length <= 200",
       "Words contain lowercase English letters."
     ],
-    "constraints": "Start with the first word as the candidate prefix and shorten it until every other word begins with it.",
-    "hint": "O(total characters compared)",
-    "approach": "O(total characters compared)",
-    "time": "O(1) auxiliary space apart from the prefix string"
+    "hint": "Start with the first word and shorten until all words match it.",
+    "approach": "Start with the first word and shorten until all words match it. Follow the stated algorithm and handle the boundary cases described in the constraints.",
+    "time": "O(1) auxiliary space apart from the prefix string",
+    "space": "O(1) auxiliary space apart from the prefix string"
   }
 }
