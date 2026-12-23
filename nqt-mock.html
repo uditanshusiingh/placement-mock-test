@@ -987,8 +987,8 @@ function drawAdvancedCodingPractice(){
 let sectionOnlyMode=false,sectionOnlyIndex=-1;
 function startSectionPractice(sectionIndex){
  if(isMobileDevice()){showMobileDeviceNotice();return}
- requestExamFullscreen();
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
+ requestExamFullscreen();
  if(sectionIndex===0){showNumericalPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
