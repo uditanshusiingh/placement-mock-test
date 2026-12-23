@@ -1175,3 +1175,19 @@ aside>b{font-size:14px}
  .test-section-card[role="button"]{padding:14px}
  .test-section-card h3{font-size:15px}
 }
+
+
+/* GATE CSE mock exam layout */
+.gate-exam-layout .gate-question-panel{min-width:0}
+.gate-question-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--muted,#667085);font-size:.86rem;font-weight:700}
+.gate-option{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin:10px 0;border:1px solid var(--border,#d9dee8);border-radius:12px;cursor:pointer;line-height:1.5}
+.gate-option input{margin-top:4px;flex:0 0 auto}
+.gate-nat-label{display:block;margin:18px 0 8px;font-weight:700}
+#gate-nat-answer{width:min(100%,360px);padding:12px;border:1px solid var(--border,#d9dee8);border-radius:10px;background:var(--surface,#fff);color:inherit;font:inherit}
+.gate-palette{position:sticky;top:16px;align-self:start;min-width:230px}
+.gate-palette .pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.gate-palette .pal button{min-width:0;min-height:36px}
+.gate-palette-legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;color:var(--muted,#667085);font-size:.75rem}
+.gate-submit-button{width:100%}
+.gate-question-actions{flex-wrap:wrap}
+@media(max-width:800px){.gate-exam-layout{grid-template-columns:minmax(0,1fr)}.gate-palette{position:static;min-width:0}.gate-palette .pal{grid-template-columns:repeat(8,minmax(0,1fr))}}
