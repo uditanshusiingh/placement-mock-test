@@ -1155,5 +1155,195 @@
     "hint": "Maintain two pointers and update one with a delay of n steps.",
     "time": "",
     "space": ""
+  },
+  "Copy List with Random Pointer": {
+    "examples": [
+      {
+        "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [[1,1],[2,1]]",
+        "output": "[[1,1],[2,1]]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [[3,null],[3,0],[3,null]]",
+        "output": "[[3,null],[3,0],[3,null]]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "0 <= n <= 1000",
+      "-104 <= Node.val <= 104",
+      "Node.random is null or is pointing to some node in the linked list."
+    ],
+    "hint": "Just iterate the linked list and create copies of the nodes on the go. Since a node can be referenced from multiple nodes due to the random pointers, ensure you are not making multiple copies of the same node.",
+    "time": "",
+    "space": ""
+  },
+  "Add Two Numbers": {
+    "examples": [
+      {
+        "input": "l1 = [2,4,3], l2 = [5,6,4]",
+        "output": "[7,0,8]",
+        "explanation": "342 + 465 = 807."
+      },
+      {
+        "input": "l1 = [0], l2 = [0]",
+        "output": "[0]",
+        "explanation": ""
+      },
+      {
+        "input": "l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]",
+        "output": "[8,9,9,9,0,0,0,1]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "The number of nodes in each linked list is in the range [1, 100].",
+      "0 <= Node.val <= 9",
+      "It is guaranteed that the list represents a number that does not have leading zeros."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "LRU Cache": {
+    "examples": [],
+    "constraints": [
+      "1 <= capacity <= 3000",
+      "0 <= key <= 104",
+      "0 <= value <= 105",
+      "At most 2 * 105 calls will be made to get and put."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Merge K Sorted Lists": {
+    "examples": [
+      {
+        "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+        "output": "[1,1,2,3,4,4,5,6]",
+        "explanation": "The linked-lists are: [ 1->4->5, 1->3->4, 2->6 ] merging them into one sorted linked list: 1->1->2->3->4->4->5->6"
+      },
+      {
+        "input": "lists = []",
+        "output": "[]",
+        "explanation": ""
+      },
+      {
+        "input": "lists = [[]]",
+        "output": "[]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "k == lists.length",
+      "0 <= k <= 104",
+      "0 <= lists[i].length <= 500",
+      "-104 <= lists[i][j] <= 104",
+      "lists[i] is sorted in ascending order.",
+      "The sum of lists[i].length will not exceed 104."
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Reverse Nodes in K-Group": {
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], k = 2",
+        "output": "[2,1,4,3,5]",
+        "explanation": ""
+      },
+      {
+        "input": "head = [1,2,3,4,5], k = 3",
+        "output": "[3,2,1,4,5]",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "The number of nodes in the list is n.",
+      "1 <= k <= n <= 5000",
+      "0 <= Node.val <= 1000"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Single Number": {
+    "examples": [
+      {
+        "input": "nums = [2,2,1]",
+        "output": "1",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [4,1,2,1,2]",
+        "output": "4",
+        "explanation": ""
+      },
+      {
+        "input": "nums = [1]",
+        "output": "1",
+        "explanation": ""
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 3 * 104",
+      "-3 * 104 <= nums[i] <= 3 * 104",
+      "Each element in the array appears twice except for one element which appears only once."
+    ],
+    "hint": "Think about the XOR (^) operator's property.",
+    "time": "",
+    "space": ""
+  },
+  "Number of 1 Bits": {
+    "examples": [
+      {
+        "input": "n = 11",
+        "output": "3",
+        "explanation": "The input binary string 1011 has a total of three set bits."
+      },
+      {
+        "input": "n = 128",
+        "output": "1",
+        "explanation": "The input binary string 10000000 has a total of one set bit."
+      },
+      {
+        "input": "n = 2147483645",
+        "output": "30",
+        "explanation": "The input binary string 1111111111111111111111111111101 has a total of thirty set bits."
+      }
+    ],
+    "constraints": [
+      "1 <= n <= 231 - 1"
+    ],
+    "hint": "",
+    "time": "",
+    "space": ""
+  },
+  "Counting Bits": {
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "[0,1,1]",
+        "explanation": "0 --> 0 1 --> 1 2 --> 10"
+      },
+      {
+        "input": "n = 5",
+        "output": "[0,1,1,2,1,2]",
+        "explanation": "0 --> 0 1 --> 1 2 --> 10 3 --> 11 4 --> 100 5 --> 101"
+      }
+    ],
+    "constraints": [
+      "0 <= n <= 105"
+    ],
+    "hint": "You should make use of what you have produced already.",
+    "time": "",
+    "space": ""
   }
 }
