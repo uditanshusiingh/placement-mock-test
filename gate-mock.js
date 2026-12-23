@@ -24,7 +24,7 @@ function gateConfirmSubmit(){gateSaveCurrent();if(confirm('Submit GATE CSE Mock 
 function gateHandleKeydown(event){
  if(!gateStarted||event.altKey||event.ctrlKey||event.metaKey)return;
  const target=event.target,tag=target&&target.tagName?target.tagName.toLowerCase():'';
- if(tag==='input'||tag==='textarea'||tag==='select'||target.isContentEditable)return;
+ if((tag==='input'&&!['radio','checkbox'].includes(target.type))||tag==='textarea'||tag==='select'||target.isContentEditable)return;
  const key=event.key.toLowerCase(),q=GATE_CSE_MOCK_1[gateIndex];
  if(key==='arrowleft'||key==='p'){event.preventDefault();gateSaveCurrent();gateMove(-1);return;}
  if(key==='arrowright'||key==='n'){event.preventDefault();gateSaveCurrent();gateMove(1);return;}
