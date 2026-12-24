@@ -500,7 +500,7 @@ PYTHON_DRIVERS = {
 99: 'lines=data.splitlines(); n=int(lines[0]); points=[list(map(int,x.split())) for x in lines[1:n+1]]; k=int(lines[n+1]); out="\\n".join(" ".join(map(str,row)) for row in sol.kClosest(points,k))',
 100: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.findKthLargest(v[1:n+1],v[n+1]))',
 101: 'lines=data.splitlines(); tasks=lines[0].split(); cooldown=int(lines[1]); out=str(sol.leastInterval(tasks,cooldown))',
-102: 'lines=data.splitlines(); n=int(lines[0]); ops=[list(map(int,x.split())) for x in lines[1:n+1]]; out="\\n".join(" ".join(map(str,row)) for row in sol.designTwitter(ops))'
+102: 'lines=data.splitlines(); n=int(lines[0]); ops=[list(map(int,x.split())) for x in lines[1:n+1]]; out="\\n".join(" ".join(map(str,row)) for row in sol.designTwitter(ops))',
 103: 'v=list(map(int,data.split()));q=v[0];ops=[[v[1+2*i],v[2+2*i]] for i in range(q)];out="\n".join(sol.medianFinder(ops))',
 104: 'v=list(map(int,data.split()));n=v[0];r=sorted(sol.subsets(v[1:1+n]));out="\n".join(" ".join(map(str,row)) if row else "#" for row in r)',
 105: 'v=list(map(int,data.split()));n=v[0];target=v[n+1];r=sorted([sorted(row) for row in sol.combinationSum(v[1:n+1],target)]);out="\n".join(" ".join(map(str,row)) for row in r)',
@@ -631,7 +631,7 @@ JAVA_DRIVERS = {
 99:'int n=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();row.add(sc.nextInt());row.add(sc.nextInt());p.add(row);}int k=sc.nextInt();List<List<Integer>>out=sol.kClosest(p,k);for(List<Integer>row:out){System.out.println(row.get(0)+" "+row.get(1));}',
 100:'int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();int k=sc.nextInt();System.out.print(sol.findKthLargest(v,k));',
 101:'int n=sc.nextInt();List<String>tasks=new ArrayList<>();for(int i=0;i<n;i++)tasks.add(sc.next());int cooldown=sc.nextInt();System.out.print(sol.leastInterval(tasks,cooldown));',
-102:'int n=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<3;j++)row.add(sc.nextInt());ops.add(row);}List<List<Integer>>out=sol.designTwitter(ops);for(List<Integer>row:out){for(int j=0;j<row.size();j++){if(j>0)System.out.print(" ");System.out.print(row.get(j));}System.out.println();}'
+102:'int n=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<3;j++)row.add(sc.nextInt());ops.add(row);}List<List<Integer>>out=sol.designTwitter(ops);for(List<Integer>row:out){for(int j=0;j<row.size();j++){if(j>0)System.out.print(" ");System.out.print(row.get(j));}System.out.println();}',
 103:'int q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){List<Integer>row=new ArrayList<>();row.add(sc.nextInt());row.add(sc.nextInt());ops.add(row);}List<String>out=sol.medianFinder(ops);for(int i=0;i<out.size();i++){if(i>0)System.out.println();System.out.print(out.get(i));}',
 104:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();List<List<Integer>>r=sol.subsets(a);r.sort((x,y)->{int z=Math.min(x.size(),y.size());for(int i=0;i<z;i++){int c=Integer.compare(x.get(i),y.get(i));if(c!=0)return c;}return Integer.compare(x.size(),y.size());});for(int i=0;i<r.size();i++){if(i>0)System.out.println();if(r.get(i).isEmpty()){System.out.print("#");continue;}for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
 105:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int target=sc.nextInt();List<List<Integer>>r=sol.combinationSum(a,target);for(List<Integer>x:r)Collections.sort(x);r.sort((x,y)->{int z=Math.min(x.size(),y.size());for(int i=0;i<z;i++){int c=Integer.compare(x.get(i),y.get(i));if(c!=0)return c;}return Integer.compare(x.size(),y.size());});for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
@@ -765,7 +765,7 @@ C_DRIVERS = {
 99:'int n;scanf("%d",&n);IntMatrix p=read_int_matrix(n,2);int k;scanf("%d",&k);IntMatrix out=kClosest(p,k);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}',
 100:'int n;scanf("%d",&n);IntArray v=read_ints(n);int k;scanf("%d",&k);printf("%d",findKthLargest(v,k));',
 101:'int n;scanf("%d",&n);StringArray tasks=read_words(n);int cooldown;scanf("%d",&cooldown);printf("%d",leastInterval(tasks,cooldown));',
-102:'int n;scanf("%d",&n);IntMatrix ops=read_int_matrix(n,3);IntMatrix out=designTwitter(ops);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}'
+102:'int n;scanf("%d",&n);IntMatrix ops=read_int_matrix(n,3);IntMatrix out=designTwitter(ops);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}',
 103:'int q;scanf("%d",&q);IntMatrix ops=read_int_matrix(q,2);StringArray out=medianFinder(ops);for(int i=0;i<out.size;i++){if(i)putchar(10);printf("%s",out.data[i]);}',
 104:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntMatrix r=subsets(a);for(int i=0;i<r.size;i++){if(i)putchar(10);if(r.data[i].size==0){putchar(35);continue;}print_ints(r.data[i]);}',
 105:'int n;scanf("%d",&n);IntArray a=read_ints(n);int target;scanf("%d",&target);IntMatrix r=combinationSum(a,target);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
