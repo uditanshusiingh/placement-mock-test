@@ -184,6 +184,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             73:"3\\n7 1\\n13 0\\n11 2\\n",74:"3 3\\n2 4 3\\n5 6 4\\n",
             75:"2 5\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2\\n",
             76:"3\\n3 1 4 5\\n3 1 3 4\\n2 2 6\\n",77:"5 2\\n1 2 3 4 5\\n",
+            78:"5\\n4 1 2 1 2\\n",79:"11\\n",80:"5\\n",81:"2 3\\n",82:"7\\n4 2 7 1 3 6 9\\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
