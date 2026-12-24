@@ -4,7 +4,7 @@ import json, os, re, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict, deque
 import runner
 
-JUDGE0_BASE_URL = os.environ.get("JUDGE0_URL", "https://ce.judge0.com").rstrip("/")
+JUDGE0_BASE_URL = os.environ.get("JUDGE0_URL", "https://api.onlinecompiler.io/api/judge0").rstrip("/")
 JUDGE0_AUTH_TOKEN = os.environ.get("JUDGE0_AUTH_TOKEN", "")
 LANGUAGES = {"c", "cpp", "java", "python"}
 RUNS_PER_MINUTE = 6
@@ -75,7 +75,7 @@ def prepare_cases(payload: dict):
         hidden_index = mock * 2 + problem if mock in (0, 1) else None
         if hidden_index is not None and hidden_index < len(runner.HIDDEN_TESTS):
             cases.extend(runner.HIDDEN_TESTS[hidden_index])
-    if not cases or len(cases) > 100: raise RunnerError("This run has an invalid number of test cases.")
+    if not cases or len(cases) > 32: raise RunnerError("This run exceeds the OnlineCompiler Free plan pending limit of 32 test cases. Reduce the test cases and try again.")
     if any(not isinstance(stdin, str) or (expected is not None and not isinstance(expected, str)) for stdin, expected in cases):
         raise RunnerError("The selected test cases are invalid.")
     return language, source, cases, visible_count, custom_mode, submit_mode
@@ -85,10 +85,16 @@ def create_submissions(payload: dict):
     language_code = language_id(language)
     submissions = [{"language_id":language_code,"source_code":source,"stdin":test_input,
         **({} if custom_mode else {"expected_output":expected}),"cpu_time_limit":2,
-        "wall_time_limit":5,"memory_limit":128000,"enable_network":False} for test_input,expected in cases]
-    created = judge0_request("/submissions/batch?base64_encoded=false","POST",{"submissions":submissions},timeout=15)
-    tokens = [item.get("token") for item in created if isinstance(item,dict) and item.get("token")]
-    if len(tokens) != len(cases): raise RunnerError("Judge0 did not accept all test cases. Please retry.")
+        "wall_time_limit":5} for test_input,expected in cases]
+    # OnlineCompiler's Judge0-compatible endpoint accepts at most 20 submissions per batch.
+    tokens = []
+    for start in range(0, len(submissions), 20):
+        batch = submissions[start:start + 20]
+        created = judge0_request("/submissions/batch?base64_encoded=false","POST",{"submissions":batch},timeout=15)
+        batch_tokens = [item.get("token") for item in created if isinstance(item,dict) and item.get("token")]
+        if len(batch_tokens) != len(batch):
+            raise RunnerError("OnlineCompiler did not accept all test cases. Check your API quota and try again.")
+        tokens.extend(batch_tokens)
     metadata = []
     for index,(test_input,expected) in enumerate(cases):
         hidden = index >= visible_count
