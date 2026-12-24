@@ -369,7 +369,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
             if is_practice:
-                if not isinstance(practice_problem, int) or isinstance(practice_problem, bool) or not 0 <= practice_problem < len(PRACTICE_TESTS):
+                if not isinstance(practice_problem, int) or isinstance(practice_problem, bool) or practice_problem < 0:
                     self.send_json(400, {"error": "Choose a valid practice problem."})
                     return
                 if is_custom:
@@ -377,8 +377,11 @@ class Handler(SimpleHTTPRequestHandler):
                         self.send_json(400, {"error": "Custom input must be text up to 16 KB."})
                         return
                     cases = [(custom_input, None)]
-                else:
+                elif practice_problem < len(PRACTICE_TESTS):
                     cases = PRACTICE_TESTS[practice_problem]
+                else:
+                    self.send_json(400, {"error": "Enter custom input for this problem before running it."})
+                    return
             else:
                 if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
                     self.send_json(400, {"error": "Choose a supported language and coding problem."})
