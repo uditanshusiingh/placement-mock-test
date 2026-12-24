@@ -326,7 +326,7 @@ PYTHON_DRIVERS = {
 42: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxArea(v[1:1+n]))',
 43: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.trap(v[1:1+n]))',
 44: 's=data.rstrip("\\n"); out="true" if sol.isValid(s) else "false"',
-45: 'lines=data.splitlines(); q=int(lines[0]); ops=[];\nfor line in lines[1:1+q]:\n p=line.split(); ops.append([{"push":1,"pop":2,"top":3,"getMin":4}[p[0]], int(p[1]) if len(p)>1 else 0])\nr=sol.minStack(ops); out="\\n".join(map(str,r))',
+45: 'lines=data.splitlines(); q=int(lines[0]); ops=[];\n    for line in lines[1:1+q]:\n        p=line.split(); ops.append([{"push":1,"pop":2,"top":3,"getMin":4}[p[0]], int(p[1]) if len(p)>1 else 0])\n    r=sol.minStack(ops); out="\\n".join(map(str,r))',
 46: 'v=data.split(); n=int(v[0]); out=str(sol.evalRPN(v[1:1+n]))',
 47: 'n=int(data.strip()); out="\\n".join(sol.generateParenthesis(n))',
 48: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.dailyTemperatures(v[1:1+n])))',
