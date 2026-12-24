@@ -32,7 +32,6 @@ STATIC_ASSETS = {
     "/gate-mock.js",
     "/numerical-pdf-bank.js",
     "/assets/gate/cs_2021.pdf",
-    "/assets/gate/cs_2022.pdf",
 }
 VISIBLE_TESTS = [
     [
