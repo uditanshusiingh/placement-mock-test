@@ -1283,7 +1283,7 @@ function drawPracticeCoding(problemIndex){
  }else host.textContent='Monaco Editor loader is unavailable. Refresh and try again.';
  app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor){editor.dispose();editor=null}lang=btn.dataset.practiceLang;editorLanguage=lang;drawPracticeCoding(problemIndex)});
  reset.onclick=()=>{if(!editor)return;editor.setValue(CODE_TEMPLATES[lang])};
- submit.onclick=()=>{if(!editor)return;saved[lang]=editor.getValue();practiceSubmitted[problemIndex]=saved;savePracticeSubmitted();const out=app.querySelector('#practice-results');out.textContent='Submitted code saved in this browser for this problem and language.';};
+ submit.onclick=()=>{if(!editor)return;saved[lang]=editor.getValue();practiceSubmitted[problemIndex]=saved;savePracticeSubmitted();};
  run.onclick=async()=>{
   if(!editor)return;
   const source=editor.getValue();
