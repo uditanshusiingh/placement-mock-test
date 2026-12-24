@@ -1,4 +1,8 @@
+import shutil
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from advanced_function_runner import AdvancedRunnerError, CPP, starter, wrap_source
 
@@ -13,6 +17,23 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                 wrapped = wrap_source("cpp", template, problem_index)
                 self.assertIn("int main()", wrapped)
                 self.assertIn(driver.strip(), wrapped)
+
+    def test_all_generated_drivers_are_valid_cpp(self):
+        compiler = shutil.which("g++")
+        if not compiler:
+            self.skipTest("g++ is not installed")
+        for problem_index in CPP:
+            with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
+                source = starter("cpp", problem_index)
+                source = source.replace("// TODO: implement this method", "return {};")
+                source = wrap_source("cpp", source, problem_index)
+                path = Path(temp) / "main.cpp"
+                path.write_text(source, encoding="utf-8")
+                result = subprocess.run(
+                    [compiler, "-std=c++17", "-fsyntax-only", str(path)],
+                    capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_problem_specific_signatures(self):
         self.assertIn("bool isPalindrome(string s)", starter("cpp", 0))
