@@ -396,7 +396,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             if advanced_practice:
                 from advanced_function_runner import wrap_source
-                source = wrap_source(language, source)
+                source = wrap_source(language, source, practice_problem)
             visible_count = 1 if is_practice else 0
             if not is_practice:
                 test_problem = problem
