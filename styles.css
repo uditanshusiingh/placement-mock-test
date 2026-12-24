@@ -1549,3 +1549,10 @@ body.exam-warning-open{overflow:hidden!important}
 .gate-strength-grid article{display:grid;gap:5px}.gate-strength-grid small,.gate-strength-grid span{color:var(--muted);font-size:12px}
 .gate-strength-grid b{font-size:18px}.gate-result-tip{padding:12px;border-left:3px solid #287bb6;background:var(--surface)}
 @media(max-width:700px){.gate-section-navigation{flex-wrap:wrap}.gate-nav-tools{width:100%;justify-content:flex-end;padding:2px 4px 4px}.gate-result-sections,.gate-strength-grid{grid-template-columns:1fr}}
+
+/* TCS mock result: strongest and weakest section summaries. */
+.result-strength-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.result-strength-grid article{display:grid;gap:5px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.result-strength-grid small,.result-strength-grid span{color:var(--muted);font-size:12px}
+.result-strength-grid b{font-size:17px}
+@media(max-width:650px){.result-strength-grid{grid-template-columns:1fr}}
