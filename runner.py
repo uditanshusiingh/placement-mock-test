@@ -369,7 +369,12 @@ class Handler(SimpleHTTPRequestHandler):
             mock = request.get("mock", 0)
             source = request.get("source", "")
             is_practice = practice_problem is not None
+            advanced_practice = request.get("advancedPractice") is True
+            is_custom = request.get("custom") is True
             submit_mode = request.get("submit") is True
+            if advanced_practice and not is_practice:
+                self.send_json(400, {"error": "Function-based execution is available only in Advanced Coding practice."})
+                return
             if not isinstance(language, str) or language not in LANGUAGES or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
@@ -389,6 +394,9 @@ class Handler(SimpleHTTPRequestHandler):
             if not source.strip() or len(source) > 64_000:
                 self.send_json(400, {"error": "Enter code (maximum 64 KB)."})
                 return
+            if advanced_practice:
+                from advanced_function_runner import wrap_source
+                source = wrap_source(language, source)
             visible_count = 1 if is_practice else 0
             if not is_practice:
                 test_problem = problem
