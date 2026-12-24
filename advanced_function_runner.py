@@ -292,6 +292,63 @@ def _python_driver(problem_index: int) -> str:
     )
 
 
+
+
+JAVA_DRIVERS = {
+0:'String s=sc.nextLine(); System.out.print(sol.isPalindrome(s)?"YES":"NO");',
+1:'String s=sc.nextLine(); int[] r=sol.countVowelsConsonants(s); System.out.print(r[0]+" "+r[1]);',
+2:'System.out.print(sol.factorial(sc.nextInt()));',
+3:'System.out.print(sol.fib(sc.nextInt()));',
+4:'System.out.print(sol.isPrime(sc.nextInt())?"YES":"NO");',
+5:'long a=sc.nextLong(), b=sc.nextLong(); List<Long> r=sol.gcdLcm(a,b); System.out.print(r.get(0)+" "+r.get(1));',
+6:'System.out.print(sol.isArmstrong(sc.nextLong())?"YES":"NO");',
+7:'List<Long> r=sol.digitSumReverse(sc.nextLong()); System.out.print(r.get(0)+" "+r.get(1));',
+8:'int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); System.out.print(sol.secondLargest(a));',
+9:'String s=sc.nextLine(); System.out.print(sol.charFrequency(s));',
+10:'String a=sc.nextLine(), b=sc.nextLine(); System.out.print(sol.isAnagram(a,b)?"YES":"NO");',
+11:'int n=sc.nextInt(),k=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); int[] r=sol.rotateLeft(a,k); for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+12:'int n=sc.nextInt(); int[] a=new int[Math.max(0,n-1)]; for(int i=0;i<a.length;i++)a[i]=sc.nextInt(); System.out.print(sol.missingNumber(n,a));',
+13:'int n=sc.nextInt(),t=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); System.out.print(sol.hasPairSum(a,t)?"YES":"NO");',
+14:'int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); System.out.print(sol.maxSubArray(a));',
+15:'System.out.print(sol.toBinary(sc.nextInt()));',
+16:'List<List<Integer>> r=sol.generate(sc.nextInt()); for(int i=0;i<r.size();i++){if(i>0)System.out.println(); for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+17:'int n=sc.nextInt(); List<List<Integer>> a=new ArrayList<>(); for(int i=0;i<n;i++){List<Integer> row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());a.add(row);} List<Long> r=sol.diagonalSums(a);System.out.print(r.get(0)+" "+r.get(1));',
+18:'String s=sc.nextLine(); List<String> r=sol.wordCountLongest(s);System.out.print(r.get(0)+" "+r.get(1));',
+19:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.removeDuplicates(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+20:'String s=sc.nextLine();System.out.print(sol.isValid(s)?"YES":"NO");',
+21:'System.out.print(sol.romanToInt(sc.next()));',
+22:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.searchPosition(a,t));',
+23:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.bubbleSortSwaps(a));',
+24:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());String r=sol.longestCommonPrefix(a);System.out.print(r.isEmpty()?"-1":r);',
+25:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.twoSum(a,t);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+26:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.containsDuplicate(a)?"true":"false");',
+27:'String a=sc.nextLine(),b=sc.nextLine();System.out.print(sol.isAnagram(a,b)?"true":"false");',
+28:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());List<List<String>>r=sol.groupAnagrams(a);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+29:'int n=sc.nextInt(),k=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.topKFrequent(a,k);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+30:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.productExceptSelf(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+31:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.longestConsecutive(a));',
+32:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.search(a,t));',
+33:'int m=sc.nextInt(),n=sc.nextInt(),t=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());a.add(row);}System.out.print(sol.searchMatrix(a,t)?"YES":"NO");',
+34:'int n=sc.nextInt(),h=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.minEatingSpeed(a,h));',
+35:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.findMin(a));',
+36:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.search(a,t));',
+37:'int n=sc.nextInt();List<List<String>>ops=new ArrayList<>();for(int i=0;i<n;i++){String op=sc.next(),key=sc.next();List<String> row=new ArrayList<>();row.add(op);row.add(key);if(op.equals("set")){row.add(sc.next());row.add(sc.next());}else row.add(sc.next());ops.add(row);}List<String>r=sol.timeMap(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+38:'int n=sc.nextInt(),m=sc.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=sc.nextInt();for(int i=0;i<m;i++)b[i]=sc.nextInt();System.out.print(sol.findMedianSortedArrays(a,b));',
+}
+
+def _java_driver(problem_index: int) -> str:
+    return (
+        "\npublic class Main {\n"
+        " public static void main(String[] args) {\n"
+        "  try {\n"
+        "   Scanner sc = new Scanner(System.in); Solution sol = new Solution();\n"
+        "   if (" + str(problem_index) + " == 0 || " + str(problem_index) + " == 1 || " + str(problem_index) + " == 9 || " + str(problem_index) + " == 10 || " + str(problem_index) + " == 18 || " + str(problem_index) + " == 20 || " + str(problem_index) + " == 27) { /* line-oriented input */ }\n"
+        "   " + JAVA_DRIVERS[problem_index] + "\n"
+        "  } catch(Exception e) { System.exit(2); }\n"
+        " }\n}\n"
+    )
+
+
 def wrap_source(language: str, source: str, problem_index: int | None = None) -> str:
     if not isinstance(source, str) or not source.strip():
         raise AdvancedRunnerError("Write your Solution method before running tests.")
@@ -304,4 +361,6 @@ def wrap_source(language: str, source: str, problem_index: int | None = None) ->
         return source.rstrip() + driver
     if language == "python":
         return source.rstrip() + _python_driver(problem_index)
+    if language == "java":
+        return source.rstrip() + _java_driver(problem_index)
     raise AdvancedRunnerError("Typed execution drivers for this language are not yet available.")
