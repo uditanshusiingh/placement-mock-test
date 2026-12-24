@@ -1333,11 +1333,9 @@ function openExamInfoModal(title,kicker,content){
 }
 function closeExamInfoModal(){const overlay=document.getElementById('mock-info-overlay');if(!overlay)return;if(overlay._closeKeyHandler)document.removeEventListener('keydown',overlay._closeKeyHandler);overlay.remove();}
 function tcsQuestionPaperMarkup(){
- return '<div class="mock-paper-intro"><span class="mock-paper-chip">TCS NQT STYLE</span><span class="mock-paper-chip">'+S.length+' sections</span><span class="mock-paper-chip">Mock Test '+(selectedMock+1)+'</span></div>'+S.map((section,si)=>{
- const coding=section.coding!==undefined?codingProblemsForMock(selectedMock):[],count=section.coding!==undefined?coding.length:section.q.length;
- return '<section class="mock-paper-section"><header><div><span class="mock-paper-section-no">SECTION '+(si+1)+'</span><h3>'+escapeHtml(section.n)+'</h3></div><span class="mock-paper-count">'+count+' '+(section.coding!==undefined?'problems':'questions')+'</span></header>'+(section.coding!==undefined?coding.map((p,k)=>'<article class="mock-paper-question"><b>Problem '+(k+1)+'</b><p>'+escapeHtml(p.title||p.name||'Coding problem '+(k+1))+'</p></article>').join(''):section.q.map((q,k)=>'<article class="mock-paper-question"><b>Question '+(k+1)+'</b><p>'+escapeHtml(q[0])+'</p><ol type="A">'+q[1].map(o=>'<li>'+escapeHtml(o)+'</li>').join('')+'</ol></article>').join(''))+'</section>';
- }).join('');
+ return '<div class="mock-paper-summary"><div class="mock-paper-summary-title">Question Paper · Mock Test '+(selectedMock+1)+'</div><ol>'+S.map(function(section){const count=section.coding!==undefined?codingProblemsForMock(selectedMock).length:section.q.length;return '<li>'+escapeHtml(section.n)+' — '+count+' '+(section.coding!==undefined?'questions':'questions')+'</li>';}).join('')+'</ol></div>';
 }
+
 function showTcsExamInstructions(){const content=mockInstructionsMarkup().replace(/<div class="instructions-nav">[\s\S]*?<\/div>/,'').replace(/<div class="instructions-start">[\s\S]*?<\/div>/,'');openExamInfoModal('Test instructions','BEFORE YOU BEGIN',content);}
 function start(n){if(n===0){if(!sectionMobilePractice)requestExamFullscreen();examActive=true;examViolations=0;examFinishing=false;document.body.classList.add('exam-active')}s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
 function left(){const t=Math.max(0,Math.ceil((end-Date.now())/1000));return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}

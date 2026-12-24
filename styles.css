@@ -1359,3 +1359,19 @@ aside>b{font-size:14px}
 .mock-paper-question li{padding:2px 0}
 body:has(.mock-info-overlay){overflow:hidden}
 @media(max-width:650px){.mock-info-overlay{padding:0}.mock-info-dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.mock-info-header{padding:13px 15px}.mock-info-footer{padding:10px 14px}.mock-info-footer span{max-width:60%}}
+
+/* Compact dialog sizing: keeps the running mock visible around the modal. */
+.mock-info-overlay{padding:16px}
+.mock-info-dialog{width:min(760px,calc(100vw - 32px));height:auto;max-height:min(78dvh,760px);min-height:0;border-radius:16px}
+.mock-info-header{padding:13px 18px}
+.mock-info-header h2{font-size:clamp(17px,2vw,22px)}
+.mock-info-content{padding:16px 20px}
+.mock-info-content .instructions-page{max-height:none}
+.mock-info-footer{padding:10px 16px}
+.mock-info-footer button{padding:9px 18px}
+.mock-paper-summary{padding:18px 20px;border:1px solid #c9dbea;border-radius:13px;background:linear-gradient(145deg,#fff,#f1f7fc);box-shadow:0 5px 18px rgba(30,74,108,.07)}
+.mock-paper-summary-title{margin:0 0 14px;padding-bottom:11px;border-bottom:1px solid #d8e5ef;font-size:18px;font-weight:800;color:#1d527a}
+.mock-paper-summary ol{margin:0;padding-left:24px;color:#26394a}
+.mock-paper-summary li{padding:5px 0;font-size:15px;line-height:1.4}
+.mock-paper-summary li::marker{font-weight:800;color:#287bb6}
+@media(max-width:650px){.mock-info-overlay{padding:12px}.mock-info-dialog{width:100%;max-height:82dvh;height:auto;border-radius:14px}.mock-info-header{padding:11px 14px}.mock-info-content{padding:12px}.mock-info-footer{padding:9px 12px}.mock-info-footer span{max-width:none}.mock-paper-summary{padding:14px}.mock-paper-summary li{font-size:14px}}
