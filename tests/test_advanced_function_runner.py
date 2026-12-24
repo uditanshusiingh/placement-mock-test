@@ -8,7 +8,7 @@ from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_so
 
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
-    def test_all_103_supported_problems_have_typed_cpp_methods_and_drivers(self):
+    def test_all_108_supported_problems_have_typed_cpp_methods_and_drivers(self):
         self.assertEqual(set(CPP), set(range(108)))
         for problem_index, (signature, driver) in CPP.items():
             with self.subTest(problem=problem_index):
@@ -84,7 +84,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         for index, signature in expected.items(): self.assertIn(signature, starter("cpp", index))
 
 
-    def test_all_103_problems_have_typed_starters_in_four_languages(self):
+    def test_all_108_problems_have_typed_starters_in_four_languages(self):
         for language in ("c", "cpp", "java", "python"):
             for problem_index in range(108):
                 with self.subTest(language=language, problem=problem_index):
