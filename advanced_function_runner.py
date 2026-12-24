@@ -362,7 +362,7 @@ C_DRIVERS = {
 7:'long long n;scanf("%lld",&n);LongArray r=digitSumReverse(n);printf("%lld %lld",r.data[0],r.data[1]);',
 8:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",secondLargest(a));',
 9:'char *s=read_line();printf("%s",charFrequency(s));',
-10:'char *a=read_line(),*b=read_line();printf("%s",isAnagram(a,b)?"YES":"NO");',
+10:'char *a=dupstr(read_line()),*b=dupstr(read_line());printf("%s",isAnagram(a,b)?"YES":"NO");',
 11:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=rotateLeft(a,k);print_ints(r);',
 12:'int n;scanf("%d",&n);IntArray a=read_ints(n>0?n-1:0);printf("%d",missingNumber(n,a));',
 13:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%s",hasPairSum(a,t)?"YES":"NO");',
@@ -379,7 +379,7 @@ C_DRIVERS = {
 24:'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",r[0]?"":"");',
 25:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);IntArray r=twoSum(a,t);print_ints(r);',
 26:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%s",containsDuplicate(a)?"true":"false");',
-27:'char *a=read_line(),*b=read_line();printf("%s",isAnagram(a,b)?"true":"false");',
+27:'char *a=dupstr(read_line()),*b=dupstr(read_line());printf("%s",isAnagram(a,b)?"true":"false");',
 28:'int n;scanf("%d",&n);StringArray a=read_words(n);StringMatrix r=groupAnagrams(a);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}',
 29:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=topKFrequent(a,k);print_ints(r);',
 30:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=productExceptSelf(a);print_ints(r);',
@@ -389,7 +389,7 @@ C_DRIVERS = {
 34:'int n,h;scanf("%d%d",&n,&h);IntArray a=read_ints(n);printf("%d",minEatingSpeed(a,h));',
 35:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",findMin(a));',
 36:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",search(a,t));',
-37:'int n;scanf("%d",&n);StringMatrix a=read_string_matrix(n);StringArray r=timeMap(a);print_words(r);',
+37:'int n;scanf("%d",&n);StringMatrix a=read_string_matrix(n);StringArray r=timeMap(a);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
 38:'int n,m;scanf("%d%d",&n,&m);IntArray a=read_ints(n),b=read_ints(m);printf("%.12g",findMedianSortedArrays(a,b));',
 }
 
@@ -406,7 +406,7 @@ static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' 
 """
     body = C_DRIVERS[problem_index]
     if problem_index == 24:
-        body = 'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",r[0]?r:"-1");'
+        body = 'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",(r && r[0])?r:"-1");'
     return (
         "\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n#include <math.h>\n#include <limits.h>\n"
         + helper + "\nint main(void){" + body + "return 0;}\n"
