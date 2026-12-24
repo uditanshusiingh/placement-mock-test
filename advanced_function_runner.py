@@ -605,7 +605,8 @@ static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc
 static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=dupstr(op);a.data[i].data[1]=dupstr(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=dupstr(val);a.data[i].data[3]=dupstr(ts);}else{scanf("%63s",ts);a.data[i].data[2]=dupstr(ts);}}return a;}
 static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
 static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
-static ListNode* list_from_array(IntArray a){ListNode d={0,NULL},*t=&d;for(int i=0;i<a.size;i++){t->next=calloc(1,sizeof(ListNode));t=t->next;t->val=a.data[i];}return d.next;}\nstatic void print_list(ListNode*h){int f=1;while(h){if(!f)putchar(' ');f=0;printf("%d",h->val);h=h->next;}}
+static ListNode* list_from_array(IntArray a){ListNode d={0,NULL},*t=&d;for(int i=0;i<a.size;i++){t->next=calloc(1,sizeof(ListNode));t=t->next;t->val=a.data[i];}return d.next;}
+static void print_list(ListNode*h){int f=1;while(h){if(!f)putchar(' ');f=0;printf("%d",h->val);h=h->next;}}
 """
     body = C_DRIVERS[problem_index]
     if problem_index == 24:
