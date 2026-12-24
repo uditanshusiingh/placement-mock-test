@@ -243,6 +243,13 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 97: ("vector<int> kthLargest(int k, vector<int> nums, vector<int> additions)", r'''string first;getline(cin,first);stringstream ss(first);int k;ss>>k;vector<int>nums;int x;while(ss>>x)nums.push_back(x);string second;getline(cin,second);stringstream as(second);vector<int>adds;while(as>>x)adds.push_back(x);Solution sol;auto out=sol.kthLargest(k,nums,adds);for(int i=0;i<(int)out.size();++i){if(i)cout<<" ";cout<<out[i];}'''),
 
 
+98: ("int lastStoneWeight(vector<int> stones)", r'''int n;cin>>n;vector<int>v(n);for(int&i:v)cin>>i;Solution x;cout<<x.lastStoneWeight(v);'''),
+99: ("vector<vector<int>> kClosest(vector<vector<int>> points, int k)", r'''int n;cin>>n;vector<vector<int>>p(n,vector<int>(2));for(auto&row:p)cin>>row[0]>>row[1];int k;cin>>k;Solution x;auto out=x.kClosest(p,k);for(auto&row:out){cout<<row[0]<<" "<<row[1]<<endl;}'''),
+100: ("int findKthLargest(vector<int> nums, int k)", r'''int n;cin>>n;vector<int>v(n);for(int&i:v)cin>>i;int k;cin>>k;Solution x;cout<<x.findKthLargest(v,k);'''),
+101: ("int leastInterval(vector<string> tasks, int n)", r'''int count;cin>>count;vector<string>tasks(count);for(auto&x:tasks)cin>>x;int n;cin>>n;Solution x;cout<<x.leastInterval(tasks,n);'''),
+102: ("vector<vector<int>> designTwitter(vector<vector<int>> operations)", r'''int n;cin>>n;vector<vector<int>>ops(n,vector<int>(3));for(auto&row:ops)cin>>row[0]>>row[1]>>row[2];Solution x;auto out=x.designTwitter(ops);for(auto&row:out){for(int i=0;i<(int)row.size();++i){if(i)cout<<" ";cout<<row[i];}cout<<endl;}'''),
+
+
 
 }
 
@@ -481,6 +488,13 @@ PYTHON_DRIVERS = {
 97: 'lines=data.splitlines(); first=list(map(int,lines[0].split())); k=first[0]; nums=first[1:]; adds=list(map(int,lines[1].split())) if len(lines)>1 and lines[1].strip() else []; out=" ".join(map(str,sol.kthLargest(k,nums,adds)))',
 
 
+98: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.lastStoneWeight(v[1:1+n]))',
+99: 'lines=data.splitlines(); n=int(lines[0]); points=[list(map(int,x.split())) for x in lines[1:n+1]]; k=int(lines[n+1]); out="\\n".join(" ".join(map(str,row)) for row in sol.kClosest(points,k))',
+100: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.findKthLargest(v[1:n+1],v[n+1]))',
+101: 'lines=data.splitlines(); tasks=lines[0].split(); cooldown=int(lines[1]); out=str(sol.leastInterval(tasks,cooldown))',
+102: 'lines=data.splitlines(); n=int(lines[0]); ops=[list(map(int,x.split())) for x in lines[1:n+1]]; out="\\n".join(" ".join(map(str,row)) for row in sol.designTwitter(ops))',
+
+
 
 }
 
@@ -599,6 +613,13 @@ JAVA_DRIVERS = {
 95:'String line=sc.nextLine();System.out.print(sol.maxPathSum(buildTree(line)));',
 96:'String line=sc.nextLine();List<String>r=sol.serializeDeserialize(buildTree(line));for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
 97:'String[]first=sc.nextLine().trim().split("\\\\s+");int k=Integer.parseInt(first[0]);int[]nums=new int[first.length-1];for(int i=1;i<first.length;i++)nums[i-1]=Integer.parseInt(first[i]);String second=sc.nextLine().trim();int[]adds=second.isEmpty()?new int[0]:Arrays.stream(second.split("\\\\s+")).mapToInt(Integer::parseInt).toArray();int[]out=sol.kthLargest(k,nums,adds);for(int i=0;i<out.length;i++){if(i>0)System.out.print(" ");System.out.print(out[i]);}',
+
+
+98:'int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();System.out.print(sol.lastStoneWeight(v));',
+99:'int n=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();row.add(sc.nextInt());row.add(sc.nextInt());p.add(row);}int k=sc.nextInt();List<List<Integer>>out=sol.kClosest(p,k);for(List<Integer>row:out){System.out.println(row.get(0)+" "+row.get(1));}',
+100:'int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();int k=sc.nextInt();System.out.print(sol.findKthLargest(v,k));',
+101:'int n=sc.nextInt();List<String>tasks=new ArrayList<>();for(int i=0;i<n;i++)tasks.add(sc.next());int cooldown=sc.nextInt();System.out.print(sol.leastInterval(tasks,cooldown));',
+102:'int n=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<3;j++)row.add(sc.nextInt());ops.add(row);}List<List<Integer>>out=sol.designTwitter(ops);for(List<Integer>row:out){for(int j=0;j<row.size();j++){if(j>0)System.out.print(" ");System.out.print(row.get(j));}System.out.println();}',
 
 
 
@@ -722,6 +743,13 @@ C_DRIVERS = {
 95:'char*line=read_line();printf("%d",maxPathSum(build_tree(line)));',
 96:'char*line=read_line();StringArray out=serializeDeserialize(build_tree(line));for(int i=0;i<out.size;i++){if(i)putchar(10);printf("%s",out.data[i]);}',
 97:'char*first=read_line();int k=0;char*tok=strtok(first," \\t");if(tok)k=atoi(tok);IntArray nums={NULL,0};while((tok=strtok(NULL," \\t"))!=NULL){nums.data=realloc(nums.data,(size_t)(nums.size+1)*sizeof(int));nums.data[nums.size++]=atoi(tok);}char*second=read_line();IntArray adds={NULL,0};tok=strtok(second," \\t");while(tok){adds.data=realloc(adds.data,(size_t)(adds.size+1)*sizeof(int));adds.data[adds.size++]=atoi(tok);tok=strtok(NULL," \\t");}IntArray out=kthLargest(k,nums,adds);print_ints(out);',
+
+
+98:'int n;scanf("%d",&n);IntArray v=read_ints(n);printf("%d",lastStoneWeight(v));',
+99:'int n;scanf("%d",&n);IntMatrix p=read_int_matrix(n,2);int k;scanf("%d",&k);IntMatrix out=kClosest(p,k);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}',
+100:'int n;scanf("%d",&n);IntArray v=read_ints(n);int k;scanf("%d",&k);printf("%d",findKthLargest(v,k));',
+101:'int n;scanf("%d",&n);StringArray tasks=read_words(n);int cooldown;scanf("%d",&cooldown);printf("%d",leastInterval(tasks,cooldown));',
+102:'int n;scanf("%d",&n);IntMatrix ops=read_int_matrix(n,3);IntMatrix out=designTwitter(ops);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}',
 
 
 
