@@ -267,7 +267,7 @@ PYTHON_DRIVERS = {
 25: 'v=list(map(int,data.split())); n,target=v[:2]; out=" ".join(map(str,sol.twoSum(v[2:2+n],target)))',
 26: 'v=list(map(int,data.split())); n=v[0]; out="true" if sol.containsDuplicate(v[1:1+n]) else "false"',
 27: 'a,b=data.splitlines()[:2]; out="true" if sol.isAnagram(a,b) else "false"',
-28: 'lines=data.splitlines(); n=int(lines[0]); r=sol.groupAnagrams(lines[1:1+n]); out="\\n".join(" ".join(row) for row in r)',
+28: 'v=data.split(); n=int(v[0]); r=sol.groupAnagrams(v[1:1+n]); out="\\n".join(" ".join(row) for row in r)',
 29: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.topKFrequent(v[2:2+n],k)))',
 30: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.productExceptSelf(v[1:1+n])))',
 31: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.longestConsecutive(v[1:1+n]))',
