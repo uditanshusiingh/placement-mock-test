@@ -130,22 +130,303 @@ int n,m; cin>>n>>m; vector<int>a(n),b(m); for(int&i:a)cin>>i; for(int&i:b)cin>>i
 '''),
 }
 
+
+# Language-specific typed signatures are derived from the canonical C++ API.
+# C uses explicit owning view structs for array parameters/returns.
+JAVA_TYPES = {
+    "vector<vector<string>>":"List<List<String>>",
+    "vector<vector<int>>":"List<List<Integer>>",
+    "vector<long long>":"List<Long>",
+    "vector<string>":"List<String>",
+    "vector<int>":"int[]",
+    "string":"String",
+    "long long":"long",
+    "bool":"boolean",
+    "int":"int",
+    "double":"double",
+}
+PY_TYPES = {
+    "vector<vector<string>>":"List[List[str]]",
+    "vector<vector<int>>":"List[List[int]]",
+    "vector<long long>":"List[int]",
+    "vector<string>":"List[str]",
+    "vector<int>":"List[int]",
+    "string":"str",
+    "long long":"int",
+    "bool":"bool",
+    "int":"int",
+    "double":"float",
+}
+C_TYPES = {
+    "vector<vector<string>>":"StringMatrix",
+    "vector<vector<int>>":"IntMatrix",
+    "vector<long long>":"LongArray",
+    "vector<string>":"StringArray",
+    "vector<int>":"IntArray",
+    "string":"char *",
+    "long long":"long long",
+    "bool":"int",
+    "int":"int",
+    "double":"double",
+}
+
+def _split_signature(signature: str):
+    result, rest = signature.split(" ", 1)
+    # Return types containing spaces (long long, vector<...>) need longest-match.
+    for candidate in sorted(JAVA_TYPES, key=len, reverse=True):
+        if signature.startswith(candidate + " "):
+            result = candidate
+            rest = signature[len(candidate) + 1:]
+            break
+    name, args_text = rest.split("(", 1)
+    args_text = args_text.rsplit(")", 1)[0]
+    args = []
+    if args_text.strip():
+        for item in args_text.split(","):
+            typ, arg_name = item.strip().rsplit(" ", 1)
+            args.append((typ.strip(), arg_name.strip()))
+    return result, name.strip(), args
+
+def _translate_signature(signature: str, language: str) -> str:
+    ret, name, args = _split_signature(signature)
+    mapping = {"java": JAVA_TYPES, "python": PY_TYPES, "c": C_TYPES}[language]
+    converted = ", ".join(mapping[t] + (" " if language != "python" else ": ") +
+                          (n if language != "python" else n + ("" if mapping[t] == "str" else "")) +
+                          ("" if language != "python" else "") for t, n in args)
+    if language == "python":
+        # Python annotations are kept on each argument; return annotation is explicit.
+        converted = ", ".join(n + ": " + mapping[t] for t, n in args)
+        return "def " + name + "(self, " + converted + ") -> " + mapping[ret] + ":"
+    if language == "java":
+        return "public " + mapping[ret] + " " + name + "(" + converted + ")"
+    return mapping[ret] + " " + name + "(" + converted + ")"
+
 def starter(language: str, problem_index: int) -> str:
-    if language != "cpp":
-        raise AdvancedRunnerError("Typed LeetCode-style editor is currently available in C++ only. Select C++.")
     if problem_index not in CPP:
         raise AdvancedRunnerError("Typed method template is not available for this problem.")
     signature = CPP[problem_index][0]
-    return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + signature + " {\n        // TODO: implement this method\n    }\n};"
+    if language == "cpp":
+        return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + signature + " {\n        // TODO: implement this method\n    }\n};"
+    if language == "java":
+        method = _translate_signature(signature, language)
+        return "import java.util.*;\n\nclass Solution {\n    " + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+    if language == "python":
+        method = _translate_signature(signature, language)
+        return "from typing import List\n\nclass Solution:\n    " + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+    if language == "c":
+        method = _translate_signature(signature, language)
+        return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
+                "typedef struct { int *data; int size; } IntArray;\n"
+                "typedef struct { long long *data; int size; } LongArray;\n"
+                "typedef struct { char **data; int size; } StringArray;\n"
+                "typedef struct { IntArray *data; int size; } IntMatrix;\n"
+                "typedef struct { StringArray *data; int size; } StringMatrix;\n\n"
+                "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
+                + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
+    raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
+
+def _java_default(ret):
+    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
+
+def _python_default(ret):
+    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
+
+def _c_default(ret):
+    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
+
+
+
+# Python stdin adapters. Each adapter mirrors the corresponding canonical C++
+# driver's input shape and output normalization.
+PYTHON_DRIVERS = {
+0: 's = data.strip(); out = "YES" if sol.isPalindrome(s) else "NO"',
+1: 's = data.strip(); r = sol.countVowelsConsonants(s); out = f"{r[0]} {r[1]}"',
+2: 'n = int(data.strip()); out = str(sol.factorial(n))',
+3: 'n = int(data.strip()); out = str(sol.fib(n))',
+4: 'n = int(data.strip()); out = "YES" if sol.isPrime(n) else "NO"',
+5: 'a,b = map(int, data.split()); r = sol.gcdLcm(a,b); out = f"{r[0]} {r[1]}"',
+6: 'n = int(data.strip()); out = "YES" if sol.isArmstrong(n) else "NO"',
+7: 'n = int(data.strip()); r = sol.digitSumReverse(n); out = f"{r[0]} {r[1]}"',
+8: 'v = list(map(int, data.split())); n=v[0]; out=str(sol.secondLargest(v[1:1+n]))',
+9: 's = data.strip(); out = sol.charFrequency(s)',
+10: 'a,b = data.splitlines()[:2]; out = "YES" if sol.isAnagram(a,b) else "NO"',
+11: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.rotateLeft(v[2:2+n],k)))',
+12: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.missingNumber(n,v[1:]))',
+13: 'v=list(map(int,data.split())); n,target=v[:2]; out="YES" if sol.hasPairSum(v[2:2+n],target) else "NO"',
+14: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxSubArray(v[1:1+n]))',
+15: 'n=int(data.strip()); out=str(sol.toBinary(n))',
+16: 'n=int(data.strip()); out="\\n".join(" ".join(map(str,row)) for row in sol.generate(n))',
+17: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+i*n:1+(i+1)*n] for i in range(n)]; r=sol.diagonalSums(a); out=f"{r[0]} {r[1]}"',
+18: 's=data.strip(); r=sol.wordCountLongest(s); out=f"{r[0]} {r[1]}"',
+19: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.removeDuplicates(v[1:1+n])))',
+20: 's=data.strip(); out="YES" if sol.isValid(s) else "NO"',
+21: 's=data.strip(); out=str(sol.romanToInt(s))',
+22: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.searchPosition(v[2:2+n],target))',
+23: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.bubbleSortSwaps(v[1:1+n]))',
+24: 'v=data.split(); n=int(v[0]); r=sol.longestCommonPrefix(v[1:1+n]); out=r if r else "-1"',
+25: 'v=list(map(int,data.split())); n,target=v[:2]; out=" ".join(map(str,sol.twoSum(v[2:2+n],target)))',
+26: 'v=list(map(int,data.split())); n=v[0]; out="true" if sol.containsDuplicate(v[1:1+n]) else "false"',
+27: 'a,b=data.splitlines()[:2]; out="true" if sol.isAnagram(a,b) else "false"',
+28: 'v=data.split(); n=int(v[0]); r=sol.groupAnagrams(v[1:1+n]); out="\\n".join(" ".join(row) for row in r)',
+29: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.topKFrequent(v[2:2+n],k)))',
+30: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.productExceptSelf(v[1:1+n])))',
+31: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.longestConsecutive(v[1:1+n]))',
+32: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.search(v[2:2+n],target))',
+33: 'v=list(map(int,data.split())); m,n,target=v[:3]; a=[v[3+i*n:3+(i+1)*n] for i in range(m)]; out="YES" if sol.searchMatrix(a,target) else "NO"',
+34: 'v=list(map(int,data.split())); n,h=v[:2]; out=str(sol.minEatingSpeed(v[2:2+n],h))',
+35: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.findMin(v[1:1+n]))',
+36: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.search(v[2:2+n],target))',
+37: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:1+n]]; out="\\n".join(sol.timeMap(ops))',
+38: 'v=list(map(int,data.split())); n,m=v[:2]; a=v[2:2+n]; b=v[2+n:2+n+m]; out=format(sol.findMedianSortedArrays(a,b), '.12g')',
+}
+
+def _python_driver(problem_index: int) -> str:
+    body = PYTHON_DRIVERS[problem_index]
+    return (
+        "\n\nif __name__ == '__main__':\n"
+        "    import sys\n"
+        "    data = sys.stdin.read()\n"
+        "    sol = Solution()\n"
+        "    " + body + "\n"
+        "    sys.stdout.write(out)\n"
+    )
+
+
+
+
+JAVA_DRIVERS = {
+0:'String s=sc.nextLine(); System.out.print(sol.isPalindrome(s)?"YES":"NO");',
+1:'String s=sc.nextLine(); int[] r=sol.countVowelsConsonants(s); System.out.print(r[0]+" "+r[1]);',
+2:'System.out.print(sol.factorial(sc.nextInt()));',
+3:'System.out.print(sol.fib(sc.nextInt()));',
+4:'System.out.print(sol.isPrime(sc.nextInt())?"YES":"NO");',
+5:'long a=sc.nextLong(), b=sc.nextLong(); List<Long> r=sol.gcdLcm(a,b); System.out.print(r.get(0)+" "+r.get(1));',
+6:'System.out.print(sol.isArmstrong(sc.nextLong())?"YES":"NO");',
+7:'List<Long> r=sol.digitSumReverse(sc.nextLong()); System.out.print(r.get(0)+" "+r.get(1));',
+8:'int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); System.out.print(sol.secondLargest(a));',
+9:'String s=sc.nextLine(); System.out.print(sol.charFrequency(s));',
+10:'String a=sc.nextLine(), b=sc.nextLine(); System.out.print(sol.isAnagram(a,b)?"YES":"NO");',
+11:'int n=sc.nextInt(),k=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); int[] r=sol.rotateLeft(a,k); for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+12:'int n=sc.nextInt(); int[] a=new int[Math.max(0,n-1)]; for(int i=0;i<a.length;i++)a[i]=sc.nextInt(); System.out.print(sol.missingNumber(n,a));',
+13:'int n=sc.nextInt(),t=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); System.out.print(sol.hasPairSum(a,t)?"YES":"NO");',
+14:'int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++)a[i]=sc.nextInt(); System.out.print(sol.maxSubArray(a));',
+15:'System.out.print(sol.toBinary(sc.nextInt()));',
+16:'List<List<Integer>> r=sol.generate(sc.nextInt()); for(int i=0;i<r.size();i++){if(i>0)System.out.println(); for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+17:'int n=sc.nextInt(); List<List<Integer>> a=new ArrayList<>(); for(int i=0;i<n;i++){List<Integer> row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());a.add(row);} List<Long> r=sol.diagonalSums(a);System.out.print(r.get(0)+" "+r.get(1));',
+18:'String s=sc.nextLine(); List<String> r=sol.wordCountLongest(s);System.out.print(r.get(0)+" "+r.get(1));',
+19:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.removeDuplicates(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+20:'String s=sc.nextLine();System.out.print(sol.isValid(s)?"YES":"NO");',
+21:'System.out.print(sol.romanToInt(sc.next()));',
+22:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.searchPosition(a,t));',
+23:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.bubbleSortSwaps(a));',
+24:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());String r=sol.longestCommonPrefix(a);System.out.print(r.isEmpty()?"-1":r);',
+25:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.twoSum(a,t);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+26:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.containsDuplicate(a)?"true":"false");',
+27:'String a=sc.nextLine(),b=sc.nextLine();System.out.print(sol.isAnagram(a,b)?"true":"false");',
+28:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());List<List<String>>r=sol.groupAnagrams(a);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+29:'int n=sc.nextInt(),k=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.topKFrequent(a,k);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+30:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[] r=sol.productExceptSelf(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+31:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.longestConsecutive(a));',
+32:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.search(a,t));',
+33:'int m=sc.nextInt(),n=sc.nextInt(),t=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());a.add(row);}System.out.print(sol.searchMatrix(a,t)?"YES":"NO");',
+34:'int n=sc.nextInt(),h=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.minEatingSpeed(a,h));',
+35:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.findMin(a));',
+36:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.search(a,t));',
+37:'int n=sc.nextInt();List<List<String>>ops=new ArrayList<>();for(int i=0;i<n;i++){String op=sc.next(),key=sc.next();List<String> row=new ArrayList<>();row.add(op);row.add(key);if(op.equals("set")){row.add(sc.next());row.add(sc.next());}else row.add(sc.next());ops.add(row);}List<String>r=sol.timeMap(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+38:'int n=sc.nextInt(),m=sc.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=sc.nextInt();for(int i=0;i<m;i++)b[i]=sc.nextInt();System.out.printf("%.12g",sol.findMedianSortedArrays(a,b));',
+}
+
+def _java_driver(problem_index: int) -> str:
+    return (
+        "\npublic class Main {\n"
+        " public static void main(String[] args) {\n"
+        "  try {\n"
+        "   Scanner sc = new Scanner(System.in); Solution sol = new Solution();\n"
+        "   if (" + str(problem_index) + " == 0 || " + str(problem_index) + " == 1 || " + str(problem_index) + " == 9 || " + str(problem_index) + " == 10 || " + str(problem_index) + " == 18 || " + str(problem_index) + " == 20 || " + str(problem_index) + " == 27) { /* line-oriented input */ }\n"
+        "   " + JAVA_DRIVERS[problem_index] + "\n"
+        "  } catch(Exception e) { System.exit(2); }\n"
+        " }\n}\n"
+    )
+
+
+
+
+C_DRIVERS = {
+0:'char *s=read_line(); printf("%s",isPalindrome(s)?"YES":"NO");',
+1:'char *s=read_line(); IntArray r=countVowelsConsonants(s); printf("%d %d",r.data[0],r.data[1]);',
+2:'int n;scanf("%d",&n);printf("%lld",factorial(n));',
+3:'int n;scanf("%d",&n);printf("%lld",fib(n));',
+4:'int n;scanf("%d",&n);printf("%s",isPrime(n)?"YES":"NO");',
+5:'long long a,b;scanf("%lld%lld",&a,&b);LongArray r=gcdLcm(a,b);printf("%lld %lld",r.data[0],r.data[1]);',
+6:'long long n;scanf("%lld",&n);printf("%s",isArmstrong(n)?"YES":"NO");',
+7:'long long n;scanf("%lld",&n);LongArray r=digitSumReverse(n);printf("%lld %lld",r.data[0],r.data[1]);',
+8:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",secondLargest(a));',
+9:'char *s=read_line();printf("%s",charFrequency(s));',
+10:'char *a=dupstr(read_line()),*b=dupstr(read_line());printf("%s",isAnagram(a,b)?"YES":"NO");',
+11:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=rotateLeft(a,k);print_ints(r);',
+12:'int n;scanf("%d",&n);IntArray a=read_ints(n>0?n-1:0);printf("%d",missingNumber(n,a));',
+13:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%s",hasPairSum(a,t)?"YES":"NO");',
+14:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxSubArray(a));',
+15:'int n;scanf("%d",&n);printf("%s",toBinary(n));',
+16:'int n;scanf("%d",&n);IntMatrix r=generate(n);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+17:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,n);LongArray r=diagonalSums(a);printf("%lld %lld",r.data[0],r.data[1]);',
+18:'char *s=read_line();StringArray r=wordCountLongest(s);printf("%s %s",r.data[0],r.data[1]);',
+19:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=removeDuplicates(a);print_ints(r);',
+20:'char *s=read_line();printf("%s",isValid(s)?"YES":"NO");',
+21:'char *s=read_line();printf("%d",romanToInt(s));',
+22:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",searchPosition(a,t));',
+23:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",bubbleSortSwaps(a));',
+24:'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",r[0]?"":"");',
+25:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);IntArray r=twoSum(a,t);print_ints(r);',
+26:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%s",containsDuplicate(a)?"true":"false");',
+27:'char *a=dupstr(read_line()),*b=dupstr(read_line());printf("%s",isAnagram(a,b)?"true":"false");',
+28:'int n;scanf("%d",&n);StringArray a=read_words(n);StringMatrix r=groupAnagrams(a);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}',
+29:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=topKFrequent(a,k);print_ints(r);',
+30:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=productExceptSelf(a);print_ints(r);',
+31:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",longestConsecutive(a));',
+32:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",search(a,t));',
+33:'int m,n,t;scanf("%d%d%d",&m,&n,&t);IntMatrix a=read_int_matrix(m,n);printf("%s",searchMatrix(a,t)?"YES":"NO");',
+34:'int n,h;scanf("%d%d",&n,&h);IntArray a=read_ints(n);printf("%d",minEatingSpeed(a,h));',
+35:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",findMin(a));',
+36:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",search(a,t));',
+37:'int n;scanf("%d",&n);StringMatrix a=read_string_matrix(n);StringArray r=timeMap(a);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
+38:'int n,m;scanf("%d%d",&n,&m);IntArray a=read_ints(n),b=read_ints(m);printf("%.12g",findMedianSortedArrays(a,b));',
+}
+
+def _c_driver(problem_index: int) -> str:
+    helper = r"""
+static char *dupstr(const char *s){size_t n=strlen(s)+1;char *p=malloc(n);if(p)memcpy(p,s,n);return p;}
+static char *read_line(void){static char b[65536];if(!fgets(b,sizeof b,stdin))b[0]=0; b[strcspn(b,"\r\n")]=0;return b;}
+static IntArray read_ints(int n){IntArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(int));for(int i=0;i<n;i++)scanf("%d",&a.data[i]);return a;}
+static IntMatrix read_int_matrix(int m,int n){IntMatrix a={NULL,m};if(m>0)a.data=calloc((size_t)m,sizeof(IntArray));for(int i=0;i<m;i++)a.data[i]=read_ints(n);return a;}
+static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(char*));for(int i=0;i<n;i++){char b[4096];scanf("%4095s",b);a.data[i]=dupstr(b);}return a;}
+static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=dupstr(op);a.data[i].data[1]=dupstr(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=dupstr(val);a.data[i].data[3]=dupstr(ts);}else{scanf("%63s",ts);a.data[i].data[2]=dupstr(ts);}}return a;}
+static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
+static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
+"""
+    body = C_DRIVERS[problem_index]
+    if problem_index == 24:
+        body = 'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",(r && r[0])?r:"-1");'
+    return (
+        "\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n#include <math.h>\n#include <limits.h>\n"
+        + helper + "\nint main(void){" + body + "return 0;}\n"
+    )
+
 
 def wrap_source(language: str, source: str, problem_index: int | None = None) -> str:
     if not isinstance(source, str) or not source.strip():
         raise AdvancedRunnerError("Write your Solution method before running tests.")
     if len(source) > 64_000:
         raise AdvancedRunnerError("Code exceeds the 64 KB limit.")
-    if language != "cpp":
-        raise AdvancedRunnerError("Typed LeetCode-style execution is currently available in C++ only. Select C++.")
     if problem_index not in CPP:
         raise AdvancedRunnerError("Typed function runner is not available for this problem.")
-    driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
-    return source.rstrip() + "\n" + driver
+    if language == "cpp":
+        driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
+        return source.rstrip() + driver
+    if language == "python":
+        return source.rstrip() + _python_driver(problem_index)
+    if language == "java":
+        return source.rstrip() + _java_driver(problem_index)
+    if language == "c":
+        return source.rstrip() + _c_driver(problem_index)
+    raise AdvancedRunnerError("Typed execution drivers for this language are not yet available.")
