@@ -1162,7 +1162,7 @@ function sectionPracticeResult(){
  app.querySelector('#section-retry').onclick=()=>startSectionPractice(sectionOnlyIndex);
  app.querySelector('#section-home').onclick=()=>{sectionOnlyMode=false;sectionOnlyIndex=-1;home()};
 }
-function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=false;clearInterval(timer);clearCodingAnswers();app.innerHTML=`<header class="home-header"><button type="button" class="home-brand" onclick="location.reload()" aria-label="Refresh NQT Practice Mock Tests">NQT Practice Mock Tests</button></header><div class="box"><h2>Choose a mock test</h2>${performanceTracker()}<section class="test-sections-overview" aria-labelledby="test-sections-title"><div class="mock-test-heading"><span class="tracker-kicker">TEST STRUCTURE</span><h2 id="test-sections-title">Test Sections</h2><p>Explore all five sections included across the practice mock tests.</p></div><div class="test-section-cards">
+function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=false;examActive=false;examFinishing=false;document.body.classList.remove('exam-active');const examWarning=document.getElementById('exam-notice');if(examWarning)examWarning.remove();clearInterval(timer);if(typeof practiceClock!=='undefined'&&practiceClock){clearInterval(practiceClock);practiceClock=null;}if(typeof plTimer!=='undefined')clearInterval(plTimer);if(typeof gateClock!=='undefined')clearInterval(gateClock);if(typeof gateStarted!=='undefined')gateStarted=false;if(typeof gateHandleKeydown==='function')document.removeEventListener('keydown',gateHandleKeydown);if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});clearCodingAnswers();app.innerHTML=`<header class="home-header"><button type="button" class="home-brand" onclick="location.reload()" aria-label="Refresh NQT Practice Mock Tests">NQT Practice Mock Tests</button></header><div class="box"><h2>Choose a mock test</h2>${performanceTracker()}<section class="test-sections-overview" aria-labelledby="test-sections-title"><div class="mock-test-heading"><span class="tracker-kicker">TEST STRUCTURE</span><h2 id="test-sections-title">Test Sections</h2><p>Explore all five sections included across the practice mock tests.</p></div><div class="test-section-cards">
 <article class="test-section-card" data-section-card="0" role="button" tabindex="0" aria-label="Start Numerical Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-number">01</span><h3>Numerical Ability</h3></div>
   <p class="test-section-description">Quantitative aptitude, arithmetic, algebra, geometry and data interpretation.</p>
@@ -1444,7 +1444,25 @@ function goProfitLossQuestion(k){plIndex=Math.max(0,Math.min(22,k));drawProfitLo
 function confirmProfitLossSubmit(){const u=plAnswers.filter(function(x){return x===null}).length;if(window.confirm('Submit Profit & Loss Practice? '+u+' question(s) are unanswered.'))finishProfitLossPractice()}
 function finishProfitLossPractice(){if(!document.querySelector('#pl-time'))return;clearInterval(plTimer);plElapsed=Math.min(1800,Math.max(0,Math.floor((Date.now()-plStartedAt)/1000)));const correct=profitLossQuestions.filter(function(q,k){return plAnswers[k]===q[2]}).length,wrong=plAnswers.filter(function(v,k){return v!==null&&v!==profitLossQuestions[k][2]}).length,unanswered=23-correct-wrong;const rows=profitLossQuestions.map(function(q,k){const ok=plAnswers[k]===q[2],empty=plAnswers[k]===null;return '<article class="review-item '+(ok?'correct':empty?'unanswered':'wrong')+'"><h4>Question '+(k+1)+' · '+(ok?'Correct':empty?'Not answered':'Incorrect')+'</h4><p>'+escapeHtml(q[0])+'</p><p><b>Your answer:</b> '+(empty?'Not answered':escapeHtml(q[1][plAnswers[k]]))+'</p><p><b>Correct answer:</b> '+String.fromCharCode(65+q[2])+'. '+escapeHtml(q[1][q[2]])+'</p><p class="pl-explanation"><b>Explanation:</b> '+escapeHtml(q[3])+'</p></article>'}).join('');app.innerHTML='<header><span>Numerical Ability · Profit &amp; Loss Results</span></header><div class="box results pl-results"><section class="result-overview"><div><span class="result-kicker">PRACTICE COMPLETED</span><h2>Your performance</h2><p>Profit &amp; Loss · 23 questions</p></div><div class="result-score-ring"><b>'+Math.round(correct/23*100)+'%</b><small>Score</small></div></section><div class="result-summary"><div class="result-card">Score<b>'+correct+'/23</b></div><div class="result-card">Correct<b>'+correct+'</b></div><div class="result-card">Incorrect<b>'+wrong+'</b></div><div class="result-card">Unanswered<b>'+unanswered+'</b></div><div class="result-card">Time used<b>'+fmtTime(plElapsed)+'</b></div></div><h3>Answer review &amp; explanations</h3><div class="result-content">'+rows+'</div><div class="result-actions"><button class="p" id="pl-retake">Retake practice</button><button id="pl-home">Back to homepage</button></div></div>';addThemeToggle();app.querySelector('#pl-retake').onclick=startProfitLossPractice;app.querySelector('#pl-home').onclick=function(){clearInterval(plTimer);home()}}
 
+// Keep browser/Android back navigation inside the single-page app.
+function nqtIsHomeScreen(){
+ const homeHeader=app.querySelector('.home-header');
+ if(!homeHeader)return false;
+ const companyPanel=app.querySelector('#company-mock-panel');
+ const tcsList=app.querySelector('#tcs-mock-list');
+ return !(companyPanel&&!companyPanel.hidden)&&!(tcsList&&!tcsList.hidden);
+}
+function nqtInstallBackNavigation(){
+ if(!history.state||!history.state.nqtBackGuard)history.pushState({nqtBackGuard:true},'',location.href);
+ window.addEventListener('popstate',function(){
+  if(nqtIsHomeScreen())return;
+  if(examActive&&!confirm('Exit this practice test? Your current attempt will end and unsaved answers may be lost.')){history.pushState({nqtBackGuard:true},'',location.href);return;}
+  home();
+  history.pushState({nqtBackGuard:true},'',location.href);
+ });
+}
 window.addEventListener('pagehide',clearCodingAnswers);
+nqtInstallBackNavigation();
 theme();
 home();
 
