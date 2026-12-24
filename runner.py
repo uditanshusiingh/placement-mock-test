@@ -238,6 +238,12 @@ PRACTICE_TESTS = [
     [("7 0\n4 5 6 7 0 1 2\n", "4"), ("7 3\n4 5 6 7 0 1 2\n", "-1"), ("1 5\n5\n", "0")],
     [("6\nset foo bar 1\nget foo 1\nget foo 3\nset foo baz 4\nget foo 4\nget foo 0\n", "bar\nbar\nbaz\n-1"), ("4\nset love high 10\nget love 5\nget love 10\nget love 11\n", "-1\nhigh\nhigh"), ("3\nset a x 2\nset a y 5\nget a 4\n", "x")],
     [("2 2\n1 3\n2 4\n", "2.5"), ("2 1\n1 2\n3\n", "2"), ("0 1\n\n5\n", "5")],
+    [("A man, a plan, a canal: Panama\n", "true"), ("race a car\n", "false"), ("\n", "true")],
+    [("2 9\n2 7\n", "1 2"), ("3 6\n3 2 4\n", "1 3"), ("2 6\n3 3\n", "1 2")],
+    [("6\n-1 0 1 2 -1 -4\n", "-1 -1 2\n-1 0 1"), ("3\n0 0 0\n", "0 0 0"), ("3\n1 2 -3\n", "-3 1 2")],
+    [("9\n1 8 6 2 5 4 8 3 7\n", "49"), ("2\n1 1\n", "1"), ("3\n1 2 1\n", "2")],
+    [("12\n0 1 0 2 1 0 1 3 2 1 2 1\n", "6"), ("3\n2 0 2\n", "0"), ("6\n4 2 0 3 2 5\n", "9")],
+    [("([])\n", "true"), ("([)]\n", "false"), ("{}[]()\n", "true")],
 ]
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
