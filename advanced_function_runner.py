@@ -242,16 +242,16 @@ def starter(language: str, problem_index: int) -> str:
         raise AdvancedRunnerError("Typed method template is not available for this problem.")
     signature = CPP[problem_index][0]
     if problem_index == 45:
-        cpp_note = "// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\\n    "
-        comment_note = "# operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\\n    "
-        c_note = "/* operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order. */\\n"
+        cpp_note = "// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    "
+        comment_note = "# operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    "
+        c_note = "/* operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order. */\n"
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
         return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
     if language == "java":
         method = _translate_signature(signature, language)
-        return "import java.util.*;\n\nclass Solution {\n    " + (problem_index == 45 ? "// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\\n    " : "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+        return "import java.util.*;\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
     if language == "python":
         method = _translate_signature(signature, language)
         return "from typing import List\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
