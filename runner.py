@@ -284,7 +284,7 @@ PRACTICE_TESTS = [
     [("7\n4 2 7 1 3 6 9\n", "4 7 2 9 6 3 1"), ("3\n1 2 3\n", "1 3 2"), ("1\n8\n", "8")],
     [("3 9 20 null null 15 7\n","3"),("1\n","1"),("null\n","0")],
     [("1 2 3\n","2"),("1 2\n","1"),("1\n","0")],
-    [("3 9 20 null null 15 7\n","true"),("1 2 2 3 3 null null 4 4\n","true"),("1 2 2 3 null null 3\n","false")],
+    [("3 9 20 null null 15 7\n","true"),("1 2 2 3 3 null null 4 4\n","true"),("1 2 2 3 null null null 4\n","false")],
     [("1 2 3\n1 2 3\n","true"),("1 2\n1 null 2\n","false"),("1\n1\n","true")],
     [("3 4 5 1 2\n4 1 2\n","true"),("3 4 5 1 2\n4 1 2 0\n","false"),("1\n0\n","false")],
 ]
