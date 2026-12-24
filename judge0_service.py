@@ -53,7 +53,10 @@ def prepare_cases(payload: dict):
         raise RunnerError("Choose a supported language and coding problem.")
     if not source.strip() or len(source) > 64_000: raise RunnerError("Enter code (maximum 64 KB).")
     practice_problem = payload.get("practiceProblem")
+    advanced_practice = payload.get("advancedPractice") is True
     submit_mode = payload.get("submit") is True
+    if advanced_practice and practice_problem is None:
+        raise RunnerError("Function-based execution is available only in Advanced Coding practice.")
     if practice_problem is not None:
         if type(practice_problem) is not int or practice_problem < 0:
             raise RunnerError("Choose a valid practice problem.")
@@ -62,6 +65,12 @@ def prepare_cases(payload: dict):
         else:
             raise RunnerError("Preloaded test cases are not available for this problem yet.")
         visible_count = 1
+        if advanced_practice:
+            try:
+                from advanced_function_runner import wrap_source
+                source = wrap_source(language, source)
+            except ValueError as exc:
+                raise RunnerError(str(exc)) from exc
     else:
         problem, mock = payload.get("problem"), payload.get("mock", 0)
         if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
