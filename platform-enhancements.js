@@ -48,25 +48,25 @@ const typedStarter=i=>'#include <bits/stdc++.h>\nusing namespace std;\n\nclass S
 const original=window.drawPracticeCoding;
 if(typeof original!=='function')return;
 window.drawPracticeCoding=function(problemIndex){
- if(window.advancedCodingReturn){
+ if(advancedCodingReturn){
   if(problemIndex<0||problemIndex>=typedMethods.length){
    alert('Typed LeetCode-style interface is not available for this problem yet.');
    return;
   }
-  window.editorLanguage='cpp';
+  editorLanguage='cpp';
   const starter=typedStarter(problemIndex);
-  const drafts=window.advancedFunctionDrafts||{};
+  const drafts=advancedFunctionDrafts||{};
   const saved=drafts[problemIndex]||{};
   if(!saved.cpp||saved.cpp.includes('solve(')){
    saved.cpp=starter;
    drafts[problemIndex]=saved;
-   window.advancedFunctionDrafts=drafts;
-   try{window.saveAdvancedFunctionDrafts&&window.saveAdvancedFunctionDrafts()}catch(e){}
+   advancedFunctionDrafts=drafts;
+   try{saveAdvancedFunctionDrafts()}catch(e){}
   }
-  window.ADVANCED_PRACTICE_STARTERS.cpp=starter;
+  ADVANCED_PRACTICE_STARTERS.cpp=starter;
  }
  const result=original.apply(this,arguments);
- if(window.advancedCodingReturn){
+ if(advancedCodingReturn){
   document.querySelectorAll('[data-practice-lang]').forEach(button=>{
    if(button.dataset.practiceLang!=='cpp')button.hidden=true;
   });
