@@ -1329,3 +1329,33 @@ aside>b{font-size:14px}
 .cbt-exam-shell .coding-layout .coding-workspace{background:var(--bg);border:1px solid var(--line);padding:12px}
 @media(max-width:850px){.cbt-main-layout{grid-template-columns:minmax(0,1fr) 260px}.cbt-question-content{padding:15px}.cbt-status-grid>div{grid-template-columns:23px 20px 1fr;font-size:10px}.cbt-status-grid>div>i{width:20px;height:20px}}
 @media(max-width:650px){.cbt-topbar{align-items:flex-start;flex-direction:column;padding:9px 12px}.cbt-top-actions{width:100%;justify-content:space-between}.cbt-section-strip{padding:6px}.cbt-main-layout{display:flex;flex-direction:column}.cbt-question-area{padding:0 10px 10px}.cbt-question-heading{align-items:flex-start;flex-direction:column}.cbt-question-card{min-height:260px}.cbt-question-content{padding:12px;font-size:14px}.cbt-bottom-actions{flex-wrap:wrap}.cbt-bottom-actions button{flex:1 1 calc(50% - 8px);padding:8px}.cbt-action-spacer{display:none}.cbt-candidate-sidebar{border-left:0;border-top:1px solid #c4d2de}.cbt-question-palette{grid-template-columns:repeat(6,minmax(0,1fr))}.cbt-exam-shell .coding-layout{display:flex;flex-direction:column;padding:10px}}
+
+/* Full-screen information panels used only inside active TCS/GATE mock attempts. */
+.mock-info-overlay{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);background:rgba(14,30,46,.78);backdrop-filter:blur(5px)}
+.mock-info-dialog{width:min(1180px,100%);height:min(94dvh,100%);display:flex;flex-direction:column;overflow:hidden;border:1px solid #b9d0e2;border-radius:18px;background:linear-gradient(145deg,#f8fbff 0%,#eaf3fb 55%,#f7fbff 100%);box-shadow:0 24px 80px rgba(0,0,0,.38);color:#1e3448}
+.mock-info-header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px;background:linear-gradient(110deg,#173f63,#287bb6 65%,#3b91c7);color:#fff}
+.mock-info-kicker{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#c9e8ff}
+.mock-info-header h2{margin:4px 0 0;font-size:clamp(19px,2.3vw,27px);color:#fff}
+.mock-info-close{flex:0 0 auto;width:42px;height:42px;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+.mock-info-close:hover{background:rgba(255,255,255,.28)}
+.mock-info-content{flex:1 1 auto;overflow:auto;padding:clamp(14px,2vw,26px);overscroll-behavior:contain}
+.mock-info-content .instructions-page{max-width:none;margin:0;padding:0;background:transparent;box-shadow:none}
+.mock-info-content .instructions-hero{margin-top:0}
+.mock-info-content .instructions-nav,.mock-info-content .instructions-start{display:none!important}
+.mock-info-footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #c9d9e6;background:#e4eff8}
+.mock-info-footer span{font-size:12px;color:#4b6378}
+.mock-info-footer button{min-width:112px;padding:10px 20px;border:0;border-radius:10px;background:linear-gradient(110deg,#287bb6,#1d6397);color:#fff;font-weight:800;cursor:pointer}
+.mock-paper-intro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mock-paper-chip,.mock-paper-count{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;background:#dcecf8;color:#225b85;font-size:12px;font-weight:800}
+.mock-paper-section{margin:0 0 16px;border:1px solid #c8d9e7;border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 4px 14px rgba(32,75,108,.06)}
+.mock-paper-section>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:linear-gradient(100deg,#e2f0fa,#f2f8fd);border-bottom:1px solid #d3e1eb}
+.mock-paper-section-no{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#5582a3}
+.mock-paper-section h3{margin:3px 0 0;font-size:16px;color:#1c4d72}
+.mock-paper-question{padding:12px 15px;border-bottom:1px solid #edf2f6}
+.mock-paper-question:last-child{border-bottom:0}
+.mock-paper-question>b{font-size:12px;color:#287bb6}
+.mock-paper-question p{margin:6px 0;color:#26394a;line-height:1.55}
+.mock-paper-question ol{margin:6px 0 0;padding-left:28px;color:#4c6071}
+.mock-paper-question li{padding:2px 0}
+body:has(.mock-info-overlay){overflow:hidden}
+@media(max-width:650px){.mock-info-overlay{padding:0}.mock-info-dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.mock-info-header{padding:13px 15px}.mock-info-footer{padding:10px 14px}.mock-info-footer span{max-width:60%}}
