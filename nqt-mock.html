@@ -1274,7 +1274,7 @@ function drawPracticeCoding(problemIndex){
  const host=app.querySelector('#practice-code-editor'),run=app.querySelector('#practice-run'),submit=app.querySelector('#practice-submit'),reset=app.querySelector('#practice-reset');
  const boot=()=>{
   if(!host.isConnected||!window.monaco)return;
-  editor=window.monaco.editor.create(host,{value:saved[lang],language:lang,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:15,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:lang+' coding practice editor'});
+  editor=window.monaco.editor.create(host,{value:saved[lang]||CODE_TEMPLATES[lang],language:lang,theme:document.documentElement.dataset.theme==='dark'?'vs-dark':'vs',automaticLayout:true,fontSize:15,tabSize:4,wordWrap:'on',minimap:{enabled:false},scrollBeyondLastLine:false,padding:{top:12,bottom:12},fontFamily:'Consolas, "Courier New", monospace',ariaLabel:lang+' coding practice editor'});
   run.disabled=false;submit.disabled=false;reset.disabled=false;
  };
  if(typeof window.require==='function'){
