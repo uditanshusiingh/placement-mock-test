@@ -474,8 +474,8 @@ PYTHON_DRIVERS = {
 91: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.goodNodes(root))',
 92: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="true" if sol.isValidBST(root) else "false"',
 
-93: 'lines=data.splitlines(); vals=list(map(int,lines[0].split())); root=_build_tree(lines[0]); out=str(sol.kthSmallest(root,vals[0] if len(vals)==1 else vals[-1]))',
-94: 'lines=data.splitlines(); n=int(lines[0]); pre=list(map(int,lines[1].split())); ino=list(map(int,lines[2].split())); root=sol.buildTree(pre,ino); q=[root] if root else []; out=" ".join(str(node.val) for node in q) if root is None else ""; i=0\n    while i<len(q): node=q[i]; i+=1; out += ((" " if out else "")+str(node.left.val) if node.left else ""); out += ((" " if out else "")+str(node.right.val) if node.right else ""); q.extend([x for x in (node.left,node.right) if x])',
+93: 'lines=data.splitlines(); root=_build_tree(lines[0]); k=int(lines[1]); out=str(sol.kthSmallest(root,k))',
+94: 'lines=data.splitlines(); n=int(lines[0]); pre=list(map(int,lines[1].split())); ino=list(map(int,lines[2].split())); root=sol.buildTree(pre,ino); q=[root] if root else []; vals=[]; i=0\n    while i<len(q): node=q[i]; i+=1; vals.append(node.val); q.extend([x for x in (node.left,node.right) if x])\n    out=" ".join(map(str,vals))',
 95: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.maxPathSum(root))',
 96: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="\\n".join(sol.serializeDeserialize(root))',
 97: 'lines=data.splitlines(); first=list(map(int,lines[0].split())); k=first[0]; nums=first[1:]; adds=list(map(int,lines[1].split())) if len(lines)>1 and lines[1].strip() else []; out=" ".join(map(str,sol.kthLargest(k,nums,adds)))',
