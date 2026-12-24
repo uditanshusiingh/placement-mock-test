@@ -418,7 +418,7 @@ JAVA_DRIVERS = {
 42:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxArea(a));',
 43:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.trap(a));',
 44:'String s=sc.nextLine(); System.out.print(sol.isValid(s)?"true":"false");',
-45:'int q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){String op=sc.next();int code=0,value=0;if(op.equals("push")){code=1;value=sc.nextInt();}else if(op.equals("pop"))code=2;else if(op.equals("top"))code=3;else if(op.equals("getMin"))code=4;ops.add(Arrays.asList(code,value));}List<Integer>r=sol.minStack(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+45:'int q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){String op=sc.next();int code=0,value=0;if(op.equals("push")){code=1;value=sc.nextInt();}else if(op.equals("pop"))code=2;else if(op.equals("top"))code=3;else if(op.equals("getMin"))code=4;ops.add(Arrays.asList(code,value));}int[]r=sol.minStack(ops);for(int i=0;i<r.length;i++){if(i>0)System.out.println();System.out.print(r[i]);}',
 46:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());System.out.print(sol.evalRPN(a));',
 47:'List<String>r=sol.generateParenthesis(sc.nextInt());for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
 48:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.dailyTemperatures(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
