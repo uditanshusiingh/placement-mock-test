@@ -77,7 +77,7 @@ def prepare_cases(payload: dict):
     if not cases or len(cases) > 32: raise RunnerError("This run exceeds the OnlineCompiler Free plan pending limit of 32 test cases. Reduce the test cases and try again.")
     if any(not isinstance(stdin, str) or (expected is not None and not isinstance(expected, str)) for stdin, expected in cases):
         raise RunnerError("The selected test cases are invalid.")
-    return language, source, cases, visible_count, custom_mode, submit_mode
+    return language, source, cases, visible_count, False, submit_mode
 
 def create_submissions(payload: dict):
     language, source, cases, visible_count, custom_mode, submit_mode = prepare_cases(payload)
