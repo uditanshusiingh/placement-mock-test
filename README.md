@@ -79,21 +79,22 @@ You can also configure:
 - `ALLOWED_ORIGINS` — comma-separated list of permitted browser origins.
 - `RUNS_PER_MINUTE` — per-client run limit (default: `10`).
 
-## Hosted coding runner (temporary public Judge0 phase)
+## Hosted coding runner (OnlineCompiler.io Judge0-compatible API)
 
 On the Vercel deployment, coding requests are routed through two same-origin Python Functions:
 
 - `POST /api/run` validates the selected language/problem, applies a best-effort per-instance rate limit, and creates Judge0 batch submissions.
 - `GET /api/result?tokens=...` retrieves their asynchronous results. The browser polls until all test cases finish.
-- The public Judge0 Community Edition endpoint is `https://ce.judge0.com`; no API key is configured or required for this public endpoint.
+- OnlineCompiler accepts up to 20 submissions per batch and has a 32-pending-submission limit on its Free plan; this integration batches requests accordingly and caps each run at 32 test cases.
+- The hosted endpoint is `https://api.onlinecompiler.io/api/judge0`; the Vercel server sends the secret `JUDGE0_AUTH_TOKEN` as `X-Auth-Token`.
 - The browser does not call Judge0 directly. This avoids browser CORS dependencies and keeps the provider endpoint behind the Vercel API routes.
 - Local development continues to use `python runner.py` and its local execution path.
 
-**Temporary-service limitations:** Judge0's public endpoint is shared, has no guaranteed 100% uptime, may throttle or queue requests, and is intended for small projects/testing rather than production. The Vercel rate limiter is in-memory and best-effort; it is not a durable global quota. Do not use this arrangement for high-traffic exams or sensitive submissions. The public service can change availability or policy independently of this repository.
+**Service limitations:** OnlineCompiler.io Free plan currently advertises 100,000 runs/month, a 32-submission pending limit, and up to 20 submissions per batch. Quotas, concurrency and availability are controlled by the provider and may change. The Vercel rate limiter is in-memory and best-effort; it is not a durable global quota. Do not use this arrangement for high-traffic exams or sensitive submissions.
 
 ## Planned Oracle Cloud migration
 
-The next phase is to deploy a private Judge0 Community Edition instance on an Oracle Cloud Always Free VM, if account eligibility and regional capacity allow it. That deployment requires Docker, adequate ARM-compatible images/resources, a secured API endpoint, firewall rules, and persistent PostgreSQL/Redis services. The Vercel proxy will then use a server-side `JUDGE0_URL` setting instead of the public endpoint. No Oracle VM or credentials are created by this repository change.
+A private self-hosted Judge0 deployment can be evaluated later if account eligibility, compatible compute and regional capacity allow it. That deployment requires Docker, adequate ARM-compatible images/resources, a secured API endpoint, firewall rules, and persistent PostgreSQL/Redis services. The Vercel proxy will then use a server-side `JUDGE0_URL` setting instead of the public endpoint. No Oracle VM or credentials are created by this repository change.
 
 ## Safety
 
