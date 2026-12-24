@@ -319,7 +319,7 @@ def starter(language: str, problem_index: int) -> str:
                 "typedef struct { long long *data; int size; } LongArray;\n"
                 "typedef struct { char **data; int size; } StringArray;\n"
                 "typedef struct { IntArray *data; int size; } IntMatrix;\n"
-                "typedef struct { StringArray *data; int size; } StringMatrix;\n\n"
+                "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\n\n"
                 "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
                 + c_note + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
@@ -331,7 +331,7 @@ def _python_default(ret):
     return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
 
 def _c_default(ret):
-    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
+    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;" ,"ListNode*":"return NULL;","void":"return;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
 
 
 
