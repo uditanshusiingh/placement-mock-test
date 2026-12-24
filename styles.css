@@ -1478,3 +1478,8 @@ body:has(.mock-info-overlay){overflow:hidden}
 .cbt-exam-shell .cbt-bottom-actions button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:1050px){.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 270px}.cbt-exam-shell .cbt-bottom-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 250px}.cbt-exam-shell .cbt-main-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 28px}}
+
+/* Keep the exam warning locked over the complete available viewport */
+body.exam-warning-open{overflow:hidden!important}
+#exam-notice.exam-warning{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;min-height:100dvh!important;z-index:2147483647!important;display:grid!important;place-items:center!important;overflow:auto!important;overscroll-behavior:contain!important;pointer-events:auto!important}
+#exam-notice .exam-warning-card{position:relative;z-index:1}
