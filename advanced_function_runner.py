@@ -225,6 +225,12 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 81: ("int getSum(int a, int b)", r'''int a,b;cin>>a>>b;Solution x;cout<<x.getSum(a,b);'''),
 82: ("TreeNode* invertTree(TreeNode* root)", r'''int n;cin>>n;vector<TreeNode*> nodes(n);for(int i=0;i<n;i++){int v;cin>>v;nodes[i]=new TreeNode(v);}for(int i=0;i<n;i++){if(2*i+1<n)nodes[i]->left=nodes[2*i+1];if(2*i+2<n)nodes[i]->right=nodes[2*i+2];}Solution x;TreeNode*r=x.invertTree(n?nodes[0]:nullptr);queue<TreeNode*>q;if(r)q.push(r);bool first=true;while(!q.empty()){auto*t=q.front();q.pop();if(!first)cout<<" ";first=false;cout<<t->val;if(t->left)q.push(t->left);if(t->right)q.push(t->right);}'''),
 
+83: ("int maxDepth(TreeNode* root)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string line;getline(cin,line);Solution x;cout<<x.maxDepth(build(line));'''),
+84: ("int diameterOfBinaryTree(TreeNode* root)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string line;getline(cin,line);Solution x;cout<<x.diameterOfBinaryTree(build(line));'''),
+85: ("bool isBalanced(TreeNode* root)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string line;getline(cin,line);Solution x;cout<<(x.isBalanced(build(line))?"true":"false");'''),
+86: ("bool isSameTree(TreeNode* p, TreeNode* q)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string l1,l2;getline(cin,l1);getline(cin,l2);Solution x;cout<<(x.isSameTree(build(l1),build(l2))?"true":"false");'''),
+87: ("bool isSubtree(TreeNode* root, TreeNode* subRoot)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string l1,l2;getline(cin,l1);getline(cin,l2);Solution x;cout<<(x.isSubtree(build(l1),build(l2))?"true":"false");'''),
+
 }
 
 
@@ -333,7 +339,7 @@ def starter(language: str, problem_index: int) -> str:
         return "import java.util.*;\n\nclass ListNode { int val; ListNode next; ListNode(int x){val=x;} }\nclass RandomNode { int val; RandomNode next,random; RandomNode(int x){val=x;} }\nclass TreeNode { int val; TreeNode left,right; TreeNode(int x){val=x;} }\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
     if language == "python":
         method = _translate_signature(signature, language)
-        return "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val=0, next=None): self.val, self.next = val, next\nclass RandomNode:\n    def __init__(self, val=0, next=None, random=None): self.val, self.next, self.random = val, next, random\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None): self.val, self.left, self.right = val, left, right\n\ndef _build_list(values):\n    dummy=ListNode(); tail=dummy\n    for value in values: tail.next=ListNode(value); tail=tail.next\n    return dummy.next\n\ndef _list_values(head):\n    values=[]\n    while head: values.append(head.val); head=head.next\n    return values\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+        return "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val=0, next=None): self.val, self.next = val, next\nclass RandomNode:\n    def __init__(self, val=0, next=None, random=None): self.val, self.next, self.random = val, next, random\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None): self.val, self.left, self.right = val, left, right\n\ndef _build_list(values):\n    dummy=ListNode(); tail=dummy\n    for value in values: tail.next=ListNode(value); tail=tail.next\n    return dummy.next\n\ndef _list_values(head):\n    values=[]\n    while head: values.append(head.val); head=head.next\n    return values\n\ndef _build_tree(line):\n    tokens=line.split()\n    if not tokens or tokens[0].lower() in ("null", "none", "#"): return None\n    root=TreeNode(int(tokens[0])); q=[root]; i=1\n    for node in q:\n        if i<len(tokens) and tokens[i].lower() not in ("null", "none", "#"): node.left=TreeNode(int(tokens[i])); q.append(node.left)\n        i+=1\n        if i<len(tokens) and tokens[i].lower() not in ("null", "none", "#"): node.right=TreeNode(int(tokens[i])); q.append(node.right)\n        i+=1\n    return root\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
     if language == "c":
         method = _translate_signature(signature, language)
         return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
@@ -443,6 +449,12 @@ PYTHON_DRIVERS = {
 81: 'a,b=map(int,data.split()); out=str(sol.getSum(a,b))',
 82: 'v=list(map(int,data.split())); n=v[0]; nodes=[TreeNode(x) for x in v[1:1+n]]; [setattr(nodes[i],"left",nodes[2*i+1]) for i in range(n) if 2*i+1<n]; [setattr(nodes[i],"right",nodes[2*i+2]) for i in range(n) if 2*i+2<n]; root=sol.invertTree(nodes[0] if n else None); q=[root] if root else []; vals=[]\n    while q:\n        node=q.pop(0); vals.append(node.val)\n        if node.left: q.append(node.left)\n        if node.right: q.append(node.right)\n    out=" ".join(map(str,vals))',
 
+83: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.maxDepth(root))',
+84: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.diameterOfBinaryTree(root))',
+85: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="true" if sol.isBalanced(root) else "false"',
+86: 'lines=data.splitlines(); out="true" if sol.isSameTree(_build_tree(lines[0] if lines else ""),_build_tree(lines[1] if len(lines)>1 else "")) else "false"',
+87: 'lines=data.splitlines(); out="true" if sol.isSubtree(_build_tree(lines[0] if lines else ""),_build_tree(lines[1] if len(lines)>1 else "")) else "false"',
+
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -542,6 +554,12 @@ JAVA_DRIVERS = {
 80:'int n=sc.nextInt();int[]r=sol.countBits(n);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 81:'System.out.print(sol.getSum(sc.nextInt(),sc.nextInt()));',
 82:'int n=sc.nextInt();TreeNode[]a=new TreeNode[n];for(int i=0;i<n;i++)a[i]=new TreeNode(sc.nextInt());for(int i=0;i<n;i++){if(2*i+1<n)a[i].left=a[2*i+1];if(2*i+2<n)a[i].right=a[2*i+2];}TreeNode r=sol.invertTree(n>0?a[0]:null);Queue<TreeNode>q=new LinkedList<>();if(r!=null)q.add(r);boolean first=true;while(!q.isEmpty()){TreeNode x=q.remove();if(!first)System.out.print(" ");first=false;System.out.print(x.val);if(x.left!=null)q.add(x.left);if(x.right!=null)q.add(x.right);}',
+
+83:'String line=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.maxDepth(buildTree(line)));',
+84:'String line=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.diameterOfBinaryTree(buildTree(line)));',
+85:'String line=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.isBalanced(buildTree(line))?"true":"false");',
+86:'String l1=sc.hasNextLine()?sc.nextLine():"",l2=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.isSameTree(buildTree(l1),buildTree(l2))?"true":"false");',
+87:'String l1=sc.hasNextLine()?sc.nextLine():"",l2=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.isSubtree(buildTree(l1),buildTree(l2))?"true":"false");',
 
 }
 
@@ -645,6 +663,12 @@ C_DRIVERS = {
 81:'int a,b;scanf("%d%d",&a,&b);printf("%d",getSum(a,b));',
 82:'int n;scanf("%d",&n);TreeNode**a=calloc((size_t)n,sizeof(TreeNode*));for(int i=0;i<n;i++){a[i]=calloc(1,sizeof(TreeNode));scanf("%d",&a[i]->val);}for(int i=0;i<n;i++){if(2*i+1<n)a[i]->left=a[2*i+1];if(2*i+2<n)a[i]->right=a[2*i+2];}TreeNode*r=invertTree(n?a[0]:NULL);TreeNode**q=calloc((size_t)n,sizeof(TreeNode*));int h=0,t=0;if(r)q[t++]=r;int first=1;while(h<t){TreeNode*x=q[h++];if(!first)putchar(32);first=0;printf("%d",x->val);if(x->left)q[t++]=x->left;if(x->right)q[t++]=x->right;}',
 
+83:'char*line=read_line();TreeNode*root=build_tree(line);printf("%d",maxDepth(root));',
+84:'char*line=read_line();TreeNode*root=build_tree(line);printf("%d",diameterOfBinaryTree(root));',
+85:'char*line=read_line();TreeNode*root=build_tree(line);printf("%s",isBalanced(root)?"true":"false");',
+86:'char*l1=read_line();TreeNode*p=build_tree(l1);char*l2=read_line();TreeNode*q=build_tree(l2);printf("%s",isSameTree(p,q)?"true":"false");',
+87:'char*l1=read_line();TreeNode*p=build_tree(l1);char*l2=read_line();TreeNode*q=build_tree(l2);printf("%s",isSubtree(p,q)?"true":"false");',
+
 }
 
 def _c_driver(problem_index: int) -> str:
@@ -658,7 +682,17 @@ static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.d
 static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
 static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
 static ListNode* list_from_array(IntArray a){ListNode d={0,NULL},*t=&d;for(int i=0;i<a.size;i++){t->next=calloc(1,sizeof(ListNode));t=t->next;t->val=a.data[i];}return d.next;}
-static void print_list(ListNode*h){int f=1;while(h){if(!f)putchar(' ');f=0;printf("%d",h->val);h=h->next;}}
+
+static TreeNode* build_tree(char *line){
+    char *copy=dupstr(line),*tok=strtok(copy," \t\r\n");
+    if(!tok||!strcmp(tok,"null")||!strcmp(tok,"#"))return NULL;
+    TreeNode *root=calloc(1,sizeof(TreeNode));root->val=atoi(tok);
+    TreeNode **q=calloc(10000,sizeof(TreeNode*));int head=0,tail=0;q[tail++]=root;
+    while((tok=strtok(NULL," \t\r\n"))!=NULL&&head<tail){TreeNode*n=q[head++];if(strcmp(tok,"null")&&strcmp(tok,"#")){n->left=calloc(1,sizeof(TreeNode));n->left->val=atoi(tok);q[tail++]=n->left;}
+      tok=strtok(NULL," \t\r\n");if(!tok)break;if(strcmp(tok,"null")&&strcmp(tok,"#")){n->right=calloc(1,sizeof(TreeNode));n->right->val=atoi(tok);q[tail++]=n->right;}}
+    return root;
+}
+\nstatic void print_list(ListNode*h){int f=1;while(h){if(!f)putchar(' ');f=0;printf("%d",h->val);h=h->next;}}
 """
     body = C_DRIVERS[problem_index]
     if problem_index == 24:
