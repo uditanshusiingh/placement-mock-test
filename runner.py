@@ -361,10 +361,8 @@ class Handler(SimpleHTTPRequestHandler):
             practice_problem = request.get("practiceProblem")
             mock = request.get("mock", 0)
             source = request.get("source", "")
-            custom_input = request.get("customInput")
-            submit_mode = request.get("submit") is True
-            is_custom = custom_input is not None
             is_practice = practice_problem is not None
+            submit_mode = request.get("submit") is True
             if not isinstance(language, str) or language not in LANGUAGES or not isinstance(source, str):
                 self.send_json(400, {"error": "Choose a supported language and coding problem."})
                 return
@@ -372,15 +370,10 @@ class Handler(SimpleHTTPRequestHandler):
                 if not isinstance(practice_problem, int) or isinstance(practice_problem, bool) or practice_problem < 0:
                     self.send_json(400, {"error": "Choose a valid practice problem."})
                     return
-                if is_custom:
-                    if not isinstance(custom_input, str) or len(custom_input) > 16_000:
-                        self.send_json(400, {"error": "Custom input must be text up to 16 KB."})
-                        return
-                    cases = [(custom_input, None)]
-                elif practice_problem < len(PRACTICE_TESTS):
+                if practice_problem < len(PRACTICE_TESTS):
                     cases = PRACTICE_TESTS[practice_problem]
                 else:
-                    self.send_json(400, {"error": "Enter custom input for this problem before running it."})
+                    self.send_json(400, {"error": "Preloaded test cases are not available for this problem yet."})
                     return
             else:
                 if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
