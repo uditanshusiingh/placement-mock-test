@@ -277,7 +277,7 @@ PYTHON_DRIVERS = {
 35: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.findMin(v[1:1+n]))',
 36: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.search(v[2:2+n],target))',
 37: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:1+n]]; out="\\n".join(sol.timeMap(ops))',
-38: 'v=list(map(int,data.split())); n,m=v[:2]; a=v[2:2+n]; b=v[2+n:2+n+m]; out=format(sol.findMedianSortedArrays(a,b), '.12g')',
+38: 'v=list(map(int,data.split())); n,m=v[:2]; a=v[2:2+n]; b=v[2+n:2+n+m]; out=format(sol.findMedianSortedArrays(a,b), ".12g")',
 }
 
 def _python_driver(problem_index: int) -> str:
