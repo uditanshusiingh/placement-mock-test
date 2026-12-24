@@ -128,6 +128,24 @@ int n; cin>>n; vector<vector<string>> ops; for(int i=0;i<n;++i){string op,key,va
 38: ("double findMedianSortedArrays(vector<int> nums1, vector<int> nums2)", r'''
 int n,m; cin>>n>>m; vector<int>a(n),b(m); for(int&i:a)cin>>i; for(int&i:b)cin>>i; Solution x; cout<<setprecision(12)<<x.findMedianSortedArrays(a,b);
 '''),
+39: ("bool isPalindrome(string s)", r'''
+string s; getline(cin >> ws, s); Solution x; cout << (x.isPalindrome(s) ? "true" : "false");
+'''),
+40: ("vector<int> twoSum(vector<int> numbers, int target)", r'''
+int n,target; cin>>n>>target; vector<int>a(n); for(int&i:a)cin>>i; Solution x; auto r=x.twoSum(a,target); for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
+'''),
+41: ("vector<vector<int>> threeSum(vector<int> nums)", r'''
+int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; auto r=x.threeSum(a); for(int i=0;i<(int)r.size();++i){if(i)cout<<"\\n";for(int j=0;j<(int)r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}
+'''),
+42: ("long long maxArea(vector<int> height)", r'''
+int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; cout<<x.maxArea(a);
+'''),
+43: ("long long trap(vector<int> height)", r'''
+int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; cout<<x.trap(a);
+'''),
+44: ("bool isValid(string s)", r'''
+string s; getline(cin >> ws, s); Solution x; cout << (x.isValid(s) ? "true" : "false");
+'''),
 }
 
 
@@ -278,6 +296,12 @@ PYTHON_DRIVERS = {
 36: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.search(v[2:2+n],target))',
 37: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:1+n]]; out="\\n".join(sol.timeMap(ops))',
 38: 'v=list(map(int,data.split())); n,m=v[:2]; a=v[2:2+n]; b=v[2+n:2+n+m]; out=format(sol.findMedianSortedArrays(a,b), ".12g")',
+39: 's=data.rstrip("\\n"); out="true" if sol.isPalindrome(s) else "false"',
+40: 'v=list(map(int,data.split())); n,target=v[:2]; out=" ".join(map(str,sol.twoSum(v[2:2+n],target)))',
+41: 'v=list(map(int,data.split())); n=v[0]; r=sol.threeSum(v[1:1+n]); out="\\n".join(" ".join(map(str,row)) for row in r)',
+42: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxArea(v[1:1+n]))',
+43: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.trap(v[1:1+n]))',
+44: 's=data.rstrip("\\n"); out="true" if sol.isValid(s) else "false"',
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -334,6 +358,12 @@ JAVA_DRIVERS = {
 36:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.search(a,t));',
 37:'int n=sc.nextInt();List<List<String>>ops=new ArrayList<>();for(int i=0;i<n;i++){String op=sc.next(),key=sc.next();List<String> row=new ArrayList<>();row.add(op);row.add(key);if(op.equals("set")){row.add(sc.next());row.add(sc.next());}else row.add(sc.next());ops.add(row);}List<String>r=sol.timeMap(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
 38:'int n=sc.nextInt(),m=sc.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=sc.nextInt();for(int i=0;i<m;i++)b[i]=sc.nextInt();System.out.printf("%.12g",sol.findMedianSortedArrays(a,b));',
+39:'sc.nextLine(); String s=sc.nextLine(); System.out.print(sol.isPalindrome(s)?"true":"false");',
+40:'int n=sc.nextInt(),t=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.twoSum(a,t);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+41:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();List<List<Integer>>r=sol.threeSum(a);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+42:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxArea(a));',
+43:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.trap(a));',
+44:'sc.nextLine(); String s=sc.nextLine(); System.out.print(sol.isValid(s)?"true":"false");',
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -391,6 +421,12 @@ C_DRIVERS = {
 36:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",search(a,t));',
 37:'int n;scanf("%d",&n);StringMatrix a=read_string_matrix(n);StringArray r=timeMap(a);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
 38:'int n,m;scanf("%d%d",&n,&m);IntArray a=read_ints(n),b=read_ints(m);printf("%.12g",findMedianSortedArrays(a,b));',
+39:'char *s=read_line(); printf("%s",isPalindrome(s)?"true":"false");',
+40:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);IntArray r=twoSum(a,t);print_ints(r);',
+41:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntMatrix r=threeSum(a);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+42:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxArea(a));',
+43:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",trap(a));',
+44:'char *s=read_line(); printf("%s",isValid(s)?"true":"false");',
 }
 
 def _c_driver(problem_index: int) -> str:
