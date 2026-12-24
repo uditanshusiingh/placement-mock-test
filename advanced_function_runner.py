@@ -147,5 +147,5 @@ def wrap_source(language: str, source: str, problem_index: int | None = None) ->
         raise AdvancedRunnerError("Typed LeetCode-style execution is currently available in C++ only. Select C++.")
     if problem_index not in CPP:
         raise AdvancedRunnerError("Typed function runner is not available for this problem.")
-    driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);Solution x;\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
+    driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
     return source.rstrip() + "\n" + driver
