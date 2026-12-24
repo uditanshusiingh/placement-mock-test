@@ -7,7 +7,7 @@ const GATE_CSE_MOCK_3 = [["General Aptitude","MCQ",1,"See original GATE 2022 que
 
 let GATE_CSE_ACTIVE_MOCK = GATE_CSE_MOCK_1;
 let gateMockNumber = 1;
-function launchGateMock(number){gateMockNumber=number;GATE_CSE_ACTIVE_MOCK=number===3?GATE_CSE_MOCK_3:number===2?GATE_CSE_MOCK_2:GATE_CSE_MOCK_1;startGateMockInstructions();}
+function launchGateMock(number){gatePdfPromise=null;gateMockNumber=number;GATE_CSE_ACTIVE_MOCK=number===3?GATE_CSE_MOCK_3:number===2?GATE_CSE_MOCK_2:GATE_CSE_MOCK_1;startGateMockInstructions();}
 let gateAnswers=[],gateMarked=[],gateSeen=[],gateIndex=0,gateDeadline=0,gateStartedAt=0,gateClock=null,gateStarted=false,gateSidebarCollapsed=false;
 function gateBackToPanel(){document.removeEventListener('keydown',gateHandleKeydown);clearInterval(gateClock);gateClock=null;gateStarted=false;examActive=false;examFinishing=false;sectionMobilePractice=false;document.body.classList.remove('exam-active');home();const card=app.querySelector('[data-company="gate"]');if(card)card.click();}
 function startGateMockInstructions(){
