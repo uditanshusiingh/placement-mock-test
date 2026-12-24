@@ -287,6 +287,13 @@ PRACTICE_TESTS = [
     [("3 9 20 null null 15 7\n","true"),("1 2 2 3 3 null null 4 4\n","true"),("1 2 2 3 null null null 4\n","false")],
     [("1 2 3\n1 2 3\n","true"),("1 2\n1 null 2\n","false"),("1\n1\n","true")],
     [("3 4 5 1 2\n4 1 2\n","true"),("3 4 5 1 2\n4 1 2 0\n","false"),("1\n0\n","false")],
+
+    [("6 2 8 0 4 7 9 null null 3 5\n2 8\n","6"),("6 2 8 0 4 7 9 null null 3 5\n2 4\n","2"),("2 1\n1 2\n","2")],
+    [("3 9 20 null null 15 7\n","3 9 20\n15 7"),("1\n","1"),("null\n","")],
+    [("1 2 3 null 5 null 4\n","1 3 4"),("1 2 3 4\n","1 3 4"),("null\n","")],
+    [("3 1 4 3 null 1 5\n","4"),("3 3 null 4 2\n","3"),("1\n","1")],
+    [("2 1 3\n","true"),("5 1 4 null null 3 6\n","false"),("2 2 2\n","false")],
+
 ]
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
