@@ -1146,6 +1146,7 @@ function drawAdvancedCodingPractice(){
 }
 let sectionOnlyMode=false,sectionOnlyIndex=-1,sectionMobilePractice=false;
 function startSectionPractice(sectionIndex){
+ if(sectionIndex===4&&isMobileDevice()){showMobileDeviceNotice();return}
  sectionMobilePractice=isMobileDevice();
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
  if(!sectionMobilePractice)requestExamFullscreen();
@@ -1343,7 +1344,7 @@ function tick(){const e=document.getElementById('t');if(e)e.textContent=left();i
 function next(){if(examFinishing)return;sectionElapsed[s]=Math.min(DURATION[s]*60,Math.max(0,Math.floor((Date.now()-sectionStarted)/1000)));clearInterval(timer);if(sectionOnlyMode){sectionPracticeResult();return}s<S.length-1?start(s+1):result()}
 
 function isMobileDevice(){return /Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(navigator.userAgent)||window.matchMedia('(max-width: 767px)').matches}
-function showMobileDeviceNotice(){if(document.getElementById('device-notice'))return;const overlay=document.createElement('div');overlay.id='device-notice';overlay.className='device-notice';overlay.innerHTML='<div class="device-notice-card" role="alertdialog" aria-modal="true" aria-labelledby="device-notice-title"><div class="device-notice-icon" aria-hidden="true">▣</div><h2 id="device-notice-title">Laptop or desktop required</h2><p>Mock tests are available only on a laptop or desktop browser. Open this test on a larger device to continue.</p><div class="device-notice-actions"><button type="button" id="device-notice-back">Go back</button></div></div>';document.body.appendChild(overlay);overlay.querySelector('#device-notice-back').onclick=()=>overlay.remove();}
+function showMobileDeviceNotice(){if(document.getElementById('device-notice'))return;const overlay=document.createElement('div');overlay.id='device-notice';overlay.className='device-notice';overlay.innerHTML='<div class="device-notice-card" role="alertdialog" aria-modal="true" aria-labelledby="device-notice-title"><div class="device-notice-icon" aria-hidden="true">▣</div><h2 id="device-notice-title">Laptop or desktop required</h2><p>Mock tests and Advanced Coding Practice are available only on a laptop or desktop browser. Open this section on a larger device to continue.</p><div class="device-notice-actions"><button type="button" id="device-notice-back">Go back</button></div></div>';document.body.appendChild(overlay);overlay.querySelector('#device-notice-back').onclick=()=>overlay.remove();}
 function openMockFromCard(mockIndex){if(isMobileDevice()){showMobileDeviceNotice();return}selectedMock=mockIndex;prepareMock(selectedMock);enforceMockQuestionCounts(selectedMock);instructions()}
 let examWarningRemaining=0,examWarningPausedAt=0;
 function pauseExamForWarning(){if(!examActive||examWarningPausedAt)return;examWarningPausedAt=Date.now();examWarningRemaining=Math.max(0,end-examWarningPausedAt);clearInterval(timer);timer=null;}
