@@ -1306,7 +1306,7 @@ function drawPracticeCoding(problemIndex){
  };
 }
 
-function instructions(){app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Instructions</span></header><div class="box instructions-page">
+function mockInstructionsMarkup(){return `<header><span>Mock Test ${selectedMock+1} · Instructions</span></header><div class="box instructions-page">
  <div class="instructions-nav"><button id="back">← Back to mock list</button><span class="instructions-step">BEFORE YOU BEGIN</span></div>
  <section class="instructions-hero"><div><span class="instructions-kicker">MOCK TEST ${selectedMock+1}</span><h2>Test instructions</h2><p>Review the test pattern, understand the controls, and get ready before starting your timed practice.</p></div><div class="instructions-hero-icon" aria-hidden="true">📝</div></section>
  <div class="instructions-notice"><span class="instructions-notice-icon">ⓘ</span><p><b>Practice mock only.</b> This is an unofficial browser-based practice test, not the actual TCS exam. It follows a TCS NQT-style structure. Always follow the latest instructions in your TCS iON test invite for the real exam.</p></div>
@@ -1322,8 +1322,23 @@ function instructions(){app.innerHTML=`<header><span>Mock Test ${selectedMock+1}
  </div></section>
 
  <div class="instructions-start"><label class="instructions-ack"><input type="checkbox" id="c"> <span><b>I have read and understood the instructions.</b><small>Once you start, the section timer will begin.</small></span></label><button class="p instructions-start-button" id="go" disabled>Start mock test <span aria-hidden="true">→</span></button></div>
- </div>`;addThemeToggle();
+ </div>`;}
+function instructions(){app.innerHTML='<header><span>Mock Test '+(selectedMock+1)+' · Instructions</span></header>'+mockInstructionsMarkup();addThemeToggle();
 app.querySelector('#back').onclick=home;app.querySelector('#c').onchange=e=>app.querySelector('#go').disabled=!e.target.checked;app.querySelector('#go').onclick=()=>{ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);sectionElapsed=Array(DURATION.length).fill(0);start(0)}}
+function openExamInfoModal(title,kicker,content){
+ closeExamInfoModal();const overlay=document.createElement('div');overlay.className='mock-info-overlay';overlay.id='mock-info-overlay';
+ overlay.innerHTML='<section class="mock-info-dialog" role="dialog" aria-modal="true" aria-labelledby="mock-info-title"><header class="mock-info-header"><div><span class="mock-info-kicker">'+escapeHtml(kicker)+'</span><h2 id="mock-info-title">'+escapeHtml(title)+'</h2></div><button type="button" class="mock-info-close" aria-label="Close dialog" title="Close">✕</button></header><div class="mock-info-content">'+content+'</div><footer class="mock-info-footer"><span>Mock test continues while this panel is open.</span><button type="button" class="p mock-info-close-action">Close</button></footer></section>';
+ document.body.appendChild(overlay);const close=()=>closeExamInfoModal();overlay.querySelectorAll('.mock-info-close,.mock-info-close-action').forEach(b=>b.addEventListener('click',close));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close()}};overlay._closeKeyHandler=onKey;document.addEventListener('keydown',onKey);overlay.querySelector('.mock-info-close').focus();
+}
+function closeExamInfoModal(){const overlay=document.getElementById('mock-info-overlay');if(!overlay)return;if(overlay._closeKeyHandler)document.removeEventListener('keydown',overlay._closeKeyHandler);overlay.remove();}
+function tcsQuestionPaperMarkup(){
+ return '<div class="mock-paper-intro"><span class="mock-paper-chip">TCS NQT STYLE</span><span class="mock-paper-chip">'+S.length+' sections</span><span class="mock-paper-chip">Mock Test '+(selectedMock+1)+'</span></div>'+S.map((section,si)=>{
+ const coding=section.coding!==undefined?codingProblemsForMock(selectedMock):[],count=section.coding!==undefined?coding.length:section.q.length;
+ return '<section class="mock-paper-section"><header><div><span class="mock-paper-section-no">SECTION '+(si+1)+'</span><h3>'+escapeHtml(section.n)+'</h3></div><span class="mock-paper-count">'+count+' '+(section.coding!==undefined?'problems':'questions')+'</span></header>'+(section.coding!==undefined?coding.map((p,k)=>'<article class="mock-paper-question"><b>Problem '+(k+1)+'</b><p>'+escapeHtml(p.title||p.name||'Coding problem '+(k+1))+'</p></article>').join(''):section.q.map((q,k)=>'<article class="mock-paper-question"><b>Question '+(k+1)+'</b><p>'+escapeHtml(q[0])+'</p><ol type="A">'+q[1].map(o=>'<li>'+escapeHtml(o)+'</li>').join('')+'</ol></article>').join(''))+'</section>';
+ }).join('');
+}
+function showTcsExamInstructions(){const content=mockInstructionsMarkup().replace(/<div class="instructions-nav">[\s\S]*?<\/div>/,'').replace(/<div class="instructions-start">[\s\S]*?<\/div>/,'');openExamInfoModal('Test instructions','BEFORE YOU BEGIN',content);}
 function start(n){if(n===0){if(!sectionMobilePractice)requestExamFullscreen();examActive=true;examViolations=0;examFinishing=false;document.body.classList.add('exam-active')}s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
 function left(){const t=Math.max(0,Math.ceil((end-Date.now())/1000));return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function tick(){const e=document.getElementById('t');if(e)e.textContent=left();if(Date.now()>=end)next()}
@@ -1353,7 +1368,7 @@ app.innerHTML=`<div class="cbt-exam-shell"><header class="cbt-topbar"><div class
 const codingMain=app.querySelector('main'),codingCard=app.querySelector('.q');if(codingMain&&codingCard){const nodes=[...codingCard.children],problemPanel=document.createElement('section'),workspace=document.createElement('section');problemPanel.className='coding-problem-panel';workspace.className='coding-workspace';nodes.forEach((node,index)=>{if(index<=3)problemPanel.appendChild(node);else workspace.appendChild(node)});codingCard.remove();codingMain.classList.add('coding-layout');codingMain.append(problemPanel,workspace)}
 const fontToolbar=document.createElement('div');fontToolbar.className='coding-font-toolbar';fontToolbar.innerHTML='<b>Code editor</b><span class="coding-font-value">16px</span><button type="button" id="editor-font-down" aria-label="Decrease editor font size">A−</button><button type="button" id="editor-font-up" aria-label="Increase editor font size">A+</button>';app.querySelector('.coding-workspace')?.insertBefore(fontToolbar,app.querySelector('.language-tabs'));
 addThemeToggle();
-app.querySelector('#cbt-instructions').onclick=()=>alert('Follow the active section timer. Use Run tests to check your code. The next section opens automatically when its timer ends.');app.querySelector('#cbt-question-paper').onclick=()=>alert('Question Paper · Mock Test '+(selectedMock+1)+'\\n'+S.map((section,k)=>(k+1)+'. '+section.n).join('\\n'));
+app.querySelector('#cbt-instructions').onclick=showTcsExamInstructions;app.querySelector('#cbt-question-paper').onclick=()=>openExamInfoModal('Question Paper · Mock Test '+(selectedMock+1),'QUESTION PAPER',tcsQuestionPaperMarkup());
 const host=app.querySelector('#code-editor');
 if(codingAnswers[ci][editorLanguage]===undefined)codingAnswers[ci][editorLanguage]=CODE_TEMPLATES[editorLanguage];
 let editorInstance=null;
