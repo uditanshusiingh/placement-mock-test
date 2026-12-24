@@ -219,6 +219,11 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 75: ("vector<int> lruCache(int capacity, vector<vector<int>> operations)", r'''int cap,q;cin>>cap>>q;vector<vector<int>>ops;for(int i=0;i<q;i++){string op;int k,v=0;cin>>op>>k;if(op=="put")cin>>v;ops.push_back({op=="put"?1:0,k,v});}Solution x;auto z=x.lruCache(cap,ops);for(int i=0;i<(int)z.size();i++){if(i)cout<<" ";cout<<z[i];}'''),
 76: ("ListNode* mergeKLists(vector<ListNode*> lists)", r'''int k;cin>>k;vector<ListNode*>a(k);for(int i=0;i<k;i++){int n;cin>>n;vector<int>v(n);for(int&x:v)cin>>x;a[i]=makeList(v);}Solution x;printList(x.mergeKLists(a));'''),
 77: ("ListNode* reverseKGroup(ListNode* head, int k)", r'''int n,k;cin>>n>>k;vector<int>v(n);for(int&i:v)cin>>i;Solution x;printList(x.reverseKGroup(makeList(v),k));'''),
+78: ("int singleNumber(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&i:a)cin>>i;Solution x;cout<<x.singleNumber(a);'''),
+79: ("int hammingWeight(unsigned int n)", r'''unsigned int n;cin>>n;Solution x;cout<<x.hammingWeight(n);'''),
+80: ("vector<int> countBits(int n)", r'''int n;cin>>n;Solution x;auto r=x.countBits(n);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}'''),
+81: ("int getSum(int a, int b)", r'''int a,b;cin>>a>>b;Solution x;cout<<x.getSum(a,b);'''),
+82: ("TreeNode* invertTree(TreeNode* root)", r'''int n;cin>>n;vector<TreeNode*> nodes(n);for(int i=0;i<n;i++){int v;cin>>v;nodes[i]=new TreeNode(v);}for(int i=0;i<n;i++){if(2*i+1<n)nodes[i]->left=nodes[2*i+1];if(2*i+2<n)nodes[i]->right=nodes[2*i+2];}Solution x;TreeNode*r=x.invertTree(n?nodes[0]:nullptr);queue<TreeNode*>q;if(r)q.push(r);bool first=true;while(!q.empty()){auto*t=q.front();q.pop();if(!first)cout<<" ";first=false;cout<<t->val;if(t->left)q.push(t->left);if(t->right)q.push(t->right);}'''),
 
 }
 
@@ -237,6 +242,7 @@ JAVA_TYPES = {
     "int":"int",
     "double":"double",
 "ListNode*":"ListNode",
+    "TreeNode*":"TreeNode",
 "RandomNode*":"RandomNode",
 "vector<ListNode*>":"List<ListNode>",
 "void":"void",
@@ -253,6 +259,7 @@ PY_TYPES = {
     "int":"int",
     "double":"float",
 "ListNode*":"Optional[ListNode]",
+"TreeNode*":"Optional[TreeNode]",
 "RandomNode*":"Optional[RandomNode]",
 "vector<ListNode*>":"List[Optional[ListNode]]",
 "void":"None",
@@ -269,6 +276,7 @@ C_TYPES = {
     "int":"int",
     "double":"double",
 "ListNode*":"ListNode *",
+"TreeNode*":"TreeNode *",
 "RandomNode*":"RandomNode *",
 "vector<ListNode*>":"ListNodeArray",
 "void":"void",
@@ -316,13 +324,13 @@ def starter(language: str, problem_index: int) -> str:
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
-        return "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode { int val; ListNode *next; ListNode(int x=0):val(x),next(nullptr){} };\nstruct RandomNode { int val; RandomNode *next,*random; RandomNode(int x=0):val(x),next(nullptr),random(nullptr){} };\nstatic ListNode* makeList(const vector<int>& v){ListNode d;ListNode*t=&d;for(int x:v){t->next=new ListNode(x);t=t->next;}return d.next;}\nstatic void printList(ListNode*h){bool f=true;while(h){if(!f)cout.put(32);f=false;cout<<h->val;h=h->next;}}\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
+        return "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode { int val; ListNode *next; ListNode(int x=0):val(x),next(nullptr){} };\nstruct RandomNode { int val; RandomNode *next,*random; RandomNode(int x=0):val(x),next(nullptr),random(nullptr){} };\nstruct TreeNode { int val; TreeNode *left,*right; TreeNode(int x=0):val(x),left(nullptr),right(nullptr){} };\nstatic ListNode* makeList(const vector<int>& v){ListNode d;ListNode*t=&d;for(int x:v){t->next=new ListNode(x);t=t->next;}return d.next;}\nstatic void printList(ListNode*h){bool f=true;while(h){if(!f)cout.put(32);f=false;cout<<h->val;h=h->next;}}\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
     if language == "java":
         method = _translate_signature(signature, language)
-        return "import java.util.*;\n\nclass ListNode { int val; ListNode next; ListNode(int x){val=x;} }\nclass RandomNode { int val; RandomNode next,random; RandomNode(int x){val=x;} }\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+        return "import java.util.*;\n\nclass ListNode { int val; ListNode next; ListNode(int x){val=x;} }\nclass RandomNode { int val; RandomNode next,random; RandomNode(int x){val=x;} }\nclass TreeNode { int val; TreeNode left,right; TreeNode(int x){val=x;} }\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
     if language == "python":
         method = _translate_signature(signature, language)
-        return "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val=0, next=None): self.val, self.next = val, next\nclass RandomNode:\n    def __init__(self, val=0, next=None, random=None): self.val, self.next, self.random = val, next, random\n\ndef _build_list(values):\n    dummy=ListNode(); tail=dummy\n    for value in values: tail.next=ListNode(value); tail=tail.next\n    return dummy.next\n\ndef _list_values(head):\n    values=[]\n    while head: values.append(head.val); head=head.next\n    return values\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+        return "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val=0, next=None): self.val, self.next = val, next\nclass RandomNode:\n    def __init__(self, val=0, next=None, random=None): self.val, self.next, self.random = val, next, random\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None): self.val, self.left, self.right = val, left, right\n\ndef _build_list(values):\n    dummy=ListNode(); tail=dummy\n    for value in values: tail.next=ListNode(value); tail=tail.next\n    return dummy.next\n\ndef _list_values(head):\n    values=[]\n    while head: values.append(head.val); head=head.next\n    return values\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
     if language == "c":
         method = _translate_signature(signature, language)
         return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
@@ -330,19 +338,19 @@ def starter(language: str, problem_index: int) -> str:
                 "typedef struct { long long *data; int size; } LongArray;\n"
                 "typedef struct { char **data; int size; } StringArray;\n"
                 "typedef struct { IntArray *data; int size; } IntMatrix;\n"
-                "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\ntypedef struct RandomNode { int val; struct RandomNode *next,*random; } RandomNode;\ntypedef struct { ListNode **data; int size; } ListNodeArray;\n\n"
+                "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\ntypedef struct RandomNode { int val; struct RandomNode *next,*random; } RandomNode;\ntypedef struct TreeNode { int val; struct TreeNode *left,*right; } TreeNode;\ntypedef struct { ListNode **data; int size; } ListNodeArray;\n\n"
                 "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
                 + c_note + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
 
 def _java_default(ret):
-    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"ListNode*":"return null;","RandomNode*":"return null;","void":"return;", "vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
+    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"ListNode*":"return null;","TreeNode*":"return null;","RandomNode*":"return null;","void":"return;", "vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
 
 def _python_default(ret):
-    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","RandomNode*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
+    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","TreeNode*":"return None","RandomNode*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
 
 def _c_default(ret):
-    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;" ,"ListNode*":"return NULL;","RandomNode*":"return NULL;","void":"return;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
+    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;" ,"ListNode*":"return NULL;","TreeNode*":"return NULL;","RandomNode*":"return NULL;","void":"return;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
 
 
 
