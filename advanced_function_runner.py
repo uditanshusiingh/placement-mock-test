@@ -231,6 +231,13 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 86: ("bool isSameTree(TreeNode* p, TreeNode* q)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string l1,l2;getline(cin,l1);getline(cin,l2);Solution x;cout<<(x.isSameTree(build(l1),build(l2))?"true":"false");'''),
 87: ("bool isSubtree(TreeNode* root, TreeNode* subRoot)", r'''auto build=[](string line){stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);if(v.empty()||v[0]=="null")return (TreeNode*)nullptr;vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}return a[0];};string l1,l2;getline(cin,l1);getline(cin,l2);Solution x;cout<<(x.isSubtree(build(l1),build(l2))?"true":"false");'''),
 
+88: ("TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q)", r'''string line;getline(cin,line);int pv,qv;cin>>pv>>qv;stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}TreeNode*p=root,*q=root;while(p&&p->val!=pv)p=pv<p->val?p->left:p->right;while(q&&q->val!=qv)q=qv<q->val?q->left:q->right;Solution x;TreeNode*ans=x.lowestCommonAncestor(root,p,q);if(ans)cout<<ans->val;'''),
+89: ("vector<vector<int>> levelOrder(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;auto out=x.levelOrder(root);for(auto&row:out){for(int i=0;i<(int)row.size();++i){if(i)cout<<" ";cout<<row[i];}cout<<"\\n";}'''),
+90: ("vector<int> rightSideView(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;auto out=x.rightSideView(root);for(int i=0;i<(int)out.size();++i){if(i)cout<<" ";cout<<out[i];}'''),
+91: ("int goodNodes(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;cout<<x.goodNodes(root);'''),
+92: ("bool isValidBST(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;cout<<(x.isValidBST(root)?"true":"false");'''),
+
+
 }
 
 
@@ -455,6 +462,13 @@ PYTHON_DRIVERS = {
 86: 'lines=data.splitlines(); out="true" if sol.isSameTree(_build_tree(lines[0] if lines else ""),_build_tree(lines[1] if len(lines)>1 else "")) else "false"',
 87: 'lines=data.splitlines(); out="true" if sol.isSubtree(_build_tree(lines[0] if lines else ""),_build_tree(lines[1] if len(lines)>1 else "")) else "false"',
 
+88: 'lines=data.splitlines(); vals=list(map(int,lines[1].split())); root=_build_tree(lines[0]); find=lambda n,v: None if n is None else (n if n.val==v else (find(n.left,v) or find(n.right,v))); ans=sol.lowestCommonAncestor(root,find(root,vals[0]),find(root,vals[1])); out=str(ans.val) if ans else ""',
+89: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="\\n".join(" ".join(map(str,row)) for row in sol.levelOrder(root))',
+90: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=" ".join(map(str,sol.rightSideView(root)))',
+91: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.goodNodes(root))',
+92: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="true" if sol.isValidBST(root) else "false"',
+
+
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -560,6 +574,13 @@ JAVA_DRIVERS = {
 85:'String line=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.isBalanced(buildTree(line))?"true":"false");',
 86:'String l1=sc.hasNextLine()?sc.nextLine():"",l2=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.isSameTree(buildTree(l1),buildTree(l2))?"true":"false");',
 87:'String l1=sc.hasNextLine()?sc.nextLine():"",l2=sc.hasNextLine()?sc.nextLine():"";System.out.print(sol.isSubtree(buildTree(l1),buildTree(l2))?"true":"false");',
+
+88:'String line=sc.nextLine();int pv=sc.nextInt(),qv=sc.nextInt();TreeNode root=buildTree(line),p=null,q=null;Queue<TreeNode>z=new LinkedList<>();if(root!=null)z.add(root);while(!z.isEmpty()){TreeNode n=z.remove();if(n.val==pv)p=n;if(n.val==qv)q=n;if(n.left!=null)z.add(n.left);if(n.right!=null)z.add(n.right);}TreeNode ans=sol.lowestCommonAncestor(root,p,q);if(ans!=null)System.out.print(ans.val);',
+89:'String line=sc.nextLine();List<List<Integer>>r=sol.levelOrder(buildTree(line));for(List<Integer>row:r){for(int i=0;i<row.size();i++){if(i>0)System.out.print(" ");System.out.print(row.get(i));}System.out.println();}',
+90:'String line=sc.nextLine();int[]r=sol.rightSideView(buildTree(line));for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+91:'String line=sc.nextLine();System.out.print(sol.goodNodes(buildTree(line)));',
+92:'String line=sc.nextLine();System.out.print(sol.isValidBST(buildTree(line))?"true":"false");',
+
 
 }
 
@@ -669,6 +690,13 @@ C_DRIVERS = {
 85:'char*line=read_line();TreeNode*root=build_tree(line);printf("%s",isBalanced(root)?"true":"false");',
 86:'char*l1=read_line();TreeNode*p=build_tree(l1);char*l2=read_line();TreeNode*q=build_tree(l2);printf("%s",isSameTree(p,q)?"true":"false");',
 87:'char*l1=read_line();TreeNode*p=build_tree(l1);char*l2=read_line();TreeNode*q=build_tree(l2);printf("%s",isSubtree(p,q)?"true":"false");',
+
+88:'char*line=read_line();TreeNode*root=build_tree(line);int pv,qv;scanf("%d%d",&pv,&qv);TreeNode*p=root,*q=root;while(p&&p->val!=pv)p=pv<p->val?p->left:p->right;while(q&&q->val!=qv)q=qv<q->val?q->left:q->right;TreeNode*ans=lowestCommonAncestor(root,p,q);if(ans)printf("%d",ans->val);',
+89:'char*line=read_line();IntMatrix r=levelOrder(build_tree(line));for(int i=0;i<r.size;i++){for(int j=0;j<r.data[i].size;j++){if(j)putchar(32);printf("%d",r.data[i].data[j]);}if(i+1<r.size)putchar(10);}',
+90:'char*line=read_line();IntArray r=rightSideView(build_tree(line));print_ints(r);',
+91:'char*line=read_line();printf("%d",goodNodes(build_tree(line)));',
+92:'char*line=read_line();printf("%s",isValidBST(build_tree(line))?"true":"false");',
+
 
 }
 
