@@ -1422,7 +1422,7 @@ finally{button.disabled=false}
 }
 function mockSectionStrip(active){
  if(sectionOnlyMode){
-  return '<nav class="cbt-section-strip" aria-label="Current practice section"><span class="cbt-section-tab is-active"><b>1</b>'+escapeHtml(S[active].n)+'</span></nav>';
+  return '<nav class="cbt-section-strip cbt-section-strip-single" aria-label="Current practice section"><span class="cbt-section-tab is-active">'+escapeHtml(S[active].n.replace(/\\s*Ability\\s*$/i,''))+'</span></nav>';
  }
  const names=S.map(section=>section.n);
  return '<nav class="cbt-section-strip" aria-label="Mock test sections">'+names.map((name,k)=>'<span class="cbt-section-tab '+(k===active?'is-active':'')+' '+(k<active?'is-complete':'')+'"><b>'+(k+1)+'</b>'+escapeHtml(name)+'</span>').join('')+'</nav>';
