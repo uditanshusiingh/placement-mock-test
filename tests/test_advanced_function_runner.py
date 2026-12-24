@@ -8,8 +8,8 @@ from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_so
 
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
-    def test_all_78_supported_problems_have_typed_cpp_methods_and_drivers(self):
-        self.assertEqual(set(CPP), set(range(78)))
+    def test_all_83_supported_problems_have_typed_cpp_methods_and_drivers(self):
+        self.assertEqual(set(CPP), set(range(83)))
         for problem_index, (signature, driver) in CPP.items():
             with self.subTest(problem=problem_index):
                 template = starter("cpp", problem_index)
@@ -54,6 +54,11 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         self.assertIn("bool hasCycle(ListNode* head)", starter("cpp", 70))
         self.assertIn("void reorderList(ListNode* head)", starter("cpp", 71))
         self.assertIn("ListNode* removeNthFromEnd(ListNode* head, int n)", starter("cpp", 72))
+        self.assertIn("int singleNumber(vector<int> nums)", starter("cpp", 78))
+        self.assertIn("int hammingWeight(unsigned int n)", starter("cpp", 79))
+        self.assertIn("vector<int> countBits(int n)", starter("cpp", 80))
+        self.assertIn("int getSum(int a, int b)", starter("cpp", 81))
+        self.assertIn("TreeNode* invertTree(TreeNode* root)", starter("cpp", 82))
 
     def test_rejects_empty_submission(self):
         with self.assertRaises(AdvancedRunnerError):
@@ -64,14 +69,14 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             wrap_source("cpp", "class Solution {};", None)
 
 
-    def test_problem_73_to_77_signatures(self):
+    def test_problem_73_to_82_signatures(self):
         expected = {73:"RandomNode* copyRandomList(RandomNode* head)",74:"ListNode* addTwoNumbers(ListNode* l1, ListNode* l2)",75:"vector<int> lruCache(int capacity, vector<vector<int>> operations)",76:"ListNode* mergeKLists(vector<ListNode*> lists)",77:"ListNode* reverseKGroup(ListNode* head, int k)"}
         for index, signature in expected.items(): self.assertIn(signature, starter("cpp", index))
 
 
     def test_all_78_problems_have_typed_starters_in_four_languages(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(78):
+            for problem_index in range(83):
                 with self.subTest(language=language, problem=problem_index):
                     template = starter(language, problem_index)
                     self.assertTrue(template.strip())
@@ -144,7 +149,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                         self.assertIn("__main__", wrapped)
 
 
-    def test_all_312_generated_programs_compile_and_execute_smoke_inputs(self):
+    def test_all_332_generated_programs_compile_and_execute_smoke_inputs(self):
         compilers = {
             "c": shutil.which("gcc"),
             "cpp": shutil.which("g++"),
@@ -183,7 +188,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
             "vector<int>":"{0,0}", "vector<long long>":"{0,0}", "vector<string>":'{"",""}',
-            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "ListNode*":"nullptr", "RandomNode*":"nullptr", "void":"",
+            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "ListNode*":"nullptr", "RandomNode*":"nullptr", "TreeNode*":"nullptr", "void":"",
         }
         java_returns = {
             "bool":"return false;", "int":"return 0;", "long long":"return 0L;",
@@ -193,7 +198,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<string>":"return Arrays.asList(\"\",\"\");",
             "vector<vector<int>>":"return Arrays.asList(Arrays.asList(0,0));",
             "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));",
-            "ListNode*":"return null;", "RandomNode*":"return null;", "void":"return;",
+            "ListNode*":"return null;", "RandomNode*":"return null;", "TreeNode*":"return null;", "void":"return;",
         }
         python_returns = {
             "bool":"return False", "int":"return 0", "long long":"return 0",
@@ -201,7 +206,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<int>":"return [0,0]", "vector<long long>":"return [0,0]",
             "vector<string>":'return ["",""]', "vector<vector<int>>":"return [[0,0]]",
             "vector<vector<string>>":'return [[""]]',
-            "ListNode*":"return None", "RandomNode*":"return None", "void":"return None",
+            "ListNode*":"return None", "RandomNode*":"return None", "TreeNode*":"return None", "void":"return None",
         }
         c_returns = {
             "bool":"return 0;", "int":"return 0;", "long long":"return 0;", "double":"return 0.0;",
@@ -211,7 +216,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<string>":'static char *v[]={"",""}; return (StringArray){v,2};',
             "vector<vector<int>>":"static int row[]={0,0}; static IntArray v[]={{row,2}}; return (IntMatrix){v,1};",
             "vector<vector<string>>":'static char *row[]={""}; static StringArray v[]={{row,1}}; return (StringMatrix){v,1};',
-            "ListNode*":"return NULL;", "RandomNode*":"return NULL;", "void":"return;",
+            "ListNode*":"return NULL;", "RandomNode*":"return NULL;", "TreeNode*":"return NULL;", "void":"return;",
         }
 
         for language in ("c", "cpp", "java", "python"):
