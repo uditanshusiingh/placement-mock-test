@@ -395,11 +395,26 @@ class Handler(SimpleHTTPRequestHandler):
                 if not isinstance(practice_problem, int) or isinstance(practice_problem, bool) or practice_problem < 0:
                     self.send_json(400, {"error": "Choose a valid practice problem."})
                     return
-                if practice_problem < len(PRACTICE_TESTS):
+                if advanced_practice:
+                    if practice_problem >= len(PRACTICE_TESTS):
+                        self.send_json(400, {"error": "Typed function tests are not available for this problem."})
+                        return
+                    cases = PRACTICE_TESTS[practice_problem]
+                elif practice_problem < len(PRACTICE_TESTS):
                     cases = PRACTICE_TESTS[practice_problem]
                 else:
-                    self.send_json(400, {"error": "Preloaded test cases are not available for this problem yet."})
-                    return
+                    raw_cases = request.get("practiceCases")
+                    if not isinstance(raw_cases, list) or not 1 <= len(raw_cases) <= 20:
+                        self.send_json(400, {"error": "This problem needs at least one valid sample input/output case."})
+                        return
+                    cases = []
+                    for case in raw_cases:
+                        if (not isinstance(case, dict) or not isinstance(case.get("input"), str)
+                                or not isinstance(case.get("output"), str)
+                                or len(case["input"]) > 16_000 or len(case["output"]) > 16_000):
+                            self.send_json(400, {"error": "Each sample case must contain input/output strings up to 16 KB."})
+                            return
+                        cases.append((case["input"], case["output"]))
             else:
                 if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
                     self.send_json(400, {"error": "Choose a supported language and coding problem."})
@@ -410,7 +425,7 @@ class Handler(SimpleHTTPRequestHandler):
             if advanced_practice:
                 from advanced_function_runner import wrap_source
                 source = wrap_source(language, source, practice_problem)
-            visible_count = 1 if is_practice else 0
+            visible_count = (1 if advanced_practice else len(cases)) if is_practice else 0
             if not is_practice:
                 test_problem = problem
                 selected_tests = {0: DEFAULT_VISIBLE_TESTS, 1: VISIBLE_TESTS, 2: MOCK3_VISIBLE_TESTS, 3: MOCK4_VISIBLE_TESTS, 4: MOCK5_VISIBLE_TESTS, 5: MOCK6_VISIBLE_TESTS, 6: MOCK7_VISIBLE_TESTS, 7: MOCK8_VISIBLE_TESTS, 8: MOCK9_VISIBLE_TESTS, 9: MOCK10_VISIBLE_TESTS}.get(mock, DEFAULT_VISIBLE_TESTS)
