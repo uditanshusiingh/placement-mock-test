@@ -8,8 +8,8 @@ from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_so
 
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
-    def test_all_68_supported_problems_have_typed_cpp_methods_and_drivers(self):
-        self.assertEqual(set(CPP), set(range(68)))
+    def test_all_73_supported_problems_have_typed_cpp_methods_and_drivers(self):
+        self.assertEqual(set(CPP), set(range(73)))
         for problem_index, (signature, driver) in CPP.items():
             with self.subTest(problem=problem_index):
                 template = starter("cpp", problem_index)
@@ -25,7 +25,8 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         for problem_index in CPP:
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 source = starter("cpp", problem_index)
-                source = source.replace("// TODO: implement this method", "return {};")
+                ret, _, _ = _split_signature(CPP[problem_index][0])
+                source = source.replace("// TODO: implement this method", "return;" if ret == "void" else "return {};")
                 source = wrap_source("cpp", source, problem_index)
                 path = Path(temp) / "main.cpp"
                 path.write_text(source, encoding="utf-8")
@@ -48,6 +49,11 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         self.assertIn("int findMinArrowShots(vector<vector<int>> points)", starter("cpp", 60))
         self.assertIn("vector<vector<int>> intervalIntersection", starter("cpp", 61))
         self.assertIn("long long maxSubArray(vector<int> nums)", starter("cpp", 62))
+        self.assertIn("ListNode* reverseList(ListNode* head)", starter("cpp", 68))
+        self.assertIn("ListNode* mergeTwoLists(ListNode* list1, ListNode* list2)", starter("cpp", 69))
+        self.assertIn("bool hasCycle(ListNode* head)", starter("cpp", 70))
+        self.assertIn("void reorderList(ListNode* head)", starter("cpp", 71))
+        self.assertIn("ListNode* removeNthFromEnd(ListNode* head, int n)", starter("cpp", 72))
 
     def test_rejects_empty_submission(self):
         with self.assertRaises(AdvancedRunnerError):
@@ -60,12 +66,12 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_rejects_problem_without_backend_tests(self):
         with self.assertRaises(AdvancedRunnerError):
-            starter("cpp", 68)
+            starter("cpp", 73)
 
 
-    def test_all_68_problems_have_typed_starters_in_four_languages(self):
+    def test_all_73_problems_have_typed_starters_in_four_languages(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(68):
+            for problem_index in range(73):
                 with self.subTest(language=language, problem=problem_index):
                     template = starter(language, problem_index)
                     self.assertTrue(template.strip())
@@ -90,18 +96,18 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             wrap_source("cpp", "x" * 64_001, 0)
 
 
-    def test_all_68_generated_python_adapters_are_syntactically_valid(self):
-        for problem_index in range(68):
+    def test_all_73_generated_python_adapters_are_syntactically_valid(self):
+        for problem_index in range(73):
             with self.subTest(problem=problem_index):
                 wrapped = wrap_source("python", starter("python", problem_index), problem_index)
                 compile(wrapped, f"problem_{problem_index}.py", "exec")
                 self.assertIn("if __name__ == '__main__':", wrapped)
 
-    def test_all_68_generated_c_adapters_compile(self):
+    def test_all_73_generated_c_adapters_compile(self):
         compiler = shutil.which("gcc")
         if not compiler:
             self.skipTest("gcc is not installed")
-        for problem_index in range(68):
+        for problem_index in range(73):
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 wrapped = wrap_source("c", starter("c", problem_index), problem_index)
                 path = Path(temp) / "main.c"
@@ -110,11 +116,11 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                                         capture_output=True, text=True, timeout=30)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_all_68_generated_java_adapters_compile(self):
+    def test_all_73_generated_java_adapters_compile(self):
         compiler = shutil.which("javac")
         if not compiler:
             self.skipTest("javac is not installed")
-        for problem_index in range(68):
+        for problem_index in range(73):
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 wrapped = wrap_source("java", starter("java", problem_index), problem_index)
                 path = Path(temp) / "Main.java"
@@ -125,7 +131,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_all_four_languages_generate_a_driver_for_every_supported_problem(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(68):
+            for problem_index in range(73):
                 with self.subTest(language=language, problem=problem_index):
                     wrapped = wrap_source(language, starter(language, problem_index), problem_index)
                     if language == "c":
@@ -138,7 +144,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                         self.assertIn("__main__", wrapped)
 
 
-    def test_all_272_generated_programs_compile_and_execute_smoke_inputs(self):
+    def test_all_292_generated_programs_compile_and_execute_smoke_inputs(self):
         compilers = {
             "c": shutil.which("gcc"),
             "cpp": shutil.which("g++"),
@@ -168,11 +174,13 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             63:"5\\n2 3 1 1 4\\n",64:"5\\n2 3 1 1 4\\n",
             65:"5\\n1 2 3 4 5\\n3 4 5 1 2\\n",66:"9 3\\n1 2 3 6 2 3 4 7 8\\n",
             67:"ababcbacadefegdehijhklij\\n",
+            68:"3\\n1 2 3\\n",69:"2 2\\n1 3\\n2 4\\n",
+            70:"3 1\\n1 2 3\\n",71:"3\\n1 2 3\\n",72:"3 1\\n1 2 3\\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
             "vector<int>":"{0,0}", "vector<long long>":"{0,0}", "vector<string>":'{"",""}',
-            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}',
+            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "ListNode*":"nullptr", "void":"",
         }
         java_returns = {
             "bool":"return false;", "int":"return 0;", "long long":"return 0L;",
@@ -201,7 +209,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         }
 
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(68):
+            for problem_index in range(73):
                 with self.subTest(language=language, problem=problem_index), tempfile.TemporaryDirectory() as temp:
                     ret, _, _ = _split_signature(CPP[problem_index][0])
                     source = starter(language, problem_index)
