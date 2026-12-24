@@ -164,6 +164,24 @@ int n,target;cin>>n>>target;vector<int>p(n),s(n);for(int&v:p)cin>>v;for(int&v:s)
 50: ("long long largestRectangleArea(vector<int> heights)", r'''
 int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.largestRectangleArea(a);
 '''),
+51: ("int maxProfit(vector<int> prices)", r'''
+int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxProfit(a);
+'''),
+52: ("int lengthOfLongestSubstring(string s)", r'''
+string s;getline(cin,s);Solution x;cout<<x.lengthOfLongestSubstring(s);
+'''),
+53: ("int characterReplacement(string s, int k)", r'''
+string s;getline(cin,s);int k;cin>>k;Solution x;cout<<x.characterReplacement(s,k);
+'''),
+54: ("bool checkInclusion(string s1, string s2)", r'''
+string a,b;getline(cin,a);getline(cin,b);Solution x;cout<<(x.checkInclusion(a,b)?"true":"false");
+'''),
+55: ("string minWindow(string s, string t)", r'''
+string a,b;getline(cin,a);getline(cin,b);Solution x;cout<<x.minWindow(a,b);
+'''),
+56: ("vector<int> maxSlidingWindow(vector<int> nums, int k)", r'''
+int n,k;cin>>n>>k;vector<int>a(n);for(int&v:a)cin>>v;Solution x;auto r=x.maxSlidingWindow(a,k);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
+'''),
 }
 
 
@@ -332,6 +350,12 @@ PYTHON_DRIVERS = {
 48: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.dailyTemperatures(v[1:1+n])))',
 49: 'v=list(map(int,data.split())); n,target=v[:2]; p=v[2:2+n]; s=v[2+n:2+2*n]; out=str(sol.carFleet(target,p,s))',
 50: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.largestRectangleArea(v[1:1+n]))',
+51: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxProfit(v[1:1+n]))',
+52: 's=data.rstrip("\\n"); out=str(sol.lengthOfLongestSubstring(s))',
+53: 'lines=data.splitlines(); s=lines[0] if lines else ""; k=int(lines[1]); out=str(sol.characterReplacement(s,k))',
+54: 'lines=data.splitlines(); s1,s2=lines[:2]; out="true" if sol.checkInclusion(s1,s2) else "false"',
+55: 'lines=data.splitlines(); s,t=lines[:2]; out=sol.minWindow(s,t)',
+56: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.maxSlidingWindow(v[2:2+n],k)))',
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -394,12 +418,18 @@ JAVA_DRIVERS = {
 42:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxArea(a));',
 43:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.trap(a));',
 44:'String s=sc.nextLine(); System.out.print(sol.isValid(s)?"true":"false");',
-45:'int q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){String op=sc.next();int code=0,value=0;if(op.equals("push")){code=1;value=sc.nextInt();}else if(op.equals("pop"))code=2;else if(op.equals("top"))code=3;else if(op.equals("getMin"))code=4;ops.add(Arrays.asList(code,value));}List<Integer>r=sol.minStack(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+45:'int q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){String op=sc.next();int code=0,value=0;if(op.equals("push")){code=1;value=sc.nextInt();}else if(op.equals("pop"))code=2;else if(op.equals("top"))code=3;else if(op.equals("getMin"))code=4;ops.add(Arrays.asList(code,value));}int[]r=sol.minStack(ops);for(int i=0;i<r.length;i++){if(i>0)System.out.println();System.out.print(r[i]);}',
 46:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());System.out.print(sol.evalRPN(a));',
 47:'List<String>r=sol.generateParenthesis(sc.nextInt());for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
 48:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.dailyTemperatures(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 49:'int n=sc.nextInt(),target=sc.nextInt();int[]p=new int[n],s=new int[n];for(int i=0;i<n;i++)p[i]=sc.nextInt();for(int i=0;i<n;i++)s[i]=sc.nextInt();System.out.print(sol.carFleet(target,p,s));',
 50:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.largestRectangleArea(a));',
+51:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxProfit(a));',
+52:'String s=sc.nextLine();System.out.print(sol.lengthOfLongestSubstring(s));',
+53:'String s=sc.nextLine();int k=sc.nextInt();System.out.print(sol.characterReplacement(s,k));',
+54:'String s1=sc.nextLine(),s2=sc.nextLine();System.out.print(sol.checkInclusion(s1,s2)?"true":"false");',
+55:'String s=sc.nextLine(),t=sc.nextLine();System.out.print(sol.minWindow(s,t));',
+56:'int n=sc.nextInt(),k=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.maxSlidingWindow(a,k);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -469,6 +499,12 @@ C_DRIVERS = {
 48:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=dailyTemperatures(a);print_ints(r);',
 49:'int n,target;scanf("%d%d",&n,&target);IntArray p=read_ints(n),s=read_ints(n);printf("%d",carFleet(target,p,s));',
 50:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",largestRectangleArea(a));',
+51:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",maxProfit(a));',
+52:'char *s=read_line();printf("%d",lengthOfLongestSubstring(s));',
+53:'char *s=dupstr(read_line());int k;scanf("%d",&k);printf("%d",characterReplacement(s,k));',
+54:'char *s1=dupstr(read_line()),*s2=dupstr(read_line());printf("%s",checkInclusion(s1,s2)?"true":"false");',
+55:'char *s=dupstr(read_line()),*t=dupstr(read_line());char *r=minWindow(s,t);printf("%s",r?r:"");',
+56:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=maxSlidingWindow(a,k);print_ints(r);'
 }
 
 def _c_driver(problem_index: int) -> str:
