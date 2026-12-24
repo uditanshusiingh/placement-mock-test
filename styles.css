@@ -1375,3 +1375,47 @@ body:has(.mock-info-overlay){overflow:hidden}
 .mock-paper-summary li{padding:5px 0;font-size:15px;line-height:1.4}
 .mock-paper-summary li::marker{font-weight:800;color:#287bb6}
 @media(max-width:650px){.mock-info-overlay{padding:12px}.mock-info-dialog{width:100%;max-height:82dvh;height:auto;border-radius:14px}.mock-info-header{padding:11px 14px}.mock-info-content{padding:12px}.mock-info-footer{padding:9px 12px}.mock-info-footer span{max-width:none}.mock-paper-summary{padding:14px}.mock-paper-summary li{font-size:14px}}
+
+/* GATE CBT candidate panel, response states and action controls */
+.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 340px;transition:grid-template-columns .2s ease}
+.cbt-exam-shell .cbt-candidate-sidebar{position:relative;padding:12px 14px 18px;min-height:calc(100vh - 130px)}
+.cbt-exam-shell .cbt-sidebar-toggle{position:absolute;left:-15px;top:48%;z-index:5;width:28px;height:64px;padding:0;border:0;border-radius:5px 0 0 5px;background:#151515;color:#fff;font-size:23px;line-height:1}
+.cbt-exam-shell .cbt-candidate-card{min-height:112px;gap:18px;padding:2px 4px 14px}
+.cbt-exam-shell .cbt-avatar{width:84px;height:96px;position:relative;background:linear-gradient(#f8fafc,#dce5eb);border:1px solid #b8c5ce;border-radius:4px}
+.cbt-exam-shell .cbt-avatar:before{content:"";position:absolute;top:17px;width:31px;height:31px;border-radius:50%;background:#8da0ad}
+.cbt-exam-shell .cbt-avatar:after{content:"";position:absolute;bottom:0;width:58px;height:39px;border-radius:34px 34px 0 0;background:#8da0ad}
+.cbt-exam-shell .cbt-candidate-card b{font-size:20px;color:#172b3b}
+.cbt-exam-shell .cbt-status-grid{gap:12px 8px;padding:14px 0 16px}
+.cbt-exam-shell .cbt-status-grid>div{grid-template-columns:38px 26px minmax(0,1fr);gap:7px;font-size:13px;line-height:1.25}
+.cbt-exam-shell .cbt-status-grid>div>b{font-size:16px}
+.cbt-exam-shell .cbt-status-grid>div>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;position:relative}
+.cbt-exam-shell .cbt-status-grid i.an,.cbt-exam-shell .cbt-status-grid i.na{border-radius:3px 3px 0 0;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+.cbt-exam-shell .cbt-status-grid i.nv{border-radius:3px;background:#f5f7f8;border:1px solid #aeb8c1}
+.cbt-exam-shell .cbt-status-grid i.mr{background:#8956ad}
+.cbt-exam-shell .cbt-status-grid i.am{background:#8956ad;box-shadow:none}
+.cbt-exam-shell .cbt-status-grid i.am em,.cbt-exam-shell .cbt-palette-legend i.am em{position:absolute;right:-3px;bottom:-2px;width:14px;height:14px;border-radius:2px;background:#53a63c;color:white;font-size:11px;font-style:normal;font-weight:800;display:grid;place-items:center;border:1px solid white}
+.cbt-exam-shell .cbt-palette-heading{margin:0 -14px 12px;padding:11px 14px;font-size:16px}
+.cbt-exam-shell .cbt-question-palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cbt-exam-shell .cbt-question-palette button{height:48px;font-size:16px}
+.cbt-exam-shell .cbt-question-palette button.an,.cbt-exam-shell .cbt-question-palette button.na{border-radius:3px 3px 0 0;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+.cbt-exam-shell .cbt-question-palette button.mr{border-radius:50%}
+.cbt-exam-shell .cbt-question-palette button.am{border-radius:50%;position:relative;box-shadow:none}
+.cbt-exam-shell .cbt-question-palette button.am:after{content:"✓";position:absolute;right:-1px;bottom:-1px;background:#53a63c;color:white;border:1px solid white;border-radius:3px;width:14px;height:14px;font-size:10px;line-height:13px}
+.cbt-exam-shell .cbt-question-palette button.nv{border-radius:3px}
+.cbt-exam-shell .cbt-palette-legend{grid-template-columns:1fr 1fr;gap:10px 8px;font-size:12px}
+.cbt-exam-shell .cbt-palette-legend i{width:22px;height:22px;position:relative;flex:0 0 auto}
+.cbt-exam-shell .cbt-palette-legend i.an,.cbt-exam-shell .cbt-palette-legend i.na{border-radius:2px 2px 0 0;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+.cbt-exam-shell .cbt-palette-legend i.nv{border-radius:3px;background:#fff;border:1px solid #aeb8c1}
+.cbt-exam-shell .cbt-palette-legend i.am{background:#8956ad;border-radius:50%;box-shadow:none}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 42px}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed .cbt-candidate-sidebar{padding:0;min-width:42px}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed .cbt-candidate-sidebar>:not(.cbt-sidebar-toggle){display:none}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed .cbt-sidebar-toggle{left:-1px;top:48%;border-radius:5px 0 0 5px}
+.cbt-exam-shell .cbt-bottom-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 8px}
+.cbt-exam-shell .cbt-bottom-actions button{min-height:42px;font-weight:800;padding:9px 14px}
+.cbt-exam-shell .cbt-bottom-actions .cbt-action-save{background:#249b58;color:#fff;border-color:#208b4f}
+.cbt-exam-shell .cbt-bottom-actions .cbt-action-review{background:#e99a3b;color:#fff;border-color:#d88a2e}
+.cbt-exam-shell .cbt-bottom-actions .cbt-action-mark{background:#287bb6;color:#fff;border-color:#226da2}
+.cbt-exam-shell .cbt-bottom-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #d2d9df;padding-top:8px;color:#617181;font-size:12px}
+.cbt-exam-shell .cbt-bottom-navigation button{min-height:38px}
+@media(max-width:850px){.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 300px}.cbt-exam-shell .cbt-main-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 42px}}
