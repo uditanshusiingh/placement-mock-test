@@ -146,6 +146,24 @@ int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; cout<<x.trap(a);
 44: ("bool isValid(string s)", r'''
 string s; getline(cin >> ws, s); Solution x; cout << (x.isValid(s) ? "true" : "false");
 '''),
+45: ("vector<int> minStack(vector<vector<int>> operations)", r'''
+int q; cin>>q; vector<vector<int>> ops; for(int i=0;i<q;++i){string op;cin>>op;int code=0,value=0;if(op=="push"){code=1;cin>>value;}else if(op=="pop")code=2;else if(op=="top")code=3;else if(op=="getMin")code=4;ops.push_back({code,value});} Solution x; auto r=x.minStack(ops); for(int i=0;i<(int)r.size();++i){if(i)cout<<"\\n";cout<<r[i];}
+'''),
+46: ("int evalRPN(vector<string> tokens)", r'''
+int n;cin>>n;vector<string>a(n);for(auto&s:a)cin>>s;Solution x;cout<<x.evalRPN(a);
+'''),
+47: ("vector<string> generateParenthesis(int n)", r'''
+int n;cin>>n;Solution x;auto r=x.generateParenthesis(n);for(int i=0;i<(int)r.size();++i){if(i)cout<<"\\n";cout<<r[i];}
+'''),
+48: ("vector<int> dailyTemperatures(vector<int> temperatures)", r'''
+int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;auto r=x.dailyTemperatures(a);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
+'''),
+49: ("int carFleet(int target, vector<int> position, vector<int> speed)", r'''
+int n,target;cin>>n>>target;vector<int>p(n),s(n);for(int&v:p)cin>>v;for(int&v:s)cin>>v;Solution x;cout<<x.carFleet(target,p,s);
+'''),
+50: ("long long largestRectangleArea(vector<int> heights)", r'''
+int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.largestRectangleArea(a);
+'''),
 }
 
 
@@ -302,6 +320,12 @@ PYTHON_DRIVERS = {
 42: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxArea(v[1:1+n]))',
 43: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.trap(v[1:1+n]))',
 44: 's=data.rstrip("\\n"); out="true" if sol.isValid(s) else "false"',
+45: 'lines=data.splitlines(); q=int(lines[0]); ops=[];\nfor line in lines[1:1+q]:\n p=line.split(); ops.append([{"push":1,"pop":2,"top":3,"getMin":4}[p[0]], int(p[1]) if len(p)>1 else 0])\nr=sol.minStack(ops); out="\\n".join(map(str,r))',
+46: 'v=data.split(); n=int(v[0]); out=str(sol.evalRPN(v[1:1+n]))',
+47: 'n=int(data.strip()); out="\\n".join(sol.generateParenthesis(n))',
+48: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.dailyTemperatures(v[1:1+n])))',
+49: 'v=list(map(int,data.split())); n,target=v[:2]; p=v[2:2+n]; s=v[2+n:2+2*n]; out=str(sol.carFleet(target,p,s))',
+50: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.largestRectangleArea(v[1:1+n]))',
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -364,6 +388,12 @@ JAVA_DRIVERS = {
 42:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxArea(a));',
 43:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.trap(a));',
 44:'String s=sc.nextLine(); System.out.print(sol.isValid(s)?"true":"false");',
+45:'int q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){String op=sc.next();int code=0,value=0;if(op.equals("push")){code=1;value=sc.nextInt();}else if(op.equals("pop"))code=2;else if(op.equals("top"))code=3;else if(op.equals("getMin"))code=4;ops.add(Arrays.asList(code,value));}List<Integer>r=sol.minStack(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+46:'int n=sc.nextInt();List<String>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(sc.next());System.out.print(sol.evalRPN(a));',
+47:'List<String>r=sol.generateParenthesis(sc.nextInt());for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+48:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.dailyTemperatures(a);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+49:'int n=sc.nextInt(),target=sc.nextInt();int[]p=new int[n],s=new int[n];for(int i=0;i<n;i++)p[i]=sc.nextInt();for(int i=0;i<n;i++)s[i]=sc.nextInt();System.out.print(sol.carFleet(target,p,s));',
+50:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.largestRectangleArea(a));',
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -427,6 +457,12 @@ C_DRIVERS = {
 42:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxArea(a));',
 43:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",trap(a));',
 44:'char *s=read_line(); printf("%s",isValid(s)?"true":"false");',
+45:'int q;scanf("%d",&q);IntMatrix ops={calloc((size_t)q,sizeof(IntArray)),q};for(int i=0;i<q;i++){char op[32];int code=0,value=0;scanf("%31s",op);if(!strcmp(op,"push")){code=1;scanf("%d",&value);}else if(!strcmp(op,"pop"))code=2;else if(!strcmp(op,"top"))code=3;else if(!strcmp(op,"getMin"))code=4;ops.data[i]=(IntArray){calloc(2,sizeof(int)),2};ops.data[i].data[0]=code;ops.data[i].data[1]=value;}IntArray r=minStack(ops);print_ints(r);',
+46:'int n;scanf("%d",&n);StringArray a=read_words(n);printf("%d",evalRPN(a));',
+47:'int n;scanf("%d",&n);StringArray r=generateParenthesis(n);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
+48:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=dailyTemperatures(a);print_ints(r);',
+49:'int n,target;scanf("%d%d",&n,&target);IntArray p=read_ints(n),s=read_ints(n);printf("%d",carFleet(target,p,s));',
+50:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",largestRectangleArea(a));',
 }
 
 def _c_driver(problem_index: int) -> str:
