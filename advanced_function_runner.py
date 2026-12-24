@@ -305,13 +305,13 @@ def starter(language: str, problem_index: int) -> str:
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
-        return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
+        return "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode { int val; ListNode *next; ListNode(int x=0):val(x),next(nullptr){} };\nstatic ListNode* makeList(const vector<int>& v){ListNode d;ListNode*t=&d;for(int x:v){t->next=new ListNode(x);t=t->next;}return d.next;}\nstatic void printList(ListNode*h){bool f=true;while(h){if(!f)cout<<\\" \\";f=false;cout<<h->val;h=h->next;}}\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
     if language == "java":
         method = _translate_signature(signature, language)
-        return "import java.util.*;\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+        return "import java.util.*;\n\nclass ListNode { int val; ListNode next; ListNode(int x){val=x;} }\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
     if language == "python":
         method = _translate_signature(signature, language)
-        return "from typing import List\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+        return "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val=0, next=None): self.val, self.next = val, next\n\ndef _build_list(values):\n    dummy=ListNode(); tail=dummy\n    for value in values: tail.next=ListNode(value); tail=tail.next\n    return dummy.next\n\ndef _list_values(head):\n    values=[]\n    while head: values.append(head.val); head=head.next\n    return values\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
     if language == "c":
         method = _translate_signature(signature, language)
         return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
@@ -325,10 +325,10 @@ def starter(language: str, problem_index: int) -> str:
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
 
 def _java_default(ret):
-    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
+    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"ListNode*":"return null;","void":"return;", "vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
 
 def _python_default(ret):
-    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
+    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
 
 def _c_default(ret):
     return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
@@ -506,7 +506,8 @@ JAVA_DRIVERS = {
 def _java_driver(problem_index: int) -> str:
     return (
         "\npublic class Main {\n"
-        " public static void main(String[] args) {\n"
+        + (" static ListNode buildList(int[] a){ListNode d=new ListNode(0),t=d;for(int v:a){t.next=new ListNode(v);t=t.next;}return d.next;}\n static void printList(ListNode h){boolean f=true;while(h!=null){if(!f)System.out.print(\" \\");f=false;System.out.print(h.val);h=h.next;}}\n" if problem_index >= 68 else "")
+        + " public static void main(String[] args) {\n"
         "  try {\n"
         "   Scanner sc = new Scanner(System.in); Solution sol = new Solution();\n"
         "   if (" + str(problem_index) + " == 0 || " + str(problem_index) + " == 1 || " + str(problem_index) + " == 9 || " + str(problem_index) + " == 10 || " + str(problem_index) + " == 18 || " + str(problem_index) + " == 20 || " + str(problem_index) + " == 27) { /* line-oriented input */ }\n"
@@ -603,7 +604,7 @@ static IntMatrix read_int_matrix(int m,int n){IntMatrix a={NULL,m};if(m>0)a.data
 static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(char*));for(int i=0;i<n;i++){char b[4096];scanf("%4095s",b);a.data[i]=dupstr(b);}return a;}
 static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=dupstr(op);a.data[i].data[1]=dupstr(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=dupstr(val);a.data[i].data[3]=dupstr(ts);}else{scanf("%63s",ts);a.data[i].data[2]=dupstr(ts);}}return a;}
 static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
-static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
+static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}\nstatic ListNode* list_from_array(IntArray a){ListNode d={0,NULL},*t=&d;for(int i=0;i<a.size;i++){t->next=calloc(1,sizeof(ListNode));t=t->next;t->val=a.data[i];}return d.next;}\nstatic void print_list(ListNode*h){int f=1;while(h){if(!f)putchar(' ');f=0;printf("%d",h->val);h=h->next;}}
 """
     body = C_DRIVERS[problem_index]
     if problem_index == 24:
