@@ -210,6 +210,11 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 '''),
 67:("vector<int> partitionLabels(string s)", r'''string s;getline(cin>>ws,s);Solution x;auto r=x.partitionLabels(s);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
 '''),
+68: ("ListNode* reverseList(ListNode* head)", r'''int n;cin>>n;vector<int>v(n);for(int&i:v)cin>>i;ListNode*h=makeList(v);Solution x;printList(x.reverseList(h));'''),
+69: ("ListNode* mergeTwoLists(ListNode* list1, ListNode* list2)", r'''int n,m;cin>>n>>m;vector<int>a(n),b(m);for(int&i:a)cin>>i;for(int&i:b)cin>>i;Solution x;printList(x.mergeTwoLists(makeList(a),makeList(b)));'''),
+70: ("bool hasCycle(ListNode* head)", r'''int n,pos;cin>>n>>pos;vector<int>v(n);for(int&i:v)cin>>i;vector<ListNode*>nodes;for(int x:v)nodes.push_back(new ListNode(x));for(int i=1;i<n;i++)nodes[i-1]->next=nodes[i];if(n>0&&pos>=0&&pos<n)nodes[n-1]->next=nodes[pos];Solution x;cout<<(x.hasCycle(n?nodes[0]:nullptr)?"true":"false");'''),
+71: ("void reorderList(ListNode* head)", r'''int n;cin>>n;vector<int>v(n);for(int&i:v)cin>>i;ListNode*h=makeList(v);Solution x;x.reorderList(h);printList(h);'''),
+72: ("ListNode* removeNthFromEnd(ListNode* head, int n)", r'''int sz,k;cin>>sz>>k;vector<int>v(sz);for(int&i:v)cin>>i;ListNode*h=makeList(v);Solution x;printList(x.removeNthFromEnd(h,k));'''),
 }
 
 
@@ -226,6 +231,8 @@ JAVA_TYPES = {
     "bool":"boolean",
     "int":"int",
     "double":"double",
+"ListNode*":"ListNode",
+"void":"void",
 }
 PY_TYPES = {
     "vector<vector<string>>":"List[List[str]]",
@@ -238,6 +245,8 @@ PY_TYPES = {
     "bool":"bool",
     "int":"int",
     "double":"float",
+"ListNode*":"Optional[ListNode]",
+"void":"None",
 }
 C_TYPES = {
     "vector<vector<string>>":"StringMatrix",
@@ -250,6 +259,8 @@ C_TYPES = {
     "bool":"int",
     "int":"int",
     "double":"double",
+"ListNode*":"ListNode *",
+"void":"void",
 }
 
 def _split_signature(signature: str):
@@ -294,13 +305,13 @@ def starter(language: str, problem_index: int) -> str:
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
-        return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
+        return "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode { int val; ListNode *next; ListNode(int x=0):val(x),next(nullptr){} };\nstatic ListNode* makeList(const vector<int>& v){ListNode d;ListNode*t=&d;for(int x:v){t->next=new ListNode(x);t=t->next;}return d.next;}\nstatic void printList(ListNode*h){bool f=true;while(h){if(!f)cout.put(32);f=false;cout<<h->val;h=h->next;}}\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
     if language == "java":
         method = _translate_signature(signature, language)
-        return "import java.util.*;\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+        return "import java.util.*;\n\nclass ListNode { int val; ListNode next; ListNode(int x){val=x;} }\n\nclass Solution {\n    " + ("// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    " if problem_index == 45 else "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
     if language == "python":
         method = _translate_signature(signature, language)
-        return "from typing import List\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+        return "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val=0, next=None): self.val, self.next = val, next\n\ndef _build_list(values):\n    dummy=ListNode(); tail=dummy\n    for value in values: tail.next=ListNode(value); tail=tail.next\n    return dummy.next\n\ndef _list_values(head):\n    values=[]\n    while head: values.append(head.val); head=head.next\n    return values\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
     if language == "c":
         method = _translate_signature(signature, language)
         return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
@@ -308,19 +319,19 @@ def starter(language: str, problem_index: int) -> str:
                 "typedef struct { long long *data; int size; } LongArray;\n"
                 "typedef struct { char **data; int size; } StringArray;\n"
                 "typedef struct { IntArray *data; int size; } IntMatrix;\n"
-                "typedef struct { StringArray *data; int size; } StringMatrix;\n\n"
+                "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\n\n"
                 "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
                 + c_note + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
 
 def _java_default(ret):
-    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
+    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"ListNode*":"return null;","void":"return;", "vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
 
 def _python_default(ret):
-    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
+    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
 
 def _c_default(ret):
-    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
+    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;" ,"ListNode*":"return NULL;","void":"return;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
 
 
 
@@ -395,6 +406,11 @@ PYTHON_DRIVERS = {
 65:'v=list(map(int,data.split())); n=v[0]; out=str(sol.canCompleteCircuit(v[1:1+n],v[1+n:1+2*n]))',
 66:'v=list(map(int,data.split())); n,k=v[:2]; out="true" if sol.isNStraightHand(v[2:2+n],k) else "false"',
 67:'s=data.rstrip("\\n"); out=" ".join(map(str,sol.partitionLabels(s)))',
+68: "v=list(map(int,data.split())); n=v[0]; head=_build_list(v[1:1+n]); out=\" \".join(map(str,_list_values(sol.reverseList(head))))",
+69: "v=list(map(int,data.split())); n,m=v[:2]; a=_build_list(v[2:2+n]); b=_build_list(v[2+n:2+n+m]); out=\" \".join(map(str,_list_values(sol.mergeTwoLists(a,b))))",
+70: "v=list(map(int,data.split())); n,pos=v[:2]; nodes=[ListNode(x) for x in v[2:2+n]]; [setattr(nodes[i],\"next\",nodes[i+1]) for i in range(n-1)];\n    if n and 0<=pos<n: nodes[-1].next=nodes[pos]\n    head=nodes[0] if n else None; out=\"true\" if sol.hasCycle(head) else \"false\"",
+71: "v=list(map(int,data.split())); n=v[0]; head=_build_list(v[1:1+n]); sol.reorderList(head); out=\" \".join(map(str,_list_values(head)))",
+72: "v=list(map(int,data.split())); n,k=v[:2]; head=_build_list(v[2:2+n]); out=\" \".join(map(str,_list_values(sol.removeNthFromEnd(head,k))))",
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -480,12 +496,18 @@ JAVA_DRIVERS = {
 65:'int n=sc.nextInt();int[]g=new int[n],c=new int[n];for(int i=0;i<n;i++)g[i]=sc.nextInt();for(int i=0;i<n;i++)c[i]=sc.nextInt();System.out.print(sol.canCompleteCircuit(g,c));',
 66:'int n=sc.nextInt(),k=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.isNStraightHand(a,k)?"true":"false");',
 67:'String s=sc.nextLine();int[]r=sol.partitionLabels(s);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+68:"int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();printList(sol.reverseList(buildList(v)));",
+69:"int n=sc.nextInt(),m=sc.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=sc.nextInt();for(int i=0;i<m;i++)b[i]=sc.nextInt();printList(sol.mergeTwoLists(buildList(a),buildList(b)));",
+70:"int n=sc.nextInt(),pos=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();ListNode[]nodes=new ListNode[n];for(int i=0;i<n;i++)nodes[i]=new ListNode(v[i]);for(int i=1;i<n;i++)nodes[i-1].next=nodes[i];if(n>0&&pos>=0&&pos<n)nodes[n-1].next=nodes[pos];System.out.print(sol.hasCycle(n==0?null:nodes[0])?\"true\":\"false\");",
+71:"int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();ListNode h=buildList(v);sol.reorderList(h);printList(h);",
+72:"int n=sc.nextInt(),k=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();printList(sol.removeNthFromEnd(buildList(v),k));",
 }
 
 def _java_driver(problem_index: int) -> str:
     return (
         "\npublic class Main {\n"
-        " public static void main(String[] args) {\n"
+        + (" static ListNode buildList(int[] a){ListNode d=new ListNode(0),t=d;for(int v:a){t.next=new ListNode(v);t=t.next;}return d.next;}\n static void printList(ListNode h){boolean f=true;while(h!=null){if(!f)System.out.print((char)32);f=false;System.out.print(h.val);h=h.next;}}\n" if problem_index >= 68 else "")
+        + " public static void main(String[] args) {\n"
         "  try {\n"
         "   Scanner sc = new Scanner(System.in); Solution sol = new Solution();\n"
         "   if (" + str(problem_index) + " == 0 || " + str(problem_index) + " == 1 || " + str(problem_index) + " == 9 || " + str(problem_index) + " == 10 || " + str(problem_index) + " == 18 || " + str(problem_index) + " == 20 || " + str(problem_index) + " == 27) { /* line-oriented input */ }\n"
@@ -566,6 +588,11 @@ C_DRIVERS = {
 65:'int n;scanf("%d",&n);IntArray g=read_ints(n),c=read_ints(n);printf("%d",canCompleteCircuit(g,c));',
 66:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);printf("%s",isNStraightHand(a,k)?"true":"false");',
 67:'char *s=read_line();IntArray r=partitionLabels(s);print_ints(r);',
+68:"int n;scanf(\"%d\",&n);ListNode*h=list_from_array(read_ints(n));print_list(reverseList(h));",
+69:"int n,m;scanf(\"%d%d\",&n,&m);ListNode*a=list_from_array(read_ints(n)),*b=list_from_array(read_ints(m));print_list(mergeTwoLists(a,b));",
+70:"int n,pos;scanf(\"%d%d\",&n,&pos);ListNode*h=list_from_array(read_ints(n)),*tail=h,*entry=NULL;while(tail&&tail->next)tail=tail->next;if(tail&&pos>=0){entry=h;for(int i=0;i<pos&&entry;i++)entry=entry->next;if(entry)tail->next=entry;}printf(\"%s\",hasCycle(h)?\"true\":\"false\");",
+71:"int n;scanf(\"%d\",&n);ListNode*h=list_from_array(read_ints(n));reorderList(h);print_list(h);",
+72:"int n,k;scanf(\"%d%d\",&n,&k);ListNode*h=list_from_array(read_ints(n));print_list(removeNthFromEnd(h,k));",
 }
 
 def _c_driver(problem_index: int) -> str:
@@ -578,6 +605,8 @@ static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc
 static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=dupstr(op);a.data[i].data[1]=dupstr(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=dupstr(val);a.data[i].data[3]=dupstr(ts);}else{scanf("%63s",ts);a.data[i].data[2]=dupstr(ts);}}return a;}
 static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
 static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
+static ListNode* list_from_array(IntArray a){ListNode d={0,NULL},*t=&d;for(int i=0;i<a.size;i++){t->next=calloc(1,sizeof(ListNode));t=t->next;t->val=a.data[i];}return d.next;}
+static void print_list(ListNode*h){int f=1;while(h){if(!f)putchar(' ');f=0;printf("%d",h->val);h=h->next;}}
 """
     body = C_DRIVERS[problem_index]
     if problem_index == 24:
