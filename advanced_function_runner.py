@@ -354,6 +354,10 @@ def starter(language: str, problem_index: int) -> str:
         cpp_note = "// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    "
         comment_note = "# operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\n    "
         c_note = "/* operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order. */\n"
+    elif problem_index == 103:
+        cpp_note = "// operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
+        comment_note = "# operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
+        c_note = "/* operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order. */\n"
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
