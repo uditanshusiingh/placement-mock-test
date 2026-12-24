@@ -234,6 +234,64 @@ def _python_default(ret):
 def _c_default(ret):
     return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
 
+
+
+# Python stdin adapters. Each adapter mirrors the corresponding canonical C++
+# driver's input shape and output normalization.
+PYTHON_DRIVERS = {
+0: 's = data.strip(); out = "YES" if sol.isPalindrome(s) else "NO"',
+1: 's = data.strip(); r = sol.countVowelsConsonants(s); out = f"{r[0]} {r[1]}"',
+2: 'n = int(data.strip()); out = str(sol.factorial(n))',
+3: 'n = int(data.strip()); out = str(sol.fib(n))',
+4: 'n = int(data.strip()); out = "YES" if sol.isPrime(n) else "NO"',
+5: 'a,b = map(int, data.split()); r = sol.gcdLcm(a,b); out = f"{r[0]} {r[1]}"',
+6: 'n = int(data.strip()); out = "YES" if sol.isArmstrong(n) else "NO"',
+7: 'n = int(data.strip()); r = sol.digitSumReverse(n); out = f"{r[0]} {r[1]}"',
+8: 'v = list(map(int, data.split())); n=v[0]; out=str(sol.secondLargest(v[1:1+n]))',
+9: 's = data.strip(); out = sol.charFrequency(s)',
+10: 'a,b = data.splitlines()[:2]; out = "YES" if sol.isAnagram(a,b) else "NO"',
+11: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.rotateLeft(v[2:2+n],k)))',
+12: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.missingNumber(n,v[1:]))',
+13: 'v=list(map(int,data.split())); n,target=v[:2]; out="YES" if sol.hasPairSum(v[2:2+n],target) else "NO"',
+14: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxSubArray(v[1:1+n]))',
+15: 'n=int(data.strip()); out=str(sol.toBinary(n))',
+16: 'n=int(data.strip()); out="\\n".join(" ".join(map(str,row)) for row in sol.generate(n))',
+17: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+i*n:1+(i+1)*n] for i in range(n)]; r=sol.diagonalSums(a); out=f"{r[0]} {r[1]}"',
+18: 's=data.strip(); r=sol.wordCountLongest(s); out=f"{r[0]} {r[1]}"',
+19: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.removeDuplicates(v[1:1+n])))',
+20: 's=data.strip(); out="YES" if sol.isValid(s) else "NO"',
+21: 's=data.strip(); out=str(sol.romanToInt(s))',
+22: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.searchPosition(v[2:2+n],target))',
+23: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.bubbleSortSwaps(v[1:1+n]))',
+24: 'lines=data.splitlines(); n=int(lines[0]); r=sol.longestCommonPrefix(lines[1:1+n]); out=r if r else "-1"',
+25: 'v=list(map(int,data.split())); n,target=v[:2]; out=" ".join(map(str,sol.twoSum(v[2:2+n],target)))',
+26: 'v=list(map(int,data.split())); n=v[0]; out="true" if sol.containsDuplicate(v[1:1+n]) else "false"',
+27: 'a,b=data.splitlines()[:2]; out="true" if sol.isAnagram(a,b) else "false"',
+28: 'lines=data.splitlines(); n=int(lines[0]); r=sol.groupAnagrams(lines[1:1+n]); out="\\n".join(" ".join(row) for row in r)',
+29: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.topKFrequent(v[2:2+n],k)))',
+30: 'v=list(map(int,data.split())); n=v[0]; out=" ".join(map(str,sol.productExceptSelf(v[1:1+n])))',
+31: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.longestConsecutive(v[1:1+n]))',
+32: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.search(v[2:2+n],target))',
+33: 'v=list(map(int,data.split())); m,n,target=v[:3]; a=[v[3+i*n:3+(i+1)*n] for i in range(m)]; out="YES" if sol.searchMatrix(a,target) else "NO"',
+34: 'v=list(map(int,data.split())); n,h=v[:2]; out=str(sol.minEatingSpeed(v[2:2+n],h))',
+35: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.findMin(v[1:1+n]))',
+36: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.search(v[2:2+n],target))',
+37: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:1+n]]; out="\\n".join(sol.timeMap(ops))',
+38: 'v=list(map(int,data.split())); n,m=v[:2]; a=v[2:2+n]; b=v[2+n:2+n+m]; out=str(sol.findMedianSortedArrays(a,b))',
+}
+
+def _python_driver(problem_index: int) -> str:
+    body = PYTHON_DRIVERS[problem_index]
+    return (
+        "\n\nif __name__ == '__main__':\n"
+        "    import sys\n"
+        "    data = sys.stdin.read()\n"
+        "    sol = Solution()\n"
+        "    " + body + "\n"
+        "    sys.stdout.write(out)\n"
+    )
+
+
 def wrap_source(language: str, source: str, problem_index: int | None = None) -> str:
     if not isinstance(source, str) or not source.strip():
         raise AdvancedRunnerError("Write your Solution method before running tests.")
@@ -244,4 +302,6 @@ def wrap_source(language: str, source: str, problem_index: int | None = None) ->
     if language == "cpp":
         driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
         return source.rstrip() + driver
+    if language == "python":
+        return source.rstrip() + _python_driver(problem_index)
     raise AdvancedRunnerError("Typed execution drivers for this language are not yet available.")
