@@ -931,6 +931,35 @@ function codingProblemsForMock(version){return version===0?MOCK1_CODING_PROBLEMS
 const MIN=25,DURATION=[25,26,25,25,35,55],app=document.getElementById('app');
 const configuredRunner=document.querySelector('meta[name="runner-api"]')?.content.trim();
 const RUNNER_BASE_URL=(configuredRunner||(location.protocol==='file:'?'http://127.0.0.1:8765':'')).replace(/\/+$/,'');
+const USE_VERCEL_JUDGE0=location.protocol!=='file:'&&!['localhost','127.0.0.1'].includes(location.hostname)&&!configuredRunner;
+async function runCodingRequest(payload){
+ const response=await fetch(`${RUNNER_BASE_URL}/api/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ let data=await response.json().catch(()=>({error:'The coding service returned an invalid response.'}));
+ if(!response.ok||data.error||data.compileError)return {response,data};
+ if(Array.isArray(data.results))return {response,data};
+ if(!USE_VERCEL_JUDGE0||!Array.isArray(data.tokens)||!Array.isArray(data.cases))return {response:{ok:false},data:{error:'The coding service returned an incomplete execution response.'}};
+ const deadline=Date.now()+45000;let submissions=[];
+ while(Date.now()<deadline){
+  const poll=await fetch(`/api/result?tokens=${encodeURIComponent(data.tokens.join(','))}`,{cache:'no-store'});
+  const polled=await poll.json().catch(()=>({error:'Could not read execution status.'}));
+  if(!poll.ok||polled.error)return {response:{ok:false},data:{error:polled.error||'Could not read execution status.'}};
+  submissions=Array.isArray(polled.submissions)?polled.submissions:[];
+  const byToken=new Map(submissions.map(item=>[item.token,item]));
+  if(data.tokens.every(token=>{const item=byToken.get(token);return item&&![1,2].includes(item.status?.id)}))break;
+  await new Promise(resolve=>setTimeout(resolve,850));
+ }
+ const byToken=new Map(submissions.map(item=>[item.token,item]));
+ if(!data.tokens.every(token=>{const item=byToken.get(token);return item&&![1,2].includes(item.status?.id)}))return {response:{ok:false},data:{error:'Execution is taking longer than expected. Please retry.'}};
+ const results=data.tokens.map((token,index)=>{
+  const item=byToken.get(token)||{},statusId=item.status?.id,meta=data.cases[index]||{},hidden=!!meta.hidden;
+  const failedStatus=[5,6,7,8,9,10,11,12,13].includes(statusId);
+  const row={case:index+1,hidden,passed:data.custom?[3,4].includes(statusId):statusId===3,runtime_error:[7,8,9,10,11,12,13].includes(statusId)};
+  if(!hidden)Object.assign(row,{input:meta.input||'',expected:meta.expected??'',actual:item.stdout||'',error:item.compile_output||item.stderr||item.message||(failedStatus?item.status?.description||'Execution failed.':'')});
+  else if(failedStatus)row.error=item.status?.description||'Execution failed.';
+  return row;
+ });
+ return {response:{ok:true},data:{results}};
+}
 let s=0,i=0,ans=[],mark=[],seen=[],end=0,timer=null,selectedMock=0,sectionElapsed=[],sectionStarted=0;
 let examActive=false,examViolations=0,examFinishing=false,lastViolationAt=0;
 const CODE_TEMPLATES={c:`#include <stdio.h>\n\nint main(void) {\n    // Read input, solve the problem, and print the answer.\n    return 0;\n}`,cpp:`#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Read input, solve the problem, and print the answer.\n    return 0;\n}`,java:`import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Read input, solve the problem, and print the answer.\n    }\n}`,python:`import sys\n\ndef main():\n    # Read input, solve the problem, and print the answer.\n    pass\n\nif __name__ == "__main__":\n    main()\n`};
@@ -1264,8 +1293,8 @@ function drawPracticeCoding(problemIndex){
   saved[lang]=editor.getValue();savePracticeDrafts();
   run.disabled=true;const out=app.querySelector('#practice-results');out.textContent='Compiling and running visible + hidden test cases…';
   try{
-   const response=await fetch(`${RUNNER_BASE_URL}/api/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({practiceProblem:problemIndex,language:lang,source:saved[lang]})});
-   const data=await response.json();out.replaceChildren();
+    const {response,data}=await runCodingRequest({practiceProblem:problemIndex,language:lang,source:saved[lang]});
+    out.replaceChildren();
    if(!response.ok||data.error||data.compileError){out.textContent=data.error||data.compileError||'Runner error.';return}
    const passed=data.results.filter(x=>x.passed).length;
    const heading=document.createElement('h3');heading.textContent=`${passed} / ${data.results.length} test cases passed`;out.appendChild(heading);
@@ -1360,8 +1389,8 @@ codingAnswers[ci][editorLanguage]=editorInstance.getValue();saveCodingAnswers();
 const source=codingAnswers[ci][editorLanguage],button=e.currentTarget,resultsBox=app.querySelector('#run-results');
 button.disabled=true;resultsBox.textContent='Compiling and running ${p.tests.length} test cases…';
 try{
-const response=await fetch(`${RUNNER_BASE_URL}/api/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problem:ci,mock:selectedMock,language:editorLanguage,source})});
-const data=await response.json();resultsBox.replaceChildren();
+ const {response,data}=await runCodingRequest({problem:ci,mock:selectedMock,language:editorLanguage,source});
+ resultsBox.replaceChildren();
 if(!response.ok||data.error||data.compileError){resultsBox.textContent=data.error||`Compilation failed:\n${data.compileError||'Runner error.'}`;return}
 const passed=data.results.filter(r=>r.passed).length;
 const summary=document.createElement('h4');summary.textContent=`${passed} / ${data.results.length} test cases passed`;resultsBox.appendChild(summary);
