@@ -100,8 +100,18 @@ def fetch_submissions(tokens):
     if any(not isinstance(token,str) or not re.fullmatch(r"[0-9a-fA-F-]{36}",token) for token in tokens):
         raise RunnerError("Invalid submission token.")
     query = urllib.parse.urlencode({"tokens":",".join(tokens),"base64_encoded":"false",
-        "fields":"token,stdout,stderr,compile_output,message,status,time,memory"})
+        "fields":"token,stdout,stderr,compile_output,message,status_id,time,memory"})
     result = judge0_request("/submissions/batch?"+query,timeout=12)
     submissions = result.get("submissions",[]) if isinstance(result,dict) else []
     by_token = {item.get("token"):item for item in submissions if isinstance(item,dict)}
-    return {"submissions":[by_token.get(token,{"token":token,"status":{"id":1,"description":"In Queue"}}) for token in tokens]}
+    status_names = {1:"In Queue",2:"Processing",3:"Accepted",4:"Wrong Answer",5:"Time Limit Exceeded",
+        6:"Compilation Error",7:"Runtime Error (SIGSEGV)",8:"Runtime Error (SIGXFSZ)",
+        9:"Runtime Error (SIGFPE)",10:"Runtime Error (SIGABRT)",11:"Runtime Error (NZEC)",
+        12:"Runtime Error (Other)",13:"Internal Error",14:"Exec Format Error"}
+    ordered = []
+    for token in tokens:
+        item = dict(by_token.get(token) or {"token":token,"status_id":1})
+        status_id = item.get("status_id")
+        item["status"] = item.get("status") or {"id":status_id or 1,"description":status_names.get(status_id,"In Queue")}
+        ordered.append(item)
+    return {"submissions":ordered}
