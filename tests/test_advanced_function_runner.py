@@ -75,7 +75,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
 
     def test_problem_73_to_92_signatures(self):
-        expected = {73:"RandomNode* copyRandomList(RandomNode* head)",74:"ListNode* addTwoNumbers(ListNode* l1, ListNode* l2)",75:"vector<int> lruCache(int capacity, vector<vector<int>> operations)",76:"ListNode* mergeKLists(vector<ListNode*> lists)",77:"ListNode* reverseKGroup(ListNode* head, int k)",78:"int singleNumber(vector<int> nums)",79:"int hammingWeight(unsigned int n)",80:"vector<int> countBits(int n)",81:"int getSum(int a, int b)",82:"TreeNode* invertTree(TreeNode* root)"}
+        expected = {73:"RandomNode* copyRandomList(RandomNode* head)",74:"ListNode* addTwoNumbers(ListNode* l1, ListNode* l2)",75:"vector<int> lruCache(int capacity, vector<vector<int>> operations)",76:"ListNode* mergeKLists(vector<ListNode*> lists)",77:"ListNode* reverseKGroup(ListNode* head, int k)",78:"int singleNumber(vector<int> nums)",79:"int hammingWeight(unsigned int n)",80:"vector<int> countBits(int n)",81:"int getSum(int a, int b)",82:"TreeNode* invertTree(TreeNode* root)",88:"TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q)",89:"vector<vector<int>> levelOrder(TreeNode* root)",90:"vector<int> rightSideView(TreeNode* root)",91:"int goodNodes(TreeNode* root)",92:"bool isValidBST(TreeNode* root)"}
         for index, signature in expected.items(): self.assertIn(signature, starter("cpp", index))
 
 
@@ -191,7 +191,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             76:"3\\n3 1 4 5\\n3 1 3 4\\n2 2 6\\n",77:"5 2\\n1 2 3 4 5\\n",
             78:"5\\n4 1 2 1 2\\n",79:"11\\n",80:"5\\n",81:"2 3\\n",82:"7\\n4 2 7 1 3 6 9\\n",
             83:"3 9 20 null null 15 7\\n",84:"1 2 3\\n",85:"3 9 20 null null 15 7\\n",86:"1 2 3\\n1 2 3\\n",87:"3 4 5 1 2\\n4 1 2\\n",
-            88:"6 2 8 0 4 7 9 3 5\\n2 8\\n",89:"3 9 20 null null 15 7\\n",90:"1 2 3 null 5 null 4\\n",91:"3 1 4 3 null 1 5\\n",92:"2 1 3\\n",
+            88:"6 2 8 0 4 7 9 null null 3 5\n2 8\n",89:"3 9 20 null null 15 7\n",90:"1 2 3 null 5 null 4\n",91:"3 1 4 3 null 1 5\n",92:"2 1 3\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
