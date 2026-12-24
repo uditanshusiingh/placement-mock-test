@@ -1,0 +1,24 @@
+name: Advanced Coding Runner Tests
+
+on:
+  push:
+    branches:
+      - advanced-coding-leetcode-four-language
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  adapter-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc g++ default-jdk
+      - name: Run Advanced Coding adapter tests
+        run: python -m unittest tests.test_advanced_function_runner -v
