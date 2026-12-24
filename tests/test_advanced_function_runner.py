@@ -57,5 +57,18 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             starter("cpp", 39)
 
 
+    def test_rejects_unsupported_language_for_starters_and_wrappers(self):
+        for language in ("c", "java", "python"):
+            with self.subTest(language=language):
+                with self.assertRaises(AdvancedRunnerError):
+                    starter(language, 0)
+                with self.assertRaises(AdvancedRunnerError):
+                    wrap_source(language, "class Solution {}", 0)
+
+    def test_rejects_oversized_submission(self):
+        with self.assertRaises(AdvancedRunnerError):
+            wrap_source("cpp", "x" * 64_001, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
