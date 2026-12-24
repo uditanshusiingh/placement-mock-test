@@ -55,13 +55,16 @@ def prepare_cases(payload: dict):
     practice_problem, custom_input = payload.get("practiceProblem"), payload.get("customInput")
     custom_mode, submit_mode = custom_input is not None, payload.get("submit") is True
     if practice_problem is not None:
-        if type(practice_problem) is not int or not 0 <= practice_problem < len(runner.PRACTICE_TESTS):
+        if type(practice_problem) is not int or practice_problem < 0:
             raise RunnerError("Choose a valid practice problem.")
         if custom_mode:
             if not isinstance(custom_input, str) or len(custom_input) > 16_000:
                 raise RunnerError("Custom input must be text up to 16 KB.")
             cases = [(custom_input, None)]
-        else: cases = runner.PRACTICE_TESTS[practice_problem]
+        elif practice_problem < len(runner.PRACTICE_TESTS):
+            cases = runner.PRACTICE_TESTS[practice_problem]
+        else:
+            raise RunnerError("Enter custom input for this problem before running it.")
         visible_count = len(cases) if custom_mode else 1
     else:
         problem, mock = payload.get("problem"), payload.get("mock", 0)
