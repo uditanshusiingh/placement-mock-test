@@ -200,6 +200,16 @@ int n,m;cin>>n>>m;vector<vector<int>> a(n,vector<int>(2)),b(m,vector<int>(2));fo
 62: ("long long maxSubArray(vector<int> nums)", r'''
 int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a);
 '''),
+63:("bool canJump(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<(x.canJump(a)?"true":"false");
+'''),
+64:("int jump(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.jump(a);
+'''),
+65:("int canCompleteCircuit(vector<int> gas, vector<int> cost)", r'''int n;cin>>n;vector<int>g(n),c(n);for(int&v:g)cin>>v;for(int&v:c)cin>>v;Solution x;cout<<x.canCompleteCircuit(g,c);
+'''),
+66:("bool isNStraightHand(vector<int> hand, int groupSize)", r'''int n,k;cin>>n>>k;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<(x.isNStraightHand(a,k)?"true":"false");
+'''),
+67:("vector<int> partitionLabels(string s)", r'''string s;getline(cin>>ws,s);Solution x;auto r=x.partitionLabels(s);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
+'''),
 }
 
 
@@ -380,6 +390,11 @@ PYTHON_DRIVERS = {
 60: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+2*i:3+2*i] for i in range(n)]; out=str(sol.findMinArrowShots(a))',
 61: 'v=list(map(int,data.split())); n,m=v[:2]; p=2; a=[v[p+2*i:p+2*i+2] for i in range(n)]; p+=2*n; b=[v[p+2*i:p+2*i+2] for i in range(m)]; out="\\n".join(" ".join(map(str,row)) for row in sol.intervalIntersection(a,b))',
 62: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxSubArray(v[1:1+n]))',
+63:'v=list(map(int,data.split())); n=v[0]; out="true" if sol.canJump(v[1:1+n]) else "false"',
+64:'v=list(map(int,data.split())); n=v[0]; out=str(sol.jump(v[1:1+n]))',
+65:'v=list(map(int,data.split())); n=v[0]; out=str(sol.canCompleteCircuit(v[1:1+n],v[1+n:1+2*n]))',
+66:'v=list(map(int,data.split())); n,k=v[:2]; out="true" if sol.isNStraightHand(v[2:2+n],k) else "false"',
+67:'s=data.rstrip("\\n"); out=" ".join(map(str,sol.partitionLabels(s)))',
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -460,6 +475,11 @@ JAVA_DRIVERS = {
 60:'int n=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));System.out.print(sol.findMinArrowShots(a));',
 61:'int n=sc.nextInt(),m=sc.nextInt();List<List<Integer>>a=new ArrayList<>(),b=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));for(int i=0;i<m;i++)b.add(Arrays.asList(sc.nextInt(),sc.nextInt()));List<List<Integer>>r=sol.intervalIntersection(a,b);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i).get(0)+" "+r.get(i).get(1));}',
 62:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxSubArray(a));',
+63:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.canJump(a)?"true":"false");',
+64:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.jump(a));',
+65:'int n=sc.nextInt();int[]g=new int[n],c=new int[n];for(int i=0;i<n;i++)g[i]=sc.nextInt();for(int i=0;i<n;i++)c[i]=sc.nextInt();System.out.print(sol.canCompleteCircuit(g,c));',
+66:'int n=sc.nextInt(),k=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.isNStraightHand(a,k)?"true":"false");',
+67:'String s=sc.nextLine();int[]r=sol.partitionLabels(s);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -541,6 +561,11 @@ C_DRIVERS = {
 60:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);printf("%d",findMinArrowShots(a));',
 61:'int n,m;scanf("%d%d",&n,&m);IntMatrix a=read_int_matrix(n,2),b=read_int_matrix(m,2);IntMatrix r=intervalIntersection(a,b);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
 62:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxSubArray(a));'
+63:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%s",canJump(a)?"true":"false");',
+64:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",jump(a));',
+65:'int n;scanf("%d",&n);IntArray g=read_ints(n),c=read_ints(n);printf("%d",canCompleteCircuit(g,c));',
+66:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);printf("%s",isNStraightHand(a,k)?"true":"false");',
+67:'char *s=read_line();IntArray r=partitionLabels(s);print_ints(r);',
 }
 
 def _c_driver(problem_index: int) -> str:
