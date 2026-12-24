@@ -48,22 +48,33 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         with self.assertRaises(AdvancedRunnerError):
             wrap_source("cpp", "class Solution {};", None)
 
-    def test_rejects_unsupported_language(self):
-        with self.assertRaises(AdvancedRunnerError):
-            wrap_source("python", "class Solution: pass", 0)
 
     def test_rejects_problem_without_backend_tests(self):
         with self.assertRaises(AdvancedRunnerError):
             starter("cpp", 39)
 
 
-    def test_rejects_unsupported_language_for_starters_and_wrappers(self):
-        for language in ("c", "java", "python"):
-            with self.subTest(language=language):
-                with self.assertRaises(AdvancedRunnerError):
-                    starter(language, 0)
-                with self.assertRaises(AdvancedRunnerError):
-                    wrap_source(language, "class Solution {}", 0)
+    def test_all_39_problems_have_typed_starters_in_four_languages(self):
+        for language in ("c", "cpp", "java", "python"):
+            for problem_index in range(39):
+                with self.subTest(language=language, problem=problem_index):
+                    template = starter(language, problem_index)
+                    self.assertTrue(template.strip())
+                    if language == "cpp":
+                        self.assertIn("class Solution", template)
+                    elif language == "java":
+                        self.assertIn("class Solution", template)
+                        self.assertIn("public ", template)
+                    elif language == "python":
+                        self.assertIn("class Solution:", template)
+                        self.assertIn("def ", template)
+                    else:
+                        self.assertIn("#include", template)
+                        self.assertNotIn("class Solution", template)
+
+    def test_rejects_unknown_language(self):
+        with self.assertRaises(AdvancedRunnerError):
+            starter("javascript", 0)
 
     def test_rejects_oversized_submission(self):
         with self.assertRaises(AdvancedRunnerError):
