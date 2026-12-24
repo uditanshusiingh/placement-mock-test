@@ -1307,8 +1307,8 @@ function drawPracticeCoding(problemIndex){
  };
  if(typeof window.require==='function'){
   window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
-  window.require(['vs/editor/editor.main'],boot,()=>{host.textContent='Monaco Editor could not load. Refresh and try again.'});
- }else host.textContent='Monaco Editor loader is unavailable. Refresh and try again.';
+  window.require(['vs/editor/editor.main'],boot,()=>{host.classList.add('monaco-loading');host.textContent='Monaco Editor could not load. Check your connection and refresh the page.';});
+ }else{host.classList.add('monaco-loading');host.textContent='Monaco Editor loader is unavailable. Refresh and try again.';}
  app.querySelectorAll('[data-practice-lang]').forEach(btn=>btn.onclick=()=>{if(editor){const current=editor.getValue();if(typedMode){functionSaved[lang]=current;advancedFunctionDrafts[problemIndex]=functionSaved;saveAdvancedFunctionDrafts()}else{saved[lang]=current;practiceSubmitted[problemIndex]=saved;savePracticeSubmitted()}editor.dispose();editor=null}lang=btn.dataset.practiceLang;editorLanguage=lang;drawPracticeCoding(problemIndex)});
  reset.onclick=async()=>{if(!editor)return;const starter=typedMode?await getAdvancedPracticeStarter(lang,problemIndex):CODE_TEMPLATES[lang];editor.setValue(starter);if(typedMode){functionSaved[lang]=starter;advancedFunctionDrafts[problemIndex]=functionSaved;saveAdvancedFunctionDrafts()}else{saved[lang]=starter;practiceSubmitted[problemIndex]=saved;savePracticeSubmitted()}};
  submit.onclick=()=>{if(!editor)return;if(typedMode){functionSaved[lang]=editor.getValue();advancedFunctionDrafts[problemIndex]=functionSaved;saveAdvancedFunctionDrafts();}else{saved[lang]=editor.getValue();practiceSubmitted[problemIndex]=saved;savePracticeSubmitted();}};
