@@ -1556,3 +1556,9 @@ body.exam-warning-open{overflow:hidden!important}
 .result-strength-grid small,.result-strength-grid span{color:var(--muted);font-size:12px}
 .result-strength-grid b{font-size:17px}
 @media(max-width:650px){.result-strength-grid{grid-template-columns:1fr}}
+
+
+/* Compact single-section practice header */
+.cbt-section-strip-single{padding:0 12px;min-height:34px;align-items:center;background:var(--bg);border-bottom:0}
+.cbt-section-strip-single .cbt-section-tab{padding:5px 12px;min-height:28px}
+.cbt-section-strip-single+.cbt-exam-toolbar{min-height:34px;padding-top:4px;padding-bottom:4px}
