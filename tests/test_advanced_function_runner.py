@@ -8,7 +8,7 @@ from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_so
 
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
-    def test_all_103_supported_problems_have_typed_cpp_methods_and_drivers(self):
+    def test_all_108_supported_problems_have_typed_cpp_methods_and_drivers(self):
         self.assertEqual(set(CPP), set(range(108)))
         for problem_index, (signature, driver) in CPP.items():
             with self.subTest(problem=problem_index):
@@ -84,7 +84,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         for index, signature in expected.items(): self.assertIn(signature, starter("cpp", index))
 
 
-    def test_all_103_problems_have_typed_starters_in_four_languages(self):
+    def test_all_108_problems_have_typed_starters_in_four_languages(self):
         for language in ("c", "cpp", "java", "python"):
             for problem_index in range(108):
                 with self.subTest(language=language, problem=problem_index):
@@ -197,6 +197,11 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             78:"5\\n4 1 2 1 2\\n",79:"11\\n",80:"5\\n",81:"2 3\\n",82:"7\\n4 2 7 1 3 6 9\\n",
             83:"3 9 20 null null 15 7\\n",84:"1 2 3\\n",85:"3 9 20 null null 15 7\\n",86:"1 2 3\\n1 2 3\\n",87:"3 4 5 1 2\\n4 1 2\\n",
             88:"6 2 8 0 4 7 9 null null 3 5\n2 8\n",89:"3 9 20 null null 15 7\n",90:"1 2 3 null 5 null 4\n",91:"3 1 4 3 null 1 5\n",92:"2 1 3\n",93:"3 1 4 2\n1\n",94:"3\n3 9 20\n9 3 20\n",95:"-10 9 20 null null 15 7\n",96:"1 2 3 null null 4 5\n",97:"3 4 5 8 2\n3 5 10 9 4\n",98:"6\n2 7 4 1 8 1\n",99:"4\n1 3\n-2 2\n2 -2\n5 8\n2\n",100:"6\n3 2 1 5 6 4\n2\n",101:"A A A B B B\n2\n",102:"6\n1 1 5\n2 1 0\n1 2 6\n3 1 2\n2 1 0\n4 1 2\n",
+            103:"5\n1 1\n1 2\n2 0\n1 3\n2 0\n",
+            104:"3\n1 2 3\n",
+            105:"4\n2 3 6 7\n7\n",
+            106:"3\n1 2 3\n",
+            107:"3\n1 2 2\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
