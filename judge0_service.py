@@ -52,20 +52,16 @@ def prepare_cases(payload: dict):
     if language not in LANGUAGES or not isinstance(source, str):
         raise RunnerError("Choose a supported language and coding problem.")
     if not source.strip() or len(source) > 64_000: raise RunnerError("Enter code (maximum 64 KB).")
-    practice_problem, custom_input = payload.get("practiceProblem"), payload.get("customInput")
-    custom_mode, submit_mode = custom_input is not None, payload.get("submit") is True
+    practice_problem = payload.get("practiceProblem")
+    submit_mode = payload.get("submit") is True
     if practice_problem is not None:
         if type(practice_problem) is not int or practice_problem < 0:
             raise RunnerError("Choose a valid practice problem.")
-        if custom_mode:
-            if not isinstance(custom_input, str) or len(custom_input) > 16_000:
-                raise RunnerError("Custom input must be text up to 16 KB.")
-            cases = [(custom_input, None)]
-        elif practice_problem < len(runner.PRACTICE_TESTS):
+        if practice_problem < len(runner.PRACTICE_TESTS):
             cases = runner.PRACTICE_TESTS[practice_problem]
         else:
-            raise RunnerError("Enter custom input for this problem before running it.")
-        visible_count = len(cases) if custom_mode else 1
+            raise RunnerError("Preloaded test cases are not available for this problem yet.")
+        visible_count = 1
     else:
         problem, mock = payload.get("problem"), payload.get("mock", 0)
         if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
