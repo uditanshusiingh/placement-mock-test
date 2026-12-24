@@ -330,7 +330,7 @@ def starter(language: str, problem_index: int) -> str:
                 "typedef struct { long long *data; int size; } LongArray;\n"
                 "typedef struct { char **data; int size; } StringArray;\n"
                 "typedef struct { IntArray *data; int size; } IntMatrix;\n"
-                "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\n\n"
+                "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\ntypedef struct RandomNode { int val; struct RandomNode *next,*random; } RandomNode;\ntypedef struct { ListNode **data; int size; } ListNodeArray;\n\n"
                 "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
                 + c_note + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
