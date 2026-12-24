@@ -1483,3 +1483,31 @@ body:has(.mock-info-overlay){overflow:hidden}
 body.exam-warning-open{overflow:hidden!important}
 #exam-notice.exam-warning{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;min-height:100dvh!important;z-index:2147483647!important;display:grid!important;place-items:center!important;overflow:auto!important;overscroll-behavior:contain!important;pointer-events:auto!important}
 #exam-notice .exam-warning-card{position:relative;z-index:1}
+
+/* GATE exam refinements: compact question scans, section-separated palette and calculator */
+.gate-toolbar-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;position:relative;flex-wrap:wrap}
+.gate-calculator-toggle{min-height:34px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font-size:12px;font-weight:750;cursor:pointer}
+.gate-calculator{position:absolute;z-index:100;right:0;top:calc(100% + 9px);width:min(320px,calc(100vw - 28px));padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 14px 40px #102c4a30}
+.gate-calculator[hidden]{display:none}
+.gate-calculator-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.gate-calculator-head button{border:0;background:transparent;color:var(--fg);font-size:22px;cursor:pointer}
+#gate-calculator-display{width:100%;box-sizing:border-box;padding:10px;margin-bottom:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);text-align:right;font-size:20px;font-variant-numeric:tabular-nums}
+.gate-calculator-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gate-calculator-keys button{min-width:0;min-height:36px;padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);font-size:13px;font-weight:650;cursor:pointer}
+.gate-calculator-keys button[data-calc="="]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gate-section-palettes{display:grid;gap:16px}
+.gate-palette-section{padding-top:10px;border-top:1px solid var(--line)}
+.gate-palette-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px;font-weight:800}
+.gate-palette-section-title small{color:var(--muted);font-size:11px;font-weight:600}
+.gate-palette-section .cbt-question-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.gate-palette-section .cbt-question-palette button{min-width:0;min-height:34px}
+.gate-submit-button{align-self:flex-start;min-height:42px;padding:10px 20px}
+.cbt-exam-shell:has(#gate-source-question) .cbt-question-heading{justify-content:flex-end}
+.cbt-question-content #gate-source-question{width:auto;max-width:min(100%,860px);max-height:72vh;height:auto;object-fit:contain}
+.gate-option{min-height:42px;padding:10px 13px}
+@media(max-width:800px){
+ .gate-toolbar-tools{width:100%;justify-content:space-between}
+ .gate-calculator{right:0}
+ .cbt-question-content #gate-source-question{max-width:100%;max-height:none}
+ .gate-palette-section .cbt-question-palette{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
