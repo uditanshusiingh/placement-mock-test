@@ -25,7 +25,14 @@ RUNS_PER_MINUTE = max(1, int(os.environ.get("RUNS_PER_MINUTE", "10")))
 RATE_LOCK = threading.Lock()
 REQUEST_TIMES = defaultdict(deque)
 LANGUAGES = {"c", "cpp", "java", "python"}
-STATIC_ASSETS = {"/styles.css", "/platform-features.js", "/platform-enhancements.js"}
+STATIC_ASSETS = {
+    "/styles.css",
+    "/platform-features.js",
+    "/platform-enhancements.js",
+    "/gate-mock.js",
+    "/numerical-pdf-bank.js",
+    "/assets/gate/cs_2021.pdf",
+}
 VISIBLE_TESTS = [
     [
         ("xyzxyabe\n", "6"),
