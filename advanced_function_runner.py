@@ -644,7 +644,7 @@ JAVA_DRIVERS = {
 def _java_driver(problem_index: int) -> str:
     return (
         "\npublic class Main {\n"
-        + (" static TreeNode buildTree(String line){String z=line.trim();if(z.isEmpty()||z.split("\\s+")[0].equalsIgnoreCase("null"))return null;String[]t=z.split("\\s+");TreeNode root=new TreeNode(Integer.parseInt(t[0]));Queue<TreeNode>q=new LinkedList<>();q.add(root);int i=1;while(!q.isEmpty()&&i<t.length){TreeNode n=q.remove();if(i<t.length&&!t[i].equalsIgnoreCase("null")){n.left=new TreeNode(Integer.parseInt(t[i]));q.add(n.left);}i++;if(i<t.length&&!t[i].equalsIgnoreCase("null")){n.right=new TreeNode(Integer.parseInt(t[i]));q.add(n.right);}i++;}return root;}\n" if problem_index >= 83 else "")
+        + (' static TreeNode buildTree(String line){String z=line.trim();if(z.isEmpty()||z.split("\\s+")[0].equalsIgnoreCase("null"))return null;String[]t=z.split("\\s+");TreeNode root=new TreeNode(Integer.parseInt(t[0]));Queue<TreeNode>q=new LinkedList<>();q.add(root);int i=1;while(!q.isEmpty()&&i<t.length){TreeNode n=q.remove();if(i<t.length&&!t[i].equalsIgnoreCase("null")){n.left=new TreeNode(Integer.parseInt(t[i]));q.add(n.left);}i++;if(i<t.length&&!t[i].equalsIgnoreCase("null")){n.right=new TreeNode(Integer.parseInt(t[i]));q.add(n.right);}i++;}return root;}\n' if problem_index >= 83 else "")
         + (" static ListNode buildList(int[] a){ListNode d=new ListNode(0),t=d;for(int v:a){t.next=new ListNode(v);t=t.next;}return d.next;}\n static void printList(ListNode h){boolean f=true;while(h!=null){if(!f)System.out.print((char)32);f=false;System.out.print(h.val);h=h.next;}}\n" if problem_index >= 68 else "")
         + " public static void main(String[] args) {\n"
         "  try {\n"
