@@ -236,6 +236,12 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 90: ("vector<int> rightSideView(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;auto out=x.rightSideView(root);for(int i=0;i<(int)out.size();++i){if(i)cout<<" ";cout<<out[i];}'''),
 91: ("int goodNodes(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;cout<<x.goodNodes(root);'''),
 92: ("bool isValidBST(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;cout<<(x.isValidBST(root)?"true":"false");'''),
+93: ("int kthSmallest(TreeNode* root, int k)", r'''string line;getline(cin,line);int k;cin>>k;stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;cout<<x.kthSmallest(root,k);'''),
+94: ("TreeNode* buildTree(vector<int> preorder, vector<int> inorder)", r'''int n;cin>>n;vector<int>pre(n),in(n);for(int&i:pre)cin>>i;for(int&i:in)cin>>i;Solution x;TreeNode*root=x.buildTree(pre,in);vector<TreeNode*>q;if(root)q.push_back(root);for(int i=0;i<(int)q.size();++i){TreeNode*p=q[i];if(i)cout<<" ";cout<<p->val;if(p->left)q.push_back(p->left);if(p->right)q.push_back(p->right);}'''),
+95: ("int maxPathSum(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;cout<<x.maxPathSum(root);'''),
+96: ("vector<string> serializeDeserialize(TreeNode* root)", r'''string line;getline(cin,line);stringstream ss(line);vector<string>v;string z;while(ss>>z)v.push_back(z);TreeNode*root=nullptr;if(!v.empty()&&v[0]!="null"){vector<TreeNode*>a(v.size(),nullptr);for(int i=0;i<(int)v.size();++i)if(v[i]!="null")a[i]=new TreeNode(stoi(v[i]));int j=1;for(int i=0;i<(int)v.size()&&j<(int)v.size();++i)if(a[i]){if(j<(int)v.size()&&v[j]!="null")a[i]->left=a[j];++j;if(j<(int)v.size()&&v[j]!="null")a[i]->right=a[j];++j;}root=a[0];}Solution x;auto out=x.serializeDeserialize(root);for(int i=0;i<(int)out.size();++i){if(i)cout<<endl;cout<<out[i];}'''),
+97: ("vector<int> kthLargest(int k, vector<int> nums, vector<int> additions)", r'''string first;getline(cin,first);stringstream ss(first);int k;ss>>k;vector<int>nums;int x;while(ss>>x)nums.push_back(x);string second;getline(cin,second);stringstream as(second);vector<int>adds;while(as>>x)adds.push_back(x);Solution sol;auto out=sol.kthLargest(k,nums,adds);for(int i=0;i<(int)out.size();++i){if(i)cout<<" ";cout<<out[i];}'''),
+
 
 
 }
@@ -468,6 +474,13 @@ PYTHON_DRIVERS = {
 91: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.goodNodes(root))',
 92: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="true" if sol.isValidBST(root) else "false"',
 
+93: 'lines=data.splitlines(); vals=list(map(int,lines[0].split())); root=_build_tree(lines[0]); out=str(sol.kthSmallest(root,vals[0] if len(vals)==1 else vals[-1]))',
+94: 'lines=data.splitlines(); n=int(lines[0]); pre=list(map(int,lines[1].split())); ino=list(map(int,lines[2].split())); root=sol.buildTree(pre,ino); q=[root] if root else []; out=" ".join(str(node.val) for node in q) if root is None else ""; i=0\n    while i<len(q): node=q[i]; i+=1; out += ((" " if out else "")+str(node.left.val) if node.left else ""); out += ((" " if out else "")+str(node.right.val) if node.right else ""); q.extend([x for x in (node.left,node.right) if x])',
+95: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out=str(sol.maxPathSum(root))',
+96: 'root=_build_tree(data.splitlines()[0] if data.splitlines() else ""); out="\\n".join(sol.serializeDeserialize(root))',
+97: 'lines=data.splitlines(); first=list(map(int,lines[0].split())); k=first[0]; nums=first[1:]; adds=list(map(int,lines[1].split())) if len(lines)>1 and lines[1].strip() else []; out=" ".join(map(str,sol.kthLargest(k,nums,adds)))',
+
+
 
 }
 
@@ -580,6 +593,13 @@ JAVA_DRIVERS = {
 90:'String line=sc.nextLine();int[]r=sol.rightSideView(buildTree(line));for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 91:'String line=sc.nextLine();System.out.print(sol.goodNodes(buildTree(line)));',
 92:'String line=sc.nextLine();System.out.print(sol.isValidBST(buildTree(line))?"true":"false");',
+
+93:'String line=sc.nextLine();int k=sc.nextInt();TreeNode root=buildTree(line);System.out.print(sol.kthSmallest(root,k));',
+94:'int n=sc.nextInt();int[]pre=new int[n],in=new int[n];for(int i=0;i<n;i++)pre[i]=sc.nextInt();for(int i=0;i<n;i++)in[i]=sc.nextInt();TreeNode root=sol.buildTree(pre,in);Queue<TreeNode>q=new LinkedList<>();if(root!=null)q.add(root);boolean first=true;while(!q.isEmpty()){TreeNode x=q.remove();if(!first)System.out.print(" ");first=false;System.out.print(x.val);if(x.left!=null)q.add(x.left);if(x.right!=null)q.add(x.right);}',
+95:'String line=sc.nextLine();System.out.print(sol.maxPathSum(buildTree(line)));',
+96:'String line=sc.nextLine();List<String>r=sol.serializeDeserialize(buildTree(line));for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+97:'String[]first=sc.nextLine().trim().split("\\\\s+");int k=Integer.parseInt(first[0]);int[]nums=new int[first.length-1];for(int i=1;i<first.length;i++)nums[i-1]=Integer.parseInt(first[i]);String second=sc.nextLine().trim();int[]adds=second.isEmpty()?new int[0]:Arrays.stream(second.split("\\\\s+")).mapToInt(Integer::parseInt).toArray();int[]out=sol.kthLargest(k,nums,adds);for(int i=0;i<out.length;i++){if(i>0)System.out.print(" ");System.out.print(out[i]);}',
+
 
 
 }
@@ -696,6 +716,13 @@ C_DRIVERS = {
 90:'char*line=read_line();IntArray r=rightSideView(build_tree(line));print_ints(r);',
 91:'char*line=read_line();printf("%d",goodNodes(build_tree(line)));',
 92:'char*line=read_line();printf("%s",isValidBST(build_tree(line))?"true":"false");',
+
+93:'char*line=read_line();int k;scanf("%d",&k);TreeNode*root=build_tree(line);printf("%d",kthSmallest(root,k));',
+94:'int n;scanf("%d",&n);IntArray pre=read_ints(n),in=read_ints(n);TreeNode*root=buildTree(pre,in);TreeNode**q=calloc(20000,sizeof(TreeNode*));int head=0,tail=0;if(root)q[tail++]=root;while(head<tail){TreeNode*x=q[head++];if(head>1)putchar(32);printf("%d",x->val);if(x->left)q[tail++]=x->left;if(x->right)q[tail++]=x->right;}',
+95:'char*line=read_line();printf("%d",maxPathSum(build_tree(line)));',
+96:'char*line=read_line();StringArray out=serializeDeserialize(build_tree(line));for(int i=0;i<out.size;i++){if(i)putchar(10);printf("%s",out.data[i]);}',
+97:'char*first=read_line();int k=0;char*tok=strtok(first," \\t");if(tok)k=atoi(tok);IntArray nums={NULL,0};while((tok=strtok(NULL," \\t"))!=NULL){nums.data=realloc(nums.data,(size_t)(nums.size+1)*sizeof(int));nums.data[nums.size++]=atoi(tok);}char*second=read_line();IntArray adds={NULL,0};tok=strtok(second," \\t");while(tok){adds.data=realloc(adds.data,(size_t)(adds.size+1)*sizeof(int));adds.data[adds.size++]=atoi(tok);tok=strtok(NULL," \\t");}IntArray out=kthLargest(k,nums,adds);print_ints(out);',
+
 
 
 }
