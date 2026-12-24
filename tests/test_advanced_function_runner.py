@@ -162,6 +162,9 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             49:"3 12\n10 8 0\n2 4 1\n", 50:"6\n2 1 5 6 2 3\n",
             51:"6\n7 1 5 3 6 4\n", 52:"abcabcbb\n", 53:"AABABBA\n1\n",
             54:"ab\neidbaooo\n", 55:"ADOBECODEBANC\nABC\n", 56:"8 3\n1 3 -1 -3 5 3 6 7\n",
+            57:"2\n1 3\n6 9\n2 5\n", 58:"4\n1 3\n2 6\n8 10\n15 18\n",
+            59:"3\n1 2\n2 3\n1 3\n", 60:"2\n1 2\n2 3\n",
+            61:"1 1\n1 5\n2 4\n", 62:"5\n-8 -3 -6 -2 -5\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
