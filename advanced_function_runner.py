@@ -147,13 +147,13 @@ int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; cout<<x.trap(a);
 string s; getline(cin >> ws, s); Solution x; cout << (x.isValid(s) ? "true" : "false");
 '''),
 45: ("vector<int> minStack(vector<vector<int>> operations)", r'''
-int q; cin>>q; vector<vector<int>> ops; for(int i=0;i<q;++i){string op;cin>>op;int code=0,value=0;if(op=="push"){code=1;cin>>value;}else if(op=="pop")code=2;else if(op=="top")code=3;else if(op=="getMin")code=4;ops.push_back({code,value});} Solution x; auto r=x.minStack(ops); for(int i=0;i<(int)r.size();++i){if(i)cout<<"\\n";cout<<r[i];}
+int q; cin>>q; vector<vector<int>> ops; for(int i=0;i<q;++i){string op;cin>>op;int code=0,value=0;if(op=="push"){code=1;cin>>value;}else if(op=="pop")code=2;else if(op=="top")code=3;else if(op=="getMin")code=4;ops.push_back({code,value});} Solution x; auto r=x.minStack(ops); for(int i=0;i<(int)r.size();++i){if(i)cout<<"\n";cout<<r[i];}
 '''),
 46: ("int evalRPN(vector<string> tokens)", r'''
 int n;cin>>n;vector<string>a(n);for(auto&s:a)cin>>s;Solution x;cout<<x.evalRPN(a);
 '''),
 47: ("vector<string> generateParenthesis(int n)", r'''
-int n;cin>>n;Solution x;auto r=x.generateParenthesis(n);for(int i=0;i<(int)r.size();++i){if(i)cout<<"\\n";cout<<r[i];}
+int n;cin>>n;Solution x;auto r=x.generateParenthesis(n);for(int i=0;i<(int)r.size();++i){if(i)cout<<"\n";cout<<r[i];}
 '''),
 48: ("vector<int> dailyTemperatures(vector<int> temperatures)", r'''
 int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;auto r=x.dailyTemperatures(a);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
