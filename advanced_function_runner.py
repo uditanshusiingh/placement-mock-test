@@ -618,7 +618,7 @@ JAVA_DRIVERS = {
 98:'int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();System.out.print(sol.lastStoneWeight(v));',
 99:'int n=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();row.add(sc.nextInt());row.add(sc.nextInt());p.add(row);}int k=sc.nextInt();List<List<Integer>>out=sol.kClosest(p,k);for(List<Integer>row:out){System.out.println(row.get(0)+" "+row.get(1));}',
 100:'int n=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();int k=sc.nextInt();System.out.print(sol.findKthLargest(v,k));',
-101:'int n=sc.nextInt();String[]tasks=new String[n];for(int i=0;i<n;i++)tasks[i]=sc.next();int cooldown=sc.nextInt();System.out.print(sol.leastInterval(tasks,cooldown));',
+101:'int n=sc.nextInt();List<String>tasks=new ArrayList<>();for(int i=0;i<n;i++)tasks.add(sc.next());int cooldown=sc.nextInt();System.out.print(sol.leastInterval(tasks,cooldown));',
 102:'int n=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<3;j++)row.add(sc.nextInt());ops.add(row);}List<List<Integer>>out=sol.designTwitter(ops);for(List<Integer>row:out){for(int j=0;j<row.size();j++){if(j>0)System.out.print(" ");System.out.print(row.get(j));}System.out.println();}',
 
 
