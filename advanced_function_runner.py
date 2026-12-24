@@ -434,6 +434,11 @@ PYTHON_DRIVERS = {
 75: 'lines=data.splitlines(); cap,q=map(int,lines[0].split()); ops=[]\n    for line in lines[1:1+q]:\n        p=line.split(); ops.append([1,int(p[1]),int(p[2])] if p[0]=="put" else [0,int(p[1]),0])\n    out=" ".join(map(str,sol.lruCache(cap,ops)))',
 76: 'v=list(map(int,data.split())); k=v[0]; p=1; lists=[]\n    for _ in range(k):\n        n=v[p];p+=1;lists.append(_build_list(v[p:p+n]));p+=n\n    out=" ".join(map(str,_list_values(sol.mergeKLists(lists))))',
 77: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,_list_values(sol.reverseKGroup(_build_list(v[2:2+n]),k))))',
+78: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.singleNumber(v[1:1+n]))',
+79: 'n=int(data.strip()); out=str(sol.hammingWeight(n))',
+80: 'n=int(data.strip()); out=" ".join(map(str,sol.countBits(n)))',
+81: 'a,b=map(int,data.split()); out=str(sol.getSum(a,b))',
+82: 'v=list(map(int,data.split())); n=v[0]; nodes=[TreeNode(x) for x in v[1:1+n]]; [setattr(nodes[i],"left",nodes[2*i+1]) for i in range(n) if 2*i+1<n]; [setattr(nodes[i],"right",nodes[2*i+2]) for i in range(n) if 2*i+2<n]; root=sol.invertTree(nodes[0] if n else None); q=[root] if root else []; vals=[]\n    while q:\n        node=q.pop(0); vals.append(node.val)\n        if node.left: q.append(node.left)\n        if node.right: q.append(node.right)\n    out=" ".join(map(str,vals))',
 
 }
 
@@ -529,6 +534,11 @@ JAVA_DRIVERS = {
 75:'int cap=sc.nextInt(),q=sc.nextInt();List<List<Integer>>ops=new ArrayList<>();for(int i=0;i<q;i++){String op=sc.next();int k=sc.nextInt(),v=op.equals("put")?sc.nextInt():0;ops.add(Arrays.asList(op.equals("put")?1:0,k,v));}int[]out=sol.lruCache(cap,ops);for(int i=0;i<out.length;i++){if(i>0)System.out.print(" ");System.out.print(out[i]);}',
 76:'int k=sc.nextInt();List<ListNode>lists=new ArrayList<>();for(int i=0;i<k;i++){int n=sc.nextInt();int[]v=new int[n];for(int j=0;j<n;j++)v[j]=sc.nextInt();lists.add(buildList(v));}printList(sol.mergeKLists(lists));',
 77:'int n=sc.nextInt(),k=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();printList(sol.reverseKGroup(buildList(v),k));',
+78:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.singleNumber(a));',
+79:'System.out.print(sol.hammingWeight(sc.nextInt()));',
+80:'int n=sc.nextInt();int[]r=sol.countBits(n);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+81:'System.out.print(sol.getSum(sc.nextInt(),sc.nextInt()));',
+82:'int n=sc.nextInt();TreeNode[]a=new TreeNode[n];for(int i=0;i<n;i++)a[i]=new TreeNode(sc.nextInt());for(int i=0;i<n;i++){if(2*i+1<n)a[i].left=a[2*i+1];if(2*i+2<n)a[i].right=a[2*i+2];}TreeNode r=sol.invertTree(n>0?a[0]:null);Queue<TreeNode>q=new LinkedList<>();if(r!=null)q.add(r);boolean first=true;while(!q.isEmpty()){TreeNode x=q.remove();if(!first)System.out.print(" ");first=false;System.out.print(x.val);if(x.left!=null)q.add(x.left);if(x.right!=null)q.add(x.right);}',
 
 }
 
@@ -626,6 +636,11 @@ C_DRIVERS = {
 75:'int cap,q;scanf("%d%d",&cap,&q);IntMatrix ops={calloc((size_t)q,sizeof(IntArray)),q};for(int i=0;i<q;i++){char op[16];int k,v=0;scanf("%15s%d",op,&k);if(!strcmp(op,"put"))scanf("%d",&v);ops.data[i]=(IntArray){calloc(3,sizeof(int)),3};ops.data[i].data[0]=!strcmp(op,"put")?1:0;ops.data[i].data[1]=k;ops.data[i].data[2]=v;}IntArray z=lruCache(cap,ops);print_ints(z);',
 76:'int k;scanf("%d",&k);ListNode**a=calloc((size_t)k,sizeof(ListNode*));for(int i=0;i<k;i++){int n;scanf("%d",&n);a[i]=list_from_array(read_ints(n));}ListNodeArray lists={a,k};print_list(mergeKLists(lists));',
 77:'int n,k;scanf("%d%d",&n,&k);ListNode*h=list_from_array(read_ints(n));print_list(reverseKGroup(h,k));',
+78:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",singleNumber(a));',
+79:'unsigned int n;scanf("%u",&n);printf("%d",hammingWeight(n));',
+80:'int n;scanf("%d",&n);IntArray r=countBits(n);print_ints(r);',
+81:'int a,b;scanf("%d%d",&a,&b);printf("%d",getSum(a,b));',
+82:'int n;scanf("%d",&n);TreeNode**a=calloc((size_t)n,sizeof(TreeNode*));for(int i=0;i<n;i++){a[i]=calloc(1,sizeof(TreeNode));scanf("%d",&a[i]->val);}for(int i=0;i<n;i++){if(2*i+1<n)a[i]->left=a[2*i+1];if(2*i+2<n)a[i]->right=a[2*i+2];}TreeNode*r=invertTree(n?a[0]:NULL);TreeNode**q=calloc((size_t)n,sizeof(TreeNode*));int h=0,t=0;if(r)q[t++]=r;int first=1;while(h<t){TreeNode*x=q[h++];if(!first)putchar(32);first=0;printf("%d",x->val);if(x->left)q[t++]=x->left;if(x->right)q[t++]=x->right;}',
 
 }
 
