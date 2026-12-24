@@ -144,7 +144,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                         self.assertIn("__main__", wrapped)
 
 
-    def test_all_292_generated_programs_compile_and_execute_smoke_inputs(self):
+    def test_all_312_generated_programs_compile_and_execute_smoke_inputs(self):
         compilers = {
             "c": shutil.which("gcc"),
             "cpp": shutil.which("g++"),
@@ -176,11 +176,14 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             67:"ababcbacadefegdehijhklij\\n",
             68:"3\\n1 2 3\\n",69:"2 2\\n1 3\\n2 4\\n",
             70:"3 1\\n1 2 3\\n",71:"3\\n1 2 3\\n",72:"3 1\\n1 2 3\\n",
+            73:"3\\n7 1\\n13 0\\n11 2\\n",74:"3 3\\n2 4 3\\n5 6 4\\n",
+            75:"2 5\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2\\n",
+            76:"3\\n3 1 4 5\\n3 1 3 4\\n2 2 6\\n",77:"5 2\\n1 2 3 4 5\\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
             "vector<int>":"{0,0}", "vector<long long>":"{0,0}", "vector<string>":'{"",""}',
-            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "ListNode*":"nullptr", "void":"",
+            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "ListNode*":"nullptr", "RandomNode*":"nullptr", "void":"",
         }
         java_returns = {
             "bool":"return false;", "int":"return 0;", "long long":"return 0L;",
@@ -190,7 +193,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<string>":"return Arrays.asList(\"\",\"\");",
             "vector<vector<int>>":"return Arrays.asList(Arrays.asList(0,0));",
             "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));",
-            "ListNode*":"return null;", "void":"return;",
+            "ListNode*":"return null;", "RandomNode*":"return null;", "void":"return;",
         }
         python_returns = {
             "bool":"return False", "int":"return 0", "long long":"return 0",
@@ -198,7 +201,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<int>":"return [0,0]", "vector<long long>":"return [0,0]",
             "vector<string>":'return ["",""]', "vector<vector<int>>":"return [[0,0]]",
             "vector<vector<string>>":'return [[""]]',
-            "ListNode*":"return None", "void":"return None",
+            "ListNode*":"return None", "RandomNode*":"return None", "void":"return None",
         }
         c_returns = {
             "bool":"return 0;", "int":"return 0;", "long long":"return 0;", "double":"return 0.0;",
@@ -208,7 +211,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<string>":'static char *v[]={"",""}; return (StringArray){v,2};',
             "vector<vector<int>>":"static int row[]={0,0}; static IntArray v[]={{row,2}}; return (IntMatrix){v,1};",
             "vector<vector<string>>":'static char *row[]={""}; static StringArray v[]={{row,1}}; return (StringMatrix){v,1};',
-            "ListNode*":"return NULL;", "void":"return;",
+            "ListNode*":"return NULL;", "RandomNode*":"return NULL;", "void":"return;",
         }
 
         for language in ("c", "cpp", "java", "python"):
