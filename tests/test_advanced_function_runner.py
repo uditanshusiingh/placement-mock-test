@@ -190,6 +190,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<string>":"return Arrays.asList(\"\",\"\");",
             "vector<vector<int>>":"return Arrays.asList(Arrays.asList(0,0));",
             "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));",
+            "ListNode*":"return null;", "void":"return;",
         }
         python_returns = {
             "bool":"return False", "int":"return 0", "long long":"return 0",
@@ -197,6 +198,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<int>":"return [0,0]", "vector<long long>":"return [0,0]",
             "vector<string>":'return ["",""]', "vector<vector<int>>":"return [[0,0]]",
             "vector<vector<string>>":'return [[""]]',
+            "ListNode*":"return None", "void":"return None",
         }
         c_returns = {
             "bool":"return 0;", "int":"return 0;", "long long":"return 0;", "double":"return 0.0;",
@@ -206,6 +208,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<string>":'static char *v[]={"",""}; return (StringArray){v,2};',
             "vector<vector<int>>":"static int row[]={0,0}; static IntArray v[]={{row,2}}; return (IntMatrix){v,1};",
             "vector<vector<string>>":'static char *row[]={""}; static StringArray v[]={{row,1}}; return (StringMatrix){v,1};',
+            "ListNode*":"return NULL;", "void":"return;",
         }
 
         for language in ("c", "cpp", "java", "python"):
