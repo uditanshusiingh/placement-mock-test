@@ -504,7 +504,7 @@ C_DRIVERS = {
 53:'char *s=dupstr(read_line());int k;scanf("%d",&k);printf("%d",characterReplacement(s,k));',
 54:'char *s1=dupstr(read_line()),*s2=dupstr(read_line());printf("%s",checkInclusion(s1,s2)?"true":"false");',
 55:'char *s=dupstr(read_line()),*t=dupstr(read_line());char *r=minWindow(s,t);printf("%s",r?r:"");',
-56:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=maxSlidingWindow(a,k);print_ints(r);
+56:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=maxSlidingWindow(a,k);print_ints(r);'
 }
 
 def _c_driver(problem_index: int) -> str:
