@@ -135,7 +135,7 @@ string s; getline(cin >> ws, s); Solution x; cout << (x.isPalindrome(s) ? "true"
 int n,target; cin>>n>>target; vector<int>a(n); for(int&i:a)cin>>i; Solution x; auto r=x.twoSum(a,target); for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
 '''),
 41: ("vector<vector<int>> threeSum(vector<int> nums)", r'''
-int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; auto r=x.threeSum(a); for(int i=0;i<(int)r.size();++i){if(i)cout<<"\\n";for(int j=0;j<(int)r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}
+int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; auto r=x.threeSum(a); for(int i=0;i<(int)r.size();++i){if(i)cout<<"\n";for(int j=0;j<(int)r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}
 '''),
 42: ("long long maxArea(vector<int> height)", r'''
 int n; cin>>n; vector<int>a(n); for(int&i:a)cin>>i; Solution x; cout<<x.maxArea(a);
