@@ -1452,3 +1452,29 @@ body:has(.mock-info-overlay){overflow:hidden}
 .cbt-exam-shell .cbt-bottom-navigation{display:flex;justify-content:flex-end;align-items:center;gap:14px}
 @media(max-width:1050px){.cbt-exam-shell .cbt-bottom-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 280px}.cbt-exam-shell .cbt-main-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 30px}}
+
+/* TCS/company mock: candidate panel collapse and complete response controls */
+.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 310px;transition:grid-template-columns .18s ease}
+.cbt-exam-shell .cbt-candidate-sidebar{position:relative;align-self:start;min-height:0;height:auto;max-height:calc(100vh - 120px);overflow:auto;padding:12px 12px 14px 28px}
+.cbt-exam-shell .cbt-sidebar-toggle{display:flex!important;position:absolute;left:0;top:16px;z-index:20;width:25px;height:46px;align-items:center;justify-content:center;padding:0;border:0;border-radius:0 6px 6px 0;background:#152b3c;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:2px 2px 6px #0002}
+.cbt-exam-shell .cbt-candidate-card{min-height:0;gap:10px;padding:0 2px 10px}
+.cbt-exam-shell .cbt-avatar{width:58px;height:58px;flex:0 0 58px}
+.cbt-exam-shell .cbt-status-grid{gap:8px 6px;padding:10px 0}
+.cbt-exam-shell .cbt-status-grid>div{font-size:11px;line-height:1.2;gap:4px}
+.cbt-exam-shell .cbt-status-grid>div>i{width:23px;height:23px}
+.cbt-exam-shell .cbt-palette-heading{margin:0 -12px 8px -28px;padding:8px 10px 8px 28px}
+.cbt-exam-shell .cbt-question-palette{gap:6px}
+.cbt-exam-shell .cbt-question-palette button{min-width:30px;height:34px}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 28px}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed .cbt-candidate-sidebar{width:28px;min-width:28px;max-height:none;overflow:visible;padding:0}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed .cbt-candidate-sidebar>:not(.cbt-sidebar-toggle){display:none!important}
+.cbt-exam-shell .cbt-main-layout.sidebar-collapsed .cbt-sidebar-toggle{left:0;top:16px;width:28px;height:46px;border-radius:0 6px 6px 0}
+.cbt-exam-shell .cbt-bottom-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px 0 8px}
+.cbt-exam-shell .cbt-bottom-actions button{display:block;min-width:0;min-height:44px;padding:8px 6px;border:1px solid #c7cdd3;border-radius:3px;font-size:11px;font-weight:800;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.cbt-exam-shell .cbt-bottom-actions .cbt-save-next{background:#249b58;color:#fff;border-color:#208b50}
+.cbt-exam-shell .cbt-bottom-actions .cbt-save-review{background:#e99a3b;color:#fff;border-color:#d88a2e}
+.cbt-exam-shell .cbt-bottom-actions .cbt-mark-next{background:#287bb6;color:#fff;border-color:#226da2}
+.cbt-exam-shell .cbt-bottom-actions .cbt-previous{background:#f3f5f7;color:#344454}
+.cbt-exam-shell .cbt-bottom-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:1050px){.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 270px}.cbt-exam-shell .cbt-bottom-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.cbt-exam-shell .cbt-main-layout{grid-template-columns:minmax(0,1fr) 250px}.cbt-exam-shell .cbt-main-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 28px}}
