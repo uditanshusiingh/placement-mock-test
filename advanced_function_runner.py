@@ -395,11 +395,12 @@ C_DRIVERS = {
 
 def _c_driver(problem_index: int) -> str:
     helper = r"""
+static char *dupstr(const char *s){size_t n=strlen(s)+1;char *p=malloc(n);if(p)memcpy(p,s,n);return p;}
 static char *read_line(void){static char b[65536];if(!fgets(b,sizeof b,stdin))b[0]=0; b[strcspn(b,"\r\n")]=0;return b;}
 static IntArray read_ints(int n){IntArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(int));for(int i=0;i<n;i++)scanf("%d",&a.data[i]);return a;}
 static IntMatrix read_int_matrix(int m,int n){IntMatrix a={NULL,m};if(m>0)a.data=calloc((size_t)m,sizeof(IntArray));for(int i=0;i<m;i++)a.data[i]=read_ints(n);return a;}
-static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(char*));for(int i=0;i<n;i++){char b[4096];scanf("%4095s",b);a.data[i]=strdup(b);}return a;}
-static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=strdup(op);a.data[i].data[1]=strdup(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=strdup(val);a.data[i].data[3]=strdup(ts);}else{scanf("%63s",ts);a.data[i].data[2]=strdup(ts);}}return a;}
+static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(char*));for(int i=0;i<n;i++){char b[4096];scanf("%4095s",b);a.data[i]=dupstr(b);}return a;}
+static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=dupstr(op);a.data[i].data[1]=dupstr(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=dupstr(val);a.data[i].data[3]=dupstr(ts);}else{scanf("%63s",ts);a.data[i].data[2]=strdup(ts);}}return a;}
 static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
 static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
 """
