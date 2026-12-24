@@ -463,7 +463,7 @@ C_DRIVERS = {
 42:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxArea(a));',
 43:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",trap(a));',
 44:'char *s=read_line(); printf("%s",isValid(s)?"true":"false");',
-45:'int q;scanf("%d",&q);IntMatrix ops={calloc((size_t)q,sizeof(IntArray)),q};for(int i=0;i<q;i++){char op[32];int code=0,value=0;scanf("%31s",op);if(!strcmp(op,"push")){code=1;scanf("%d",&value);}else if(!strcmp(op,"pop"))code=2;else if(!strcmp(op,"top"))code=3;else if(!strcmp(op,"getMin"))code=4;ops.data[i]=(IntArray){calloc(2,sizeof(int)),2};ops.data[i].data[0]=code;ops.data[i].data[1]=value;}IntArray r=minStack(ops);print_ints(r);',
+45:'int q;scanf("%d",&q);IntMatrix ops={calloc((size_t)q,sizeof(IntArray)),q};for(int i=0;i<q;i++){char op[32];int code=0,value=0;scanf("%31s",op);if(!strcmp(op,"push")){code=1;scanf("%d",&value);}else if(!strcmp(op,"pop"))code=2;else if(!strcmp(op,"top"))code=3;else if(!strcmp(op,"getMin"))code=4;ops.data[i]=(IntArray){calloc(2,sizeof(int)),2};ops.data[i].data[0]=code;ops.data[i].data[1]=value;}IntArray r=minStack(ops);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%d",r.data[i]);}',
 46:'int n;scanf("%d",&n);StringArray a=read_words(n);printf("%d",evalRPN(a));',
 47:'int n;scanf("%d",&n);StringArray r=generateParenthesis(n);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
 48:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=dailyTemperatures(a);print_ints(r);',
