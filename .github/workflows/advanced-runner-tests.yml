@@ -21,4 +21,4 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gcc g++ default-jdk
       - name: Run Advanced Coding adapter tests
-        run: python -m unittest tests.test_advanced_function_runner -v
+        run: python -m unittest discover -s tests -p 'test_advanced_function_runner.py' -v
