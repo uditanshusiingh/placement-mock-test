@@ -182,6 +182,24 @@ string a,b;getline(cin,a);getline(cin,b);Solution x;cout<<x.minWindow(a,b);
 56: ("vector<int> maxSlidingWindow(vector<int> nums, int k)", r'''
 int n,k;cin>>n>>k;vector<int>a(n);for(int&v:a)cin>>v;Solution x;auto r=x.maxSlidingWindow(a,k);for(int i=0;i<(int)r.size();++i){if(i)cout<<" ";cout<<r[i];}
 '''),
+57: ("vector<vector<int>> insert(vector<vector<int>> intervals, vector<int> newInterval)", r'''
+int n;cin>>n;vector<vector<int>> a(n,vector<int>(2));for(auto&v:a)cin>>v[0]>>v[1];vector<int>b(2);cin>>b[0]>>b[1];Solution x;auto r=x.insert(a,b);for(int i=0;i<(int)r.size();++i){if(i)cout<<"\n";cout<<r[i][0]<<" "<<r[i][1];}
+'''),
+58: ("vector<vector<int>> merge(vector<vector<int>> intervals)", r'''
+int n;cin>>n;vector<vector<int>> a(n,vector<int>(2));for(auto&v:a)cin>>v[0]>>v[1];Solution x;auto r=x.merge(a);for(int i=0;i<(int)r.size();++i){if(i)cout<<"\n";cout<<r[i][0]<<" "<<r[i][1];}
+'''),
+59: ("int eraseOverlapIntervals(vector<vector<int>> intervals)", r'''
+int n;cin>>n;vector<vector<int>> a(n,vector<int>(2));for(auto&v:a)cin>>v[0]>>v[1];Solution x;cout<<x.eraseOverlapIntervals(a);
+'''),
+60: ("int findMinArrowShots(vector<vector<int>> points)", r'''
+int n;cin>>n;vector<vector<int>> a(n,vector<int>(2));for(auto&v:a)cin>>v[0]>>v[1];Solution x;cout<<x.findMinArrowShots(a);
+'''),
+61: ("vector<vector<int>> intervalIntersection(vector<vector<int>> firstList, vector<vector<int>> secondList)", r'''
+int n,m;cin>>n>>m;vector<vector<int>> a(n,vector<int>(2)),b(m,vector<int>(2));for(auto&v:a)cin>>v[0]>>v[1];for(auto&v:b)cin>>v[0]>>v[1];Solution x;auto r=x.intervalIntersection(a,b);for(int i=0;i<(int)r.size();++i){if(i)cout<<"\n";cout<<r[i][0]<<" "<<r[i][1];}
+'''),
+62: ("long long maxSubArray(vector<int> nums)", r'''
+int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a);
+'''),
 }
 
 
@@ -356,6 +374,12 @@ PYTHON_DRIVERS = {
 54: 'lines=data.splitlines(); s1,s2=lines[:2]; out="true" if sol.checkInclusion(s1,s2) else "false"',
 55: 'lines=data.splitlines(); s,t=lines[:2]; out=sol.minWindow(s,t)',
 56: 'v=list(map(int,data.split())); n,k=v[:2]; out=" ".join(map(str,sol.maxSlidingWindow(v[2:2+n],k)))',
+57: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+2*i:3+2*i] for i in range(n)]; b=v[1+2*n:3+2*n]; out="\\n".join(" ".join(map(str,row)) for row in sol.insert(a,b))',
+58: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+2*i:3+2*i] for i in range(n)]; out="\\n".join(" ".join(map(str,row)) for row in sol.merge(a))',
+59: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+2*i:3+2*i] for i in range(n)]; out=str(sol.eraseOverlapIntervals(a))',
+60: 'v=list(map(int,data.split())); n=v[0]; a=[v[1+2*i:3+2*i] for i in range(n)]; out=str(sol.findMinArrowShots(a))',
+61: 'v=list(map(int,data.split())); n,m=v[:2]; p=2; a=[v[p+2*i:p+2*i+2] for i in range(n)]; p+=2*n; b=[v[p+2*i:p+2*i+2] for i in range(m)]; out="\\n".join(" ".join(map(str,row)) for row in sol.intervalIntersection(a,b))',
+62: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxSubArray(v[1:1+n]))',
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -430,6 +454,12 @@ JAVA_DRIVERS = {
 54:'String s1=sc.nextLine(),s2=sc.nextLine();System.out.print(sol.checkInclusion(s1,s2)?"true":"false");',
 55:'String s=sc.nextLine(),t=sc.nextLine();System.out.print(sol.minWindow(s,t));',
 56:'int n=sc.nextInt(),k=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.maxSlidingWindow(a,k);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
+57:'int n=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));int[]b={sc.nextInt(),sc.nextInt()};List<List<Integer>>r=sol.insert(a,b);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i).get(0)+" "+r.get(i).get(1));}',
+58:'int n=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));List<List<Integer>>r=sol.merge(a);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i).get(0)+" "+r.get(i).get(1));}',
+59:'int n=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));System.out.print(sol.eraseOverlapIntervals(a));',
+60:'int n=sc.nextInt();List<List<Integer>>a=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));System.out.print(sol.findMinArrowShots(a));',
+61:'int n=sc.nextInt(),m=sc.nextInt();List<List<Integer>>a=new ArrayList<>(),b=new ArrayList<>();for(int i=0;i<n;i++)a.add(Arrays.asList(sc.nextInt(),sc.nextInt()));for(int i=0;i<m;i++)b.add(Arrays.asList(sc.nextInt(),sc.nextInt()));List<List<Integer>>r=sol.intervalIntersection(a,b);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i).get(0)+" "+r.get(i).get(1));}',
+62:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxSubArray(a));',
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -504,7 +534,13 @@ C_DRIVERS = {
 53:'char *s=dupstr(read_line());int k;scanf("%d",&k);printf("%d",characterReplacement(s,k));',
 54:'char *s1=dupstr(read_line()),*s2=dupstr(read_line());printf("%s",checkInclusion(s1,s2)?"true":"false");',
 55:'char *s=dupstr(read_line()),*t=dupstr(read_line());char *r=minWindow(s,t);printf("%s",r?r:"");',
-56:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=maxSlidingWindow(a,k);print_ints(r);'
+56:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=maxSlidingWindow(a,k);print_ints(r);',
+57:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);IntArray b=read_ints(2);IntMatrix r=insert(a,b);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+58:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);IntMatrix r=merge(a);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+59:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);printf("%d",eraseOverlapIntervals(a));',
+60:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);printf("%d",findMinArrowShots(a));',
+61:'int n,m;scanf("%d%d",&n,&m);IntMatrix a=read_int_matrix(n,2),b=read_int_matrix(m,2);IntMatrix r=intervalIntersection(a,b);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+62:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxSubArray(a));'
 }
 
 def _c_driver(problem_index: int) -> str:
