@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from advanced_function_runner import AdvancedRunnerError, CPP, starter, wrap_source
+from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_source, _split_signature, _c_default, _java_default, _python_default)
 
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
@@ -127,6 +127,98 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                         self.assertIn("public class Main", wrapped)
                     else:
                         self.assertIn("__main__", wrapped)
+
+
+    def test_all_156_generated_programs_compile_and_execute_smoke_inputs(self):
+        compilers = {
+            "c": shutil.which("gcc"),
+            "cpp": shutil.which("g++"),
+            "java": shutil.which("javac"),
+        }
+        if not all(compilers.values()):
+            self.skipTest("gcc, g++, and javac are required for cross-language execution tests")
+
+        smoke = {
+            0:"a\n",1:"a\n",2:"0\n",3:"0\n",4:"2\n",5:"1 1\n",6:"0\n",7:"0\n",
+            8:"1\n5\n",9:"a\n",10:"a\na\n",11:"1 0\n5\n",12:"1\n",13:"1 0\n5\n",
+            14:"1\n5\n",15:"0\n",16:"1\n",17:"1\n5\n",18:"one\n",19:"1\n5\n",
+            20:"()\n",21:"I\n",22:"1 5\n5\n",23:"1\n5\n",24:"1\na\n",
+            25:"2 5\n2 3\n",26:"1\n5\n",27:"a\na\n",28:"1\na\n",29:"1 1\n5\n",
+            30:"1\n5\n",31:"1\n5\n",32:"1 5\n5\n",33:"1 1 5\n5\n",
+            34:"1 1\n1\n",35:"1\n5\n",36:"1 5\n5\n",37:"1\nget k 1\n",38:"1 1\n1\n2\n",
+        }
+        cpp_returns = {
+            "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
+            "vector<int>":"{0,0}", "vector<long long>":"{0,0}", "vector<string>":'{"",""}',
+            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}',
+        }
+        java_returns = {
+            "bool":"return false;", "int":"return 0;", "long long":"return 0L;",
+            "double":"return 0.0;", "string":'return "";',
+            "vector<int>":"return new int[]{0,0};",
+            "vector<long long>":"return Arrays.asList(0L,0L);",
+            "vector<string>":"return Arrays.asList(\"\",\"\");",
+            "vector<vector<int>>":"return Arrays.asList(Arrays.asList(0,0));",
+            "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));",
+        }
+        python_returns = {
+            "bool":"return False", "int":"return 0", "long long":"return 0",
+            "double":"return 0.0", "string":'return ""',
+            "vector<int>":"return [0,0]", "vector<long long>":"return [0,0]",
+            "vector<string>":'return ["",""]', "vector<vector<int>>":"return [[0,0]]",
+            "vector<vector<string>>":'return [[""]]',
+        }
+        c_returns = {
+            "bool":"return 0;", "int":"return 0;", "long long":"return 0;", "double":"return 0.0;",
+            "string":'return "";',
+            "vector<int>":"static int v[]={0,0}; return (IntArray){v,2};",
+            "vector<long long>":"static long long v[]={0,0}; return (LongArray){v,2};",
+            "vector<string>":'static char *v[]={"",""}; return (StringArray){v,2};',
+            "vector<vector<int>>":"static int row[]={0,0}; static IntArray v[]={{row,2}}; return (IntMatrix){v,1};",
+            "vector<vector<string>>":'static char *row[]={""}; static StringArray v[]={{row,1}}; return (StringMatrix){v,1};',
+        }
+
+        for language in ("c", "cpp", "java", "python"):
+            for problem_index in range(39):
+                with self.subTest(language=language, problem=problem_index), tempfile.TemporaryDirectory() as temp:
+                    ret, _, _ = _split_signature(CPP[problem_index][0])
+                    source = starter(language, problem_index)
+                    if language == "cpp":
+                        source = source.replace("// TODO: implement this method", "return " + cpp_returns[ret] + ";")
+                        source = wrap_source(language, source, problem_index)
+                        path = Path(temp) / "main.cpp"
+                        path.write_text(source, encoding="utf-8")
+                        built = subprocess.run([compilers["cpp"], "-std=c++17", str(path), "-o", str(Path(temp)/"app")],
+                                               capture_output=True, text=True, timeout=30)
+                        command = [str(Path(temp)/"app")]
+                    elif language == "c":
+                        source = source.replace(_c_default(ret), c_returns[ret], 1)
+                        source = wrap_source(language, source, problem_index)
+                        path = Path(temp) / "main.c"
+                        path.write_text(source, encoding="utf-8")
+                        built = subprocess.run([compilers["c"], "-std=c11", str(path), "-o", str(Path(temp)/"app")],
+                                               capture_output=True, text=True, timeout=30)
+                        command = [str(Path(temp)/"app")]
+                    elif language == "java":
+                        source = source.replace(_java_default(ret), java_returns[ret], 1)
+                        source = wrap_source(language, source, problem_index)
+                        path = Path(temp) / "Main.java"
+                        path.write_text(source, encoding="utf-8")
+                        built = subprocess.run([compilers["java"], str(path)], cwd=temp,
+                                               capture_output=True, text=True, timeout=30)
+                        command = ["java", "-cp", temp, "Main"]
+                    else:
+                        source = source.replace(_python_default(ret), python_returns[ret], 1)
+                        source = wrap_source(language, source, problem_index)
+                        path = Path(temp) / "main.py"
+                        path.write_text(source, encoding="utf-8")
+                        built = subprocess.CompletedProcess([], 0, "", "")
+                        command = [shutil.which("python3") or shutil.which("python"), str(path)]
+
+                    self.assertEqual(built.returncode, 0, built.stderr)
+                    ran = subprocess.run(command, input=smoke[problem_index], capture_output=True,
+                                         text=True, cwd=temp, timeout=10)
+                    self.assertEqual(ran.returncode, 0, ran.stderr)
 
 
 if __name__ == "__main__":
