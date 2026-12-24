@@ -263,7 +263,7 @@ PYTHON_DRIVERS = {
 21: 's=data.strip(); out=str(sol.romanToInt(s))',
 22: 'v=list(map(int,data.split())); n,target=v[:2]; out=str(sol.searchPosition(v[2:2+n],target))',
 23: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.bubbleSortSwaps(v[1:1+n]))',
-24: 'lines=data.splitlines(); n=int(lines[0]); r=sol.longestCommonPrefix(lines[1:1+n]); out=r if r else "-1"',
+24: 'v=data.split(); n=int(v[0]); r=sol.longestCommonPrefix(v[1:1+n]); out=r if r else "-1"',
 25: 'v=list(map(int,data.split())); n,target=v[:2]; out=" ".join(map(str,sol.twoSum(v[2:2+n],target)))',
 26: 'v=list(map(int,data.split())); n=v[0]; out="true" if sol.containsDuplicate(v[1:1+n]) else "false"',
 27: 'a,b=data.splitlines()[:2]; out="true" if sol.isAnagram(a,b) else "false"',
