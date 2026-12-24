@@ -130,22 +130,118 @@ int n,m; cin>>n>>m; vector<int>a(n),b(m); for(int&i:a)cin>>i; for(int&i:b)cin>>i
 '''),
 }
 
+
+# Language-specific typed signatures are derived from the canonical C++ API.
+# C uses explicit owning view structs for array parameters/returns.
+JAVA_TYPES = {
+    "vector<vector<string>>":"List<List<String>>",
+    "vector<vector<int>>":"List<List<Integer>>",
+    "vector<long long>":"List<Long>",
+    "vector<string>":"List<String>",
+    "vector<int>":"int[]",
+    "string":"String",
+    "long long":"long",
+    "bool":"boolean",
+    "int":"int",
+    "double":"double",
+}
+PY_TYPES = {
+    "vector<vector<string>>":"List[List[str]]",
+    "vector<vector<int>>":"List[List[int]]",
+    "vector<long long>":"List[int]",
+    "vector<string>":"List[str]",
+    "vector<int>":"List[int]",
+    "string":"str",
+    "long long":"int",
+    "bool":"bool",
+    "int":"int",
+    "double":"float",
+}
+C_TYPES = {
+    "vector<vector<string>>":"StringMatrix",
+    "vector<vector<int>>":"IntMatrix",
+    "vector<long long>":"LongArray",
+    "vector<string>":"StringArray",
+    "vector<int>":"IntArray",
+    "string":"char *",
+    "long long":"long long",
+    "bool":"int",
+    "int":"int",
+    "double":"double",
+}
+
+def _split_signature(signature: str):
+    result, rest = signature.split(" ", 1)
+    # Return types containing spaces (long long, vector<...>) need longest-match.
+    for candidate in sorted(JAVA_TYPES, key=len, reverse=True):
+        if signature.startswith(candidate + " "):
+            result = candidate
+            rest = signature[len(candidate) + 1:]
+            break
+    name, args_text = rest.split("(", 1)
+    args_text = args_text.rsplit(")", 1)[0]
+    args = []
+    if args_text.strip():
+        for item in args_text.split(","):
+            typ, arg_name = item.strip().rsplit(" ", 1)
+            args.append((typ.strip(), arg_name.strip()))
+    return result, name.strip(), args
+
+def _translate_signature(signature: str, language: str) -> str:
+    ret, name, args = _split_signature(signature)
+    mapping = {"java": JAVA_TYPES, "python": PY_TYPES, "c": C_TYPES}[language]
+    converted = ", ".join(mapping[t] + (" " if language != "python" else ": ") +
+                          (n if language != "python" else n + ("" if mapping[t] == "str" else "")) +
+                          ("" if language != "python" else "") for t, n in args)
+    if language == "python":
+        # Python annotations are kept on each argument; return annotation is explicit.
+        converted = ", ".join(n + ": " + mapping[t] for t, n in args)
+        return "def " + name + "(self, " + converted + ") -> " + mapping[ret] + ":"
+    if language == "java":
+        return "public " + mapping[ret] + " " + name + "(" + converted + ")"
+    return mapping[ret] + " " + name + "(" + converted + ")"
+
 def starter(language: str, problem_index: int) -> str:
-    if language != "cpp":
-        raise AdvancedRunnerError("Typed LeetCode-style editor is currently available in C++ only. Select C++.")
     if problem_index not in CPP:
         raise AdvancedRunnerError("Typed method template is not available for this problem.")
     signature = CPP[problem_index][0]
-    return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + signature + " {\n        // TODO: implement this method\n    }\n};"
+    if language == "cpp":
+        return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + signature + " {\n        // TODO: implement this method\n    }\n};"
+    if language == "java":
+        method = _translate_signature(signature, language)
+        return "import java.util.*;\n\nclass Solution {\n    " + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+    if language == "python":
+        method = _translate_signature(signature, language)
+        return "from typing import List\n\nclass Solution:\n    " + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+    if language == "c":
+        method = _translate_signature(signature, language)
+        return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
+                "typedef struct { int *data; int size; } IntArray;\n"
+                "typedef struct { long long *data; int size; } LongArray;\n"
+                "typedef struct { char **data; int size; } StringArray;\n"
+                "typedef struct { IntArray *data; int size; } IntMatrix;\n"
+                "typedef struct { StringArray *data; int size; } StringMatrix;\n\n"
+                "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
+                + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
+    raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
+
+def _java_default(ret):
+    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
+
+def _python_default(ret):
+    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
+
+def _c_default(ret):
+    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
 
 def wrap_source(language: str, source: str, problem_index: int | None = None) -> str:
     if not isinstance(source, str) or not source.strip():
         raise AdvancedRunnerError("Write your Solution method before running tests.")
     if len(source) > 64_000:
         raise AdvancedRunnerError("Code exceeds the 64 KB limit.")
-    if language != "cpp":
-        raise AdvancedRunnerError("Typed LeetCode-style execution is currently available in C++ only. Select C++.")
     if problem_index not in CPP:
         raise AdvancedRunnerError("Typed function runner is not available for this problem.")
-    driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
-    return source.rstrip() + "\n" + driver
+    if language == "cpp":
+        driver = "\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);\n" + CPP[problem_index][1] + "\nreturn 0;\n}\n"
+        return source.rstrip() + driver
+    raise AdvancedRunnerError("Typed execution drivers for this language are not yet available.")
