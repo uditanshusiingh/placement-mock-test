@@ -349,6 +349,69 @@ def _java_driver(problem_index: int) -> str:
     )
 
 
+
+
+C_DRIVERS = {
+0:'char *s=read_line(); printf("%s",isPalindrome(s)?"YES":"NO");',
+1:'char *s=read_line(); IntArray r=countVowelsConsonants(s); printf("%d %d",r.data[0],r.data[1]);',
+2:'int n;scanf("%d",&n);printf("%lld",factorial(n));',
+3:'int n;scanf("%d",&n);printf("%lld",fib(n));',
+4:'int n;scanf("%d",&n);printf("%s",isPrime(n)?"YES":"NO");',
+5:'long long a,b;scanf("%lld%lld",&a,&b);LongArray r=gcdLcm(a,b);printf("%lld %lld",r.data[0],r.data[1]);',
+6:'long long n;scanf("%lld",&n);printf("%s",isArmstrong(n)?"YES":"NO");',
+7:'long long n;scanf("%lld",&n);LongArray r=digitSumReverse(n);printf("%lld %lld",r.data[0],r.data[1]);',
+8:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",secondLargest(a));',
+9:'char *s=read_line();printf("%s",charFrequency(s));',
+10:'char *a=read_line(),*b=read_line();printf("%s",isAnagram(a,b)?"YES":"NO");',
+11:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=rotateLeft(a,k);print_ints(r);',
+12:'int n;scanf("%d",&n);IntArray a=read_ints(n>0?n-1:0);printf("%d",missingNumber(n,a));',
+13:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%s",hasPairSum(a,t)?"YES":"NO");',
+14:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxSubArray(a));',
+15:'int n;scanf("%d",&n);printf("%s",toBinary(n));',
+16:'int n;scanf("%d",&n);IntMatrix r=generate(n);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+17:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,n);LongArray r=diagonalSums(a);printf("%lld %lld",r.data[0],r.data[1]);',
+18:'char *s=read_line();StringArray r=wordCountLongest(s);printf("%s %s",r.data[0],r.data[1]);',
+19:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=removeDuplicates(a);print_ints(r);',
+20:'char *s=read_line();printf("%s",isValid(s)?"YES":"NO");',
+21:'char *s=read_line();printf("%d",romanToInt(s));',
+22:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",searchPosition(a,t));',
+23:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",bubbleSortSwaps(a));',
+24:'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",r[0]?"":"");',
+25:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);IntArray r=twoSum(a,t);print_ints(r);',
+26:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%s",containsDuplicate(a)?"true":"false");',
+27:'char *a=read_line(),*b=read_line();printf("%s",isAnagram(a,b)?"true":"false");',
+28:'int n;scanf("%d",&n);StringArray a=read_words(n);StringMatrix r=groupAnagrams(a);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}',
+29:'int n,k;scanf("%d%d",&n,&k);IntArray a=read_ints(n);IntArray r=topKFrequent(a,k);print_ints(r);',
+30:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntArray r=productExceptSelf(a);print_ints(r);',
+31:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",longestConsecutive(a));',
+32:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",search(a,t));',
+33:'int m,n,t;scanf("%d%d%d",&m,&n,&t);IntMatrix a=read_int_matrix(m,n);printf("%s",searchMatrix(a,t)?"YES":"NO");',
+34:'int n,h;scanf("%d%d",&n,&h);IntArray a=read_ints(n);printf("%d",minEatingSpeed(a,h));',
+35:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",findMin(a));',
+36:'int n,t;scanf("%d%d",&n,&t);IntArray a=read_ints(n);printf("%d",search(a,t));',
+37:'int n;scanf("%d",&n);StringMatrix a=read_string_matrix(n);StringArray r=timeMap(a);print_words(r);',
+38:'int n,m;scanf("%d%d",&n,&m);IntArray a=read_ints(n),b=read_ints(m);printf("%.12g",findMedianSortedArrays(a,b));',
+}
+
+def _c_driver(problem_index: int) -> str:
+    helper = r"""
+static char *read_line(void){static char b[65536];if(!fgets(b,sizeof b,stdin))b[0]=0; b[strcspn(b,"\r\n")]=0;return b;}
+static IntArray read_ints(int n){IntArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(int));for(int i=0;i<n;i++)scanf("%d",&a.data[i]);return a;}
+static IntMatrix read_int_matrix(int m,int n){IntMatrix a={NULL,m};if(m>0)a.data=calloc((size_t)m,sizeof(IntArray));for(int i=0;i<m;i++)a.data[i]=read_ints(n);return a;}
+static StringArray read_words(int n){StringArray a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(char*));for(int i=0;i<n;i++){char b[4096];scanf("%4095s",b);a.data[i]=strdup(b);}return a;}
+static StringMatrix read_string_matrix(int n){StringMatrix a={NULL,n};if(n>0)a.data=calloc((size_t)n,sizeof(StringArray));for(int i=0;i<n;i++){char op[32],key[256],val[4096],ts[64];scanf("%31s%255s",op,key);a.data[i].size=!strcmp(op,"set")?4:3;a.data[i].data=calloc((size_t)a.data[i].size,sizeof(char*));a.data[i].data[0]=strdup(op);a.data[i].data[1]=strdup(key);if(!strcmp(op,"set")){scanf("%4095s%63s",val,ts);a.data[i].data[2]=strdup(val);a.data[i].data[3]=strdup(ts);}else{scanf("%63s",ts);a.data[i].data[2]=strdup(ts);}}return a;}
+static void print_ints(IntArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%d",a.data[i]);}}
+static void print_words(StringArray a){for(int i=0;i<a.size;i++){if(i)putchar(' ');printf("%s",a.data[i]);}}
+"""
+    body = C_DRIVERS[problem_index]
+    if problem_index == 24:
+        body = 'int n;scanf("%d",&n);StringArray a=read_words(n);char *r=longestCommonPrefix(a);printf("%s",r[0]?r:"-1");'
+    return (
+        "\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n#include <math.h>\n#include <limits.h>\n"
+        + helper + "\nint main(void){" + body + "return 0;}\n"
+    )
+
+
 def wrap_source(language: str, source: str, problem_index: int | None = None) -> str:
     if not isinstance(source, str) or not source.strip():
         raise AdvancedRunnerError("Write your Solution method before running tests.")
@@ -363,4 +426,6 @@ def wrap_source(language: str, source: str, problem_index: int | None = None) ->
         return source.rstrip() + _python_driver(problem_index)
     if language == "java":
         return source.rstrip() + _java_driver(problem_index)
+    if language == "c":
+        return source.rstrip() + _c_driver(problem_index)
     raise AdvancedRunnerError("Typed execution drivers for this language are not yet available.")
