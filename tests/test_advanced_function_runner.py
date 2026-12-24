@@ -9,7 +9,7 @@ from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_so
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
     def test_all_39_supported_problems_have_typed_cpp_methods_and_drivers(self):
-        self.assertEqual(set(CPP), set(range(39)))
+        self.assertEqual(set(CPP), set(range(45)))
         for problem_index, (signature, driver) in CPP.items():
             with self.subTest(problem=problem_index):
                 template = starter("cpp", problem_index)
@@ -39,6 +39,9 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         self.assertIn("bool isPalindrome(string s)", starter("cpp", 0))
         self.assertIn("vector<int> twoSum(vector<int> nums, int target)", starter("cpp", 25))
         self.assertIn("double findMedianSortedArrays", starter("cpp", 38))
+        self.assertIn("bool isPalindrome(string s)", starter("cpp", 39))
+        self.assertIn("vector<vector<int>> threeSum", starter("cpp", 41))
+        self.assertIn("long long trap", starter("cpp", 43))
 
     def test_rejects_empty_submission(self):
         with self.assertRaises(AdvancedRunnerError):
@@ -51,12 +54,12 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_rejects_problem_without_backend_tests(self):
         with self.assertRaises(AdvancedRunnerError):
-            starter("cpp", 39)
+            starter("cpp", 45)
 
 
     def test_all_39_problems_have_typed_starters_in_four_languages(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(39):
+            for problem_index in range(45):
                 with self.subTest(language=language, problem=problem_index):
                     template = starter(language, problem_index)
                     self.assertTrue(template.strip())
