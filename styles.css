@@ -1562,3 +1562,8 @@ body.exam-warning-open{overflow:hidden!important}
 .cbt-section-strip-verbal{padding:0 12px;min-height:34px;align-items:center;background:var(--bg);border-bottom:0}
 .cbt-section-strip-verbal .cbt-section-tab{padding:5px 12px;min-height:28px}
 .cbt-section-strip-verbal+.cbt-exam-toolbar{min-height:34px;padding-top:4px;padding-bottom:4px}
+
+
+/* Advanced Coding editor surface follows the selected application theme. */
+.practice-editor-panel .monaco-editor-host{background:var(--surface);color:var(--fg)}
+.practice-editor-panel .monaco-editor-host.monaco-loading{display:flex;align-items:flex-start;min-height:320px;padding:16px;box-sizing:border-box;background:var(--surface);color:var(--fg);font:14px/1.6 system-ui,sans-serif;white-space:pre-wrap}
