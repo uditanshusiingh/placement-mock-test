@@ -1444,8 +1444,8 @@ function draw(ask){
  app.querySelector('#x').onclick=()=>{delete ans[s][i];mark[s][i]=0;draw()};
  app.querySelector('#b').onclick=()=>to(i-1);
  app.querySelectorAll('.cbt-question-palette [data-k]').forEach(e=>e.onclick=()=>to(+e.dataset.k));
- app.querySelector('#cbt-instructions').onclick=()=>alert('Follow the active section timer and use the question palette to navigate. Answers are retained during this mock attempt. The next section opens automatically when its timer ends.');
- app.querySelector('#cbt-question-paper').onclick=()=>alert('Question Paper · Mock Test '+(selectedMock+1)+'\n'+S.map((section,k)=>(k+1)+'. '+section.n+' — '+section.q.length+' questions').join('\n'));
+ app.querySelector('#cbt-instructions').onclick=showTcsExamInstructions;
+ app.querySelector('#cbt-question-paper').onclick=()=>openExamInfoModal('Question Paper · Mock Test '+(selectedMock+1),'QUESTION PAPER',tcsQuestionPaperMarkup());
 }
 function fmtTime(seconds){const t=Math.max(0,seconds||0);return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
