@@ -303,6 +303,19 @@ class Handler(SimpleHTTPRequestHandler):
         if route == "/health":
             self.send_json(200, {"ok": True, "mode": "judge0" if JUDGE0_URL else "local"})
             return
+        if route == "/api/advanced-starter":
+            try:
+                query = urllib.parse.parse_qs(parsed.query)
+                language = query.get("language", [""])[0]
+                raw_problem = query.get("problem", [""])[0]
+                if not raw_problem.isdigit():
+                    raise ValueError("Choose a valid Advanced Coding problem.")
+                from advanced_function_runner import starter
+                code = starter(language, int(raw_problem))
+                self.send_json(200, {"starter": code})
+            except (ValueError, KeyError) as exc:
+                self.send_json(400, {"error": str(exc)})
+            return
         if route in ("/", "/nqt-mock.html"):
             self.path = "/nqt-mock.html"
             super().do_GET()
