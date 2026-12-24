@@ -241,14 +241,20 @@ def starter(language: str, problem_index: int) -> str:
     if problem_index not in CPP:
         raise AdvancedRunnerError("Typed method template is not available for this problem.")
     signature = CPP[problem_index][0]
+    if problem_index == 45:
+        cpp_note = "// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\\n    "
+        comment_note = "# operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\\n    "
+        c_note = "/* operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order. */\\n"
+    else:
+        cpp_note = comment_note = c_note = ""
     if language == "cpp":
-        return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + signature + " {\n        // TODO: implement this method\n    }\n};"
+        return "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    " + cpp_note + signature + " {\n        // TODO: implement this method\n    }\n};"
     if language == "java":
         method = _translate_signature(signature, language)
-        return "import java.util.*;\n\nclass Solution {\n    " + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
+        return "import java.util.*;\n\nclass Solution {\n    " + (problem_index == 45 ? "// operations: [1,value]=push, [2]=pop, [3]=top, [4]=getMin; return top/getMin outputs in order.\\n    " : "") + method + " {\n        // TODO: implement this method\n        " + _java_default(_split_signature(signature)[0]) + "\n    }\n}"
     if language == "python":
         method = _translate_signature(signature, language)
-        return "from typing import List\n\nclass Solution:\n    " + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
+        return "from typing import List\n\nclass Solution:\n    " + comment_note + method + "\n        # TODO: implement this method\n        " + _python_default(_split_signature(signature)[0]) + "\n"
     if language == "c":
         method = _translate_signature(signature, language)
         return ("#include <stdbool.h>\n#include <stddef.h>\n#include <stdlib.h>\n#include <string.h>\n"
@@ -258,7 +264,7 @@ def starter(language: str, problem_index: int) -> str:
                 "typedef struct { IntArray *data; int size; } IntMatrix;\n"
                 "typedef struct { StringArray *data; int size; } StringMatrix;\n\n"
                 "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
-                + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
+                + c_note + method + " {\n    " + _c_default(_split_signature(signature)[0]) + "\n}\n")
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
 
 def _java_default(ret):
