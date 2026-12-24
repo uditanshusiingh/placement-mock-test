@@ -106,7 +106,7 @@ def fetch_submissions(tokens):
     if any(not isinstance(token,str) or not re.fullmatch(r"[0-9a-fA-F-]{36}",token) for token in tokens):
         raise RunnerError("Invalid submission token.")
     query = urllib.parse.urlencode({"tokens":",".join(tokens),"base64_encoded":"false",
-        "fields":"token,stdout,stderr,compile_output,message,status_id,time,memory"})
+        "fields":"token,stdout,stderr,compile_output,message,status,time,memory"})
     result = judge0_request("/submissions/batch?"+query,timeout=12)
     submissions = result.get("submissions",[]) if isinstance(result,dict) else []
     by_token = {item.get("token"):item for item in submissions if isinstance(item,dict)}
