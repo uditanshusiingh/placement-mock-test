@@ -48,26 +48,85 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         with self.assertRaises(AdvancedRunnerError):
             wrap_source("cpp", "class Solution {};", None)
 
-    def test_rejects_unsupported_language(self):
-        with self.assertRaises(AdvancedRunnerError):
-            wrap_source("python", "class Solution: pass", 0)
 
     def test_rejects_problem_without_backend_tests(self):
         with self.assertRaises(AdvancedRunnerError):
             starter("cpp", 39)
 
 
-    def test_rejects_unsupported_language_for_starters_and_wrappers(self):
-        for language in ("c", "java", "python"):
-            with self.subTest(language=language):
-                with self.assertRaises(AdvancedRunnerError):
-                    starter(language, 0)
-                with self.assertRaises(AdvancedRunnerError):
-                    wrap_source(language, "class Solution {}", 0)
+    def test_all_39_problems_have_typed_starters_in_four_languages(self):
+        for language in ("c", "cpp", "java", "python"):
+            for problem_index in range(39):
+                with self.subTest(language=language, problem=problem_index):
+                    template = starter(language, problem_index)
+                    self.assertTrue(template.strip())
+                    if language == "cpp":
+                        self.assertIn("class Solution", template)
+                    elif language == "java":
+                        self.assertIn("class Solution", template)
+                        self.assertIn("public ", template)
+                    elif language == "python":
+                        self.assertIn("class Solution:", template)
+                        self.assertIn("def ", template)
+                    else:
+                        self.assertIn("#include", template)
+                        self.assertNotIn("class Solution", template)
+
+    def test_rejects_unknown_language(self):
+        with self.assertRaises(AdvancedRunnerError):
+            starter("javascript", 0)
 
     def test_rejects_oversized_submission(self):
         with self.assertRaises(AdvancedRunnerError):
             wrap_source("cpp", "x" * 64_001, 0)
+
+
+    def test_all_39_generated_python_adapters_are_syntactically_valid(self):
+        for problem_index in range(39):
+            with self.subTest(problem=problem_index):
+                wrapped = wrap_source("python", starter("python", problem_index), problem_index)
+                compile(wrapped, f"problem_{problem_index}.py", "exec")
+                self.assertIn("if __name__ == '__main__':", wrapped)
+
+    def test_all_39_generated_c_adapters_compile(self):
+        compiler = shutil.which("gcc")
+        if not compiler:
+            self.skipTest("gcc is not installed")
+        for problem_index in range(39):
+            with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
+                wrapped = wrap_source("c", starter("c", problem_index), problem_index)
+                path = Path(temp) / "main.c"
+                path.write_text(wrapped, encoding="utf-8")
+                result = subprocess.run([compiler, "-std=c11", "-fsyntax-only", str(path)],
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_all_39_generated_java_adapters_compile(self):
+        compiler = shutil.which("javac")
+        if not compiler:
+            self.skipTest("javac is not installed")
+        for problem_index in range(39):
+            with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
+                wrapped = wrap_source("java", starter("java", problem_index), problem_index)
+                path = Path(temp) / "Main.java"
+                path.write_text(wrapped, encoding="utf-8")
+                result = subprocess.run([compiler, str(path)], cwd=temp,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_all_four_languages_generate_a_driver_for_every_supported_problem(self):
+        for language in ("c", "cpp", "java", "python"):
+            for problem_index in range(39):
+                with self.subTest(language=language, problem=problem_index):
+                    wrapped = wrap_source(language, starter(language, problem_index), problem_index)
+                    if language == "c":
+                        self.assertIn("int main(void)", wrapped)
+                    elif language == "cpp":
+                        self.assertIn("int main()", wrapped)
+                    elif language == "java":
+                        self.assertIn("public class Main", wrapped)
+                    else:
+                        self.assertIn("__main__", wrapped)
 
 
 if __name__ == "__main__":
