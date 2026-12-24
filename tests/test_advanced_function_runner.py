@@ -54,7 +54,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_rejects_problem_without_backend_tests(self):
         with self.assertRaises(AdvancedRunnerError):
-            starter("cpp", 45)
+            starter("cpp", 57)
 
 
     def test_all_57_problems_have_typed_starters_in_four_languages(self):
@@ -151,9 +151,9 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             34:"1 1\n1\n",35:"1\n5\n",36:"1 5\n5\n",37:"1\nget k 1\n",38:"1 1\n1\n2\n",
             39:"A man, a plan, a canal: Panama\n", 40:"2 9\n2 7\n",
             41:"3\n-1 0 1\n", 42:"2\n1 1\n", 43:"3\n0 1 0\n", 44:"()[]{}\n",
-            45:"7\\npush -2\\npush 0\\npush -3\\ngetMin\\npop\\ntop\\ngetMin\\n",
-            46:"5\\n2 1 + 3 *\\n", 47:"3\\n", 48:"8\\n73 74 75 71 69 72 76 73\\n",
-            49:"3 12\\n10 8 0\\n2 4 1\\n", 50:"6\\n2 1 5 6 2 3\\n",
+            45:"7\npush -2\npush 0\npush -3\ngetMin\npop\ntop\ngetMin\n",
+            46:"5\n2 1 + 3 *\n", 47:"3\n", 48:"8\n73 74 75 71 69 72 76 73\n",
+            49:"3 12\n10 8 0\n2 4 1\n", 50:"6\n2 1 5 6 2 3\n",
             51:"6\n7 1 5 3 6 4\n", 52:"abcabcbb\n", 53:"AABABBA\n1\n",
             54:"ab\neidbaooo\n", 55:"ADOBECODEBANC\nABC\n", 56:"8 3\n1 3 -1 -3 5 3 6 7\n",
         }
