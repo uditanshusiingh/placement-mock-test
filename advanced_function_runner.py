@@ -560,7 +560,7 @@ C_DRIVERS = {
 59:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);printf("%d",eraseOverlapIntervals(a));',
 60:'int n;scanf("%d",&n);IntMatrix a=read_int_matrix(n,2);printf("%d",findMinArrowShots(a));',
 61:'int n,m;scanf("%d%d",&n,&m);IntMatrix a=read_int_matrix(n,2),b=read_int_matrix(m,2);IntMatrix r=intervalIntersection(a,b);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
-62:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxSubArray(a));'
+62:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",maxSubArray(a));',
 63:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%s",canJump(a)?"true":"false");',
 64:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",jump(a));',
 65:'int n;scanf("%d",&n);IntArray g=read_ints(n),c=read_ints(n);printf("%d",canCompleteCircuit(g,c));',
