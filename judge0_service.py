@@ -1,10 +1,11 @@
 """Shared helpers for the Vercel-hosted Judge0 public API proxy."""
 from __future__ import annotations
-import json, re, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict, deque
 import runner
 
-JUDGE0_BASE_URL = "https://ce.judge0.com"
+JUDGE0_BASE_URL = os.environ.get("JUDGE0_URL", "https://ce.judge0.com").rstrip("/")
+JUDGE0_AUTH_TOKEN = os.environ.get("JUDGE0_AUTH_TOKEN", "")
 LANGUAGES = {"c", "cpp", "java", "python"}
 RUNS_PER_MINUTE = 6
 _RATE_BUCKETS = defaultdict(deque)
@@ -24,7 +25,7 @@ def check_rate_limit(client_ip: str) -> None:
 def judge0_request(path: str, method: str = "GET", payload=None, timeout: float = 12):
     body = None if payload is None else json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(JUDGE0_BASE_URL + path, data=body,
-        headers={"Content-Type": "application/json", "Accept": "application/json"}, method=method)
+        headers={"Content-Type": "application/json", "Accept": "application/json", **({"X-Auth-Token": JUDGE0_AUTH_TOKEN} if JUDGE0_AUTH_TOKEN else {})}, method=method)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
