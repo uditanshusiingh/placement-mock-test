@@ -60,9 +60,9 @@ CORRECT={
 JAVA_HELPERS={}
 WRONG={
 "python":{120:"        return board",121:"        return -1",122:"        return False",123:"        return []",124:"        return 0",125:"        return -1",126:"        return 0",127:"        return -1",128:"        return -1",129:"        return []"},
-"cpp":{120:"/* no-op */",121:"return -1;",122:"return false;",123:"return {};",124:"return 0;",125:"return -1;",126:"return 0;",127:"return -1;",128:"return -1;",129:"return {};"},
-"java":{120:"return;",121:"return -1;",122:"return false;",123:"return new int[0];",124:"return 0;",125:"return -1;",126:"return 0;",127:"return -1;",128:"return -1;",129:"return new ArrayList<>();"},
-"c":{120:"return;",121:"return -1;",122:"return 0;",123:"return (IntArray){NULL,0};",124:"return 0;",125:"return -1;",126:"return 0;",127:"return -1;",128:"return -1;",129:"return (StringArray){NULL,0};"}
+"cpp":{120:"return board;",121:"return -1;",122:"return false;",123:"return {};",124:"return 0;",125:"return -1;",126:"return 0;",127:"return -1;",128:"return -1;",129:"return {};"},
+"java":{120:"return board;",121:"return -1;",122:"return false;",123:"return new int[0];",124:"return 0;",125:"return -1;",126:"return 0;",127:"return -1;",128:"return -1;",129:"return new ArrayList<>();"},
+"c":{120:"return board;",121:"return -1;",122:"return 0;",123:"return (IntArray){NULL,0};",124:"return 0;",125:"return -1;",126:"return 0;",127:"return -1;",128:"return -1;",129:"return (StringArray){NULL,0};"}
 }
 def _candidate_source(language,problem,body):
     source=starter(language,problem)
