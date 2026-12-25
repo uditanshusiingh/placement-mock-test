@@ -1994,7 +1994,7 @@
       "kind": "edge"
     },
     {
-      "input": "a z 5\nb c d e z\n",
+      "input": "a z 1\nz\n",
       "output": "2",
       "kind": "large"
     }
