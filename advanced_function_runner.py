@@ -284,6 +284,11 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 130: ("int climbStairs(int n)", r'''int n;cin>>n;Solution x;cout<<x.climbStairs(n);'''),
 131: ("int minCostClimbingStairs(vector<int> cost)", r'''int n;cin>>n;vector<int>c(n);for(int&v:c)cin>>v;Solution x;cout<<x.minCostClimbingStairs(c);'''),
 132: ("int rob(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.rob(a);''')
+133: ("int rob(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.rob(a);'''),
+134: ("string longestPalindrome(string s)", r'''string s;cin>>s;Solution x;cout<<x.longestPalindrome(s);'''),
+135: ("int countSubstrings(string s)", r'''string s;cin>>s;Solution x;cout<<x.countSubstrings(s);'''),
+136: ("int numDecodings(string s)", r'''string s;cin>>s;Solution x;cout<<x.numDecodings(s);'''),
+137: ("int coinChange(vector<int> coins, int amount)", r'''int n,amount;cin>>n;vector<int>c(n);for(int&v:c)cin>>v;cin>>amount;Solution x;cout<<x.coinChange(c,amount);''')
 }
 
 
@@ -609,6 +614,11 @@ PYTHON_DRIVERS = {
 130: 'n=int(data.strip()); out=str(sol.climbStairs(n))',
 131: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.minCostClimbingStairs(v[1:1+n]))',
 132: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.rob(v[1:1+n]))'
+133: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.rob(v[1:1+n]))',
+134: 's=data.strip(); out=sol.longestPalindrome(s)',
+135: 's=data.strip(); out=str(sol.countSubstrings(s))',
+136: 's=data.strip(); out=str(sol.numDecodings(s))',
+137: 'v=list(map(int,data.split())); n=v[0]; coins=v[1:1+n]; amount=v[1+n]; out=str(sol.coinChange(coins,amount))'
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -769,6 +779,11 @@ JAVA_DRIVERS = {
 130:'System.out.print(sol.climbStairs(sc.nextInt()));',
 131:'int n=sc.nextInt();int[]c=new int[n];for(int i=0;i<n;i++)c[i]=sc.nextInt();System.out.print(sol.minCostClimbingStairs(c));',
 132:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.rob(a));'
+133:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.rob(a));',
+134:'System.out.print(sol.longestPalindrome(sc.next()));',
+135:'System.out.print(sol.countSubstrings(sc.next()));',
+136:'System.out.print(sol.numDecodings(sc.next()));',
+137:'int n=sc.nextInt();int[]c=new int[n];for(int i=0;i<n;i++)c[i]=sc.nextInt();int amount=sc.nextInt();System.out.print(sol.coinChange(c,amount));'
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -932,6 +947,11 @@ C_DRIVERS = {
 130:'int n;scanf("%d",&n);printf("%d",climbStairs(n));',
 131:'int n;scanf("%d",&n);IntArray c=read_ints(n);printf("%d",minCostClimbingStairs(c));',
 132:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",rob(a));'
+133:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",rob(a));',
+134:'char *s=read_line();char *a=longestPalindrome(s);printf("%s",a);',
+135:'char *s=read_line();printf("%d",countSubstrings(s));',
+136:'char *s=read_line();printf("%d",numDecodings(s));',
+137:'int n,amount;scanf("%d",&n);IntArray c=read_ints(n);scanf("%d",&amount);printf("%d",coinChange(c,amount));'
 }
 
 def _c_driver(problem_index: int) -> str:
