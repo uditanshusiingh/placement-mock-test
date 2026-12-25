@@ -22,7 +22,7 @@ LANGUAGES = ("c", "cpp", "java", "python")
 CORRECT = {
 "c": {
 0: "int l=0,r=(int)strlen(s)-1; while(l<r){if(s[l++]!=s[r--])return 0;} return 1;",
-1: "static int out[2]; out[0]=out[1]=0; for(const unsigned char*p=(const unsigned char*)s;*p;p++){if(isalpha(*p)){int c=tolower(*p);if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u')out[0]++;else out[1]++;}} return (IntArray){out,2};",
+1: "static int out[2]; out[0]=out[1]=0; for(const unsigned char*p=(const unsigned char*)s;*p;p++){if(isalpha(*p)){int c=*p;if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u')out[0]++;else out[1]++;}} return (IntArray){out,2};",
 2: "long long r=1; for(int i=2;i<=n;i++)r*=i; return r;",
 3: "long long a=1,b=1; if(n<=1)return 1; for(int i=2;i<n;i++){long long t=a+b;a=b;b=t;} return b;",
 4: "if(n<2)return 0; if(n%2==0)return n==2; for(int d=3;(long long)d*d<=n;d+=2)if(n%d==0)return 0; return 1;",
@@ -34,7 +34,7 @@ CORRECT = {
 },
 "cpp": {
 0: "int l=0,r=(int)s.size()-1; while(l<r){if(s[l++]!=s[r--])return false;} return true;",
-1: "int v=0,c=0; for(unsigned char ch:s){if(isalpha(ch)){char x=(char)tolower(ch);if(x=='a'||x=='e'||x=='i'||x=='o'||x=='u')v++;else c++;}} return {v,c};",
+1: "int v=0,c=0; for(unsigned char ch:s){if(isalpha(ch)){char x=ch;if(x=='a'||x=='e'||x=='i'||x=='o'||x=='u')v++;else c++;}} return {v,c};",
 2: "long long r=1; for(int i=2;i<=n;i++)r*=i; return r;",
 3: "long long a=1,b=1; if(n<=1)return 1; for(int i=2;i<n;i++){long long t=a+b;a=b;b=t;} return b;",
 4: "if(n<2)return false; if(n%2==0)return n==2; for(int d=3;(long long)d*d<=n;d+=2)if(n%d==0)return false; return true;",
@@ -46,7 +46,7 @@ CORRECT = {
 },
 "java": {
 0: "int l=0,r=s.length()-1; while(l<r){if(s.charAt(l++)!=s.charAt(r--))return false;} return true;",
-1: "int v=0,c=0; for(char ch:s.toCharArray()){if(Character.isLetter(ch)){char x=Character.toLowerCase(ch);if(\"aeiou\".indexOf(x)>=0)v++;else c++;}} return new int[]{v,c};",
+1: "int v=0,c=0; for(char ch:s.toCharArray()){if(Character.isLetter(ch)){char x=ch;if(\"aeiou\".indexOf(x)>=0)v++;else c++;}} return new int[]{v,c};",
 2: "long r=1; for(int i=2;i<=n;i++)r*=i; return r;",
 3: "long a=1,b=1; if(n<=1)return 1L; for(int i=2;i<n;i++){long t=a+b;a=b;b=t;} return b;",
 4: "if(n<2)return false; if(n%2==0)return n==2; for(int d=3;(long)d*d<=n;d+=2)if(n%d==0)return false; return true;",
@@ -73,13 +73,13 @@ CORRECT = {
 # Mutants are type-correct, compile, execute, and must be rejected by output checks.
 WRONG = {
 "c": {
-0:"return 0;",1:"static int out[2]={0,0}; return (IntArray){out,2};",2:"return 0;",3:"return 0;",4:"return 0;",5:"static long long out[2]={0,0}; return (LongArray){out,2};",6:"return 0;",7:"static long long out[2]={0,0}; return (LongArray){out,2};",8:"return -1;",9:"return "";"
+0:"return 0;",1:"static int out[2]={0,0}; return (IntArray){out,2};",2:"return 0;",3:"return 0;",4:"return 0;",5:"static long long out[2]={0,0}; return (LongArray){out,2};",6:"return 0;",7:"static long long out[2]={0,0}; return (LongArray){out,2};",8:"return -1;",9:"return NULL;"
 },
 "cpp": {
 0:"return false;",1:"return {0,0};",2:"return 0;",3:"return 0;",4:"return false;",5:"return {0,0};",6:"return false;",7:"return {0,0};",8:"return -1;",9:"return string();"
 },
 "java": {
-0:"return false;",1:"return new int[]{0,0};",2:"return 0L;",3:"return 0L;",4:"return false;",5:"return Arrays.asList(0L,0L);",6:"return false;",7:"return Arrays.asList(0L,0L);",8:"return -1;",9:"return "";"
+0:"return false;",1:"return new int[]{0,0};",2:"return 0L;",3:"return 0L;",4:"return false;",5:"return Arrays.asList(0L,0L);",6:"return false;",7:"return Arrays.asList(0L,0L);",8:"return -1;",9:"return NULL;"
 },
 "python": {
 0:"        return False",1:"        return [0, 0]",2:"        return 0",3:"        return 0",4:"        return False",5:"        return [0, 0]",6:"        return False",7:"        return [0, 0]",8:"        return -1",9:"        return ''"
