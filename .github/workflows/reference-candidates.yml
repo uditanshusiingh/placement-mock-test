@@ -17,6 +17,10 @@ on:
       - "tests/test_reference_candidates_batch_*.py"
       - ".github/workflows/reference-candidates.yml"
 
+concurrency:
+  group: advanced-reference-candidates-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
