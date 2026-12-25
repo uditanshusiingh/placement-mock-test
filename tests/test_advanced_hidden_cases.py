@@ -1,6 +1,9 @@
 import json
 import math
+import sys
 import unittest
+
+sys.setrecursionlimit(10000)
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -186,9 +189,10 @@ def reference(problem, raw):
     if problem == 25:
         n, target = map(int, lines[0].split())
         values = list(map(int, lines[1].split()))
-        for i in range(n):
-            for j in range(i+1, n):
-                if values[i] + values[j] == target: return f"{i} {j}"
+        seen = {}
+        for i, value in enumerate(values[:n]):
+            if target - value in seen: return f"{seen[target-value]} {i}"
+            seen[value] = i
         return ""
     if problem == 26:
         values = list(map(int, lines[1].split()))
@@ -344,7 +348,9 @@ def reference(problem, raw):
         for v in p[1:]: best=max(best,v-low); low=min(low,v)
         return str(best)
     if problem == 52:
-        s=lines[0] if lines else ""; last={}; left=best=0
+        first=lines[0] if lines else ""
+        s=(lines[1] if len(lines)>1 else "") if first.isdigit() else first
+        last={}; left=best=0
         for i,ch in enumerate(s):
             if ch in last and last[ch]>=left: left=last[ch]+1
             last[ch]=i; best=max(best,i-left+1)
@@ -500,11 +506,10 @@ def reference(problem, raw):
                     value=cache.pop(key); cache[key]=value; out.append(str(value))
         return " ".join(out)
     if problem == 76:
-        k=int(lines[0]); vals=[]; cursor=1
+        tokens=list(map(int,raw.split())); k=tokens[0]; vals=[]; cursor=1
         for _ in range(k):
-            n=int(lines[cursor]); cursor+=1
-            if n: vals.extend(map(int,lines[cursor].split()))
-            cursor+=1
+            n=tokens[cursor]; cursor+=1
+            vals.extend(tokens[cursor:cursor+n]); cursor+=n
         return " ".join(map(str,sorted(vals)))
     if problem == 77:
         n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split())); out=[]
@@ -777,7 +782,7 @@ def reference(problem, raw):
         return "\n".join(out)
     if problem == 115:
         m,n=map(int,lines[0].split()); board=[list(x) for x in lines[1:1+m]]; count=int(lines[1+m]); words=lines[2+m:2+m+count]; found=[]
-        for word in words:
+        for word in dict.fromkeys(words):
             def dfs(r,c,i):
                 if i==len(word): return True
                 if r<0 or r>=m or c<0 or c>=n or board[r][c]!=word[i]: return False
@@ -887,7 +892,7 @@ def reference(problem, raw):
         return " ".join(map(str,order)) if len(order)==n else ""
     if problem == 124:
         from collections import deque
-        begin,end=lines[0].split(); words=set(lines[2:2+int(lines[1])])
+        begin,end=lines[0].split(); count=int(lines[1]); words=set(" ".join(lines[2:]).split()[:count])
         if end not in words:return "0"
         q=deque([(begin,1)]); seen={begin}
         while q:
@@ -917,7 +922,7 @@ def reference(problem, raw):
     if problem == 126:
         points=[tuple(map(int,line.split())) for line in lines[1:]]
         if not points:return "0"
-        used={0}; best=[float("inf")]*len(points); best[0]=0; total=0
+        used=set(); best=[float("inf")]*len(points); best[0]=0; total=0
         for _ in points:
             u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i],default=None)
             if u is None:break
@@ -963,9 +968,11 @@ def reference(problem, raw):
         visit("JFK")
         return " ".join(route[::-1])
     if problem == 130:
-        n=int(raw.strip());a=b=1
-        for _ in range(2,n):a,b=b,a+b
-        return str(1 if n<=2 else b)
+        n=int(raw.strip())
+        if n<=2:return str(n)
+        a,b=1,2
+        for _ in range(3,n+1):a,b=b,a+b
+        return str(b)
     if problem == 131:
         cost=list(map(int,lines[1].split())) if int(lines[0]) else []
         a=b=0
@@ -1025,7 +1032,7 @@ def reference(problem, raw):
             mx=max(x,a,b);mn=min(x,a,b);best=max(best,mx)
         return str(best)
     if problem == 139:
-        s,n=lines[0].split();words=set(lines[1:1+int(n)])
+        tokens=" ".join(lines).split();s=tokens[0];n=int(tokens[1]);words=set(tokens[2:2+n])
         dp=[False]*(len(s)+1);dp[0]=True
         for i in range(1,len(s)+1):
             dp[i]=any(dp[j] and s[j:i] in words for j in range(i))
@@ -1039,7 +1046,6 @@ def reference(problem, raw):
             else:tails[i]=x
         return str(len(tails))
     if problem == 141:
-        import math
         m,n=map(int,raw.split())
         return str(math.comb(m+n-2,m-1))
     if problem == 142:
