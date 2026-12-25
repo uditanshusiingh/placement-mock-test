@@ -546,7 +546,7 @@ PYTHON_DRIVERS = {
 107: 'v=list(map(int,data.split()));n=v[0];r=sorted(sol.subsetsWithDup(v[1:1+n]));out="\\n".join(" ".join(map(str,row)) if row else "#" for row in r)',
 
 108: 'lines=data.splitlines(); candidates=list(map(int,lines[0].split())); target=int(lines[1]); r=sol.combinationSum2(candidates,target); out="\\n".join(" ".join(map(str,row)) for row in r)',
-109: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; word=lines[2+m]; out="true" if sol.exist(board,word) else "false',110: 's=data.strip(); r=sol.partition(s); out="\\n".join(" ".join(row) for row in r)',
+109: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; word=lines[2+m]; out="true" if sol.exist(board,word) else "false"',110: 's=data.strip(); r=sol.partition(s); out="\\n".join(" ".join(row) for row in r)',
 111: 'digits=data.strip(); out="\\n".join(sol.letterCombinations(digits))',
 112: 'n=int(data.strip()); r=sol.solveNQueens(n); out="\\n".join(" ".join(board) for board in r)',
 
@@ -557,7 +557,7 @@ PYTHON_DRIVERS = {
 114: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:n+1]]; out="\\n".join(sol.wordDictionary(ops))',
 115: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; w=int(lines[2+m]); words=lines[3+m:3+m+w]; out="\\n".join(sol.findWords(board,words))',
 116: 'lines=data.split(); m,n=map(int,lines[:2]); grid=[list(row) for row in lines[2:2+m]]; out=str(sol.numIslands(grid))',
-117: 'lines=data.splitlines(); n=int(lines[0]); rows=[list(map(int,lines[i+1].split())) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1][1:]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={}; q=[root] if root else []; copies[root.val]=root if root else None; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
+117: 'lines=data.splitlines(); n=int(lines[0]); rows=[list(map(int,lines[i+1].split())) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1][1:]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={root.val:root} if root else {}; q=[root] if root else []; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
 
 }
 
