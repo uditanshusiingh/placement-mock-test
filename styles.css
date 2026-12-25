@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 :root{--bg:#fff;--fg:#1b2430;--bar:#1f3a5f;--side:#e8f1fa;--line:#c3d0de;--ok:#2e8b57;--no:#c0392b;--mk:#6c4aa1}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{--bg:#121820;--fg:#e6ebf2;--side:#1a2430;--line:#34465a;color-scheme:dark}
