@@ -258,7 +258,7 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 109: ("bool exist(vector<vector<char>> board, string word)", r'''int m,n;cin>>m>>n;vector<vector<char>>b(m,vector<char>(n));for(int i=0;i<m;i++){string row;cin>>row;for(int j=0;j<n;j++)b[i][j]=row[j];}string word;cin>>word;Solution x;cout<<(x.exist(b,word)?"true":"false");'''),
 110: ("vector<vector<string>> partition(string s)", r'''string s;cin>>s;Solution x;auto r=x.partition(s);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}'''),
 111: ("vector<string> letterCombinations(string digits)", r'''string digits;cin>>digits;Solution x;auto r=x.letterCombinations(digits);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";cout<<r[i];}'''),
-112: ("vector<vector<string>> solveNQueens(int n)", r'''int n;cin>>n;Solution x;auto r=x.solveNQueens(n);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}''')
+112: ("vector<vector<string>> solveNQueens(int n)", r'''int n;cin>>n;Solution x;auto r=x.solveNQueens(n);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}'''),
 
 
 
@@ -548,7 +548,7 @@ PYTHON_DRIVERS = {
 108: 'lines=data.splitlines(); candidates=list(map(int,lines[0].split())); target=int(lines[1]); r=sol.combinationSum2(candidates,target); out="\\n".join(" ".join(map(str,row)) for row in r)',
 109: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; word=lines[2+m]; out="true" if sol.exist(board,word) else "false',110: 's=data.strip(); r=sol.partition(s); out="\\n".join(" ".join(row) for row in r)',
 111: 'digits=data.strip(); out="\\n".join(sol.letterCombinations(digits))',
-112: 'n=int(data.strip()); r=sol.solveNQueens(n); out="\\n".join(" ".join(board) for board in r)'
+112: 'n=int(data.strip()); r=sol.solveNQueens(n); out="\\n".join(" ".join(board) for board in r)',
 
 
 
@@ -693,7 +693,7 @@ JAVA_DRIVERS = {
 109:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>board=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>cells=new ArrayList<>();for(int j=0;j<n;j++)cells.add(row.charAt(j));board.add(cells);}String word=sc.next();System.out.print(sol.exist(board,word)?"true":"false");',
 110:'String s=sc.next();List<List<String>>r=sol.partition(s);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
 111:'List<String>r=sol.letterCombinations(sc.next());for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
-112:'List<List<String>>r=sol.solveNQueens(sc.nextInt());for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}'
+112:'List<List<String>>r=sol.solveNQueens(sc.nextInt());for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
 
 
 
@@ -841,7 +841,7 @@ C_DRIVERS = {
 109:'int m,n;scanf("%d%d",&m,&n);CharMatrix board={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){char row[4096];scanf("%4095s",row);board.data[i].size=n;board.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)board.data[i].data[j]=row[j];}char word[4096];scanf("%4095s",word);printf("%s",exist(board,word)?"true":"false");',
 110:'char s[10005];scanf("%10000s",s);StringMatrix r=partition(s);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}',
 111:'char digits[10005];scanf("%10000s",digits);StringArray r=letterCombinations(digits);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
-112:'int n;scanf("%d",&n);StringMatrix r=solveNQueens(n);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}'
+112:'int n;scanf("%d",&n);StringMatrix r=solveNQueens(n);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}',
 
 
 
