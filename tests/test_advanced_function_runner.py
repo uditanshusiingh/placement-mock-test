@@ -243,7 +243,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "double":"return 0.0", "string":'return ""',
             "vector<int>":"return [0,0]", "vector<long long>":"return [0,0]",
             "vector<string>":'return ["",""]', "vector<vector<int>>":"return [[0,0]]",
-            "vector<vector<string>>":'return [[""]]',
+            "vector<vector<string>>":'return [[""]]' , "vector<vector<char>>":"return []",
             "ListNode*":"return None", "RandomNode*":"return None", "TreeNode*":"return None", "Node*":"return None", "void":"return None",
         }
         c_returns = {
@@ -253,7 +253,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<long long>":"static long long v[]={0,0}; return (LongArray){v,2};",
             "vector<string>":'static char *v[]={"",""}; return (StringArray){v,2};',
             "vector<vector<int>>":"static int row[]={0,0}; static IntArray v[]={{row,2}}; return (IntMatrix){v,1};",
-            "vector<vector<string>>":'static char *row[]={""}; static StringArray v[]={{row,1}}; return (StringMatrix){v,1};',
+            "vector<vector<string>>":'static char *row[]={""}; static StringArray v[]={{row,1}}; return (StringMatrix){v,1};', "vector<vector<char>>":"return (CharMatrix){NULL,0};",
             "ListNode*":"return NULL;", "RandomNode*":"return NULL;", "TreeNode*":"return NULL;", "Node*":"return NULL;", "void":"return;",
         }
 
