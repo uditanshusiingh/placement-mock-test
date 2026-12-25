@@ -288,7 +288,12 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 134: ("string longestPalindrome(string s)", r'''string s;cin>>s;Solution x;cout<<x.longestPalindrome(s);'''),
 135: ("int countSubstrings(string s)", r'''string s;cin>>s;Solution x;cout<<x.countSubstrings(s);'''),
 136: ("int numDecodings(string s)", r'''string s;cin>>s;Solution x;cout<<x.numDecodings(s);'''),
-137: ("int coinChange(vector<int> coins, int amount)", r'''int n,amount;cin>>n;vector<int>c(n);for(int&v:c)cin>>v;cin>>amount;Solution x;cout<<x.coinChange(c,amount);''')
+137: ("int coinChange(vector<int> coins, int amount)", r'''int n,amount;cin>>n;vector<int>c(n);for(int&v:c)cin>>v;cin>>amount;Solution x;cout<<x.coinChange(c,amount);'''),
+138: ("int maxProduct(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxProduct(a);'''),
+139: ("bool wordBreak(string s, vector<string> wordDict)", r'''string s;int n;cin>>s>>n;vector<string>w(n);for(auto&v:w)cin>>v;Solution x;cout<<(x.wordBreak(s,w)?"true":"false");'''),
+140: ("int lengthOfLIS(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.lengthOfLIS(a);'''),
+141: ("int uniquePaths(int m, int n)", r'''int m,n;cin>>m>>n;Solution x;cout<<x.uniquePaths(m,n);'''),
+142: ("int longestCommonSubsequence(string text1, string text2)", r'''string a,b;cin>>a>>b;Solution x;cout<<x.longestCommonSubsequence(a,b);''')
 }
 
 
@@ -618,7 +623,12 @@ PYTHON_DRIVERS = {
 134: 's=data.strip(); out=sol.longestPalindrome(s)',
 135: 's=data.strip(); out=str(sol.countSubstrings(s))',
 136: 's=data.strip(); out=str(sol.numDecodings(s))',
-137: 'v=list(map(int,data.split())); n=v[0]; coins=v[1:1+n]; amount=v[1+n]; out=str(sol.coinChange(coins,amount))'
+137: 'v=list(map(int,data.split())); n=v[0]; coins=v[1:1+n]; amount=v[1+n]; out=str(sol.coinChange(coins,amount))',
+138: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxProduct(v[1:1+n]))',
+139: 'parts=data.split(); s=parts[0]; n=int(parts[1]); out="true" if sol.wordBreak(s,parts[2:2+n]) else "false"',
+140: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.lengthOfLIS(v[1:1+n]))',
+141: 'm,n=map(int,data.split()); out=str(sol.uniquePaths(m,n))',
+142: 'a,b=data.split()[:2]; out=str(sol.longestCommonSubsequence(a,b))'
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -783,7 +793,12 @@ JAVA_DRIVERS = {
 134:'System.out.print(sol.longestPalindrome(sc.next()));',
 135:'System.out.print(sol.countSubstrings(sc.next()));',
 136:'System.out.print(sol.numDecodings(sc.next()));',
-137:'int n=sc.nextInt();int[]c=new int[n];for(int i=0;i<n;i++)c[i]=sc.nextInt();int amount=sc.nextInt();System.out.print(sol.coinChange(c,amount));'
+137:'int n=sc.nextInt();int[]c=new int[n];for(int i=0;i<n;i++)c[i]=sc.nextInt();int amount=sc.nextInt();System.out.print(sol.coinChange(c,amount));',
+138:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxProduct(a));',
+139:'String s=sc.next();int n=sc.nextInt();List<String>w=new ArrayList<>();for(int i=0;i<n;i++)w.add(sc.next());System.out.print(sol.wordBreak(s,w)?"true":"false");',
+140:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.lengthOfLIS(a));',
+141:'System.out.print(sol.uniquePaths(sc.nextInt(),sc.nextInt()));',
+142:'String a=sc.next(),b=sc.next();System.out.print(sol.longestCommonSubsequence(a,b));'
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -951,7 +966,12 @@ C_DRIVERS = {
 134:'char *s=read_line();char *a=longestPalindrome(s);printf("%s",a);',
 135:'char *s=read_line();printf("%d",countSubstrings(s));',
 136:'char *s=read_line();printf("%d",numDecodings(s));',
-137:'int n,amount;scanf("%d",&n);IntArray c=read_ints(n);scanf("%d",&amount);printf("%d",coinChange(c,amount));'
+137:'int n,amount;scanf("%d",&n);IntArray c=read_ints(n);scanf("%d",&amount);printf("%d",coinChange(c,amount));',
+138:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",maxProduct(a));',
+139:'char s[10000];int n;scanf("%9999s%d",s,&n);StringArray w=read_words(n);printf("%s",wordBreak(s,w)?"true":"false");',
+140:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",lengthOfLIS(a));',
+141:'int m,n;scanf("%d%d",&m,&n);printf("%d",uniquePaths(m,n));',
+142:'char *a=read_line();char *b=read_line();printf("%d",longestCommonSubsequence(a,b));'
 }
 
 def _c_driver(problem_index: int) -> str:
