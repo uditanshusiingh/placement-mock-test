@@ -3004,3 +3004,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
   .hub-adaptive-grid>article,.tracker-stats>div,.result-card,
   .platform-progress i,.continue-progress-track i{transition:none!important}
 }
+
+
+/* Separate Company Mock Tests page */
+.company-mock-page{max-width:1180px;margin:26px auto;padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 12px 34px #15395b0d}.company-page-heading{display:grid;gap:16px;margin-bottom:22px}.company-page-heading h1{margin:5px 0;font-size:28px}.company-page-heading p{margin:0;color:var(--muted);font-size:13px}.company-page-back{justify-self:start;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-weight:700;cursor:pointer}.company-mock-page .company-mock-grid{margin-top:0}.company-mock-page .company-mock-panel{margin-top:18px}.company-mock-page .mock-list{margin-top:16px}@media(max-width:650px){.company-mock-page{margin:14px;padding:16px}}
