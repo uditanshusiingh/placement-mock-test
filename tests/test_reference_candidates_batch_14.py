@@ -18,7 +18,7 @@ PY={
 136:"        if not s or s[0]=='0': return 0\n        a,b=1,1\n        for i in range(1,len(s)):\n            cur=0\n            if s[i]!='0': cur+=b\n            v=int(s[i-1:i+1])\n            if 10<=v<=26: cur+=a\n            a,b=b,cur\n        return b",
 137:"        inf=amount+1\n        dp=[0]+[inf]*amount\n        for x in range(1,amount+1):\n            for c in coins:\n                if c<=x: dp[x]=min(dp[x],dp[x-c]+1)\n        return -1 if dp[amount]==inf else dp[amount]",
 138:"        if not nums: return 0\n        hi=lo=ans=nums[0]\n        for x in nums[1:]:\n            if x<0: hi,lo=lo,hi\n            hi=max(x,hi*x); lo=min(x,lo*x); ans=max(ans,hi)\n        return ans",
-139:"        words=set(wordDict); max_len=max((len(w) for w in words),default=0)\n        dp=[False]*(len(s)+1); dp[0]=True\n        for i in range(1,len(s)+1):\n            for j in range(max(0,i-max_len),i):\n                if dp[j] and s[j:i] in words: dp[i]=True; break\n        return dp[-1]
+139:"        words=set(wordDict); max_len=max((len(w) for w in words),default=0)\n        dp=[False]*(len(s)+1); dp[0]=True\n        for i in range(1,len(s)+1):\n            for j in range(max(0,i-max_len),i):\n                if dp[j] and s[j:i] in words: dp[i]=True; break\n        return dp[-1]"
 }
 CPP_BODY={
 130:"if(n<=2)return n;int a=1,b=2;for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;",
