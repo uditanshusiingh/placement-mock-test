@@ -358,6 +358,47 @@ def normalized(text: str) -> str:
     return "\n".join(line.rstrip() for line in text.split("\n"))
 
 
+def outputs_match(actual: str, expected: str) -> bool:
+    """Compare output while preserving internal whitespace and blank lines."""
+    return normalized(actual) == normalized(expected)
+
+
+def load_advanced_hidden_cases():
+    """Load private hidden tests for all 145 Advanced Coding problems."""
+    raw = os.environ.get("NQT_ADVANCED_HIDDEN_CASES_JSON")
+    if raw:
+        data = json.loads(raw)
+    else:
+        configured_path = os.environ.get("NQT_ADVANCED_HIDDEN_CASES_FILE")
+        path = Path(configured_path) if configured_path else ROOT / "advanced_hidden_cases.json"
+        if not path.is_absolute():
+            path = ROOT / path
+        if not path.is_file():
+            return [[] for _ in range(145)]
+        data = json.loads(path.read_text(encoding="utf-8"))
+
+    if not isinstance(data, list) or len(data) != 145:
+        raise ValueError("Advanced hidden tests must contain exactly 145 problem arrays.")
+    validated = []
+    for problem_index, problem_cases in enumerate(data):
+        if not isinstance(problem_cases, list) or len(problem_cases) > 100:
+            raise ValueError(f"Advanced hidden test set {problem_index} must contain at most 100 cases.")
+        cases = []
+        for case_index, case in enumerate(problem_cases):
+            if (not isinstance(case, dict)
+                    or not isinstance(case.get("input"), str)
+                    or not isinstance(case.get("output"), str)
+                    or len(case["input"]) > 16_000
+                    or len(case["output"]) > 16_000):
+                raise ValueError(
+                    f"Advanced hidden case {case_index + 1} for problem {problem_index} "
+                    "must contain input/output strings up to 16 KB."
+                )
+            cases.append((case["input"], case["output"]))
+        validated.append(cases)
+    return validated
+
+
 def load_hidden_cases():
     """Load four private problem test sets: two from each of the first two mocks."""
     raw = os.environ.get("NQT_HIDDEN_CASES_JSON")
@@ -398,6 +439,7 @@ def load_hidden_cases():
 
 
 HIDDEN_TESTS = load_hidden_cases()
+ADVANCED_HIDDEN_TESTS = load_advanced_hidden_cases()
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -513,7 +555,7 @@ class Handler(SimpleHTTPRequestHandler):
                     if practice_problem >= len(PRACTICE_TESTS):
                         self.send_json(400, {"error": "Typed function tests are not available for this problem."})
                         return
-                    cases = PRACTICE_TESTS[practice_problem]
+                    cases = list(PRACTICE_TESTS[practice_problem]) + ADVANCED_HIDDEN_TESTS[practice_problem]
                 elif practice_problem < len(PRACTICE_TESTS):
                     cases = PRACTICE_TESTS[practice_problem]
                 else:
@@ -600,7 +642,7 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     completed = subprocess.run(run_command, input=test_input, cwd=work, capture_output=True, text=True, timeout=2)
                     output = completed.stdout[:4000]
-                    passed = completed.returncode == 0 and (expected is None or normalized(completed.stdout) == normalized(expected))
+                    passed = completed.returncode == 0 and (expected is None or outputs_match(completed.stdout, expected))
                     hidden = index >= (visible_count if visible_count is not None else len(cases))
                     row = {"case": index + 1, "hidden": hidden, "passed": passed, "runtime_error": completed.returncode != 0}
                     if not hidden:
