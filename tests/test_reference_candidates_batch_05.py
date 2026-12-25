@@ -83,9 +83,9 @@ def _candidate_source(language, problem, body):
     elif language == "java" and problem == 47:
         helper = "    private void generate(int open, int close, int n, StringBuilder cur, List<String> out) {\n        if (open == n && close == n) { out.add(cur.toString()); return; }\n        if (open < n) { cur.append('('); generate(open + 1, close, n, cur, out); cur.deleteCharAt(cur.length() - 1); }\n        if (close < open) { cur.append(')'); generate(open, close + 1, n, cur, out); cur.deleteCharAt(cur.length() - 1); }\n    }\n"
         source = source.replace("class Solution {", "class Solution {\n" + helper, 1)
-        source = __import__("re").sub(r"// TODO: implement this method(?:\\n[ \\t]*return [^;\\n]+;)?", body, source, count=1)
+        source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     else:
-        source = __import__("re").sub(r"// TODO: implement this method(?:\\n[ \\t]*return [^;\\n]+;)?", body, source, count=1)
+        source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
 
 
