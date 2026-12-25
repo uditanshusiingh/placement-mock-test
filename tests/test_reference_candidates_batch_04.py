@@ -18,7 +18,7 @@ LANGUAGES = ("c", "cpp", "java", "python")
 CORRECT = {
 "c": {
 30: "int n=nums.size;int*out=calloc((size_t)n,sizeof(int));long long p=1;for(int i=0;i<n;i++){out[i]=(int)p;p*=nums.data[i];}p=1;for(int i=n-1;i>=0;i--){out[i]=(int)(out[i]*p);p*=nums.data[i];}return (IntArray){out,n};",
-31: "if(nums.size==0)return 0;int*a=malloc((size_t)nums.size*sizeof(int));memcpy(a,nums.data,(size_t)nums.size*sizeof(int));qsort(a,(size_t)nums.size,sizeof(int),cmp_int);int best=1,cur=1;for(int i=1;i<nums.size;i++){if((long long)a[i]==(long long)a[i-1]+1){cur++;if(cur>best)best=cur;}else if(a[i]!=a[i-1])cur=1;}free(a);return best;",
+31: "if(nums.size==0)return 0;int*a=malloc((size_t)nums.size*sizeof(int));memcpy(a,nums.data,(size_t)nums.size*sizeof(int));for(int i=1;i<nums.size;i++){int v=a[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];j--;}a[j+1]=v;}int best=1,cur=1;for(int i=1;i<nums.size;i++){if((long long)a[i]==(long long)a[i-1]+1){cur++;if(cur>best)best=cur;}else if(a[i]!=a[i-1])cur=1;}free(a);return best;",
 32: "int lo=0,hi=nums.size-1;while(lo<=hi){int mid=lo+(hi-lo)/2;if(nums.data[mid]==target)return mid;if(nums.data[mid]<target)lo=mid+1;else hi=mid-1;}return -1;",
 33: "int m=matrix.size;if(!m)return 0;int n=matrix.data[0].size;int lo=0,hi=m*n-1;while(lo<=hi){int mid=lo+(hi-lo)/2,v=matrix.data[mid/n].data[mid%n];if(v==target)return 1;if(v<target)lo=mid+1;else hi=mid-1;}return 0;",
 34: "if(piles.size==0)return 0;int lo=1,hi=0;for(int i=0;i<piles.size;i++)if(piles.data[i]>hi)hi=piles.data[i];while(lo<hi){int mid=lo+(hi-lo)/2;long long hours=0;for(int i=0;i<piles.size;i++)hours+=(piles.data[i]+(long long)mid-1)/mid;if(hours<=h)hi=mid;else lo=mid+1;}return lo;",
