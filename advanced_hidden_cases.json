@@ -113,6 +113,12 @@
       "output": "7540113804746346429",
       "kind": "large",
       "id": "largest-signed-64-bit-fibonacci"
+    },
+    {
+      "input": "0\n",
+      "output": "1",
+      "kind": "boundary",
+      "id": "fibonacci-zero"
     }
   ],
   [
