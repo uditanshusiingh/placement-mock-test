@@ -46,7 +46,7 @@ CORRECT = {
 },
 "java": {
 0: "int l=0,r=s.length()-1; while(l<r){if(s.charAt(l++)!=s.charAt(r--))return false;} return true;",
-1: "int v=0,c=0; for(char ch:s.toCharArray()){if(Character.isLetter(ch)){char x=Character.toLowerCase(ch);if("aeiou".indexOf(x)>=0)v++;else c++;}} return new int[]{v,c};",
+1: "int v=0,c=0; for(char ch:s.toCharArray()){if(Character.isLetter(ch)){char x=Character.toLowerCase(ch);if(\"aeiou\".indexOf(x)>=0)v++;else c++;}} return new int[]{v,c};",
 2: "long r=1; for(int i=2;i<=n;i++)r*=i; return r;",
 3: "long a=1,b=1; if(n<=1)return 1L; for(int i=2;i<n;i++){long t=a+b;a=b;b=t;} return b;",
 4: "if(n<2)return false; if(n%2==0)return n==2; for(int d=3;(long)d*d<=n;d+=2)if(n%d==0)return false; return true;",
