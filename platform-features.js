@@ -73,11 +73,11 @@ function renderDashboardExtras(){
  const goalKey='nqt-daily-question-goal-v1';
  const goal=Math.max(1,Number(localStorage.getItem(goalKey))||20);
 
- const goalRemaining=Math.max(0,goal-todayQuestions);
- const goalComplete=todayQuestions>=goal;
  const dateKey=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const today=dateKey(new Date());
  const todayQuestions=history.filter(x=>dateKey(x.date)===today&&Number.isFinite(Number(x.attempted))).reduce((n,x)=>n+Math.max(0,Number(x.attempted)||0),0);
+ const goalRemaining=Math.max(0,goal-todayQuestions);
+ const goalComplete=todayQuestions>=goal;
  const goalPercent=Math.min(100,Math.round(todayQuestions/goal*100));
  const streak=practiceStreak(history);
  const streakStats=practiceStreakStats(history);
