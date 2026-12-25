@@ -73,13 +73,13 @@ CORRECT = {
 # Mutants are type-correct, compile, execute, and must be rejected by output checks.
 WRONG = {
 "c": {
-0:"return 0;",1:"static int out[2]={0,0}; return (IntArray){out,2};",2:"return 0;",3:"return 0;",4:"return 0;",5:"static long long out[2]={0,0}; return (LongArray){out,2};",6:"return 0;",7:"static long long out[2]={0,0}; return (LongArray){out,2};",8:"return -1;",9:'return "";'"
+0:"return 0;",1:"static int out[2]={0,0}; return (IntArray){out,2};",2:"return 0;",3:"return 0;",4:"return 0;",5:"static long long out[2]={0,0}; return (LongArray){out,2};",6:"return 0;",7:"static long long out[2]={0,0}; return (LongArray){out,2};",8:"return -1;",9:'return "";'
 },
 "cpp": {
 0:"return false;",1:"return {0,0};",2:"return 0;",3:"return 0;",4:"return false;",5:"return {0,0};",6:"return false;",7:"return {0,0};",8:"return -1;",9:"return string();"
 },
 "java": {
-0:"return false;",1:"return new int[]{0,0};",2:"return 0L;",3:"return 0L;",4:"return false;",5:"return Arrays.asList(0L,0L);",6:"return false;",7:"return Arrays.asList(0L,0L);",8:"return -1;",9:'return "";'"
+0:"return false;",1:"return new int[]{0,0};",2:"return 0L;",3:"return 0L;",4:"return false;",5:"return Arrays.asList(0L,0L);",6:"return false;",7:"return Arrays.asList(0L,0L);",8:"return -1;",9:'return "";'
 },
 "python": {
 0:"        return False",1:"        return [0, 0]",2:"        return 0",3:"        return 0",4:"        return False",5:"        return [0, 0]",6:"        return False",7:"        return [0, 0]",8:"        return -1",9:"        return ''"
