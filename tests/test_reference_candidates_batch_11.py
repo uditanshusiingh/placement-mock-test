@@ -74,6 +74,42 @@ WRONG = {
 "cpp": {
 100: "return -1;",
 101: "return -1;",
+102: "return {};",
+103: "return {};",
+104: "return {};",
+105: "return {};",
+106: "return {};",
+107: "return {};",
+108: "return {};",
+109: "return false;"
+},
+"python": {
+100: "        return -1",
+101: "        return -1",
+102: "        return []",
+103: "        return []",
+104: "        return []",
+105: "        return []",
+106: "        return []",
+107: "        return []",
+108: "        return []",
+109: "        return False"
+},
+"java": {
+100: "return -1;",
+101: "return -1;",
+102: "return new ArrayList<>();",
+103: "return new ArrayList<>();",
+104: "return new ArrayList<>();",
+105: "return new ArrayList<>();",
+106: "return new ArrayList<>();",
+107: "return new ArrayList<>();",
+108: "return new ArrayList<>();",
+109: "return false;"
+},
+"c": {
+100: "return -1;",
+101: "return -1;",
 102: "return (IntMatrix){NULL,0};",
 103: "return (StringArray){NULL,0};",
 104: "return (IntMatrix){NULL,0};",
@@ -82,42 +118,6 @@ WRONG = {
 107: "return (IntMatrix){NULL,0};",
 108: "return (IntMatrix){NULL,0};",
 109: "return 0;"
-},
-"python": {
-100: "        return -1",
-101: "        return -1",
-102: "        return -1",
-103: "        return -1",
-104: "        return -1",
-105: "        return -1",
-106: "        return -1",
-107: "        return -1",
-108: "        return -1",
-109: "        return -1"
-},
-"java": {
-100: "return -1;",
-101: "return -1;",
-102: "return -1;",
-103: "return -1;",
-104: "return -1;",
-105: "return -1;",
-106: "return -1;",
-107: "return -1;",
-108: "return -1;",
-109: "return -1;"
-},
-"c": {
-100: "return -1;",
-101: "return -1;",
-102: "return -1;",
-103: "return -1;",
-104: "return -1;",
-105: "return -1;",
-106: "return -1;",
-107: "return -1;",
-108: "return -1;",
-109: "return -1;"
 }
 }
 
