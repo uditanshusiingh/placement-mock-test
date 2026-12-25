@@ -61,7 +61,6 @@ CORRECT = {
 88: "while(root&&root->val!=p->val&&root->val!=q->val){if(p->val<root->val&&q->val<root->val)root=root->left;else if(p->val>root->val&&q->val>root->val)root=root->right;else break;}return root;",
 89: "if(!root)return (IntMatrix){NULL,0};TreeNode**q=calloc(200000,sizeof(TreeNode*));IntArray*rows=calloc(200000,sizeof(IntArray));int h=0,t=0,levels=0;q[t++]=root;while(h<t){int z=t-h;rows[levels].data=calloc((size_t)z,sizeof(int));rows[levels].size=z;for(int i=0;i<z;i++){TreeNode*x=q[h++];rows[levels].data[i]=x->val;if(x->left)q[t++]=x->left;if(x->right)q[t++]=x->right;}levels++;}return (IntMatrix){rows,levels};"
 }
-}
 WRONG = {
 "cpp": {80:"return {};",81:"return 0;",82:"return root;",83:"return 0;",84:"return 0;",85:"return true;",86:"return true;",87:"return false;",88:"return root;",89:"return {};"},
 "python": {80:"        return []",81:"        return 0",82:"        return root",83:"        return 0",84:"        return 0",85:"        return True",86:"        return True",87:"        return False",88:"        return root",89:"        return []"},
