@@ -64,10 +64,54 @@ CORRECT = {
 }
 
 WRONG = {
-"cpp": {90:"return {};",91:"return 0;",92:"return false;",93:"return -1;",94:"return nullptr;",95:"return 0;",96:"return {};",97:"return {};",98:"return 0;",99:"return {};"},
-"python": {90:"        return []",91:"        return 0",92:"        return False",93:"        return -1",94:"        return None",95:"        return 0",96:"        return []",97:"        return []",98:"        return 0",99:"        return []"},
-"java": {90:"return new int[0];",91:"return 0;",92:"return false;",93:"return -1;",94:"return null;",95:"return 0;",96:"return new ArrayList<>();",97:"return new int[0];",98:"return 0;",99:"return new ArrayList<>();"},
-"c": {90:"return (IntArray){NULL,0};",91:"return 0;",92:"return 0;",93:"return -1;",94:"return NULL;",95:"return 0;",96:"return (StringArray){NULL,0};",97:"return (IntArray){NULL,0};",98:"return 0;",99:"return (IntMatrix){NULL,0};"}
+    "cpp": {
+        90: "return {};",
+        91: "return 0;",
+        92: "return true;",
+        93: "return -1;",
+        94: "return nullptr;",
+        95: "return 0;",
+        96: "return {};",
+        97: "return {};",
+        98: "return 0;",
+        99: "return {};"
+    },
+    "python": {
+        90: "        return []",
+        91: "        return 0",
+        92: "        return True",
+        93: "        return -1",
+        94: "        return None",
+        95: "        return 0",
+        96: "        return []",
+        97: "        return []",
+        98: "        return 0",
+        99: "        return []"
+    },
+    "java": {
+        90: "return new int[0];",
+        91: "return 0;",
+        92: "return true;",
+        93: "return -1;",
+        94: "return null;",
+        95: "return 0;",
+        96: "return new ArrayList<>();",
+        97: "return new int[0];",
+        98: "return 0;",
+        99: "return new ArrayList<>();"
+    },
+    "c": {
+        90: "return (IntArray){NULL,0};",
+        91: "return 0;",
+        92: "return 1;",
+        93: "return -1;",
+        94: "return NULL;",
+        95: "return 0;",
+        96: "return (StringArray){NULL,0};",
+        97: "return (IntArray){NULL,0};",
+        98: "return 0;",
+        99: "return (IntMatrix){NULL,0};"
+    }
 }
 
 def _candidate_source(language, problem, body):

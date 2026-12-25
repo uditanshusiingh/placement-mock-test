@@ -10,7 +10,7 @@
     content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout."
   >
   <meta name="runner-api" content="">
-  <link rel="stylesheet" href="./styles.css?v=20261225-company-blue-cards">
+  <link rel="stylesheet" href="./styles.css?v=20261225-original-exam-ui">
   <script>
     window.MonacoEnvironment = {
       getWorkerUrl: function () {
@@ -975,7 +975,17 @@ function addThemeToggle(){const h=app.querySelector('header');if(!h)return;const
 function requestExamFullscreen(){if(document.fullscreenElement)return Promise.resolve();const root=document.documentElement;if(typeof root.requestFullscreen!=='function')return Promise.reject(new Error('This browser does not support fullscreen mode. Open the mock in a supported desktop browser.'));try{return Promise.resolve(root.requestFullscreen()).then(()=>{if(!document.fullscreenElement)throw new Error('Fullscreen could not be activated. Click Start mock test and allow the browser fullscreen request.');});}catch(error){return Promise.reject(error);}}
 const PERFORMANCE_KEY='nqt-performance-history-v1';
 function readPerformance(){try{const rows=JSON.parse(localStorage.getItem(PERFORMANCE_KEY)||'[]');return Array.isArray(rows)?rows:[]}catch(error){return []}}
-function performanceTracker(){const rows=readPerformance();return `<section class="tracker tracker-history-only"><div><span class="tracker-kicker">YOUR RECORDS</span><h2>Attempt history</h2><p>Review saved mock attempts, scores and completion details.</p></div><div class="tracker-history-link"><span>${rows.length?rows.length+' saved attempts':'No attempts recorded yet'}</span><button type="button" class="p" id="open-attempt-history" ${rows.length?'':'disabled'}>View all attempt history</button></div></section>`}
+function performanceTracker(){
+ const rows=readPerformance();
+ const attempted=rows.reduce((sum,x)=>sum+Math.max(0,Number(x.attempted??((Number(x.correct)||0)+(Number(x.wrong)||0)))||0),0);
+ const correct=rows.reduce((sum,x)=>sum+Math.max(0,Number(x.correct)||0),0);
+ const answeredForAccuracy=rows.reduce((sum,x)=>sum+Math.max(0,Number(x.attempted??((Number(x.correct)||0)+(Number(x.wrong)||0)))||0),0);
+ const accuracy=answeredForAccuracy?Math.round(correct/answeredForAccuracy*100):0;
+ const bestScore=rows.reduce((best,x)=>Math.max(best,Math.max(0,Number(x.percent)||0)),0);
+ const recent=rows.slice(0,5).reverse();
+ const trend=recent.length?recent.map((x,i)=>{const value=Math.max(0,Math.min(100,Number(x.percent)||0));const label=x.label||('Mock '+(x.mock??(rows.length-i)));return '<div class="snapshot-trend-item" title="'+escapeHtml(label)+' · '+value+'%"><div class="snapshot-trend-bar-wrap"><i style="height:'+Math.max(value,3)+'%"></i></div><b>'+value+'%</b><small>'+escapeHtml(label.replace(/^(Company )?Mock Test /i,'').slice(0,12))+'</small></div>'}).join(''):'<p class="snapshot-empty">Complete a mock test to see your performance trend.</p>';
+ return `<section class="performance-snapshot tracker"><div class="snapshot-heading"><div><span class="tracker-kicker">YOUR PERFORMANCE</span><h2>Performance Snapshot</h2><p>A quick overview of your mock test progress.</p></div><span class="snapshot-period">All completed mocks</span></div><div class="snapshot-metrics"><article class="snapshot-metric"><small>Total questions attempted</small><b>${attempted.toLocaleString('en-IN')}</b></article><article class="snapshot-metric"><small>Average accuracy</small><b>${accuracy}%</b></article><article class="snapshot-metric"><small>Mocks completed</small><b>${rows.length}</b></article><article class="snapshot-metric"><small>Best score</small><b>${bestScore}%</b></article></div><div class="snapshot-trend"><div class="snapshot-trend-heading"><div><b>Performance trend</b><small>Last 5 mocks · score percentage</small></div><span>Recent attempts</span></div><div class="snapshot-trend-chart">${trend}</div></div></section><section class="tracker tracker-history-only"><div><span class="tracker-kicker">YOUR RECORDS</span><h2>Attempt history</h2><p>Review saved mock attempts, scores and completion details.</p></div><div class="tracker-history-link"><span>${rows.length?rows.length+' saved attempts':'No attempts recorded yet'}</span><button type="button" class="p" id="open-attempt-history" ${rows.length?'':'disabled'}>View all attempt history</button></div></section>`;
+}
 function showAttemptHistory(){const rows=readPerformance();app.innerHTML=`<header class="home-header"><button type="button" class="history-back" id="history-back">← Back to dashboard</button><button type="button" class="home-brand" onclick="location.reload()" aria-label="Refresh NQT Practice Mock Tests">NQT Practice Mock Tests</button></header><main class="attempt-history-page"><div class="attempt-history-heading"><div><span class="tracker-kicker">YOUR PROGRESS</span><h1>Attempt History</h1><p>All completed mock test attempts, newest first.</p></div><div class="attempt-history-total"><b>${rows.length}</b><small>Total attempts</small></div></div>${rows.length?`<div class="attempt-history-list">${rows.map((x,i)=>`<article class="attempt-history-item"><div class="attempt-history-main"><b>${escapeHtml(x.label||('Mock Test '+(x.mock??'—')))}</b><span>${escapeHtml(x.score??0)}/${escapeHtml(x.total??0)} · ${escapeHtml(x.percent??0)}%</span><small>${new Date(x.date).toLocaleString()}</small></div><button type="button" class="tracker-delete" data-history-delete="${i}" aria-label="Delete attempt record">Delete</button></article>`).join('')}</div>`:`<div class="attempt-history-empty">No attempt history yet. Complete a mock test to see your results here.</div>`}</main>`;app.querySelector('#history-back').onclick=home;app.querySelectorAll('[data-history-delete]').forEach(button=>button.onclick=()=>{const index=Number(button.dataset.historyDelete),history=readPerformance();if(!Number.isInteger(index)||index<0||index>=history.length)return;if(!confirm('Delete this performance record? This action cannot be undone.'))return;history.splice(index,1);try{localStorage.setItem(PERFORMANCE_KEY,JSON.stringify(history))}catch(error){}showAttemptHistory()});addThemeToggle();}
 function aptitudeFormulas(){return `<section class="formula-guide"><div class="formula-heading"><span class="tracker-kicker">QUICK REFERENCE</span><h2>Aptitude Formulas</h2><p>Open a topic to review useful formulas before you begin.</p></div><div class="formula-grid"><details><summary>Percentages</summary><p>Percentage = (part / whole) ? 100</p><p>Percentage change = ((new value ? original value) / original value) ? 100</p><p>After x% increase: value ? (1 + x/100). After x% decrease: value ? (1 ? x/100).</p></details><details><summary>Profit, loss and discount</summary><p>Profit = SP ? CP; Loss = CP ? SP</p><p>Profit or loss % = (profit or loss / CP) ? 100</p><p>Discount = MP ? SP; Discount % = (discount / MP) ? 100</p><p>Successive discounts a%, b%: equivalent discount = a + b ? ab/100.</p></details><details><summary>Interest</summary><p>Simple interest: SI = (P ? R ? T) / 100; Amount = P + SI</p><p>Compound amount: A = P(1 + R/100)<sup>T</sup>; CI = A ? P</p><p>For half-yearly compounding, use rate R/2 and 2T periods.</p></details><details><summary>Ratio, proportion and averages</summary><p>If a:b = m:n and total is S, the parts are Sm/(m+n) and Sn/(m+n).</p><p>Average = sum of values / number of values</p><p>Combined average = combined sum / combined count</p></details><details><summary>Time, speed and distance</summary><p>Distance = speed ? time; Speed = distance / time</p><p>1 km/h = 5/18 m/s; 1 m/s = 18/5 km/h</p><p>Equal distances at speeds a and b: average speed = 2ab/(a+b).</p></details><details><summary>Work and pipes</summary><p>Work rate = 1 / time taken</p><p>Combined rates add; an outlet or leak has a negative rate.</p><p>Work completed = rate ? time.</p></details><details><summary>Mixtures</summary><p>Mean price = total mixture cost / total quantity</p><p>Alligation ratio (cheaper : dearer) = (dearer price ? mean price) : (mean price ? cheaper price).</p></details><details><summary>Probability and counting</summary><p>Probability = favourable outcomes / total equally likely outcomes</p><p>n! = n(n?1)?1; permutations: nPr = n!/(n?r)!</p><p>Combinations: nCr = n!/[r!(n?r)!]</p></details><details><summary>Mensuration</summary><p>Rectangle: area = l ? b; perimeter = 2(l+b)</p><p>Circle: area = ?r?; circumference = 2?r</p><p>Cylinder: volume = ?r?h; curved area = 2?rh</p><p>Cone: volume = ?r?h/3; sphere: volume = 4?r?/3</p></details></div></section>`}
 const CODING_WARMUPS=[
@@ -1153,6 +1163,9 @@ async function startSectionPractice(sectionIndex){
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
  try{if(!sectionMobilePractice)await requestExamFullscreen()}catch(error){window.alert((error&&error.message?error.message:'Fullscreen permission is required.')+' Please allow fullscreen and select the section again.');return}
  if(sectionIndex===0){showNumericalPracticeSetup();return}
+ if(sectionIndex===1){showVerbalPracticeSetup();return}
+ if(sectionIndex===2){showReasoningPracticeSetup();return}
+ if(sectionIndex===3){showAdvancedQuantReasoningPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
@@ -1160,7 +1173,18 @@ async function startSectionPractice(sectionIndex){
 }
 function showNumericalPracticeSetup(){
  const maxQuestions=NUMERICAL_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Numerical Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Numerical Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><label for="numerical-question-count">Number of questions</label><input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Numerical Ability question bank.</small><label for="numerical-time-limit">Time limit (minutes)</label><input id="numerical-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ app.innerHTML=`<header><span>Numerical Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Numerical Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="numerical-question-count">Number of Questions</label>
+  <input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="numerical-time-limit">Time Limit</label>
+  <input id="numerical-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>Set the total time for this practice test.</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
  app.querySelector('#numerical-setup-back').onclick=()=>home();
  app.querySelector('#numerical-setup-form').onsubmit=e=>{
@@ -1178,6 +1202,101 @@ function showNumericalPracticeSetup(){
   start(0);
  };
 }
+function showVerbalPracticeSetup(){
+ const maxQuestions=VERBAL_QUESTION_POOL.length;
+ app.innerHTML=`<header><span>Verbal Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Verbal Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="verbal-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="verbal-question-count">Number of Questions</label>
+  <input id="verbal-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="verbal-time-limit">Time Limit</label>
+  <input id="verbal-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>Set the total time for this practice test.</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="verbal-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="verbal-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ addThemeToggle();
+ app.querySelector('#verbal-setup-back').onclick=()=>home();
+ app.querySelector('#verbal-setup-form').onsubmit=e=>{
+  e.preventDefault();
+  const count=Number(app.querySelector('#verbal-question-count').value),minutes=Number(app.querySelector('#verbal-time-limit').value),error=app.querySelector('#verbal-setup-error');
+  if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
+  if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
+  const shuffled=VERBAL_QUESTION_POOL.slice();
+  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
+  S[1].q=shuffled.slice(0,count);
+  DURATION[1]=minutes;
+  clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=1;
+  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
+  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
+  start(1);
+ };
+}
+function showReasoningPracticeSetup(){
+ const maxQuestions=REASONING_QUESTION_POOL.length;
+ app.innerHTML=`<header><span>Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="reasoning-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="reasoning-question-count">Number of Questions</label>
+  <input id="reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="reasoning-time-limit">Time Limit</label>
+  <input id="reasoning-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>Set the total time for this practice test.</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ addThemeToggle();
+ app.querySelector('#reasoning-setup-back').onclick=()=>home();
+ app.querySelector('#reasoning-setup-form').onsubmit=e=>{
+  e.preventDefault();
+  const count=Number(app.querySelector('#reasoning-question-count').value),minutes=Number(app.querySelector('#reasoning-time-limit').value),error=app.querySelector('#reasoning-setup-error');
+  if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
+  if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
+  const shuffled=REASONING_QUESTION_POOL.slice();
+  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
+  S[2].q=shuffled.slice(0,count);
+  DURATION[2]=minutes;
+  clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=2;
+  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
+  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
+  start(2);
+ };
+}
+
+function showAdvancedQuantReasoningPracticeSetup(){
+ const maxQuestions=ADVANCED_QUANT_REASONING_QUESTION_POOL.length;
+ app.innerHTML=`<header><span>Advanced Quantitative &amp; Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Advanced Quantitative &amp; Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="advanced-quant-reasoning-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="advanced-quant-reasoning-question-count">Number of Questions</label>
+  <input id="advanced-quant-reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(15,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="advanced-quant-reasoning-time-limit">Time Limit</label>
+  <input id="advanced-quant-reasoning-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>Set the total time for this practice test.</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="advanced-quant-reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="advanced-quant-reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ addThemeToggle();
+ app.querySelector('#advanced-quant-reasoning-setup-back').onclick=()=>home();
+ app.querySelector('#advanced-quant-reasoning-setup-form').onsubmit=e=>{
+  e.preventDefault();
+  const count=Number(app.querySelector('#advanced-quant-reasoning-question-count').value),minutes=Number(app.querySelector('#advanced-quant-reasoning-time-limit').value),error=app.querySelector('#advanced-quant-reasoning-setup-error');
+  if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
+  if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
+  const shuffled=ADVANCED_QUANT_REASONING_QUESTION_POOL.slice();
+  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
+  S[3].q=shuffled.slice(0,count);
+  DURATION[3]=minutes;
+  clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=3;
+  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
+  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
+  start(3);
+ };
+}
+
 function sectionPracticeResult(){
  examActive=false;examFinishing=true;document.body.classList.remove('exam-active');
  if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});
@@ -1217,24 +1336,24 @@ function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=
 </section>
 <h2 class="home-section-title">Choose a mock test</h2>${performanceTracker()}<section class="test-sections-overview" aria-labelledby="test-sections-title"><div class="mock-test-heading"><span class="tracker-kicker">TEST STRUCTURE</span><h2 id="test-sections-title">Test Sections</h2><p>Explore all five sections included across the practice mock tests.</p></div><div class="test-section-cards">
 <article class="test-section-card" data-section-card="0" role="button" tabindex="0" aria-label="Start Numerical Ability section practice">
-  <div class="test-section-card-heading"><span class="test-section-number">01</span><h3>Numerical Ability</h3></div>
+  <div class="test-section-card-heading"><span class="test-section-icon" aria-hidden="true">🧮</span><span class="test-section-number">01</span><h3>Numerical Ability</h3></div>
   <p class="test-section-description">Quantitative aptitude, arithmetic, algebra, geometry and data interpretation.</p>
-  <div class="test-section-meta"><span class="test-section-stat"><b>${NUMERICAL_QUESTION_POOL.length}</b><small>Questions available</small></span></div>
+  <div class="test-section-meta"><span class="test-section-stat"><b>${NUMERICAL_QUESTION_POOL.length}</b><small>Questions available</small></span></div><span class="test-section-cta">Start Practice <span aria-hidden="true">→</span></span>
 </article>
 <article class="test-section-card" data-section-card="1" role="button" tabindex="0" aria-label="Start Verbal Ability section practice">
-  <div class="test-section-card-heading"><span class="test-section-number">02</span><h3>Verbal Ability</h3></div>
+  <div class="test-section-card-heading"><span class="test-section-icon" aria-hidden="true">📖</span><span class="test-section-number">02</span><h3>Verbal Ability</h3></div>
   <p class="test-section-description">English language, vocabulary, grammar and reading comprehension.</p>
-  <div class="test-section-meta"><span class="test-section-stat"><b>25</b><small>Questions</small></span></div>
+  <div class="test-section-meta"><span class="test-section-stat"><b>${VERBAL_QUESTION_POOL.length}</b><small>Questions available</small></span></div><span class="test-section-cta">Start Practice <span aria-hidden="true">→</span></span>
 </article>
 <article class="test-section-card" data-section-card="2" role="button" tabindex="0" aria-label="Start Reasoning Ability section practice">
-  <div class="test-section-card-heading"><span class="test-section-number">03</span><h3>Reasoning Ability</h3></div>
+  <div class="test-section-card-heading"><span class="test-section-icon" aria-hidden="true">🧩</span><span class="test-section-number">03</span><h3>Reasoning Ability</h3></div>
   <p class="test-section-description">Logical reasoning, analytical thinking and pattern recognition.</p>
-  <div class="test-section-meta"><span class="test-section-stat"><b>20</b><small>Questions</small></span></div>
+  <div class="test-section-meta"><span class="test-section-stat"><b>${REASONING_QUESTION_POOL.length}</b><small>Questions available</small></span></div><span class="test-section-cta">Start Practice <span aria-hidden="true">→</span></span>
 </article>
 <article class="test-section-card" data-section-card="3" role="button" tabindex="0" aria-label="Start Advanced Quantitative and Reasoning Ability section practice">
-  <div class="test-section-card-heading"><span class="test-section-number">04</span><h3>Advanced Quantitative &amp; Reasoning Ability</h3></div>
+  <div class="test-section-card-heading"><span class="test-section-icon" aria-hidden="true">🚀</span><span class="test-section-number">04</span><h3>Advanced Quantitative &amp; Reasoning Ability</h3></div>
   <p class="test-section-description">Higher-level quantitative aptitude and advanced logical reasoning.</p>
-  <div class="test-section-meta"><span class="test-section-stat"><b>15</b><small>Questions</small></span></div>
+  <div class="test-section-meta"><span class="test-section-stat"><b>${ADVANCED_QUANT_REASONING_QUESTION_POOL.length}</b><small>Questions available</small></span></div><span class="test-section-cta">Start Practice <span aria-hidden="true">→</span></span>
 </article>
 <article class="test-section-card" data-section-card="4" role="button" tabindex="0" aria-label="Open Advanced Coding mock test">
   <div class="test-section-card-heading"><span class="test-section-number">05</span><h3>Advanced Coding</h3></div>
@@ -1537,7 +1656,7 @@ S.forEach((section,a)=>{const time=fmtTime(sectionElapsed[a]);if(section.coding!
 let correct=0,wrong=0,unanswered=0,items='';section.q.forEach((q,k)=>{const picked=ans[a][k],status=picked==null?'unanswered':picked===q[2]?'correct':'wrong';if(status==='correct')correct++;else if(status==='wrong')wrong++;else unanswered++;const selected=picked==null?'Not answered':`${String.fromCharCode(65+picked)}. ${q[1][picked]}`,expected=`${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}`;items+=`<article class="review-item ${status}"><h4>Question ${k+1} · ${status==='correct'?'Correct':status==='wrong'?'Incorrect':'Not answered'}</h4>${q[3]?`<div class="passage"><b>Shared information</b><div>${q[3]}</div></div>`:''}${q[4]?`<img class="question-image" alt="Question data table" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(q[4])}">`:''}<p>${q[0]}</p><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${expected}</p></article>`});totalCorrect+=correct;totalWrong+=wrong;totalUnanswered+=unanswered;max+=section.q.length;sectionPerformance.push({name:section.n,correct,wrong,unanswered,attempted:correct+wrong,accuracy:section.q.length?Math.round(correct/section.q.length*100):0,time:sectionElapsed[a]||0});sections+=`<details class="result-section"><summary>${section.n} · ${time} used · ${correct} correct · ${wrong} incorrect · ${unanswered} unanswered</summary><div class="result-details"><p><b>Section score:</b> ${correct}/${section.q.length}</p><div class="section-performance"><div><span>Accuracy in this section</span><b>${Math.round(correct/section.q.length*100)}%</b></div><div class="progress-track"><i style="width:${Math.round(correct/section.q.length*100)}%"></i></div></div>${items}</div></details>`});
 const rankedSections=sectionPerformance.slice().sort((a,b)=>b.accuracy-a.accuracy),strongestSection=rankedSections[0],weakestSection=rankedSections[rankedSections.length-1];
 const performanceRows=readPerformance();performanceRows.unshift({mock:selectedMock+1,score:totalCorrect,total:max,attempted:totalCorrect+totalWrong,correct:totalCorrect,wrong:totalWrong,unanswered:totalUnanswered,percent:max?Math.round(totalCorrect/max*100):0,date:new Date().toISOString()});try{localStorage.setItem(PERFORMANCE_KEY,JSON.stringify(performanceRows.slice(0,50)))}catch(error){}
-const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePercent=max?Math.round(totalCorrect/max*100):0,attempted=totalCorrect+totalWrong,accuracy=attempted?Math.round(totalCorrect/attempted*100):0,avgTime=attempted?fmtTime(Math.round(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)/attempted)):"—";app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Results</span></header><div class="box results"><section class="result-overview"><div><span class="result-kicker">MOCK TEST COMPLETED</span><h2>Your performance</h2><p>Review your score, accuracy and section-wise progress.</p></div><div class="result-score-ring"><b>${scorePercent}%</b><small>Overall score</small></div></section><div class="result-insight-grid"><article><small>Accuracy</small><b>${accuracy}%</b></article><article><small>Attempted</small><b>${attempted}/${max}</b></article><article><small>Avg. time / question</small><b>${avgTime}</b></article></div><div class="result-strength-grid"><article><small>Strongest section</small><b>${strongestSection?escapeHtml(strongestSection.name):'—'}</b><span>${strongestSection?strongestSection.accuracy:0}% accuracy</span></article><article><small>Needs improvement</small><b>${weakestSection?escapeHtml(weakestSection.name):'—'}</b><span>${weakestSection?weakestSection.accuracy:0}% accuracy</span></article></div><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h3>Section results</h3><p>Select a section to expand its questions and review your answers.</p><div class="result-content">${sections}</div><div class="result-actions"><button class="p" id="download-result">Download result report</button><button id="print-result">Print / Save as PDF</button><button id="r">Retake this mock</button><button id="all">Choose another mock</button></div></div>`;addThemeToggle();app.querySelector('#print-result')?.addEventListener('click',()=>window.print());app.querySelector('#download-result').onclick=()=>{const content=app.querySelector('.result-content').innerHTML;const report=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock Test ${selectedMock+1} Result</title><link rel="stylesheet" href="/styles.css?v=20261225-company-blue-cards"></head><body class="report-page"><h1>Mock Test ${selectedMock+1} · Result</h1><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h2>Section results and answer review</h2>${content}<script src="platform-enhancements.js"><${"/"}script></body></html>`;const url=URL.createObjectURL(new Blob([report],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=`mock-test-${selectedMock+1}-result.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};app.querySelector('#r').onclick=()=>{clearCodingAnswers();prepareMock(selectedMock);instructions()};app.querySelector('#all').onclick=home}
+const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePercent=max?Math.round(totalCorrect/max*100):0,attempted=totalCorrect+totalWrong,accuracy=attempted?Math.round(totalCorrect/attempted*100):0,avgTime=attempted?fmtTime(Math.round(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)/attempted)):"—";app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Results</span></header><div class="box results"><section class="result-overview"><div><span class="result-kicker">MOCK TEST COMPLETED</span><h2>Your performance</h2><p>Review your score, accuracy and section-wise progress.</p></div><div class="result-score-ring"><b>${scorePercent}%</b><small>Overall score</small></div></section><div class="result-insight-grid"><article><small>Accuracy</small><b>${accuracy}%</b></article><article><small>Attempted</small><b>${attempted}/${max}</b></article><article><small>Avg. time / question</small><b>${avgTime}</b></article></div><div class="result-strength-grid"><article><small>Strongest section</small><b>${strongestSection?escapeHtml(strongestSection.name):'—'}</b><span>${strongestSection?strongestSection.accuracy:0}% accuracy</span></article><article><small>Needs improvement</small><b>${weakestSection?escapeHtml(weakestSection.name):'—'}</b><span>${weakestSection?weakestSection.accuracy:0}% accuracy</span></article></div><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h3>Section results</h3><p>Select a section to expand its questions and review your answers.</p><div class="result-content">${sections}</div><div class="result-actions"><button class="p" id="download-result">Download result report</button><button id="print-result">Print / Save as PDF</button><button id="r">Retake this mock</button><button id="all">Choose another mock</button></div></div>`;addThemeToggle();app.querySelector('#print-result')?.addEventListener('click',()=>window.print());app.querySelector('#download-result').onclick=()=>{const content=app.querySelector('.result-content').innerHTML;const report=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock Test ${selectedMock+1} Result</title><link rel="stylesheet" href="/styles.css?v=20261225-original-exam-ui"></head><body class="report-page"><h1>Mock Test ${selectedMock+1} · Result</h1><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h2>Section results and answer review</h2>${content}<script src="platform-enhancements.js"><${"/"}script></body></html>`;const url=URL.createObjectURL(new Blob([report],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=`mock-test-${selectedMock+1}-result.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};app.querySelector('#r').onclick=()=>{clearCodingAnswers();prepareMock(selectedMock);instructions()};app.querySelector('#all').onclick=home}
 
 const profitLossQuestions = [
 ["The cost price of an article is Rs. 550 and marked up by X% above its cost price. The shopkeeper allows a discount of 30% on marked price and earns a profit of 12%. If the cost price of another article is Rs. (X + 450) and the shopkeeper suffers a loss of 20% on it, find the selling price of the new article.",["Rs. 420","Rs. 408","Rs. 492","Rs. 422"],1,"550 × 1.12 = 70% of MP, so MP = 880 and markup = 60%; X = 60. New CP = 510. At 20% loss, SP = Rs. 408."],
@@ -1579,10 +1698,52 @@ const NUMERICAL_QUESTION_POOL = (() => {
   return true;
  }).map(q => [q[0], Array.isArray(q[1]) ? q[1].slice() : [], q[2], q[3] || null, q[4] || null]);
 })();
+const ADVANCED_QUANT_REASONING_QUESTION_POOL = (() => {
+ const sources = [
+  S[3].q,
+  MOCK1_ADVANCED, MOCK2_ADVANCED, MOCK3_ADVANCED, MOCK4_ADVANCED, MOCK5_ADVANCED,
+  MOCK6_ADVANCED, MOCK7_ADVANCED, MOCK8_ADVANCED, MOCK9_ADVANCED, MOCK10_ADVANCED
+ ];
+ const seenQuestions = new Set();
+ return sources.flat().filter(q => {
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+  if (!key || seenQuestions.has(key)) return false;
+  seenQuestions.add(key);
+  return true;
+ }).map(q => [q[0], Array.isArray(q[1]) ? q[1].slice() : [], q[2], q[3] || null, q[4] || null]);
+})();
+const REASONING_QUESTION_POOL = (() => {
+ const sources = [
+  S[2].q,
+  MOCK1_REASONING, MOCK2_REASONING, MOCK3_REASONING, MOCK4_REASONING, MOCK5_REASONING,
+  MOCK6_REASONING, MOCK7_REASONING, MOCK8_REASONING, MOCK9_REASONING, MOCK10_REASONING
+ ];
+ const seenQuestions = new Set();
+ return sources.flat().filter(q => {
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+  if (!key || seenQuestions.has(key)) return false;
+  seenQuestions.add(key);
+  return true;
+ }).map(q => [q[0], Array.isArray(q[1]) ? q[1].slice() : [], q[2], q[3] || null, q[4] || null]);
+})();
+const VERBAL_QUESTION_POOL = (() => {
+ const sources = [
+  S[1].q,
+  MOCK1_VERBAL, MOCK2_VERBAL, MOCK3_VERBAL, MOCK4_VERBAL, MOCK5_VERBAL,
+  MOCK6_VERBAL, MOCK7_VERBAL, MOCK8_VERBAL, MOCK9_VERBAL, MOCK10_VERBAL
+ ];
+ const seenQuestions = new Set();
+ return sources.flat().filter(q => {
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!key || seenQuestions.has(key)) return false;
+  seenQuestions.add(key);
+  return true;
+ }).map(q => [q[0], Array.isArray(q[1]) ? q[1].slice() : [], q[2], q[3] || null, q[4] || null]);
+})();
 let plIndex=0,plAnswers=[],plMarked=[],plSeen=[],plSeconds=1800,plTimer=null,plStartedAt=0,plElapsed=0;
 function mountProfitLossEntry(){const card=document.querySelector('.test-section-card');if(!card||card.querySelector('#profit-loss-entry'))return;const b=document.createElement('button');b.id='profit-loss-entry';b.type='button';b.className='p test-section-practice-button';b.textContent='Start Profit & Loss Practice · 23 Questions';b.onclick=e=>{e.stopPropagation();startProfitLossPractice()};card.appendChild(b)}
 function startProfitLossPractice(){clearInterval(plTimer);plIndex=0;plAnswers=Array(23).fill(null);plMarked=Array(23).fill(false);plSeen=Array(23).fill(false);plSeconds=1800;plStartedAt=Date.now();drawProfitLossPractice();plTimer=setInterval(function(){plSeconds--;const t=document.getElementById('pl-time');if(t)t.textContent=fmtTime(plSeconds);if(plSeconds<=0)finishProfitLossPractice()},1000)}
-function drawProfitLossPractice(){plSeen[plIndex]=true;const q=profitLossQuestions[plIndex];app.innerHTML='<header><span>Numerical Ability · Profit &amp; Loss Practice</span><span class="time-left">Time left: <b id="pl-time">'+fmtTime(plSeconds)+'</b></span></header><div class="tabs"><span class="on">Profit &amp; Loss · 23 Questions</span></div><main class="pl-practice-layout"><section class="q pl-question-card"><div class="question-progress"><div><span>Question '+(plIndex+1)+' of 23</span><b>'+plAnswers.filter(x=>x!==null).length+' / 23 answered</b></div><div class="progress-track"><i style="width:'+Math.round(plAnswers.filter(x=>x!==null).length/23*100)+'%"></i></div><small>'+plMarked.filter(Boolean).length+' marked for review</small></div><h3>Question '+(plIndex+1)+'</h3><p class="pl-question-text">'+escapeHtml(q[0])+'</p><div class="pl-options">'+q[1].map(function(o,k){return '<label class="'+(plAnswers[plIndex]===k?'selected':'')+'"><input type="radio" name="pl-option" value="'+k+'" '+(plAnswers[plIndex]===k?'checked':'')+'><span>'+String.fromCharCode(65+k)+'.</span> '+escapeHtml(o)+'</label>'}).join('')+'</div><div class="row pl-controls"><button id="pl-mark">'+(plMarked[plIndex]?'Unmark review':'Mark for review')+'</button><button id="pl-clear">Clear response</button><button id="pl-prev" '+(plIndex===0?'disabled':'')+'>Previous</button><button class="p" id="pl-next">'+(plIndex===22?'Save & finish':'Save & next')+'</button></div></section><aside class="pl-palette"><b>Question Palette</b><div class="pl-palette-legend"><span><i class="pl-dot answered"></i>Answered</span><span><i class="pl-dot marked"></i>Review</span><span><i class="pl-dot"></i>Not answered</span></div><div class="pal">'+profitLossQuestions.map(function(_,k){return '<button type="button" data-pl-k="'+k+'" class="'+(plAnswers[k]!==null?'an':plMarked[k]?'mr':plSeen[k]?'na':'nv')+' '+(k===plIndex?'cur':'')+'">'+(k+1)+'</button>'}).join('')+'</div><button class="p" id="pl-submit">Submit practice test</button></aside></main>';addThemeToggle();app.querySelectorAll('input[name="pl-option"]').forEach(function(el){el.onchange=function(){plAnswers[plIndex]=Number(el.value);drawProfitLossPractice()}});app.querySelector('#pl-mark').onclick=function(){plMarked[plIndex]=!plMarked[plIndex];drawProfitLossPractice()};app.querySelector('#pl-clear').onclick=function(){plAnswers[plIndex]=null;drawProfitLossPractice()};app.querySelector('#pl-prev').onclick=function(){goProfitLossQuestion(plIndex-1)};app.querySelector('#pl-next').onclick=function(){if(plIndex===22)confirmProfitLossSubmit();else goProfitLossQuestion(plIndex+1)};app.querySelectorAll('[data-pl-k]').forEach(function(b){b.onclick=function(){goProfitLossQuestion(Number(b.dataset.plK))}});app.querySelector('#pl-submit').onclick=confirmProfitLossSubmit}
+function drawProfitLossPractice(){plSeen[plIndex]=true;const q=profitLossQuestions[plIndex];app.innerHTML='<header><span>Numerical Ability · Profit &amp; Loss Practice</span><span class="time-left">Time left: <b id="pl-time">'+fmtTime(plSeconds)+'</b></span></header><div class="tabs"><span class="on">Profit &amp; Loss · 23 Questions</span></div><main class="pl-practice-layout"><section class="q pl-question-card"><div class="question-progress"><div><span>Question '+(plIndex+1)+' of 23</span><b>'+plAnswers.filter(x=>x!==null).length+' / 23 answered</b></div><div class="progress-track"><i style="width:'+Math.round(plAnswers.filter(x=>x!==null).length/23*100)+'%"></i></div><small>'+plMarked.filter(Boolean).length+' marked for review</small></div><h3>Question '+(plIndex+1)+'</h3><p class="pl-question-text">'+escapeHtml(q[0])+'</p><div class="pl-options">'+q[1].map(function(o,k){return '<label class="'+(plAnswers[plIndex]===k?'selected':'')+'"><input type="radio" name="pl-option" value="'+k+'" '+(plAnswers[plIndex]===k?'checked':'')+'><span>'+String.fromCharCode(65+k)+'.</span> '+escapeHtml(o)+'</label>'}).join('')+'</div><div class="row pl-controls"><button id="pl-mark">'+(plMarked[plIndex]?'Unmark review':'Mark for review')+'</button><button id="pl-clear">Clear response</button><button id="pl-prev" '+(plIndex===0?'disabled':'')+'>Previous</button><button class="p" id="pl-next">'+(plIndex===22?'Save & finish':'Save & next')+'</button></div></section><aside class="pl-palette"><b>Question Palette</b><div class="pl-palette-legend"><span><i class="pl-dot answered"></i>Answered</span><span><i class="pl-dot marked"></i>Review</span><span><i class="pl-dot"></i>Not answered</span></div><div class="pal">'+profitLossQuestions.map(function(_,k){return '<button type="button" data-pl-k="'+k+'" class="'+(plAnswers[k]!==null?'an':plMarked[k]?'mr':plSeen[k]?'na':'nv')+' '+(k===plIndex?'cur':'')+'">'+(k+1)+'</button>'}).join('')+'</div><button class="p" id="pl-submit">Submit practice test</button></aside></main>';addThemeToggle();app.querySelectorAll('input[name="pl-option"]').forEach(function(el){el.onchange=function(){plAnswers[plIndex]=Number(el.value);app.querySelectorAll('.pl-options label').forEach(function(label,k){label.classList.toggle('selected',k===plAnswers[plIndex]);});const count=plAnswers.filter(function(x){return x!==null}).length,countLabel=app.querySelector('.question-progress b'),track=app.querySelector('.question-progress .progress-track i');if(countLabel)countLabel.textContent=count+' / 23 answered';if(track)track.style.width=Math.round(count/23*100)+'%';}});app.querySelector('#pl-mark').onclick=function(){plMarked[plIndex]=!plMarked[plIndex];drawProfitLossPractice()};app.querySelector('#pl-clear').onclick=function(){plAnswers[plIndex]=null;drawProfitLossPractice()};app.querySelector('#pl-prev').onclick=function(){goProfitLossQuestion(plIndex-1)};app.querySelector('#pl-next').onclick=function(){if(plIndex===22)confirmProfitLossSubmit();else goProfitLossQuestion(plIndex+1)};app.querySelectorAll('[data-pl-k]').forEach(function(b){b.onclick=function(){goProfitLossQuestion(Number(b.dataset.plK))}});app.querySelector('#pl-submit').onclick=confirmProfitLossSubmit}
 function goProfitLossQuestion(k){plIndex=Math.max(0,Math.min(22,k));drawProfitLossPractice()}
 function confirmProfitLossSubmit(){const u=plAnswers.filter(function(x){return x===null}).length;if(window.confirm('Submit Profit & Loss Practice? '+u+' question(s) are unanswered.'))finishProfitLossPractice()}
 function finishProfitLossPractice(){if(!document.querySelector('#pl-time'))return;clearInterval(plTimer);plElapsed=Math.min(1800,Math.max(0,Math.floor((Date.now()-plStartedAt)/1000)));const correct=profitLossQuestions.filter(function(q,k){return plAnswers[k]===q[2]}).length,wrong=plAnswers.filter(function(v,k){return v!==null&&v!==profitLossQuestions[k][2]}).length,unanswered=23-correct-wrong;const rows=profitLossQuestions.map(function(q,k){const ok=plAnswers[k]===q[2],empty=plAnswers[k]===null;return '<article class="review-item '+(ok?'correct':empty?'unanswered':'wrong')+'"><h4>Question '+(k+1)+' · '+(ok?'Correct':empty?'Not answered':'Incorrect')+'</h4><p>'+escapeHtml(q[0])+'</p><p><b>Your answer:</b> '+(empty?'Not answered':escapeHtml(q[1][plAnswers[k]]))+'</p><p><b>Correct answer:</b> '+String.fromCharCode(65+q[2])+'. '+escapeHtml(q[1][q[2]])+'</p><p class="pl-explanation"><b>Explanation:</b> '+escapeHtml(q[3])+'</p></article>'}).join('');app.innerHTML='<header><span>Numerical Ability · Profit &amp; Loss Results</span></header><div class="box results pl-results"><section class="result-overview"><div><span class="result-kicker">PRACTICE COMPLETED</span><h2>Your performance</h2><p>Profit &amp; Loss · 23 questions</p></div><div class="result-score-ring"><b>'+Math.round(correct/23*100)+'%</b><small>Score</small></div></section><div class="result-summary"><div class="result-card">Score<b>'+correct+'/23</b></div><div class="result-card">Correct<b>'+correct+'</b></div><div class="result-card">Incorrect<b>'+wrong+'</b></div><div class="result-card">Unanswered<b>'+unanswered+'</b></div><div class="result-card">Time used<b>'+fmtTime(plElapsed)+'</b></div></div><h3>Answer review &amp; explanations</h3><div class="result-content">'+rows+'</div><div class="result-actions"><button class="p" id="pl-retake">Retake practice</button><button id="pl-home">Back to homepage</button></div></div>';addThemeToggle();app.querySelector('#pl-retake').onclick=startProfitLossPractice;app.querySelector('#pl-home').onclick=function(){clearInterval(plTimer);home()}}
