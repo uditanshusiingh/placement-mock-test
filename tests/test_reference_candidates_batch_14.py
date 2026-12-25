@@ -60,7 +60,7 @@ WRONG={
 "python":{130:"        return 0",131:"        return 0",132:"        return 0",133:"        return 0",134:"        return ''",135:"        return 0",136:"        return 0",137:"        return -1",138:"        return 0",139:"        return False"},
 "cpp":{130:"return 0;",131:"return 0;",132:"return 0;",133:"return 0;",134:"return \"\";",135:"return 0;",136:"return 0;",137:"return -1;",138:"return 0;",139:"return false;"},
 "java":{130:"return 0;",131:"return 0;",132:"return 0;",133:"return 0;",134:"return \"\";",135:"return 0;",136:"return 0;",137:"return -1;",138:"return 0;",139:"return false;"},
-"c":{130:"return 0;",131:"return 0;",132:"return 0;",133:"return 0;",134:"return NULL;",135:"return 0;",136:"return 0;",137:"return -1;",138:"return 0;",139:"return 0;"}
+"c":{130:"return 0;",131:"return 0;",132:"return 0;",133:"return 0;",134:"return (char*)calloc(1,1);",135:"return 0;",136:"return 0;",137:"return -1;",138:"return 0;",139:"return 0;"}
 }
 def _candidate_source(language,problem,wrong=False):
     source=starter(language,problem)
