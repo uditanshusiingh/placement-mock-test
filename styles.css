@@ -3285,3 +3285,17 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 .test-section-card[data-section-card="4"] .test-section-description{min-height:58px}
 .test-section-card[data-section-card="4"]:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px rgba(20,45,75,.11)}
 @media(max-width:560px){.test-section-card[data-section-card="4"]{min-height:0;padding:16px}.test-section-card[data-section-card="4"] .test-section-description{min-height:0}}
+
+
+/* Slightly narrower, centered homepage hero */
+.home-hero{
+  width:calc(100% - 64px);
+  max-width:1480px;
+  margin:8px auto 30px;
+}
+@media(max-width:760px){
+  .home-hero{width:calc(100% - 28px);margin:6px auto 20px;}
+}
+@media(max-width:520px){
+  .home-hero{width:calc(100% - 20px);}
+}
