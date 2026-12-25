@@ -3275,3 +3275,13 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
     font-size: 10px;
   }
 }
+
+
+/* Keep Advanced Coding card visually consistent with the other Test Sections cards. */
+.test-section-card[data-section-card="4"]{position:relative;overflow:hidden;min-height:238px;padding:20px;gap:13px;border-radius:18px;background:linear-gradient(145deg,var(--surface) 0%,var(--bg) 72%,var(--side) 100%);border-color:var(--line);box-shadow:0 8px 24px rgba(20,45,75,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.test-section-card[data-section-card="4"]:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.7}
+.test-section-card[data-section-card="4"] .test-section-icon{background:color-mix(in srgb,#8a68dc 15%,var(--surface))}
+.test-section-card[data-section-card="4"] .test-section-card-heading{gap:10px}
+.test-section-card[data-section-card="4"] .test-section-description{min-height:58px}
+.test-section-card[data-section-card="4"]:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px rgba(20,45,75,.11)}
+@media(max-width:560px){.test-section-card[data-section-card="4"]{min-height:0;padding:16px}.test-section-card[data-section-card="4"] .test-section-description{min-height:0}}
