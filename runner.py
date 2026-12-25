@@ -31,6 +31,7 @@ STATIC_ASSETS = {
     "/platform-enhancements.js",
     "/gate-mock.js",
     "/numerical-pdf-bank.js",
+    "/assets/company-logos/gate.svg",
     "/assets/gate/cs_2021.pdf",
 }
 VISIBLE_TESTS = [
