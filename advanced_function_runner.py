@@ -399,6 +399,26 @@ def starter(language: str, problem_index: int) -> str:
         cpp_note = "// Graph input: node count, then one row per node: degree followed by neighbor labels.\n    "
         comment_note = "# Graph input: node count, then one row per node: degree followed by neighbor labels.\n    "
         c_note = "/* Graph input: node count, then one row per node: degree followed by neighbor labels. */\n"
+    elif problem_index == 118:
+        cpp_note = "// Input: row count, column count, then the integer grid.\n    "
+        comment_note = "# Input: row count, column count, then the integer grid.\n    "
+        c_note = "/* Input: row count, column count, then the integer grid. */\n"
+    elif problem_index == 119:
+        cpp_note = "// Input: row count, column count, then heights; returns Pacific/Atlantic-reachable coordinates.\n    "
+        comment_note = "# Input: row count, column count, then heights; returns Pacific/Atlantic-reachable coordinates.\n    "
+        c_note = "/* Input: row count, column count, then heights; returns Pacific/Atlantic-reachable coordinates. */\n"
+    elif problem_index == 120:
+        cpp_note = "// Input: row count, column count, then compact X/O rows; returns the transformed board.\n    "
+        comment_note = "# Input: row count, column count, then compact X/O rows; returns the transformed board.\n    "
+        c_note = "/* Input: row count, column count, then compact X/O rows; returns the transformed board. */\n"
+    elif problem_index == 121:
+        cpp_note = "// Input: row count, column count, then the 0/1/2 orange grid.\n    "
+        comment_note = "# Input: row count, column count, then the 0/1/2 orange grid.\n    "
+        c_note = "/* Input: row count, column count, then the 0/1/2 orange grid. */\n"
+    elif problem_index == 122:
+        cpp_note = "// Input: course count, prerequisite-pair count, then prerequisite pairs.\n    "
+        comment_note = "# Input: course count, prerequisite-pair count, then prerequisite pairs.\n    "
+        c_note = "/* Input: course count, prerequisite-pair count, then prerequisite pairs. */\n"
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
