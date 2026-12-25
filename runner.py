@@ -32,6 +32,7 @@ STATIC_ASSETS = {
     "/gate-mock.js",
     "/numerical-pdf-bank.js",
     "/assets/company-logos/gate.svg",
+    "/assets/company-logos/iit-logo.3r3on6zge1fms.webp",
     "/assets/gate/cs_2021.pdf",
 }
 VISIBLE_TESTS = [
