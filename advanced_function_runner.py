@@ -728,7 +728,7 @@ JAVA_DRIVERS = {
 76:'int k=sc.nextInt();List<ListNode>lists=new ArrayList<>();for(int i=0;i<k;i++){int n=sc.nextInt();int[]v=new int[n];for(int j=0;j<n;j++)v[j]=sc.nextInt();lists.add(buildList(v));}printList(sol.mergeKLists(lists));',
 77:'int n=sc.nextInt(),k=sc.nextInt();int[]v=new int[n];for(int i=0;i<n;i++)v[i]=sc.nextInt();printList(sol.reverseKGroup(buildList(v),k));',
 78:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.singleNumber(a));',
-79:'System.out.print(sol.hammingWeight(sc.nextInt()));',
+79:'System.out.print(sol.hammingWeight(Integer.parseUnsignedInt(sc.next())));',
 80:'int n=sc.nextInt();int[]r=sol.countBits(n);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 81:'System.out.print(sol.getSum(sc.nextInt(),sc.nextInt()));',
 82:'int n=sc.nextInt();TreeNode[]a=new TreeNode[n];for(int i=0;i<n;i++)a[i]=new TreeNode(sc.nextInt());for(int i=0;i<n;i++){if(2*i+1<n)a[i].left=a[2*i+1];if(2*i+2<n)a[i].right=a[2*i+2];}TreeNode r=sol.invertTree(n>0?a[0]:null);Queue<TreeNode>q=new LinkedList<>();if(r!=null)q.add(r);boolean first=true;while(!q.isEmpty()){TreeNode x=q.remove();if(!first)System.out.print(" ");first=false;System.out.print(x.val);if(x.left!=null)q.add(x.left);if(x.right!=null)q.add(x.right);}',
