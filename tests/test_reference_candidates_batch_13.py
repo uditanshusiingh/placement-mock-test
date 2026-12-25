@@ -74,7 +74,7 @@ def _candidate_source(language,problem,body):
         ret=_split_signature(CPP[problem][0])[0]
         source=re.sub(re.escape(_c_default(ret)),lambda _:body,source,count=1)
     else:
-        source=source.replace("// TODO: implement this method",body,1)
+        source=__import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?",body,source,count=1)
         if language=="java" and problem in JAVA_HELPERS:
             marker="\n}\n"; pos=source.rfind(marker)
             source=source[:pos]+"\n    "+JAVA_HELPERS[problem]+source[pos:]
