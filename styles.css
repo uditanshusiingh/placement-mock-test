@@ -2883,7 +2883,7 @@ html{scroll-padding-top:0}
 .practice-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .practice-setting-field{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .practice-setting-field label{display:block;margin:0;color:var(--fg);font-size:13px;font-weight:750;letter-spacing:.025em}
-.practice-setting-field input{display:block;width:100%;height:58px;min-width:0;padding:0 15px;border:1.5px solid var(--line);border-radius:11px;background:var(--side);color:var(--fg);font:700 23px/1 inherit; font-size:23px; font-weight:750; font-variant-numeric:tabular-nums;outline:none;transition:border-color .18s,box-shadow .18s}
+.practice-setting-field input{display:block;width:100%;height:58px;min-width:0;padding:0 15px;border:1.5px solid var(--line);border-radius:11px;background:var(--side);color:var(--fg);font-family:inherit; font-size:23px; font-weight:750; font-variant-numeric:tabular-nums;outline:none;transition:border-color .18s,box-shadow .18s}
 .practice-setting-field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
 .practice-setting-field input:hover{border-color:var(--accent)}
 .practice-setting-field input::-webkit-inner-spin-button,.practice-setting-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
