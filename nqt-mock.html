@@ -1306,7 +1306,7 @@ function sectionPracticeResult(){
  app.querySelector('#section-retry').onclick=()=>startSectionPractice(sectionOnlyIndex);
  app.querySelector('#section-home').onclick=()=>{sectionOnlyMode=false;sectionOnlyIndex=-1;home()};
 }
-function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=false;examActive=false;examFinishing=false;document.body.classList.remove('exam-active');const examWarning=document.getElementById('exam-notice');if(examWarning)examWarning.remove();clearInterval(timer);if(typeof practiceClock!=='undefined'&&practiceClock){clearInterval(practiceClock);practiceClock=null;}if(typeof plTimer!=='undefined')clearInterval(plTimer);if(typeof gateClock!=='undefined')clearInterval(gateClock);if(typeof gateStarted!=='undefined')gateStarted=false;if(typeof gateHandleKeydown==='function')document.removeEventListener('keydown',gateHandleKeydown);if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});clearCodingAnswers();app.innerHTML=`<header class="home-header"><button type="button" class="home-brand" onclick="location.reload()" aria-label="Refresh NQT Practice Mock Tests">NQT Practice Mock Tests</button></header><div class="box">
+function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=false;examActive=false;examFinishing=false;document.body.classList.remove('exam-active');const examWarning=document.getElementById('exam-notice');if(examWarning)examWarning.remove();clearInterval(timer);if(typeof practiceClock!=='undefined'&&practiceClock){clearInterval(practiceClock);practiceClock=null;}if(typeof plTimer!=='undefined')clearInterval(plTimer);if(typeof gateClock!=='undefined')clearInterval(gateClock);if(typeof gateStarted!=='undefined')gateStarted=false;if(typeof gateHandleKeydown==='function')document.removeEventListener('keydown',gateHandleKeydown);if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});clearCodingAnswers();app.innerHTML=`<header class="home-header"><button type="button" class="home-brand" onclick="location.reload()" aria-label="Refresh NQT Practice Mock Tests">NQT Practice Mock Tests</button></header>
 <section class="home-hero" aria-labelledby="home-hero-title">
   <div class="home-hero-copy">
     <span class="home-hero-eyebrow"><i></i> YOUR PLACEMENT PREP, IN ONE PLACE</span>
@@ -1327,6 +1327,7 @@ function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=
     <div><b>${CODING_WARMUPS.length}</b><span>Coding problems</span></div>
   </div>
 </section>
+<div class="box">
 <h2 class="home-section-title">Choose a mock test</h2>${performanceTracker()}<section class="test-sections-overview" aria-labelledby="test-sections-title"><div class="mock-test-heading"><span class="tracker-kicker">TEST STRUCTURE</span><h2 id="test-sections-title">Test Sections</h2><p>Explore all five sections included across the practice mock tests.</p></div><div class="test-section-cards">
 <article class="test-section-card" data-section-card="0" role="button" tabindex="0" aria-label="Start Numerical Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-icon" aria-hidden="true">🧮</span><h3>Numerical Ability</h3></div>
