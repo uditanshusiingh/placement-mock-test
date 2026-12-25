@@ -75,7 +75,7 @@ WRONG = {
 10:"return false;",11:"return {};",12:"return 0;",13:"return false;",14:"return 0;",15:"return string();",16:"return {};",17:"return {0,0};",18:"return {\"0\",\"\"};",19:"return {};"
 },
 "java": {
-10:"return false;",11:"return new ArrayList<>();",12:"return 0;",13:"return false;",14:"return 0L;",15:"return \"0\";",16:"return new ArrayList<>();",17:"return Arrays.asList(0L,0L);",18:"return Arrays.asList(\"0\",\"\");",19:"return new ArrayList<>();"
+10:"return false;",11:"return new int[0];",12:"return 0;",13:"return false;",14:"return 0L;",15:"return \"0\";",16:"return new ArrayList<>();",17:"return Arrays.asList(0L,0L);",18:"return Arrays.asList(\"0\",\"\");",19:"return new ArrayList<>();"
 },
 "python": {
 10:"        return False",11:"        return []",12:"        return 0",13:"        return False",14:"        return 0",15:"        return '0'",16:"        return []",17:"        return [0, 0]",18:"        return ['0', '']",19:"        return []"
@@ -96,6 +96,8 @@ def _candidate_source(language, problem, body):
         ret = _split_signature(__import__("advanced_function_runner").CPP[problem][0])[0]
         source = source.replace(_c_default(ret), body, 1)
         source = source.replace("#include <ctype.h>", "#include <ctype.h>\nstatic char *dupstr(const char *s);", 1)
+        if problem == 18:
+            source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <stdio.h>", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
