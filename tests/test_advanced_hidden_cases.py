@@ -1,7 +1,10 @@
 import json
 import math
+import sys
 import unittest
 from pathlib import Path
+
+sys.setrecursionlimit(10000)
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = json.loads((ROOT / "advanced_hidden_cases.json").read_text(encoding="utf-8"))
@@ -344,7 +347,9 @@ def reference(problem, raw):
         for v in p[1:]: best=max(best,v-low); low=min(low,v)
         return str(best)
     if problem == 52:
-        s=lines[0] if lines else ""; last={}; left=best=0
+        s=lines[0] if lines else ""
+        if len(lines)>1 and s.isdigit() and len(lines[1])==int(s): s=lines[1]
+        last={}; left=best=0
         for i,ch in enumerate(s):
             if ch in last and last[ch]>=left: left=last[ch]+1
             last[ch]=i; best=max(best,i-left+1)
@@ -500,11 +505,11 @@ def reference(problem, raw):
                     value=cache.pop(key); cache[key]=value; out.append(str(value))
         return " ".join(out)
     if problem == 76:
-        k=int(lines[0]); vals=[]; cursor=1
-        for _ in range(k):
-            n=int(lines[cursor]); cursor+=1
-            if n: vals.extend(map(int,lines[cursor].split()))
-            cursor+=1
+        k=int(lines[0]); vals=[]
+        for line in lines[1:1+k]:
+            parts=list(map(int,line.split()))
+            if parts:
+                n=parts[0]; vals.extend(parts[1:1+n])
         return " ".join(map(str,sorted(vals)))
     if problem == 77:
         n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split())); out=[]
@@ -785,7 +790,7 @@ def reference(problem, raw):
                 ok=dfs(r+1,c,i+1) or dfs(r-1,c,i+1) or dfs(r,c+1,i+1) or dfs(r,c-1,i+1)
                 board[r][c]=ch
                 return ok
-            if any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
+            if word not in found and any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
         return "\n".join(found)
 
 
@@ -887,7 +892,7 @@ def reference(problem, raw):
         return " ".join(map(str,order)) if len(order)==n else ""
     if problem == 124:
         from collections import deque
-        begin,end=lines[0].split(); words=set(lines[2:2+int(lines[1])])
+        begin,end=lines[0].split(); words=set(" ".join(lines[2:]).split())
         if end not in words:return "0"
         q=deque([(begin,1)]); seen={begin}
         while q:
@@ -917,10 +922,9 @@ def reference(problem, raw):
     if problem == 126:
         points=[tuple(map(int,line.split())) for line in lines[1:]]
         if not points:return "0"
-        used={0}; best=[float("inf")]*len(points); best[0]=0; total=0
+        used=set(); best=[float("inf")]*len(points); best[0]=0; total=0
         for _ in points:
-            u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i],default=None)
-            if u is None:break
+            u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i])
             if best[u]==float("inf"):break
             used.add(u); total+=best[u]
             for v in range(len(points)):
@@ -963,9 +967,9 @@ def reference(problem, raw):
         visit("JFK")
         return " ".join(route[::-1])
     if problem == 130:
-        n=int(raw.strip());a=b=1
-        for _ in range(2,n):a,b=b,a+b
-        return str(1 if n<=2 else b)
+        n=int(raw.strip());a,b=0,1
+        for _ in range(n+1):a,b=b,a+b
+        return str(a)
     if problem == 131:
         cost=list(map(int,lines[1].split())) if int(lines[0]) else []
         a=b=0
@@ -1025,7 +1029,7 @@ def reference(problem, raw):
             mx=max(x,a,b);mn=min(x,a,b);best=max(best,mx)
         return str(best)
     if problem == 139:
-        s,n=lines[0].split();words=set(lines[1:1+int(n)])
+        s,n=lines[0].split();words=set(" ".join(lines[1:]).split())
         dp=[False]*(len(s)+1);dp[0]=True
         for i in range(1,len(s)+1):
             dp[i]=any(dp[j] and s[j:i] in words for j in range(i))
@@ -1039,7 +1043,6 @@ def reference(problem, raw):
             else:tails[i]=x
         return str(len(tails))
     if problem == 141:
-        import math
         m,n=map(int,raw.split())
         return str(math.comb(m+n-2,m-1))
     if problem == 142:

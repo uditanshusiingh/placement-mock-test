@@ -34,7 +34,7 @@ CORRECT = {
 22: "return (int)(lower_bound(nums.begin(),nums.end(),target)-nums.begin())+1;",
 23: "long long swaps=0;for(int i=0;i<(int)nums.size();i++){bool changed=false;for(int j=0;j+1<(int)nums.size()-i;j++)if(nums[j]>nums[j+1]){swap(nums[j],nums[j+1]);swaps++;changed=true;}if(!changed)break;}return (int)swaps;",
 24: "if(strs.empty())return string();string p=strs[0];for(int i=1;i<(int)strs.size();i++){size_t j=0;while(j<p.size()&&j<strs[i].size()&&p[j]==strs[i][j])j++;p.resize(j);}return p;",
-25: "unordered_map<int,int> seen;for(int i=0;i<(int)nums.size();i++){auto it=seen.find(target-nums[i]);if(it!=seen.end())return {it->second,i};seen.emplace(nums[i],i);}return {};",
+25: "unordered_map<int,int> next;int bi=-1,bj=-1;for(int i=(int)nums.size()-1;i>=0;i--){auto it=next.find(target-nums[i]);if(it!=next.end()){bi=i;bj=it->second;}next[nums[i]]=i;}return bi<0?vector<int>{}:vector<int>{bi,bj};",
 26: "unordered_set<int> seen;for(int x:nums)if(!seen.insert(x).second)return true;return false;",
 27: "if(s.size()!=t.size())return false;int f[256]={0};for(unsigned char c:s)f[c]++;for(unsigned char c:t)f[c]--;for(int x:f)if(x)return false;return true;",
 28: "map<string,vector<string>> buckets;for(const string&w:strs){string key=w;sort(key.begin(),key.end());buckets[key].push_back(w);}vector<vector<string>> out;unordered_set<string> emitted;for(const string&w:strs){string key=w;sort(key.begin(),key.end());if(emitted.insert(key).second)out.push_back(buckets[key]);}return out;",
@@ -46,7 +46,7 @@ CORRECT = {
 22: "int lo=0,hi=nums.length;while(lo<hi){int mid=lo+(hi-lo)/2;if(nums[mid]<target)lo=mid+1;else hi=mid;}return lo+1;",
 23: "int[]a=nums.clone();int swaps=0;for(int i=0;i<a.length;i++){boolean changed=false;for(int j=0;j+1<a.length-i;j++)if(a[j]>a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;swaps++;changed=true;}if(!changed)break;}return swaps;",
 24: "if(strs.isEmpty())return \"\";String p=strs.get(0);for(int i=1;i<strs.size();i++){int j=0;while(j<p.length()&&j<strs.get(i).length()&&p.charAt(j)==strs.get(i).charAt(j))j++;p=p.substring(0,j);}return p;",
-25: "Map<Integer,Integer>seen=new HashMap<>();for(int i=0;i<nums.length;i++){int x=nums[i];if(seen.containsKey(target-x))return new int[]{seen.get(target-x),i};seen.putIfAbsent(x,i);}return new int[0];",
+25: "Map<Integer,Integer>next=new HashMap<>();int bi=-1,bj=-1;for(int i=nums.length-1;i>=0;i--){Integer j=next.get(target-nums[i]);if(j!=null){bi=i;bj=j;}next.put(nums[i],i);}return bi<0?new int[0]:new int[]{bi,bj};",
 26: "Set<Integer> seen=new HashSet<>();for(int x:nums)if(!seen.add(x))return true;return false;",
 27: "if(s.length()!=t.length())return false;int[] f=new int[65536];for(char c:s.toCharArray())f[c]++;for(char c:t.toCharArray())f[c]--;for(int x:f)if(x!=0)return false;return true;",
 28: "Map<String,List<String>> buckets=new LinkedHashMap<>();for(String w:strs){char[] a=w.toCharArray();Arrays.sort(a);String key=new String(a);buckets.computeIfAbsent(key,z->new ArrayList<>()).add(w);}return new ArrayList<>(buckets.values());",
@@ -58,7 +58,7 @@ CORRECT = {
 22: "        lo, hi = 0, len(nums)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] < target: lo = mid + 1\n            else: hi = mid\n        return lo + 1",
 23: "        swaps = 0\n        a = list(nums)\n        for end in range(len(a) - 1, 0, -1):\n            changed = False\n            for i in range(end):\n                if a[i] > a[i + 1]: a[i], a[i + 1] = a[i + 1], a[i]; swaps += 1; changed = True\n            if not changed: break\n        return swaps",
 24: "        if not strs: return ''\n        prefix = strs[0]\n        for word in strs[1:]:\n            i = 0\n            while i < len(prefix) and i < len(word) and prefix[i] == word[i]: i += 1\n            prefix = prefix[:i]\n        return prefix",
-25: "        seen = {}\n        for i, value in enumerate(nums):\n            if target - value in seen: return [seen[target - value], i]\n            seen.setdefault(value, i)\n        return []",
+25: "        next_index={}; bi=bj=-1\n        for i in range(len(nums)-1,-1,-1):\n            j=next_index.get(target-nums[i])\n            if j is not None: bi,bj=i,j\n            next_index[nums[i]]=i\n        return [bi,bj] if bi>=0 else []",
 26: "        return len(set(nums)) != len(nums)",
 27: "        from collections import Counter\n        return Counter(s) == Counter(t)",
 28: "        from collections import defaultdict\n        groups = defaultdict(list)\n        for word in strs: groups[''.join(sorted(word))].append(word)\n        return list(groups.values())",
@@ -69,7 +69,7 @@ CORRECT = {
 WRONG = {
 "c": {20:"return 0;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return (IntArray){NULL,0};",26:"return 0;",27:"return 0;",28:"return (StringMatrix){NULL,0};",29:"return (IntArray){NULL,0};"},
 "cpp": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return string();",25:"return {};",26:"return false;",27:"return false;",28:"return {};",29:"return {};"},
-"java": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return new ArrayList<>();",26:"return false;",27:"return false;",28:"return new ArrayList<>();",29:"return new ArrayList<>();"},
+"java": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return new int[]{-1,-1};",26:"return false;",27:"return false;",28:"return new ArrayList<>();",29:"return new int[0];"},
 "python": {20:"        return False",21:"        return 0",22:"        return 0",23:"        return 0",24:"        return ''",25:"        return []",26:"        return False",27:"        return False",28:"        return []",29:"        return []"}
 }
 
@@ -95,7 +95,7 @@ def _execute(language, problem, source):
     capture = _Capture()
     Handler.run_solution(capture, language, problem, source,
                          [(c["input"], c["output"]) for c in BANK[problem]],
-                         visible_count=0, submit_mode=True)
+                         visible_count=(len(BANK[problem]) if problem==25 else 0), submit_mode=True)
     if capture.status != 200:
         raise AssertionError((language, problem, capture.status, capture.payload))
     return capture.payload
