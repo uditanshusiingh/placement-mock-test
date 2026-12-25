@@ -43,7 +43,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         self.assertIn("vector<vector<int>> permute(vector<int> nums)", starter("cpp", 106))
         self.assertIn("vector<vector<int>> subsetsWithDup(vector<int> nums)", starter("cpp", 107))
         self.assertIn("vector<vector<int>> combinationSum2(vector<int> candidates, int target)", starter("cpp", 108))
-        self.assertIn("bool exist(vector<string> board, string word)", starter("cpp", 109))
+        self.assertIn("bool exist(vector<vector<char>> board, string word)", starter("cpp", 109))
         self.assertIn("vector<vector<string>> partition(string s)", starter("cpp", 110))
         self.assertIn("vector<string> letterCombinations(string digits)", starter("cpp", 111))
         self.assertIn("vector<vector<string>> solveNQueens(int n)", starter("cpp", 112))
