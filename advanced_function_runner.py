@@ -265,8 +265,8 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 
 113: ("vector<string> trie(vector<vector<string>> operations)", r'''int n;cin>>n;vector<vector<string>>ops(n,vector<string>(2));for(int i=0;i<n;i++)cin>>ops[i][0]>>ops[i][1];Solution x;auto r=x.trie(ops);for(size_t i=0;i<r.size();i++){if(i)cout<<"\n";cout<<r[i];}'''),
 114: ("vector<string> wordDictionary(vector<vector<string>> operations)", r'''int n;cin>>n;vector<vector<string>>ops(n,vector<string>(2));for(int i=0;i<n;i++)cin>>ops[i][0]>>ops[i][1];Solution x;auto r=x.wordDictionary(ops);for(size_t i=0;i<r.size();i++){if(i)cout<<"\n";cout<<r[i];}'''),
-115: ("vector<string> findWords(vector<string> board, vector<string> words)", r'''int m,n;cin>>m>>n;vector<string>b(m);for(auto &s:b)cin>>s;int w;cin>>w;vector<string>words(w);for(auto &s:words)cin>>s;Solution x;auto r=x.findWords(b,words);for(size_t i=0;i<r.size();i++){if(i)cout<<"\n";cout<<r[i];}'''),
-116: ("int numIslands(vector<string> grid)", r'''int m,n;cin>>m>>n;vector<string>g(m);for(auto &s:g)cin>>s;Solution x;cout<<x.numIslands(g);'''),
+115: ("vector<string> findWords(vector<vector<char>> board, vector<string> words)", r'''int m,n;cin>>m>>n;vector<vector<char>>b(m,vector<char>(n));for(int i=0;i<m;i++){string row;cin>>row;for(int j=0;j<n;j++)b[i][j]=row[j];}int w;cin>>w;vector<string>words(w);for(auto &s:words)cin>>s;Solution x;auto r=x.findWords(b,words);for(size_t i=0;i<r.size();i++){if(i)cout<<"\n";cout<<r[i];}'''),
+116: ("int numIslands(vector<vector<char>> grid)", r'''int m,n;cin>>m>>n;vector<vector<char>>g(m,vector<char>(n));for(int i=0;i<m;i++){string row;cin>>row;for(int j=0;j<n;j++)g[i][j]=row[j];}Solution x;cout<<x.numIslands(g);'''),
 117: ("Node* cloneGraph(Node* node)", r'''int n;cin>>n;vector<Node*>nodes(n+1);for(int i=1;i<=n;i++)nodes[i]=new Node(i);for(int i=1;i<=n;i++){int d;cin>>d;while(d--){int v;cin>>v;nodes[i]->neighbors.push_back(nodes[v]);}}Solution x;Node*root=n?x.cloneGraph(nodes[1]):nullptr;vector<Node*>copy(n+1);if(root){queue<Node*>q;q.push(root);copy[root->val]=root;while(!q.empty()){Node*u=q.front();q.pop();for(Node*v:u->neighbors)if(!copy[v->val]){copy[v->val]=v;q.push(v);}}}for(int i=1;i<=n;i++){if(i>1)cout<<"\n";if(copy[i])for(size_t j=0;j<copy[i]->neighbors.size();j++){if(j)cout<<" ";cout<<copy[i]->neighbors[j]->val;}}''')
 
 }
@@ -276,6 +276,7 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 # C uses explicit owning view structs for array parameters/returns.
 JAVA_TYPES = {
     "vector<vector<string>>":"List<List<String>>",
+    "vector<vector<char>>":"List<List<Character>>",
     "vector<vector<int>>":"List<List<Integer>>",
     "vector<long long>":"List<Long>",
     "vector<string>":"List<String>",
@@ -295,6 +296,7 @@ JAVA_TYPES = {
 }
 PY_TYPES = {
     "vector<vector<string>>":"List[List[str]]",
+    "vector<vector<char>>":"List[List[str]]",
     "vector<vector<int>>":"List[List[int]]",
     "vector<long long>":"List[int]",
     "vector<string>":"List[str]",
@@ -314,6 +316,7 @@ PY_TYPES = {
 }
 C_TYPES = {
     "vector<vector<string>>":"StringMatrix",
+    "vector<vector<char>>":"CharMatrix",
     "vector<vector<int>>":"IntMatrix",
     "vector<long long>":"LongArray",
     "vector<string>":"StringArray",
@@ -379,6 +382,18 @@ def starter(language: str, problem_index: int) -> str:
         cpp_note = "// Input: grid rows are whitespace-separated cells; final line is the target word.\\n    "
         comment_note = "# Input: grid rows are whitespace-separated cells; final line is the target word.\\n    "
         c_note = "/* Input: grid rows are whitespace-separated cells; final line is the target word. */\\n"
+    elif problem_index == 113:
+        cpp_note = "// Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations.\\n    "
+        comment_note = "# Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations.\\n    "
+        c_note = "/* Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations. */\\n"
+    elif problem_index == 114:
+        cpp_note = "// Wrapper input: addWord word | search pattern; dot matches any character. Emits search booleans.\\n    "
+        comment_note = "# Wrapper input: addWord word | search pattern; dot matches any character. Emits search booleans.\\n    "
+        c_note = "/* Wrapper input: addWord word | search pattern; dot matches any character. Emits search booleans. */\\n"
+    elif problem_index == 117:
+        cpp_note = "// Graph input: node count, then one row per node: degree followed by neighbor labels.\\n    "
+        comment_note = "# Graph input: node count, then one row per node: degree followed by neighbor labels.\\n    "
+        c_note = "/* Graph input: node count, then one row per node: degree followed by neighbor labels. */\\n"
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
@@ -395,6 +410,8 @@ def starter(language: str, problem_index: int) -> str:
                 "typedef struct { int *data; int size; } IntArray;\n"
                 "typedef struct { long long *data; int size; } LongArray;\n"
                 "typedef struct { char **data; int size; } StringArray;\n"
+                "typedef struct { char *data; int size; } CharArray;\n"
+                "typedef struct { CharArray *data; int size; } CharMatrix;\n"
                 "typedef struct { IntArray *data; int size; } IntMatrix;\n"
                 "typedef struct { StringArray *data; int size; } StringMatrix;\ntypedef struct ListNode { int val; struct ListNode *next; } ListNode;\ntypedef struct RandomNode { int val; struct RandomNode *next,*random; } RandomNode;\ntypedef struct TreeNode { int val; struct TreeNode *left,*right; } TreeNode;\ntypedef struct Node { int val; struct Node **neighbors; int neighborsSize; } Node;\ntypedef struct { ListNode **data; int size; } ListNodeArray;\n\n"
                 "/* Implement the typed function below. Array arguments are passed by value as views. */\n"
@@ -402,13 +419,13 @@ def starter(language: str, problem_index: int) -> str:
     raise AdvancedRunnerError("Choose C, C++, Java, or Python.")
 
 def _java_default(ret):
-    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"ListNode*":"return null;","TreeNode*":"return null;","RandomNode*":"return null;","Node*":"return null;","void":"return;", "vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();"}[ret]
+    return {"bool":"return false;","int":"return 0;","long long":"return 0L;","double":"return 0.0;","string":'return "";',"ListNode*":"return null;","TreeNode*":"return null;","RandomNode*":"return null;","Node*":"return null;","void":"return;", "vector<int>":"return new int[0];","vector<long long>":"return new ArrayList<>();","vector<string>":"return new ArrayList<>();","vector<vector<int>>":"return new ArrayList<>();","vector<vector<string>>":"return new ArrayList<>();","vector<vector<char>>":"return new ArrayList<>();"}[ret]
 
 def _python_default(ret):
-    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","TreeNode*":"return None","RandomNode*":"return None","Node*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []"}[ret]
+    return {"bool":"return False","int":"return 0","long long":"return 0","double":"return 0.0","string":"return \"\"","ListNode*":"return None","TreeNode*":"return None","RandomNode*":"return None","Node*":"return None","void":"return None","vector<int>":"return []","vector<long long>":"return []","vector<string>":"return []","vector<vector<int>>":"return []","vector<vector<string>>":"return []","vector<vector<char>>":"return []"}[ret]
 
 def _c_default(ret):
-    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;" ,"ListNode*":"return NULL;","TreeNode*":"return NULL;","RandomNode*":"return NULL;","Node*":"return NULL;","void":"return;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};"}[ret]
+    return {"bool":"return 0;","int":"return 0;","long long":"return 0;","double":"return 0.0;","string":"return NULL;" ,"ListNode*":"return NULL;","TreeNode*":"return NULL;","RandomNode*":"return NULL;","Node*":"return NULL;","void":"return;","vector<int>":"return (IntArray){NULL, 0};","vector<long long>":"return (LongArray){NULL, 0};","vector<string>":"return (StringArray){NULL, 0};","vector<vector<int>>":"return (IntMatrix){NULL, 0};","vector<vector<string>>":"return (StringMatrix){NULL, 0};","vector<vector<char>>":"return (CharMatrix){NULL, 0};"}[ret]
 
 
 
@@ -539,9 +556,9 @@ PYTHON_DRIVERS = {
 
 113: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:n+1]]; out="\\n".join(sol.trie(ops))',
 114: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:n+1]]; out="\\n".join(sol.wordDictionary(ops))',
-115: 'lines=data.split(); m,n=map(int,lines[:2]); board=lines[2:2+m]; w=int(lines[2+m]); words=lines[3+m:3+m+w]; out="\\n".join(sol.findWords(board,words))',
-116: 'lines=data.split(); m,n=map(int,lines[:2]); out=str(sol.numIslands(lines[2:2+m]))',
-117: 'lines=data.split(); n=int(lines[0]); rows=[list(map(int,lines[i+1:i+2])) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={}; q=[root] if root else []; copies[root.val]=root if root else None; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
+115: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; w=int(lines[2+m]); words=lines[3+m:3+m+w]; out="\\n".join(sol.findWords(board,words))',
+116: 'lines=data.split(); m,n=map(int,lines[:2]); grid=[list(row) for row in lines[2:2+m]]; out=str(sol.numIslands(grid))',
+117: 'lines=data.split(); n=int(lines[0]); rows=[list(map(int,lines[i+1].split())) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={}; q=[root] if root else []; copies[root.val]=root if root else None; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
 
 }
 
@@ -684,8 +701,8 @@ JAVA_DRIVERS = {
 
 113:'int n=sc.nextInt();List<List<String>>ops=new ArrayList<>();for(int i=0;i<n;i++){ops.add(Arrays.asList(sc.next(),sc.next()));}List<String>r=sol.trie(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
 114:'int n=sc.nextInt();List<List<String>>ops=new ArrayList<>();for(int i=0;i<n;i++)ops.add(Arrays.asList(sc.next(),sc.next()));List<String>r=sol.wordDictionary(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
-115:'int m=sc.nextInt(),n=sc.nextInt();List<String>b=new ArrayList<>();for(int i=0;i<m;i++)b.add(sc.next());int w=sc.nextInt();List<String>words=new ArrayList<>();for(int i=0;i<w;i++)words.add(sc.next());List<String>r=sol.findWords(b,words);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
-116:'int m=sc.nextInt(),n=sc.nextInt();List<String>g=new ArrayList<>();for(int i=0;i<m;i++)g.add(sc.next());System.out.print(sol.numIslands(g));',
+115:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>b=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>cells=new ArrayList<>();for(int j=0;j<n;j++)cells.add(row.charAt(j));b.add(cells);}int w=sc.nextInt();List<String>words=new ArrayList<>();for(int i=0;i<w;i++)words.add(sc.next());List<String>r=sol.findWords(b,words);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+116:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>g=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>cells=new ArrayList<>();for(int j=0;j<n;j++)cells.add(row.charAt(j));g.add(cells);}System.out.print(sol.numIslands(g));',
 117:'int n=sc.nextInt();Node[]nodes=new Node[n+1];for(int i=1;i<=n;i++)nodes[i]=new Node(i);for(int i=1;i<=n;i++){int d=sc.nextInt();for(int j=0;j<d;j++)nodes[i].neighbors.add(nodes[sc.nextInt()]);}Node root=n>0?sol.cloneGraph(nodes[1]):null;Node[]copy=new Node[n+1];if(root!=null){Queue<Node>q=new LinkedList<>();q.add(root);copy[root.val]=root;while(!q.isEmpty()){Node u=q.remove();for(Node v:u.neighbors)if(copy[v.val]==null){copy[v.val]=v;q.add(v);}}}for(int i=1;i<=n;i++){if(i>1)System.out.println();if(copy[i]!=null)for(int j=0;j<copy[i].neighbors.size();j++){if(j>0)System.out.print(" ");System.out.print(copy[i].neighbors.get(j).val);}}'
 
 }
@@ -832,8 +849,8 @@ C_DRIVERS = {
 
 113:'int n;scanf("%d",&n);StringMatrix ops={calloc((size_t)n,sizeof(StringArray)),n};for(int i=0;i<n;i++){char op[64],word[256];scanf("%63s%255s",op,word);ops.data[i].size=2;ops.data[i].data=calloc(2,sizeof(char*));ops.data[i].data[0]=dupstr(op);ops.data[i].data[1]=dupstr(word);}StringArray r=trie(ops);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
 114:'int n;scanf("%d",&n);StringMatrix ops={calloc((size_t)n,sizeof(StringArray)),n};for(int i=0;i<n;i++){char op[64],word[256];scanf("%63s%255s",op,word);ops.data[i].size=2;ops.data[i].data=calloc(2,sizeof(char*));ops.data[i].data[0]=dupstr(op);ops.data[i].data[1]=dupstr(word);}StringArray r=wordDictionary(ops);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
-115:'int m,n;scanf("%d%d",&m,&n);StringArray board=read_words(m);int w;scanf("%d",&w);StringArray words=read_words(w);StringArray r=findWords(board,words);print_words(r);',
-116:'int m,n;scanf("%d%d",&m,&n);StringArray grid=read_words(m);printf("%d",numIslands(grid));',
+115:'int m,n;scanf("%d%d",&m,&n);CharMatrix board={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){char row[4096];scanf("%4095s",row);board.data[i].size=n;board.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)board.data[i].data[j]=row[j];}int w;scanf("%d",&w);StringArray words=read_words(w);StringArray r=findWords(board,words);print_words(r);',
+116:'int m,n;scanf("%d%d",&m,&n);CharMatrix grid={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){char row[4096];scanf("%4095s",row);grid.data[i].size=n;grid.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)grid.data[i].data[j]=row[j];}printf("%d",numIslands(grid));',
 117:'int n;scanf("%d",&n);Node **nodes=calloc((size_t)n+1,sizeof(Node*));for(int i=1;i<=n;i++){nodes[i]=calloc(1,sizeof(Node));nodes[i]->val=i;}for(int i=1;i<=n;i++){int d;scanf("%d",&d);nodes[i]->neighbors=calloc((size_t)d,sizeof(Node*));nodes[i]->neighborsSize=d;for(int j=0;j<d;j++){int v;scanf("%d",&v);nodes[i]->neighbors[j]=nodes[v];}}Node*root=n?cloneGraph(nodes[1]):NULL;Node**copy=calloc((size_t)n+1,sizeof(Node*));if(root){Node**q=calloc((size_t)n+1,sizeof(Node*));int head=0,tail=0;q[tail++]=root;copy[root->val]=root;while(head<tail){Node*u=q[head++];for(int j=0;j<u->neighborsSize;j++){Node*v=u->neighbors[j];if(!copy[v->val]){copy[v->val]=v;q[tail++]=v;}}}}for(int i=1;i<=n;i++){if(i>1)putchar(10);if(copy[i])for(int j=0;j<copy[i]->neighborsSize;j++){if(j)putchar(32);printf("%d",copy[i]->neighbors[j]->val);}}'
 
 }
