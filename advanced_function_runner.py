@@ -274,6 +274,16 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 120: ("vector<vector<char>> solve(vector<vector<char>> board)", r'''int m,n;cin>>m>>n;vector<vector<char>>b(m,vector<char>(n));for(auto&r:b)for(char&v:r)cin>>v;Solution x;auto a=x.solve(b);for(size_t i=0;i<a.size();i++){if(i)cout<<"\n";for(size_t j=0;j<a[i].size();j++){if(j)cout<<" ";cout<<a[i][j];}}'''),
 121: ("int orangesRotting(vector<vector<int>> grid)", r'''int m,n;cin>>m>>n;vector<vector<int>>g(m,vector<int>(n));for(auto&r:g)for(int&v:r)cin>>v;Solution x;cout<<x.orangesRotting(g);'''),
 122: ("bool canFinish(int numCourses, vector<vector<int>> prerequisites)", r'''int n,m;cin>>n>>m;vector<vector<int>>p(m,vector<int>(2));for(auto&r:p)cin>>r[0]>>r[1];Solution x;cout<<(x.canFinish(n,p)?"true":"false");''')
+123: ("vector<int> findOrder(int numCourses, vector<vector<int>> prerequisites)", r'''int n,m;cin>>n>>m;vector<vector<int>>p(m,vector<int>(2));for(auto&r:p)cin>>r[0]>>r[1];Solution x;auto a=x.findOrder(n,p);for(size_t i=0;i<a.size();i++){if(i)cout<<" ";cout<<a[i];}'''),
+124: ("int ladderLength(string beginWord, string endWord, vector<string> wordList)", r'''string b,e;int n;cin>>b>>e>>n;vector<string>w(n);for(auto&s:w)cin>>s;Solution x;cout<<x.ladderLength(b,e,w);'''),
+125: ("int networkDelayTime(vector<vector<int>> times, int n, int k)", r'''int n,m,k;cin>>n>>m>>k;vector<vector<int>>t(m,vector<int>(3));for(auto&r:t)cin>>r[0]>>r[1]>>r[2];Solution x;cout<<x.networkDelayTime(t,n,k);'''),
+126: ("int minCostConnectPoints(vector<vector<int>> points)", r'''int n;cin>>n;vector<vector<int>>p(n,vector<int>(2));for(auto&r:p)cin>>r[0]>>r[1];Solution x;cout<<x.minCostConnectPoints(p);'''),
+127: ("int findCheapestPrice(int n, vector<vector<int>> flights, int src, int dst, int k)", r'''int n,m,s,d,k;cin>>n>>m>>s>>d>>k;vector<vector<int>>f(m,vector<int>(3));for(auto&r:f)cin>>r[0]>>r[1]>>r[2];Solution x;cout<<x.findCheapestPrice(n,f,s,d,k);''')
+128: ("int swimInWater(vector<vector<int>> grid)", r'''int n;cin>>n;vector<vector<int>>g(n,vector<int>(n));for(auto&r:g)for(int&v:r)cin>>v;Solution x;cout<<x.swimInWater(g);'''),
+129: ("vector<string> findItinerary(vector<vector<string>> tickets)", r'''int n;cin>>n;vector<vector<string>>t(n,vector<string>(2));for(auto&r:t)cin>>r[0]>>r[1];Solution x;auto a=x.findItinerary(t);for(size_t i=0;i<a.size();i++){if(i)cout<<" ";cout<<a[i];}'''),
+130: ("int climbStairs(int n)", r'''int n;cin>>n;Solution x;cout<<x.climbStairs(n);'''),
+131: ("int minCostClimbingStairs(vector<int> cost)", r'''int n;cin>>n;vector<int>c(n);for(int&v:c)cin>>v;Solution x;cout<<x.minCostClimbingStairs(c);'''),
+132: ("int rob(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.rob(a);''')
 }
 
 
@@ -589,6 +599,16 @@ PYTHON_DRIVERS = {
 120: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; ans=sol.solve(board); out="\\n".join(" ".join(row) for row in ans)',
 121: 'lines=list(map(int,data.split())); m,n=lines[:2]; grid=[lines[2+i*n:2+(i+1)*n] for i in range(m)]; out=str(sol.orangesRotting(grid))',
 122: 'lines=list(map(int,data.split())); n,m=lines[:2]; pre=[lines[2+2*i:4+2*i] for i in range(m)]; out="true" if sol.canFinish(n,pre) else "false"'
+123: 'v=list(map(int,data.split())); n,m=v[:2]; p=[v[2+2*i:4+2*i] for i in range(m)]; out=" ".join(map(str,sol.findOrder(n,p)))',
+124: 'lines=data.split(); b,e=lines[:2]; n=int(lines[2]); out=str(sol.ladderLength(b,e,lines[3:3+n]))',
+125: 'v=list(map(int,data.split())); n,m,k=v[:3]; times=[v[3+3*i:6+3*i] for i in range(m)]; out=str(sol.networkDelayTime(times,n,k))',
+126: 'v=list(map(int,data.split())); n=v[0]; points=[v[1+2*i:3+2*i] for i in range(n)]; out=str(sol.minCostConnectPoints(points))',
+127: 'v=list(map(int,data.split())); n,m,src,dst,k=v[:5]; flights=[v[5+3*i:8+3*i] for i in range(m)]; out=str(sol.findCheapestPrice(n,flights,src,dst,k))'
+128: 'v=list(map(int,data.split())); n=v[0]; grid=[v[1+i*n:1+(i+1)*n] for i in range(n)]; out=str(sol.swimInWater(grid))',
+129: 'lines=data.split(); n=int(lines[0]); tickets=[lines[1+2*i:3+2*i] for i in range(n)]; out=" ".join(sol.findItinerary(tickets))',
+130: 'n=int(data.strip()); out=str(sol.climbStairs(n))',
+131: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.minCostClimbingStairs(v[1:1+n]))',
+132: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.rob(v[1:1+n]))'
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -739,6 +759,16 @@ JAVA_DRIVERS = {
 120:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>b=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>x=new ArrayList<>();for(int j=0;j<n;j++)x.add(row.charAt(j));b.add(x);}List<List<Character>>a=sol.solve(b);for(int i=0;i<a.size();i++){if(i>0)System.out.println();for(int j=0;j<a.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(a.get(i).get(j));}}',
 121:'int m=sc.nextInt(),n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());g.add(row);}System.out.print(sol.orangesRotting(g));',
 122:'int n=sc.nextInt(),m=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();row.add(sc.nextInt());row.add(sc.nextInt());p.add(row);}System.out.print(sol.canFinish(n,p)?"true":"false");'
+123:'int n=sc.nextInt(),m=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>r=new ArrayList<>();r.add(sc.nextInt());r.add(sc.nextInt());p.add(r);}int[]a=sol.findOrder(n,p);for(int i=0;i<a.length;i++){if(i>0)System.out.print(" ");System.out.print(a[i]);}',
+124:'String b=sc.next(),e=sc.next();int n=sc.nextInt();List<String>w=new ArrayList<>();for(int i=0;i<n;i++)w.add(sc.next());System.out.print(sol.ladderLength(b,e,w));',
+125:'int n=sc.nextInt(),m=sc.nextInt(),k=sc.nextInt();List<List<Integer>>t=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>r=new ArrayList<>();for(int j=0;j<3;j++)r.add(sc.nextInt());t.add(r);}System.out.print(sol.networkDelayTime(t,n,k));',
+126:'int n=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>r=new ArrayList<>();r.add(sc.nextInt());r.add(sc.nextInt());p.add(r);}System.out.print(sol.minCostConnectPoints(p));',
+127:'int n=sc.nextInt(),m=sc.nextInt(),src=sc.nextInt(),dst=sc.nextInt(),k=sc.nextInt();List<List<Integer>>f=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>r=new ArrayList<>();for(int j=0;j<3;j++)r.add(sc.nextInt());f.add(r);}System.out.print(sol.findCheapestPrice(n,f,src,dst,k));'
+128:'int n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>r=new ArrayList<>();for(int j=0;j<n;j++)r.add(sc.nextInt());g.add(r);}System.out.print(sol.swimInWater(g));',
+129:'int n=sc.nextInt();List<List<String>>t=new ArrayList<>();for(int i=0;i<n;i++){List<String>r=new ArrayList<>();r.add(sc.next());r.add(sc.next());t.add(r);}List<String>a=sol.findItinerary(t);for(int i=0;i<a.size();i++){if(i>0)System.out.print(" ");System.out.print(a.get(i));}',
+130:'System.out.print(sol.climbStairs(sc.nextInt()));',
+131:'int n=sc.nextInt();int[]c=new int[n];for(int i=0;i<n;i++)c[i]=sc.nextInt();System.out.print(sol.minCostClimbingStairs(c));',
+132:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.rob(a));'
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -892,6 +922,16 @@ C_DRIVERS = {
 120:'int m,n;scanf("%d%d",&m,&n);CharMatrix b={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){b.data[i].size=n;b.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)scanf(" %c",&b.data[i].data[j]);}CharMatrix a=solve(b);for(int i=0;i<a.size;i++){if(i)putchar(10);for(int j=0;j<a.data[i].size;j++){if(j)putchar(32);putchar(a.data[i].data[j]);}}',
 121:'int m,n;scanf("%d%d",&m,&n);IntMatrix g=read_int_matrix(m,n);printf("%d",orangesRotting(g));',
 122:'int n,m;scanf("%d%d",&n,&m);IntMatrix p=read_int_matrix(m,2);printf("%s",canFinish(n,p)?"true":"false");'
+123:'int n,m;scanf("%d%d",&n,&m);IntMatrix p=read_int_matrix(m,2);IntArray a=findOrder(n,p);print_ints(a);',
+124:'char b[256],e[256];int n;scanf("%255s%255s%d",b,e,&n);StringArray w=read_words(n);printf("%d",ladderLength(b,e,w));',
+125:'int n,m,k;scanf("%d%d%d",&n,&m,&k);IntMatrix t=read_int_matrix(m,3);printf("%d",networkDelayTime(t,n,k));',
+126:'int n;scanf("%d",&n);IntMatrix p=read_int_matrix(n,2);printf("%d",minCostConnectPoints(p));',
+127:'int n,m,s,d,k;scanf("%d%d%d%d%d",&n,&m,&s,&d,&k);IntMatrix f=read_int_matrix(m,3);printf("%d",findCheapestPrice(n,f,s,d,k));'
+128:'int n;scanf("%d",&n);IntMatrix g=read_int_matrix(n,n);printf("%d",swimInWater(g));',
+129:'int n;scanf("%d",&n);StringMatrix t=read_string_matrix(n);StringArray a=findItinerary(t);for(int i=0;i<a.size;i++){if(i)putchar(32);printf("%s",a.data[i]);}',
+130:'int n;scanf("%d",&n);printf("%d",climbStairs(n));',
+131:'int n;scanf("%d",&n);IntArray c=read_ints(n);printf("%d",minCostClimbingStairs(c));',
+132:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",rob(a));'
 }
 
 def _c_driver(problem_index: int) -> str:
