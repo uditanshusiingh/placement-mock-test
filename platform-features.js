@@ -90,7 +90,7 @@ function renderDashboardExtras(){
  '</div><div class="premium-quick-actions"><div><span class="premium-kicker">JUMP BACK IN</span><h3>Quick actions</h3></div><div class="premium-action-row"><button type="button" id="premium-resume" '+(latest?'':'disabled')+'><span>Resume Mock</span></button><button type="button" id="premium-coding">⌘ <span>Practice Coding</span></button><button type="button" id="premium-results" '+(history.length?'':'disabled')+'>▤ <span>View Results</span></button></div></div>';
  const anchor=box.querySelector('.quick-dashboard')||box.querySelector('.home-hero');
  if(anchor)anchor.insertAdjacentElement('afterend',dashboard);else box.prepend(dashboard);
- const continueMock=()=>{if(!latest)return;const index=Math.max(0,Math.min(9,Number(latest.mock)-1));if(typeof openMockFromCard==='function')openMockFromCard(index);};
+ const continueMock=()=>{if(!latest)return;if(latest.type==='gate'){const gateId=Number(latest.mockId)||Number(String(latest.mock||'').replace(/\D/g,''));if(gateId===1||gateId===2){if(typeof launchGateMock==='function'){launchGateMock(gateId);return;}const gateCard=app.querySelector('[data-company="gate"]');if(gateCard){gateCard.click();setTimeout(()=>app.querySelector('#gate-mock-'+gateId)?.click(),0);}return;}}const index=Math.max(0,Math.min(9,Number(latest.mock)-1));if(Number.isInteger(index)&&typeof openMockFromCard==='function')openMockFromCard(index);};
  dashboard.querySelector('#premium-continue')?.addEventListener('click',continueMock);
  dashboard.querySelector('#premium-resume')?.addEventListener('click',continueMock);
  dashboard.querySelector('#premium-coding')?.addEventListener('click',()=>{const card=document.querySelector('[data-section-card="4"]');if(card)card.click();});
