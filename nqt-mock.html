@@ -1154,6 +1154,7 @@ async function startSectionPractice(sectionIndex){
  try{if(!sectionMobilePractice)await requestExamFullscreen()}catch(error){window.alert((error&&error.message?error.message:'Fullscreen permission is required.')+' Please allow fullscreen and select the section again.');return}
  if(sectionIndex===0){showNumericalPracticeSetup();return}
  if(sectionIndex===1){showVerbalPracticeSetup();return}
+ if(sectionIndex===2){showReasoningPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
@@ -1199,6 +1200,27 @@ function showVerbalPracticeSetup(){
   start(1);
  };
 }
+function showReasoningPracticeSetup(){
+ const maxQuestions=REASONING_QUESTION_POOL.length;
+ app.innerHTML=`<header><span>Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="reasoning-setup-form"><label for="reasoning-question-count">Number of questions</label><input id="reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Reasoning Ability question bank.</small><label for="reasoning-time-limit">Time limit (minutes)</label><input id="reasoning-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ addThemeToggle();
+ app.querySelector('#reasoning-setup-back').onclick=()=>home();
+ app.querySelector('#reasoning-setup-form').onsubmit=e=>{
+  e.preventDefault();
+  const count=Number(app.querySelector('#reasoning-question-count').value),minutes=Number(app.querySelector('#reasoning-time-limit').value),error=app.querySelector('#reasoning-setup-error');
+  if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
+  if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
+  const shuffled=REASONING_QUESTION_POOL.slice();
+  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
+  S[2].q=shuffled.slice(0,count);
+  DURATION[2]=minutes;
+  clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=2;
+  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
+  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
+  start(2);
+ };
+}
+
 function sectionPracticeResult(){
  examActive=false;examFinishing=true;document.body.classList.remove('exam-active');
  if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});
@@ -1250,7 +1272,7 @@ function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=
 <article class="test-section-card" data-section-card="2" role="button" tabindex="0" aria-label="Start Reasoning Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-number">03</span><h3>Reasoning Ability</h3></div>
   <p class="test-section-description">Logical reasoning, analytical thinking and pattern recognition.</p>
-  <div class="test-section-meta"><span class="test-section-stat"><b>20</b><small>Questions</small></span></div>
+  <div class="test-section-meta"><span class="test-section-stat"><b>${REASONING_QUESTION_POOL.length}</b><small>Questions available</small></span></div>
 </article>
 <article class="test-section-card" data-section-card="3" role="button" tabindex="0" aria-label="Start Advanced Quantitative and Reasoning Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-number">04</span><h3>Advanced Quantitative &amp; Reasoning Ability</h3></div>
@@ -1595,6 +1617,20 @@ const NUMERICAL_QUESTION_POOL = (() => {
  const seenQuestions = new Set();
  return sources.flat().filter(q => {
   const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!key || seenQuestions.has(key)) return false;
+  seenQuestions.add(key);
+  return true;
+ }).map(q => [q[0], Array.isArray(q[1]) ? q[1].slice() : [], q[2], q[3] || null, q[4] || null]);
+})();
+const REASONING_QUESTION_POOL = (() => {
+ const sources = [
+  S[2].q,
+  MOCK1_REASONING, MOCK2_REASONING, MOCK3_REASONING, MOCK4_REASONING, MOCK5_REASONING,
+  MOCK6_REASONING, MOCK7_REASONING, MOCK8_REASONING, MOCK9_REASONING, MOCK10_REASONING
+ ];
+ const seenQuestions = new Set();
+ return sources.flat().filter(q => {
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
   if (!key || seenQuestions.has(key)) return false;
   seenQuestions.add(key);
   return true;
