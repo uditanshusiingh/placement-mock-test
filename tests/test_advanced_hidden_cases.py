@@ -503,11 +503,9 @@ def reference(problem, raw):
                     value=cache.pop(key); cache[key]=value; out.append(str(value))
         return " ".join(out)
     if problem == 76:
-        k=int(lines[0]); vals=[]; cursor=1
+        tokens=iter(map(int,raw.split())); k=next(tokens); vals=[]
         for _ in range(k):
-            n=int(lines[cursor]); cursor+=1
-            if n: vals.extend(map(int,lines[cursor].split()))
-            cursor+=1
+            n=next(tokens); vals.extend(next(tokens) for _ in range(n))
         return " ".join(map(str,sorted(vals)))
     if problem == 77:
         n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split())); out=[]
