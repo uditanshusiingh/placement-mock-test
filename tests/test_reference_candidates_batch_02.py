@@ -95,6 +95,7 @@ def _candidate_source(language, problem, body):
     elif language == "c":
         ret = _split_signature(__import__("advanced_function_runner").CPP[problem][0])[0]
         source = source.replace(_c_default(ret), body, 1)
+        source = source.replace("#include <ctype.h>", "#include <ctype.h>\\nstatic char *dupstr(const char *s);", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
