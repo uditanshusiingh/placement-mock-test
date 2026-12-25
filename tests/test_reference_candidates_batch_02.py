@@ -98,6 +98,7 @@ def _candidate_source(language, problem, body):
         source = source.replace("#include <ctype.h>", "#include <ctype.h>\nstatic char *dupstr(const char *s);", 1)
         if problem == 18:
             source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <stdio.h>", 1)
+        source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <stdio.h>\nstatic char *dupstr(const char *s);", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)

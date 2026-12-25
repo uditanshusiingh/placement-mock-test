@@ -6,6 +6,8 @@ import unittest
 sys.setrecursionlimit(10000)
 from pathlib import Path
 
+sys.setrecursionlimit(10000)
+
 ROOT = Path(__file__).resolve().parents[1]
 BANK = json.loads((ROOT / "advanced_hidden_cases.json").read_text(encoding="utf-8"))
 
@@ -350,6 +352,8 @@ def reference(problem, raw):
     if problem == 52:
         first=lines[0] if lines else ""
         s=(lines[1] if len(lines)>1 else "") if first.isdigit() else first
+        s=lines[0] if lines else ""
+        if len(lines)>1 and s.isdigit() and len(lines[1])==int(s): s=lines[1]
         last={}; left=best=0
         for i,ch in enumerate(s):
             if ch in last and last[ch]>=left: left=last[ch]+1
@@ -510,6 +514,11 @@ def reference(problem, raw):
         for _ in range(k):
             n=tokens[cursor]; cursor+=1
             vals.extend(tokens[cursor:cursor+n]); cursor+=n
+        k=int(lines[0]); vals=[]
+        for line in lines[1:1+k]:
+            parts=list(map(int,line.split()))
+            if parts:
+                n=parts[0]; vals.extend(parts[1:1+n])
         return " ".join(map(str,sorted(vals)))
     if problem == 77:
         n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split())); out=[]
@@ -790,7 +799,7 @@ def reference(problem, raw):
                 ok=dfs(r+1,c,i+1) or dfs(r-1,c,i+1) or dfs(r,c+1,i+1) or dfs(r,c-1,i+1)
                 board[r][c]=ch
                 return ok
-            if any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
+            if word not in found and any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
         return "\n".join(found)
 
 
@@ -893,6 +902,7 @@ def reference(problem, raw):
     if problem == 124:
         from collections import deque
         begin,end=lines[0].split(); count=int(lines[1]); words=set(" ".join(lines[2:]).split()[:count])
+        begin,end=lines[0].split(); words=set(" ".join(lines[2:]).split())
         if end not in words:return "0"
         q=deque([(begin,1)]); seen={begin}
         while q:
@@ -924,8 +934,7 @@ def reference(problem, raw):
         if not points:return "0"
         used=set(); best=[float("inf")]*len(points); best[0]=0; total=0
         for _ in points:
-            u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i],default=None)
-            if u is None:break
+            u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i])
             if best[u]==float("inf"):break
             used.add(u); total+=best[u]
             for v in range(len(points)):
@@ -973,6 +982,9 @@ def reference(problem, raw):
         a,b=1,2
         for _ in range(3,n+1):a,b=b,a+b
         return str(b)
+        n=int(raw.strip());a,b=0,1
+        for _ in range(n+1):a,b=b,a+b
+        return str(a)
     if problem == 131:
         cost=list(map(int,lines[1].split())) if int(lines[0]) else []
         a=b=0
@@ -1033,6 +1045,7 @@ def reference(problem, raw):
         return str(best)
     if problem == 139:
         tokens=" ".join(lines).split();s=tokens[0];n=int(tokens[1]);words=set(tokens[2:2+n])
+        s,n=lines[0].split();words=set(" ".join(lines[1:]).split())
         dp=[False]*(len(s)+1);dp[0]=True
         for i in range(1,len(s)+1):
             dp[i]=any(dp[j] and s[j:i] in words for j in range(i))

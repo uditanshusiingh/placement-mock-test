@@ -34,6 +34,7 @@ CORRECT = {
 85: "        def height(node):\n            if not node: return 0\n            l=height(node.left)\n            if l<0: return -1\n            r=height(node.right)\n            if r<0 or abs(l-r)>1: return -1\n            return 1+max(l,r)\n        return height(root)>=0",
 86: "        if not p or not q: return p is q\n        return p.val==q.val and self.isSameTree(p.left,q.left) and self.isSameTree(p.right,q.right)",
 87: "        if not subRoot: return True\n        def same(a,b):\n            if not a or not b: return a is b\n            return a.val==b.val and same(a.left,b.left) and same(a.right,b.right)\n        def find(node):\n            return bool(node) and (same(node,subRoot) or find(node.left) or find(node.right))\n        return find(root)",
+87: "        if not subRoot: return True\n        if not root: return False\n        def same(a,b):\n            if not a or not b: return a is b\n            return a.val==b.val and same(a.left,b.left) and same(a.right,b.right)\n        return same(root,subRoot) or self.isSubtree(root.left,subRoot) or self.isSubtree(root.right,subRoot)",
 88: "        while root and root.val!=p.val and root.val!=q.val:\n            if p.val<root.val and q.val<root.val: root=root.left\n            elif p.val>root.val and q.val>root.val: root=root.right\n            else: break\n        return root",
 89: "        if not root: return []\n        q=[root]; out=[]\n        while q:\n            row=[]\n            for _ in range(len(q)):\n                node=q.pop(0); row.append(node.val)\n                if node.left: q.append(node.left)\n                if node.right: q.append(node.right)\n            out.append(row)\n        return out"
 },
@@ -62,6 +63,7 @@ CORRECT = {
 89: "if(!root)return (IntMatrix){NULL,0};TreeNode**q=calloc(200000,sizeof(TreeNode*));IntArray*rows=calloc(200000,sizeof(IntArray));int h=0,t=0,levels=0;q[t++]=root;while(h<t){int z=t-h;rows[levels].data=calloc((size_t)z,sizeof(int));rows[levels].size=z;for(int i=0;i<z;i++){TreeNode*x=q[h++];rows[levels].data[i]=x->val;if(x->left)q[t++]=x->left;if(x->right)q[t++]=x->right;}levels++;}return (IntMatrix){rows,levels};"
 }
 }
+
 WRONG = {
 "cpp": {80:"return {};",81:"return 0;",82:"return root;",83:"return 0;",84:"return 0;",85:"return true;",86:"return true;",87:"return false;",88:"return root;",89:"return {};"},
 "python": {80:"        return []",81:"        return 0",82:"        return root",83:"        return 0",84:"        return 0",85:"        return True",86:"        return True",87:"        return False",88:"        return root",89:"        return []"},

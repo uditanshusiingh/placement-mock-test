@@ -1,5 +1,5 @@
 name: Advanced reference candidate verification
-# Phase 4 executes every reference candidate against every hidden fixture.
+# Phase 4 executes every correct and negative reference candidate against every hidden fixture.
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ on:
       - "tests/test_reference_candidates_batch_*.py"
       - ".github/workflows/reference-candidates.yml"
   push:
-    branches: [main]
+    branches: [main, 'fix/phase4-*']
     paths:
       - "advanced_function_runner.py"
       - "runner.py"

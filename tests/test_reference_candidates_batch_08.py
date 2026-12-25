@@ -22,6 +22,7 @@ CORRECT = {
 75: "vector<pair<int,int>> cache;vector<int>out;for(auto &o:operations){int op=o[0],k=o[1];auto it=find_if(cache.begin(),cache.end(),[&](auto &p){return p.first==k;});if(op==1){int v=o[2];if(it!=cache.end())cache.erase(it);if(capacity>0){cache.insert(cache.begin(),{k,v});if((int)cache.size()>capacity)cache.pop_back();}}else{if(it==cache.end())out.push_back(-1);else{int v=it->second;cache.erase(it);cache.insert(cache.begin(),{k,v});out.push_back(v);}}}return out;",
 76: "struct Cmp{bool operator()(ListNode*a,ListNode*b)const{return a->val>b->val;}};priority_queue<ListNode*,vector<ListNode*>,Cmp>q;for(auto*p:lists)if(p)q.push(p);ListNode d(0),*t=&d;while(!q.empty()){auto*x=q.top();q.pop();if(x->next)q.push(x->next);t->next=x;t=x;}t->next=nullptr;return d.next;",
 77: "if(k<=1||!head)return head;ListNode d(0);d.next=head;ListNode*before=&d;while(true){ListNode*end=before;for(int i=0;i<k&&end;i++)end=end->next;if(!end)break;ListNode*cur=before->next,*after=end->next,*prev=after;while(cur!=after){ListNode*n=cur->next;cur->next=prev;prev=cur;cur=n;}ListNode*old=before->next;before->next=end;before=old;}return d.next;",
+77: "if(k<=1||!head)return head;ListNode d(0);d.next=head;ListNode*before=&d;while(true){ListNode*end=before;for(int i=0;i<k&&end;i++)end=end->next;if(!end)break;ListNode*cur=before->next,*groupNext=end->next,*prev=groupNext;while(cur!=groupNext){ListNode*n=cur->next;cur->next=prev;prev=cur;cur=n;}ListNode*old=before->next;before->next=end;before=old;}return d.next;",
 78: "int x=0;for(int v:nums)x^=v;return x;",
 79: "int c=0;while(n){c+=n&1u;n>>=1;}return c;"
 },
@@ -34,6 +35,7 @@ CORRECT = {
 75: "        cache={}; order=[]; out=[]\n        for op,k,v in operations:\n            if op==1:\n                if k in cache: order.remove(k)\n                if capacity>0:\n                    cache[k]=v; order.insert(0,k)\n                    if len(order)>capacity: del cache[order.pop()]\n            else:\n                if k not in cache: out.append(-1)\n                else: out.append(cache[k]); order.remove(k); order.insert(0,k)\n        return out",
 76: "        import heapq\n        heap=[]\n        for i,node in enumerate(lists):\n            if node: heapq.heappush(heap,(node.val,i,node))\n        dummy=ListNode(0); tail=dummy\n        while heap:\n            _,i,node=heapq.heappop(heap); tail.next=node; tail=node\n            if node.next: heapq.heappush(heap,(node.next.val,i,node.next))\n        tail.next=None\n        return dummy.next",
 77: "        if k<=1: return head\n        dummy=ListNode(0,head); before=dummy\n        while True:\n            end=before\n            for _ in range(k):\n                end=end.next\n                if not end: return dummy.next\n            cur=before.next; after=end.next; prev=after\n            while cur is not after:\n                nxt=cur.next; cur.next=prev; prev=cur; cur=nxt\n            old=before.next; before.next=end; before=old",
+77: "        if k<=1: return head\n        dummy=ListNode(0,head); before=dummy\n        while True:\n            end=before\n            for _ in range(k):\n                end=end.next\n                if not end: return dummy.next\n            cur=before.next; group_next=end.next; prev=group_next\n            while cur is not group_next:\n                nxt=cur.next; cur.next=prev; prev=cur; cur=nxt\n            old=before.next; before.next=end; before=old",
 78: "        x=0\n        for v in nums: x ^= v\n        return x",
 79: "        return n.bit_count()"
 },
@@ -46,6 +48,7 @@ CORRECT = {
 75: "Map<Integer,Integer>m=new HashMap<>();List<Integer>order=new ArrayList<>(),out=new ArrayList<>();for(List<Integer>o:operations){int op=o.get(0),k=o.get(1);if(op==1){if(m.containsKey(k))order.remove((Integer)k);if(capacity>0){m.put(k,o.get(2));order.add(0,k);if(order.size()>capacity)m.remove(order.remove(order.size()-1));}}else{if(!m.containsKey(k))out.add(-1);else{out.add(m.get(k));order.remove((Integer)k);order.add(0,k);}}}int[]a=new int[out.size()];for(int i=0;i<a.length;i++)a[i]=out.get(i);return a;",
 76: "PriorityQueue<ListNode>q=new PriorityQueue<>((a,b)->Integer.compare(a.val,b.val));for(ListNode p:lists)if(p!=null)q.add(p);ListNode d=new ListNode(0),t=d;while(!q.isEmpty()){ListNode x=q.poll();if(x.next!=null)q.add(x.next);t.next=x;t=x;}t.next=null;return d.next;",
 77: "if(k<=1)return head;ListNode d=new ListNode(0);d.next=head;ListNode before=d;while(true){ListNode end=before;for(int i=0;i<k&&end!=null;i++)end=end.next;if(end==null)break;ListNode cur=before.next,after=end.next,prev=after;while(cur!=after){ListNode nx=cur.next;cur.next=prev;prev=cur;cur=nx;}ListNode old=before.next;before.next=end;before=old;}return d.next;",
+77: "if(k<=1)return head;ListNode d=new ListNode(0);d.next=head;ListNode before=d;while(true){ListNode end=before;for(int i=0;i<k&&end!=null;i++)end=end.next;if(end==null)break;ListNode cur=before.next,groupNext=end.next,prev=groupNext;while(cur!=groupNext){ListNode nx=cur.next;cur.next=prev;prev=cur;cur=nx;}ListNode old=before.next;before.next=end;before=old;}return d.next;",
 78: "int x=0;for(int v:nums)x^=v;return x;",
 79: "int x=0;while(n!=0){x+=n&1;n>>>=1;}return x;"
 },
@@ -58,6 +61,7 @@ CORRECT = {
 75: "int keys[200005],vals[200005],sz=0;int*out=malloc((size_t)operations.size*sizeof(int)),cnt=0;for(int i=0;i<operations.size;i++){int op=operations.data[i].data[0],k=operations.data[i].data[1],j;for(j=0;j<sz&&keys[j]!=k;j++);if(op==1){if(j<sz){for(int z=j;z>0;z--){keys[z]=keys[z-1];vals[z]=vals[z-1];}keys[0]=k;vals[0]=operations.data[i].data[2];}else if(capacity>0){if(sz<capacity)sz++;for(int z=sz-1;z>0;z--){keys[z]=keys[z-1];vals[z]=vals[z-1];}keys[0]=k;vals[0]=operations.data[i].data[2];}}else{if(j==sz)out[cnt++]=-1;else{int v=vals[j];for(int z=j;z>0;z--){keys[z]=keys[z-1];vals[z]=vals[z-1];}keys[0]=k;vals[0]=v;out[cnt++]=v;}}}return (IntArray){out,cnt};",
 76: "if(!lists.size)return NULL;for(int i=1;i<lists.size;i++){ListNode*d=calloc(1,sizeof(ListNode));ListNode*t=d,*a=lists.data[0],*b=lists.data[i];while(a&&b){if(a->val<=b->val){t->next=a;a=a->next;}else{t->next=b;b=b->next;}t=t->next;}t->next=a?a:b;lists.data[0]=d->next;}return lists.data[0];",
 77: "if(k<=1)return head;ListNode d={0,head},*before=&d;while(1){ListNode*end=before;for(int i=0;i<k&&end;i++)end=end->next;if(!end)break;ListNode*cur=before->next,*after=end->next,*prev=after;while(cur!=after){ListNode*nx=cur->next;cur->next=prev;prev=cur;cur=nx;}ListNode*old=before->next;before->next=end;before=old;}return d.next;",
+77: "if(k<=1)return head;ListNode d={0,head},*before=&d;while(1){ListNode*end=before;for(int i=0;i<k&&end;i++)end=end->next;if(!end)break;ListNode*cur=before->next,*groupNext=end->next,*prev=groupNext;while(cur!=groupNext){ListNode*nx=cur->next;cur->next=prev;prev=cur;cur=nx;}ListNode*old=before->next;before->next=end;before=old;}return d.next;",
 78: "int x=0;for(int i=0;i<nums.size;i++)x^=nums.data[i];return x;",
 79: "int c=0;while(n){c+=(n&1u);n>>=1;}return c;"
 }
@@ -68,6 +72,10 @@ WRONG = {
 "python": {70:"        return False",71:"        return",72:"        return head",73:"        return head",74:"        return l1",75:"        return []",76:"        return None",77:"        return head",78:"        return 0",79:"        return 0"},
 "java": {70:"return false;",71:"/* no-op */",72:"return head;",73:"return head;",74:"return l1;",75:"return new int[0];",76:"return null;",77:"return head;",78:"return 0;",79:"return 0;"},
 "c": {70:"return false;",71:"/* no-op */",72:"return head;",73:"return head;",74:"return l1;",75:"return (IntArray){NULL,0};",76:"return NULL;",77:"return head;",78:"return 0;",79:"return 0;"}
+"cpp": {70:"return false;",71:"head=head;",72:"return head;",73:"return nullptr;",74:"return l1;",75:"return {};",76:"return nullptr;",77:"return head;",78:"return 0;",79:"return 0;"},
+"python": {70:"        return False",71:"        head = head",72:"        return head",73:"        return None",74:"        return l1",75:"        return []",76:"        return None",77:"        return head",78:"        return 0",79:"        return 0"},
+"java": {70:"return false;",71:"head=head;",72:"return head;",73:"return null;",74:"return l1;",75:"return new int[0];",76:"return null;",77:"return head;",78:"return 0;",79:"return 0;"},
+"c": {70:"return false;",71:"head=head;",72:"return head;",73:"return NULL;",74:"return l1;",75:"return (IntArray){NULL,0};",76:"return NULL;",77:"return head;",78:"return 0;",79:"return 0;"}
 }
 
 def _candidate_source(language, problem, body):

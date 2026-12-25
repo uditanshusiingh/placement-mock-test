@@ -14,11 +14,13 @@ PY={
 132:"        a=b=0\n        for x in nums: a,b=b,max(b,a+x)\n        return b",
 133:"        n=len(nums)\n        if n==0: return 0\n        if n==1: return nums[0]\n        def linear(a):\n            x=y=0\n            for v in a: x,y=y,max(y,x+v)\n            return y\n        return max(linear(nums[:-1]),linear(nums[1:]))",
 134:"        if not s: return ''\n        t='^#'+'#'.join(s)+'#$'; p=[0]*len(t); center=right=0\n        for i in range(1,len(t)-1):\n            mirror=2*center-i\n            if i<right: p[i]=min(right-i,p[mirror])\n            while t[i+1+p[i]]==t[i-1-p[i]]: p[i]+=1\n            if i+p[i]>right: center=i; right=i+p[i]\n        best=max(range(1,len(t)-1),key=lambda i:p[i]); start=(best-p[best])//2\n        return s[start:start+p[best]]",
+134:"        if not s: return ''\n        t='^#'+'#'.join(s)+'#$'; p=[0]*len(t); center=right=0; best_center=best_len=0\n        for i in range(1,len(t)-1):\n            mirror=2*center-i\n            if i<right: p[i]=min(right-i,p[mirror])\n            while t[i+1+p[i]]==t[i-1-p[i]]: p[i]+=1\n            if i+p[i]>right: center=i; right=i+p[i]\n            if p[i]>best_len: best_center=i; best_len=p[i]\n        start=(best_center-best_len)//2\n        return s[start:start+best_len]",
 135:"        ans=0\n        for i in range(len(s)):\n            for l,r in ((i,i),(i,i+1)):\n                while l>=0 and r<len(s) and s[l]==s[r]: ans+=1; l-=1; r+=1\n        return ans",
 136:"        if not s or s[0]=='0': return 0\n        a,b=1,1\n        for i in range(1,len(s)):\n            cur=0\n            if s[i]!='0': cur+=b\n            v=int(s[i-1:i+1])\n            if 10<=v<=26: cur+=a\n            a,b=b,cur\n        return b",
 137:"        inf=amount+1\n        dp=[0]+[inf]*amount\n        for x in range(1,amount+1):\n            for c in coins:\n                if c<=x: dp[x]=min(dp[x],dp[x-c]+1)\n        return -1 if dp[amount]==inf else dp[amount]",
 138:"        if not nums: return 0\n        hi=lo=ans=nums[0]\n        for x in nums[1:]:\n            if x<0: hi,lo=lo,hi\n            hi=max(x,hi*x); lo=min(x,lo*x); ans=max(ans,hi)\n        return ans",
 139:"        words=set(wordDict); max_len=max((len(w) for w in words),default=0)\n        dp=[False]*(len(s)+1); dp[0]=True\n        for i in range(1,len(s)+1):\n            for j in range(max(0,i-max_len),i):\n                if dp[j] and s[j:i] in words: dp[i]=True; break\n        return dp[-1]"
+139:"        words=set(wordDict); max_len=max((len(w) for w in words),default=0); dp=[False]*(len(s)+1); dp[0]=True\n        for i in range(1,len(s)+1):\n            for j in range(max(0,i-max_len),i):\n                if dp[j] and s[j:i] in words: dp[i]=True; break\n        return dp[-1]"
 }
 CPP_BODY={
 130:"if(n<=2)return n;int a=1,b=2;for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;",
@@ -43,6 +45,7 @@ JAVA_BODY={
 137:"int[]dp=new int[amount+1];Arrays.fill(dp,amount+1);dp[0]=0;for(int x=1;x<=amount;x++)for(int c:coins)if(c<=x)dp[x]=Math.min(dp[x],dp[x-c]+1);return dp[amount]>amount?-1:dp[amount];",
 138:"if(nums.length==0)return 0;int hi=nums[0],lo=nums[0],ans=nums[0];for(int i=1;i<nums.length;i++){int x=nums[i];if(x<0){int t=hi;hi=lo;lo=t;}hi=Math.max(x,hi*x);lo=Math.min(x,lo*x);ans=Math.max(ans,hi);}return ans;",
 139:"Set<String>w=new HashSet<>(wordDict);int max=0;for(String x:w)max=Math.max(max,x.length());boolean[]dp=new boolean[s.length()+1];dp[0]=true;for(int i=1;i<=s.length();i++)for(int j=Math.max(0,i-max);j<i;j++)if(dp[j]&&w.contains(s.substring(j,i))){dp[i]=true;break;}return dp[s.length()];"
+139:"Set<String>w=new HashSet<>(wordDict);int max=0;for(String z:w)max=Math.max(max,z.length());boolean[]dp=new boolean[s.length()+1];dp[0]=true;for(int i=1;i<=s.length();i++)for(int j=Math.max(0,i-max);j<i;j++)if(dp[j]&&w.contains(s.substring(j,i))){dp[i]=true;break;}return dp[s.length()];",
 }
 C_BODY={
 130:"if(n<=2)return n;int a=1,b=2;for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;",
