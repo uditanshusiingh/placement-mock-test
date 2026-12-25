@@ -1,4 +1,5 @@
 name: Advanced reference candidate verification
+# Phase 4 executes every reference candidate against every hidden fixture.
 
 on:
   pull_request:
