@@ -379,7 +379,7 @@ def starter(language: str, problem_index: int) -> str:
         comment_note = "# operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
         c_note = "/* operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order. */\n"
     elif problem_index == 109:
-        cpp_note = "// Input: grid rows are whitespace-separated cells; final line is the target word.\n    "
+        cpp_note = "// Input: row count, column count, compact grid rows, then target word.\n    "
         comment_note = "# Input: grid rows are whitespace-separated cells; final line is the target word.\n    "
         c_note = "/* Input: grid rows are whitespace-separated cells; final line is the target word. */\n"
     elif problem_index == 113:
