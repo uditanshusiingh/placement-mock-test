@@ -58,19 +58,21 @@ def prepare_cases(payload: dict):
     if advanced_practice and practice_problem is None:
         raise RunnerError("Function-based execution is available only in Advanced Coding practice.")
     if practice_problem is not None:
-        if type(practice_problem) is not int or practice_problem < 0:
+        if type(practice_problem) is not int or practice_problem < 0 or practice_problem >= len(runner.PRACTICE_TESTS):
             raise RunnerError("Choose a valid practice problem.")
-        if practice_problem < len(runner.PRACTICE_TESTS):
-            cases = runner.PRACTICE_TESTS[practice_problem]
-        else:
-            raise RunnerError("Preloaded test cases are not available for this problem yet.")
-        visible_count = 1
         if advanced_practice:
             try:
-                from advanced_function_runner import wrap_source
-                source = wrap_source(language, source)
+                from advanced_function_runner import CPP, wrap_source
+                if practice_problem not in CPP:
+                    raise RunnerError("Typed function execution is not available for this problem.")
+                cases = list(runner.PRACTICE_TESTS[practice_problem]) + list(runner.ADVANCED_HIDDEN_TESTS[practice_problem])
+                source = wrap_source(language, source, practice_problem)
             except ValueError as exc:
                 raise RunnerError(str(exc)) from exc
+            visible_count = 1
+        else:
+            cases = list(runner.PRACTICE_TESTS[practice_problem])
+            visible_count = len(cases)
     else:
         problem, mock = payload.get("problem"), payload.get("mock", 0)
         if type(problem) is not int or problem not in (0, 1) or type(mock) is not int or not 0 <= mock <= 9:
