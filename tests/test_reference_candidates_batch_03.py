@@ -95,7 +95,7 @@ def _execute(language, problem, source):
     capture = _Capture()
     Handler.run_solution(capture, language, problem, source,
                          [(c["input"], c["output"]) for c in BANK[problem]],
-                         visible_count=(len(BANK[problem]) if problem == 24 else 0), submit_mode=True)
+                         visible_count=0, submit_mode=True)
     if capture.status != 200:
         raise AssertionError((language, problem, capture.status, capture.payload))
     return capture.payload
