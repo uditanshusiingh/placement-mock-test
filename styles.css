@@ -2914,3 +2914,101 @@ html{scroll-padding-top:0}
 .snapshot-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.snapshot-metric{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.snapshot-metric small{display:block;min-height:30px;color:var(--muted);font-size:11px;line-height:1.4}.snapshot-metric b{display:block;margin-top:5px;color:var(--accent);font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}
 .snapshot-trend{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.snapshot-trend-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.snapshot-trend-heading>div{display:grid;gap:3px}.snapshot-trend-heading b{font-size:13px}.snapshot-trend-heading small,.snapshot-trend-heading>span{color:var(--muted);font-size:11px}.snapshot-trend-chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;min-height:132px;padding:14px 8px 0}.snapshot-trend-item{display:grid;grid-template-rows:88px auto auto;justify-items:center;align-items:end;gap:5px;min-width:0}.snapshot-trend-bar-wrap{display:flex;align-items:flex-end;width:min(100%,34px);height:88px;border-radius:7px 7px 3px 3px;background:var(--bg);overflow:hidden}.snapshot-trend-bar-wrap i{display:block;width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),#5d8fca)}.snapshot-trend-item>b{font-size:11px;color:var(--fg);font-variant-numeric:tabular-nums}.snapshot-trend-item>small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:10px}.snapshot-empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:700px){.snapshot-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.snapshot-heading{flex-direction:column}.snapshot-period{white-space:normal}.performance-snapshot{padding:16px}.snapshot-trend-chart{gap:7px}}
+
+
+/* ==========================================================
+   Final visual system polish — homepage, learning and results
+   Keep the original CBT exam-attempt interface unchanged.
+   ========================================================== */
+:root{
+  --font-ui:"Inter","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius-card:16px;
+  --radius-control:10px;
+  --surface-soft:#f5f7fb;
+  --shadow-card:0 8px 24px rgba(25,42,70,.07);
+  --shadow-hover:0 14px 30px rgba(25,42,70,.12);
+  --motion-ui:180ms;
+}
+:root[data-theme=dark]{
+  --surface-soft:#202b39;
+  --shadow-card:0 8px 24px rgba(0,0,0,.18);
+  --shadow-hover:0 14px 30px rgba(0,0,0,.28);
+}
+/* Typography is shared across the platform; CBT question geometry is untouched. */
+body{font-family:var(--font-ui)}
+button,input,select,textarea{font-family:var(--font-ui)}
+.home-header,.premium-dashboard,.platform-panel,.hub-heading,
+.tracker,.attempt-history,.result-content,.formula-guide{
+  font-family:var(--font-ui);
+}
+/* Consistent surfaces for dashboard and learning cards. */
+.premium-feature,.platform-panel,.hub-metric,.hub-tool-card,
+.hub-adaptive-grid>article,.tracker-stats>div,.attempt-history-item,
+.result-card,.result-section,.formula-grid details,.warmup-grid details{
+  border-radius:var(--radius-card);
+  box-shadow:var(--shadow-card);
+}
+.premium-feature,.platform-panel,.hub-metric,.hub-tool-card,
+.hub-adaptive-grid>article,.tracker-stats>div,.result-card{
+  transition:transform var(--motion-ui) ease,border-color var(--motion-ui) ease,
+    box-shadow var(--motion-ui) ease,background-color var(--motion-ui) ease;
+}
+@media(hover:hover){
+  .premium-feature:hover,.hub-tool-card:hover,.hub-adaptive-grid>article:hover,
+  .tracker-stats>div:hover,.result-card:hover,.formula-grid details:hover,
+  .warmup-grid details:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent);
+    box-shadow:var(--shadow-hover);
+  }
+}
+/* Clear primary/secondary button hierarchy outside the exam attempt shell. */
+body:not(:has(.cbt-exam-shell)) button,
+body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
+  border-radius:var(--radius-control);
+}
+.premium-action,.hub-primary,.premium-goal-form button,
+.practice-setting-grid button,.tracker-history-link button{
+  border-radius:var(--radius-control);
+  font-weight:650;
+  transition:transform var(--motion-ui) ease,box-shadow var(--motion-ui) ease,filter var(--motion-ui) ease;
+}
+.premium-action,.hub-primary,.premium-goal-form button{
+  box-shadow:0 4px 12px rgba(49,82,150,.16);
+}
+.premium-action:hover,.hub-primary:hover,.premium-goal-form button:hover{
+  filter:brightness(1.06);
+  box-shadow:0 7px 16px rgba(49,82,150,.2);
+}
+/* Smooth progress movement across dashboard and learning widgets. */
+.platform-progress i,.continue-progress-track i,.daily-goal-ring,
+.practice-setting-progress i,.result-progress i{
+  transition:width 420ms cubic-bezier(.2,.75,.25,1),background-color var(--motion-ui) ease;
+}
+/* Icon artwork follows one consistent visual baseline. */
+.premium-feature svg,.platform-panel svg,.hub-tool-card svg,
+.premium-quick-actions svg{
+  flex-shrink:0;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+/* Subtle surfaces retain readable contrast in both themes. */
+:root[data-theme=light] .premium-feature,
+:root[data-theme=light] .platform-panel,
+:root[data-theme=light] .hub-metric{background:linear-gradient(145deg,#fff,#f8faff)}
+:root[data-theme=dark] .premium-feature,
+:root[data-theme=dark] .platform-panel,
+:root[data-theme=dark] .hub-metric{background:linear-gradient(145deg,#1b2634,#202d3c)}
+@media(max-width:760px){
+  .premium-dashboard{padding-inline:12px}
+  .premium-feature-grid{gap:12px}
+  .premium-feature{padding:15px}
+  .premium-quick-actions{align-items:stretch;flex-direction:column}
+  .premium-action-row{width:100%}
+  .premium-action-row button{flex:1 1 140px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .premium-feature,.platform-panel,.hub-metric,.hub-tool-card,
+  .hub-adaptive-grid>article,.tracker-stats>div,.result-card,
+  .platform-progress i,.continue-progress-track i{transition:none!important}
+}
