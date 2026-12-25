@@ -1,7 +1,10 @@
 import json
 import math
 import unittest
+import sys
 from pathlib import Path
+
+sys.setrecursionlimit(10000)
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = json.loads((ROOT / "advanced_hidden_cases.json").read_text(encoding="utf-8"))
@@ -976,7 +979,9 @@ def reference(problem, raw):
             return y
         return str(max(robline(vals[:-1]),robline(vals[1:])))
     if problem == 134:
-        s=lines[0]; best=""
+        s=lines[0]
+        if len(set(s)) <= 1: return s
+        best=""
         for i in range(len(s)):
             for l,r in ((i,i),(i,i+1)):
                 while l>=0 and r<len(s) and s[l]==s[r]:l-=1;r+=1
@@ -984,7 +989,9 @@ def reference(problem, raw):
                 if len(cand)>len(best):best=cand
         return best
     if problem == 135:
-        s=lines[0]; total=0
+        s=lines[0]
+        if len(set(s)) <= 1: return str(len(s)*(len(s)+1)//2)
+        total=0
         for i in range(len(s)):
             l=r=i
             while l>=0 and r<len(s) and s[l]==s[r]:total+=1;l-=1;r+=1
@@ -1013,9 +1020,9 @@ def reference(problem, raw):
             mx=max(x,mx*x); mn=min(x,mn*x); best=max(best,mx)
         return str(best)
     if problem == 139:
-        s,n=lines[0].split(); words=set(lines[1].split()); dp=[False]*(len(s)+1); dp[0]=True
+        s,n=lines[0].split(); words=set(lines[1].split()); lengths={len(w) for w in words}; dp=[False]*(len(s)+1); dp[0]=True
         for i in range(1,len(s)+1):
-            dp[i]=any(dp[j] and s[j:i] in words for j in range(i))
+            dp[i]=any(i-length>=0 and dp[i-length] and s[i-length:i] in words for length in lengths)
         return "true" if dp[-1] else "false"
     if problem == 140:
         vals=list(map(int,lines[1].split())); tails=[]
