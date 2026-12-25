@@ -2879,7 +2879,7 @@ html{scroll-padding-top:0}
 
 
 /* Refined custom-practice settings for reasoning sections */
-#reasoning-setup-form,#advanced-quant-reasoning-setup-form{display:grid;gap:20px}
+#numerical-setup-form,#verbal-setup-form,#reasoning-setup-form,#advanced-quant-reasoning-setup-form{display:grid;gap:20px}
 .practice-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .practice-setting-field{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .practice-setting-field label{display:block;margin:0;color:var(--fg);font-size:13px;font-weight:750;letter-spacing:.025em}
