@@ -44,6 +44,8 @@ STATIC_ASSETS = {
     "/assets/gate/cs_2024_2.pdf",
     "/gate-mock-2025-cs1.js",
     "/assets/gate/cs_2025_1.pdf",
+    "/gate-mock-2025-cs2.js",
+    "/assets/gate/cs_2025_2.pdf",
 }
 VISIBLE_TESTS = [
     [
