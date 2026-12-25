@@ -168,7 +168,7 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.largestRectan
 int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxProfit(a);
 '''),
 52: ("int lengthOfLongestSubstring(string s)", r'''
-string s;getline(cin,s);Solution x;cout<<x.lengthOfLongestSubstring(s);
+string s;getline(cin,s);if(!s.empty()&&all_of(s.begin(),s.end(),[](unsigned char ch){return isdigit(ch);})){string rest;if(getline(cin,rest)&&rest.size()==(size_t)stoull(s))s=rest;}Solution x;cout<<x.lengthOfLongestSubstring(s);
 '''),
 53: ("int characterReplacement(string s, int k)", r'''
 string s;getline(cin,s);int k;cin>>k;Solution x;cout<<x.characterReplacement(s,k);
@@ -531,7 +531,7 @@ PYTHON_DRIVERS = {
 49: 'v=list(map(int,data.split())); n,target=v[:2]; p=v[2:2+n]; s=v[2+n:2+2*n]; out=str(sol.carFleet(target,p,s))',
 50: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.largestRectangleArea(v[1:1+n]))',
 51: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.maxProfit(v[1:1+n]))',
-52: 's=data.rstrip("\\n"); out=str(sol.lengthOfLongestSubstring(s))',
+52: 'lines=data.splitlines(); s=lines[0] if lines else ""; s=lines[1] if len(lines)>1 and lines[0].isdigit() and len(lines[1])==int(lines[0]) else s; out=str(sol.lengthOfLongestSubstring(s))',
 53: 'lines=data.splitlines(); s=lines[0] if lines else ""; k=int(lines[1]); out=str(sol.characterReplacement(s,k))',
 54: 'lines=data.splitlines(); s1,s2=lines[:2]; out="true" if sol.checkInclusion(s1,s2) else "false"',
 55: 'lines=data.splitlines(); s,t=lines[:2]; out=sol.minWindow(s,t)',
@@ -702,7 +702,7 @@ JAVA_DRIVERS = {
 49:'int n=sc.nextInt(),target=sc.nextInt();int[]p=new int[n],s=new int[n];for(int i=0;i<n;i++)p[i]=sc.nextInt();for(int i=0;i<n;i++)s[i]=sc.nextInt();System.out.print(sol.carFleet(target,p,s));',
 50:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.largestRectangleArea(a));',
 51:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.maxProfit(a));',
-52:'String s=sc.nextLine();System.out.print(sol.lengthOfLongestSubstring(s));',
+52:'String s=sc.nextLine();if(s.matches("\\\\d+")&&sc.hasNextLine()){String rest=sc.nextLine();if(rest.length()==Integer.parseInt(s))s=rest;}System.out.print(sol.lengthOfLongestSubstring(s));',
 53:'String s=sc.nextLine();int k=sc.nextInt();System.out.print(sol.characterReplacement(s,k));',
 54:'String s1=sc.nextLine(),s2=sc.nextLine();System.out.print(sol.checkInclusion(s1,s2)?"true":"false");',
 55:'String s=sc.nextLine(),t=sc.nextLine();System.out.print(sol.minWindow(s,t));',
@@ -877,7 +877,7 @@ C_DRIVERS = {
 49:'int n,target;scanf("%d%d",&n,&target);IntArray p=read_ints(n),s=read_ints(n);printf("%d",carFleet(target,p,s));',
 50:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%lld",largestRectangleArea(a));',
 51:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",maxProfit(a));',
-52:'char *s=read_line();printf("%d",lengthOfLongestSubstring(s));',
+52:'char *s=read_line();if(s&&*s&&strspn(s,"0123456789")==strlen(s)){char *rest=read_line();if(rest&&strlen(rest)==(size_t)strtoul(s,NULL,10))s=rest;}printf("%d",lengthOfLongestSubstring(s));',
 53:'char *s=dupstr(read_line());int k;scanf("%d",&k);printf("%d",characterReplacement(s,k));',
 54:'char *s1=dupstr(read_line()),*s2=dupstr(read_line());printf("%s",checkInclusion(s1,s2)?"true":"false");',
 55:'char *s=dupstr(read_line()),*t=dupstr(read_line());char *r=minWindow(s,t);printf("%s",r?r:"");',
