@@ -558,7 +558,7 @@ PYTHON_DRIVERS = {
 114: 'lines=data.splitlines(); n=int(lines[0]); ops=[line.split() for line in lines[1:n+1]]; out="\\n".join(sol.wordDictionary(ops))',
 115: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; w=int(lines[2+m]); words=lines[3+m:3+m+w]; out="\\n".join(sol.findWords(board,words))',
 116: 'lines=data.split(); m,n=map(int,lines[:2]); grid=[list(row) for row in lines[2:2+m]]; out=str(sol.numIslands(grid))',
-117: 'lines=data.splitlines(); n=int(lines[0]); rows=[list(map(int,lines[i+1].split())) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={}; q=[root] if root else []; copies[root.val]=root if root else None; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
+117: 'lines=data.splitlines(); n=int(lines[0]); rows=[list(map(int,lines[i+1].split())) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1][1:]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={}; q=[root] if root else []; copies[root.val]=root if root else None; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
 
 }
 
