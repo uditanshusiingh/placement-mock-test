@@ -3344,3 +3344,41 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
     border-radius:16px;
   }
 }
+
+/* Match every standalone homepage section to the hero width */
+#app>.records-section-wrap,
+#app>.test-structure-section,
+#app>.placement-practice-section,
+#app>.home-resource-drawer,
+#app>#learning-hub,
+#app>.premium-dashboard-head,
+#app>.continue-feature,
+#app>.premium-quick-actions{
+  box-sizing:border-box;
+  width:min(calc(100% - 64px),1480px)!important;
+  max-width:1480px;
+}
+@media(max-width:760px){
+  #app>.records-section-wrap,
+  #app>.test-structure-section,
+  #app>.placement-practice-section,
+  #app>.home-resource-drawer,
+  #app>#learning-hub,
+  #app>.premium-dashboard-head,
+  #app>.continue-feature,
+  #app>.premium-quick-actions{
+    width:calc(100% - 28px)!important;
+  }
+}
+@media(max-width:520px){
+  #app>.records-section-wrap,
+  #app>.test-structure-section,
+  #app>.placement-practice-section,
+  #app>.home-resource-drawer,
+  #app>#learning-hub,
+  #app>.premium-dashboard-head,
+  #app>.continue-feature,
+  #app>.premium-quick-actions{
+    width:calc(100% - 20px)!important;
+  }
+}
