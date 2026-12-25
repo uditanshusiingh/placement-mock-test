@@ -43,7 +43,7 @@ CORRECT = {
 "java": {
 20: "Deque<Character> st=new ArrayDeque<>();for(char c:s.toCharArray()){if(c=='('||c=='['||c=='{')st.push(c);else{if(st.isEmpty())return false;char o=st.pop();if(!((o=='('&&c==')')||(o=='['&&c==']')||(o=='{'&&c=='}')))return false;}}return st.isEmpty();",
 21: "Map<Character,Integer> v=Map.of('I',1,'V',5,'X',10,'L',50,'C',100,'D',500,'M',1000);int total=0;for(int i=0;i<s.length();i++){int x=v.get(s.charAt(i));if(i+1<s.length()&&x<v.get(s.charAt(i+1)))total-=x;else total+=x;}return total;",
-22: "int lo=0,hi=nums.length;while(lo<hi){int mid=lo+(hi-lo)/2;if(nums[mid]<target)lo=mid+1;else hi=mid;}return lo;",
+22: "int lo=0,hi=nums.length;while(lo<hi){int mid=lo+(hi-lo)/2;if(nums[mid]<target)lo=mid+1;else hi=mid;}return lo+1;",
 23: "int[]a=nums.clone();int swaps=0;for(int i=0;i<a.length;i++){boolean changed=false;for(int j=0;j+1<a.length-i;j++)if(a[j]>a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;swaps++;changed=true;}if(!changed)break;}return swaps;",
 24: "if(strs.isEmpty())return \"\";String p=strs.get(0);for(int i=1;i<strs.size();i++){int j=0;while(j<p.length()&&j<strs.get(i).length()&&p.charAt(j)==strs.get(i).charAt(j))j++;p=p.substring(0,j);}return p;",
 25: "Map<Integer,Integer>seen=new HashMap<>();for(int i=0;i<nums.length;i++){int x=nums[i];if(seen.containsKey(target-x))return new int[]{seen.get(target-x),i};seen.putIfAbsent(x,i);}return new int[0];",
