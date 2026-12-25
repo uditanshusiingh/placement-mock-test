@@ -1068,7 +1068,7 @@ def reference(problem, raw):
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
-    def test_every_fixture_for_first_25_problems_matches_reference(self):
+    def test_every_fixture_for_all_145_problems_matches_reference(self):
         for problem in range(145):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
@@ -1076,7 +1076,7 @@ class HiddenFixtureReferenceTests(unittest.TestCase):
                     self.assertEqual(reference(problem, case["input"]), case["output"])
 
     def test_fixture_categories_and_size_limits(self):
-        for problem in range(116):
+        for problem in range(145):
             kinds = {case.get("kind") for case in BANK[problem]}
             self.assertTrue(kinds, f"problem {problem} has no classified fixture")
             for case in BANK[problem]:
