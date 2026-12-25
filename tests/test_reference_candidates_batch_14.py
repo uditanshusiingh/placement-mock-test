@@ -10,8 +10,7 @@ LANGUAGES=("c","cpp","java","python")
 
 PY={
 130:"        if n<=2: return n\n        a,b=1,2\n        for _ in range(3,n+1): a,b=b,a+b\n        return b",
-131:"        n=len(cost)\n        if n<=1: return 0
-        if n==2: return min(cost)\n        a,b=cost[0],cost[1]\n        for i in range(2,n): a,b=b,cost[i]+min(a,b)\n        return min(a,b)",
+131:"""        n=len(cost)\n        if n<=1: return 0\n        if n==2: return min(cost)\n        a,b=cost[0],cost[1]\n        for i in range(2,n): a,b=b,cost[i]+min(a,b)\n        return min(a,b)""",
 132:"        a=b=0\n        for x in nums: a,b=b,max(b,a+x)\n        return b",
 133:"        n=len(nums)\n        if n==0: return 0\n        if n==1: return nums[0]\n        def linear(a):\n            x=y=0\n            for v in a: x,y=y,max(y,x+v)\n            return y\n        return max(linear(nums[:-1]),linear(nums[1:]))",
 134:"        if not s: return ''\n        best=s[0]\n        for i in range(len(s)):\n            for l,r in ((i,i),(i,i+1)):\n                while l>=0 and r<len(s) and s[l]==s[r]:\n                    if r-l+1>len(best): best=s[l:r+1]\n                    l-=1; r+=1\n        return best",
