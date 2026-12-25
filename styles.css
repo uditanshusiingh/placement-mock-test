@@ -2792,3 +2792,161 @@ aside{padding:18px}
   .result-actions button{transition:none}
   .result-actions button:hover{transform:none}
 }
+
+
+/* Unified visual system — global presentation-only layer.
+   Existing page structure, controls, event handlers and application logic remain untouched. */
+:root{
+  color-scheme:light;
+  --bg:#f4f6fc;
+  --fg:#182238;
+  --bar:#172554;
+  --side:#edf0fa;
+  --surface:#ffffff;
+  --line:#dce2f0;
+  --muted:#66728a;
+  --accent:#5147d9;
+  --ok:#16865e;
+  --no:#d34d61;
+  --mk:#7656c9;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:40px;
+  --space-8:48px;
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:18px;
+  --radius-xl:24px;
+  --shadow-card:0 5px 18px rgba(25,36,79,.055);
+  --shadow-raised:0 14px 34px rgba(25,36,79,.11);
+  --motion-fast:150ms;
+  --motion-normal:180ms;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f4f6fc;--fg:#182238;--bar:#172554;--side:#edf0fa;
+  --surface:#fff;--line:#dce2f0;--muted:#66728a;--accent:#5147d9;
+  --ok:#16865e;--no:#d34d61;--mk:#7656c9;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#080f20;--fg:#e8edfb;--bar:#101b3d;--side:#131e35;
+  --surface:#101a2e;--line:#293957;--muted:#a5b2ca;--accent:#9b91ff;
+  --ok:#42c99a;--no:#ff7e8b;--mk:#b49aff;
+  --shadow-card:0 7px 22px rgba(0,0,0,.19);
+  --shadow-raised:0 16px 38px rgba(0,0,0,.32);
+}
+html{scrollbar-color:rgba(105,119,153,.55) transparent;scrollbar-width:thin}
+body{
+  font-family:"Inter","Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-optical-sizing:auto;
+  font-kerning:normal;
+  text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(ellipse at 7% 4%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 34rem),
+    radial-gradient(ellipse at 94% 27%,rgba(105,91,205,.055),transparent 32rem),
+    var(--bg);
+}
+:root[data-theme=dark] body{
+  background:
+    radial-gradient(ellipse at 7% 4%,rgba(113,103,230,.12),transparent 34rem),
+    radial-gradient(ellipse at 94% 27%,rgba(73,105,181,.09),transparent 32rem),
+    var(--bg);
+}
+/* Replace decorative emoji wallpaper with restrained abstract brand shapes. */
+body::before,body::after{
+  display:block;content:"";width:clamp(180px,24vw,340px);height:clamp(180px,24vw,340px);
+  border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);
+  border-radius:42% 58% 63% 37% / 44% 42% 58% 56%;
+  opacity:.48;filter:none;
+  background:
+    radial-gradient(circle at 34% 32%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 66%),
+    linear-gradient(145deg,color-mix(in srgb,var(--accent) 4%,transparent),transparent 70%);
+}
+body::before{content:"";top:13%;right:-110px;transform:rotate(14deg)}
+body::after{content:"";left:-120px;bottom:7%;transform:rotate(-17deg)}
+:root[data-theme=dark] body::before,:root[data-theme=dark] body::after{opacity:.42}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none!important}
+}
+header{
+  background:rgba(23,37,84,.96);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  box-shadow:0 6px 22px rgba(10,20,54,.12);
+}
+:root[data-theme=dark] header{
+  background:rgba(10,18,43,.96);
+  border-bottom-color:rgba(156,146,255,.12);
+}
+button{
+  min-height:40px;
+  border-radius:var(--radius-md);
+  font-weight:650;
+  letter-spacing:.05px;
+  transition:transform var(--motion-normal) ease,box-shadow var(--motion-normal) ease,
+    background-color var(--motion-normal) ease,border-color var(--motion-normal) ease,color var(--motion-normal) ease;
+}
+button.p{
+  background:linear-gradient(135deg,#5147d9,#3934a8);
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 5px 14px rgba(81,71,217,.2);
+}
+button.p:hover{background:linear-gradient(135deg,#6259e8,#4842bd);box-shadow:0 8px 20px rgba(81,71,217,.26)}
+button:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line))}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 42%,transparent);outline-offset:2px;
+}
+input,select,textarea{
+  border-radius:var(--radius-sm);
+  border-color:var(--line);
+  background:var(--surface);
+  color:var(--fg);
+}
+.mock-test-section,.tracker,.formula-guide,.box,.results,
+.mock-card,.result-card,.result-section,.review-item,
+.practice-editor-panel,.practice-editor-shell .leetcode-problem-panel,
+.cbt-exam-shell .coding-problem-panel,.cbt-exam-shell .coding-workspace{
+  border-radius:var(--radius-lg);
+}
+.mock-test-section,.tracker,.formula-guide,.mock-card,.result-card,
+.result-section,.review-item,.practice-editor-panel{
+  box-shadow:var(--shadow-card);
+}
+.mock-card,.result-card,.tracker-stats>div,.formula-grid details,
+.result-section,.review-item,.practice-editor-panel,
+.cbt-exam-shell .coding-problem-panel,.cbt-exam-shell .coding-workspace{
+  transition:transform var(--motion-normal) ease,border-color var(--motion-normal) ease,
+    box-shadow var(--motion-normal) ease,background-color var(--motion-normal) ease;
+}
+.mock-card:hover,.result-card:hover,.tracker-stats>div:hover,
+.formula-grid details:hover{box-shadow:var(--shadow-raised)}
+/* Shared 8px rhythm for common component groups. */
+.mock-list,.result-content,.result-insight-grid,.result-strength-grid,
+.practice-editor-grid,.coding-layout{gap:var(--space-3)}
+.result-actions,.row,.language-tabs{gap:var(--space-2)}
+.mock-test-section,.tracker,.formula-guide{padding:var(--space-5)}
+/* Keep scrollbars visible and usable, but visually quiet. */
+*{scrollbar-width:thin;scrollbar-color:rgba(111,126,160,.48) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{
+  background:rgba(111,126,160,.42);border:2px solid transparent;border-radius:99px;background-clip:padding-box;
+}
+*::-webkit-scrollbar-thumb:hover{background:rgba(111,126,160,.68);border:2px solid transparent;background-clip:padding-box}
+.tabs::-webkit-scrollbar{display:none}
+/* Normalize any existing SVG icon artwork without replacing icon content. */
+svg:not(.question-image svg){
+  stroke-linecap:round;stroke-linejoin:round;
+}
+@media(hover:hover){
+  button:not(:disabled):hover{transform:translateY(-1px)}
+}
+button:active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}
+}
