@@ -1713,7 +1713,7 @@ const ADVANCED_QUANT_REASONING_QUESTION_POOL = (() => {
  ];
  const seenQuestions = new Set();
  return sources.flat().filter(q => {
-  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   if (!key || seenQuestions.has(key)) return false;
   seenQuestions.add(key);
   return true;
@@ -1727,7 +1727,7 @@ const REASONING_QUESTION_POOL = (() => {
  ];
  const seenQuestions = new Set();
  return sources.flat().filter(q => {
-  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   if (!key || seenQuestions.has(key)) return false;
   seenQuestions.add(key);
   return true;
