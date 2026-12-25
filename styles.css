@@ -2165,3 +2165,492 @@ aside{padding:18px}
 @media(prefers-reduced-motion:reduce){
  .cbt-exam-shell *{transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Premium dark IDE workspace — presentation-only styles for both coding flows. */
+.cbt-exam-shell .coding-layout{
+  display:grid;
+  grid-template-columns:minmax(290px,.82fr) minmax(0,1.45fr);
+  align-items:start;
+  gap:16px;
+  padding:16px clamp(14px,2vw,24px) 24px;
+  background:#0b1220;
+}
+.cbt-exam-shell .coding-problem-panel,
+.cbt-exam-shell .coding-workspace{
+  min-width:0;
+  padding:18px;
+  border:1px solid #263851;
+  border-radius:15px;
+  background:#111c2e;
+  color:#e5edf8;
+  box-shadow:0 14px 34px #02081335;
+}
+.cbt-exam-shell .coding-problem-panel{
+  position:sticky;
+  top:12px;
+  max-height:calc(100vh - 24px);
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#405a78 transparent;
+}
+.cbt-exam-shell .coding-problem-panel h3{
+  margin:0 0 12px;
+  color:#f0f6ff;
+  font-size:19px;
+  line-height:1.4;
+  letter-spacing:-.3px;
+}
+.cbt-exam-shell .coding-problem-panel h4{
+  margin:22px 0 10px;
+  color:#9bcfff;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+.cbt-exam-shell .coding-problem{
+  padding:15px;
+  border:1px solid #2b4563;
+  border-left:3px solid #61b4f4;
+  border-radius:11px;
+  background:#14243a;
+  color:#cbd9e9;
+  font-size:13px;
+  line-height:1.8;
+}
+.cbt-exam-shell .test-cases{
+  overflow:hidden;
+  border:1px solid #2b405b;
+  border-radius:11px;
+  background:#101c2e;
+  color:#d4e1f0;
+}
+.cbt-exam-shell .test-cases th{
+  padding:10px 12px;
+  background:#1a2c44;
+  color:#a9cbed;
+  font-size:10px;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+.cbt-exam-shell .test-cases td{
+  padding:10px 12px;
+  border-top:1px solid #263851;
+  font-size:12px;
+  vertical-align:top;
+}
+.cbt-exam-shell .test-cases pre{
+  margin:0;
+  color:#dbe8f7;
+  font:12px/1.6 "Cascadia Code",Consolas,monospace;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.cbt-exam-shell .coding-workspace{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+}
+.cbt-exam-shell .coding-font-toolbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:38px;
+  padding:0 2px;
+  color:#dce8f7;
+}
+.cbt-exam-shell .coding-font-toolbar b{
+  margin-right:auto;
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.3px;
+}
+.cbt-exam-shell .coding-font-value{
+  min-width:42px;
+  color:#91a8c3;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+}
+.cbt-exam-shell .coding-font-toolbar button{
+  min-width:34px;height:32px;
+  border:1px solid #344b68;
+  border-radius:8px;
+  background:#1a2b42;
+  color:#cde3f8;
+  font-size:12px;
+  font-weight:850;
+  cursor:pointer;
+}
+.cbt-exam-shell .coding-font-toolbar button:hover{background:#254363;border-color:#5b91c0}
+.cbt-exam-shell .coding-workspace .language-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:5px;
+  border:1px solid #293d57;
+  border-radius:10px;
+  background:#0d192a;
+}
+.cbt-exam-shell .coding-workspace .language-tabs button{
+  min-width:62px;
+  padding:8px 13px;
+  border:1px solid transparent;
+  border-radius:7px;
+  background:transparent;
+  color:#9fb1c7;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+}
+.cbt-exam-shell .coding-workspace .language-tabs button.selected{
+  border-color:#3d75a4;
+  background:#1b3b5a;
+  color:#e2f2ff;
+}
+.cbt-exam-shell .coding-workspace .monaco-editor-host{
+  height:min(58vh,650px);
+  min-height:390px;
+  border:1px solid #304965;
+  border-radius:11px;
+  background:#0d1726;
+  overflow:hidden;
+  box-shadow:0 10px 28px #02081345;
+}
+.cbt-exam-shell .coding-workspace .row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0;
+}
+.cbt-exam-shell .coding-workspace .row button{
+  min-height:40px;
+  padding:9px 16px;
+  border:1px solid #344b68;
+  border-radius:9px;
+  background:#1a2b42;
+  color:#d2e0ef;
+  font-size:11px;
+  font-weight:850;
+  cursor:pointer;
+}
+.cbt-exam-shell .coding-workspace .row #run-code{
+  border-color:#2ca77d;
+  background:linear-gradient(110deg,#36bd8c,#239b76);
+  color:#061c17;
+  box-shadow:0 6px 16px #2db48624;
+}
+.cbt-exam-shell .coding-workspace .row #reset-code{
+  background:#17263b;
+  color:#b9c9dc;
+}
+.cbt-exam-shell .coding-workspace .row button:disabled{opacity:.45;cursor:not-allowed}
+.cbt-exam-shell #run-results,
+.practice-editor-shell #practice-results{
+  min-width:0;
+  padding:14px;
+  border:1px solid #2b405b;
+  border-radius:12px;
+  background:#0e192a;
+  color:#dce7f5;
+  font-size:12px;
+  line-height:1.65;
+}
+.cbt-exam-shell #run-results:empty,
+.practice-editor-shell #practice-results:empty{display:none}
+.cbt-exam-shell #run-results h4,
+.practice-editor-shell #practice-results h4{
+  margin:0 0 12px;
+  color:#eaf3ff;
+  font-size:13px;
+}
+.cbt-exam-shell #run-results .review-item,
+.practice-editor-shell #practice-results .review-item{
+  margin:8px 0;
+  padding:11px 12px;
+  border:1px solid #30445d;
+  border-radius:10px;
+  background:#14243a;
+  color:#dce7f5;
+}
+.cbt-exam-shell #run-results .review-item.correct,
+.practice-editor-shell #practice-results .review-item.correct{
+  border-color:#287c63;
+  background:#102c2a;
+}
+.cbt-exam-shell #run-results .review-item.wrong,
+.practice-editor-shell #practice-results .review-item.wrong{
+  border-color:#8d4b50;
+  background:#321f2b;
+}
+.cbt-exam-shell #run-results pre,
+.practice-editor-shell #practice-results pre{
+  max-width:100%;
+  overflow:auto;
+  padding:10px;
+  border-radius:8px;
+  background:#0a1422;
+  color:#c9d9ec;
+  font:11px/1.6 "Cascadia Code",Consolas,monospace;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+/* Standalone Advanced Coding Practice IDE */
+.practice-editor-shell{
+  width:min(100% - 36px,1560px);
+  margin:18px auto 34px;
+  color:#e5edf8;
+}
+.practice-editor-shell .practice-editor-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 15px;
+  border:1px solid #293e58;
+  border-radius:13px;
+  background:#101c2e;
+  box-shadow:0 10px 28px #0208132c;
+}
+.practice-editor-shell #practice-back{
+  min-height:38px;
+  padding:8px 13px;
+  border:1px solid #344b68;
+  border-radius:9px;
+  background:#1a2b42;
+  color:#cbd9e9;
+  font-size:11px;
+  font-weight:800;
+}
+.practice-editor-shell .practice-timer-controls{
+  gap:8px;
+  padding:0;
+  color:#9fb2c9;
+  font-size:11px;
+}
+.practice-editor-shell .practice-timer-controls input,
+.practice-editor-shell .practice-timer-controls #practice-timer-display{
+  min-height:36px;
+  border:1px solid #344b68;
+  border-radius:8px;
+  background:#0d192a;
+  color:#e4effc;
+  font-variant-numeric:tabular-nums;
+}
+.practice-editor-shell .practice-timer-controls button{
+  min-height:36px;
+  border:1px solid #344b68;
+  border-radius:8px;
+  background:#1a2b42;
+  color:#cbd9e9;
+  font-size:11px;
+  font-weight:800;
+}
+.practice-editor-shell .practice-timer-controls #practice-timer-start{
+  border-color:#2ca77d;
+  background:#1b604d;
+  color:#d8fff0;
+}
+.practice-editor-shell .practice-editor-grid{
+  display:grid;
+  grid-template-columns:minmax(290px,.82fr) minmax(0,1.45fr);
+  align-items:start;
+  gap:15px;
+  margin-top:15px;
+}
+.practice-editor-shell .practice-editor-panel{
+  min-width:0;
+  padding:19px;
+  border:1px solid #293e58;
+  border-radius:15px;
+  background:#111c2e;
+  color:#dbe6f4;
+  box-shadow:0 14px 34px #02081330;
+}
+.practice-editor-shell .leetcode-problem-panel{
+  position:sticky;
+  top:12px;
+  max-height:calc(100vh - 24px);
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#405a78 transparent;
+}
+.practice-editor-shell .practice-editor-panel h2{
+  margin:5px 0 14px;
+  color:#f0f6ff;
+  font-size:20px;
+  letter-spacing:-.4px;
+}
+.practice-editor-shell .practice-editor-panel h3{
+  margin:20px 0 8px;
+  color:#9bcfff;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.practice-editor-shell .practice-editor-panel p{
+  color:#bdcde0;
+  font-size:13px;
+  line-height:1.8;
+}
+.practice-editor-shell .practice-editor-note{
+  padding:11px 13px;
+  border:1px solid #2b4563;
+  border-left:3px solid #5ba9e8;
+  border-radius:9px;
+  background:#14243a;
+  color:#bcd0e7;
+}
+.practice-editor-shell .leetcode-example{
+  margin:10px 0;
+  padding:12px;
+  border:1px solid #2b405b;
+  border-radius:10px;
+  background:#14243a;
+}
+.practice-editor-shell .leetcode-example h4{
+  margin:0 0 8px;
+  color:#9bcfff;
+  font-size:11px;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+.practice-editor-shell .leetcode-example pre{
+  padding:9px;
+  border-radius:7px;
+  background:#0c1727;
+  color:#d7e7f8;
+  font:11px/1.6 "Cascadia Code",Consolas,monospace;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.practice-editor-shell .leetcode-constraints{padding-left:20px;color:#bdcde0;font-size:12px;line-height:1.8}
+.practice-editor-shell .leetcode-reveal{
+  margin:12px 0;
+  padding:12px;
+  border:1px solid #30455f;
+  border-radius:10px;
+  background:#14243a;
+  color:#cbd9e9;
+}
+.practice-editor-shell .leetcode-reveal summary{
+  color:#b8d9f8;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.practice-editor-shell .practice-editor-panel .language-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:12px 0;
+  padding:5px;
+  border:1px solid #293e58;
+  border-radius:10px;
+  background:#0d192a;
+}
+.practice-editor-shell .practice-editor-panel .language-tabs button{
+  min-width:60px;
+  padding:8px 13px;
+  border:1px solid transparent;
+  border-radius:7px;
+  background:transparent;
+  color:#9fb1c7;
+  font-size:11px;
+  font-weight:800;
+}
+.practice-editor-shell .practice-editor-panel .language-tabs button.selected{
+  border-color:#3d75a4;
+  background:#1b3b5a;
+  color:#e2f2ff;
+}
+.practice-editor-shell .practice-editor-panel .monaco-editor-host{
+  height:min(58vh,650px);
+  min-height:390px;
+  border:1px solid #304965;
+  border-radius:11px;
+  background:#0d1726;
+  overflow:hidden;
+  box-shadow:0 10px 28px #02081345;
+}
+.practice-editor-shell .practice-editor-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:12px 0;
+}
+.practice-editor-shell .practice-editor-actions button{
+  min-height:41px;
+  padding:9px 15px;
+  border:1px solid #344b68;
+  border-radius:9px;
+  background:#1a2b42;
+  color:#cbd9e9;
+  font-size:11px;
+  font-weight:850;
+  cursor:pointer;
+}
+.practice-editor-shell .practice-editor-actions #practice-run{
+  border-color:#2ca77d;
+  background:linear-gradient(110deg,#36bd8c,#239b76);
+  color:#061c17;
+  box-shadow:0 6px 16px #2db48624;
+}
+.practice-editor-shell .practice-editor-actions #practice-submit{
+  border-color:#5389d7;
+  background:linear-gradient(110deg,#5cbaff,#777df4);
+  color:#07172a;
+}
+.practice-editor-shell .practice-editor-actions #practice-reset{
+  background:#17263b;
+  color:#b9c9dc;
+}
+.practice-editor-shell .practice-editor-actions button:disabled{opacity:.45;cursor:not-allowed}
+.practice-editor-shell .practice-editor-results{
+  min-height:20px;
+  padding:13px;
+  border:1px solid #2b405b;
+  border-radius:12px;
+  background:#0e192a;
+  color:#dce7f5;
+  font-size:12px;
+  line-height:1.65;
+}
+.practice-editor-shell .practice-editor-results:empty{display:none}
+.practice-editor-shell .practice-editor-results .review-item{
+  margin:8px 0;
+  padding:11px 12px;
+  border:1px solid #30445d;
+  border-radius:10px;
+  background:#14243a;
+}
+.practice-editor-shell .practice-editor-results .review-item.correct{border-color:#287c63;background:#102c2a}
+.practice-editor-shell .practice-editor-results .review-item.wrong{border-color:#8d4b50;background:#321f2b}
+.practice-editor-shell .practice-editor-results [class*="accepted"],
+.practice-editor-shell .practice-editor-results [class*="success"]{color:#67d6a9}
+.practice-editor-shell .practice-editor-results [class*="wrong"],
+.practice-editor-shell .practice-editor-results [class*="error"]{color:#ff9b9b}
+@media(max-width:1000px){
+ .cbt-exam-shell .coding-layout,
+ .practice-editor-shell .practice-editor-grid{grid-template-columns:minmax(0,1fr)}
+ .cbt-exam-shell .coding-problem-panel,
+ .practice-editor-shell .leetcode-problem-panel{position:static;max-height:48vh}
+}
+@media(max-width:650px){
+ .cbt-exam-shell .coding-layout{display:flex;flex-direction:column;padding:10px}
+ .cbt-exam-shell .coding-problem-panel,
+ .cbt-exam-shell .coding-workspace{width:100%;padding:13px}
+ .cbt-exam-shell .coding-workspace .monaco-editor-host{height:54vh;min-height:300px}
+ .practice-editor-shell{width:calc(100% - 20px);margin:10px auto 24px}
+ .practice-editor-shell .practice-editor-panel{padding:14px}
+ .practice-editor-shell .practice-editor-panel .monaco-editor-host{height:54vh;min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cbt-exam-shell .coding-layout *,
+ .practice-editor-shell *{transition:none!important;scroll-behavior:auto!important}
+}
