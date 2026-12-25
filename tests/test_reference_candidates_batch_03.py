@@ -33,11 +33,11 @@ CORRECT = {
 21: "unordered_map<char,int> v={{'I',1},{'V',5},{'X',10},{'L',50},{'C',100},{'D',500},{'M',1000}};int total=0;for(int i=0;i<(int)s.size();i++){int x=v[s[i]];if(i+1<(int)s.size()&&x<v[s[i+1]])total-=x;else total+=x;}return total;",
 22: "return (int)(lower_bound(nums.begin(),nums.end(),target)-nums.begin())+1;",
 23: "long long swaps=0;for(int i=0;i<(int)nums.size();i++){bool changed=false;for(int j=0;j+1<(int)nums.size()-i;j++)if(nums[j]>nums[j+1]){swap(nums[j],nums[j+1]);swaps++;changed=true;}if(!changed)break;}return (int)swaps;",
-24: "if(nums.empty())return string();string p=nums[0];for(int i=1;i<(int)nums.size();i++){size_t j=0;while(j<p.size()&&j<nums[i].size()&&p[j]==nums[i][j])j++;p.resize(j);}return p;",
+24: "if(strs.empty())return string();string p=strs[0];for(int i=1;i<(int)strs.size();i++){size_t j=0;while(j<p.size()&&j<strs[i].size()&&p[j]==strs[i][j])j++;p.resize(j);}return p;",
 25: "unordered_map<int,int> seen;for(int i=0;i<(int)nums.size();i++){auto it=seen.find(target-nums[i]);if(it!=seen.end())return {it->second,i};seen.emplace(nums[i],i);}return {};",
 26: "unordered_set<int> seen;for(int x:nums)if(!seen.insert(x).second)return true;return false;",
 27: "if(s.size()!=t.size())return false;int f[256]={0};for(unsigned char c:s)f[c]++;for(unsigned char c:t)f[c]--;for(int x:f)if(x)return false;return true;",
-28: "map<string,vector<string>> buckets;for(const string&w:nums){string key=w;sort(key.begin(),key.end());buckets[key].push_back(w);}vector<vector<string>> out;unordered_set<string> emitted;for(const string&w:nums){string key=w;sort(key.begin(),key.end());if(emitted.insert(key).second)out.push_back(buckets[key]);}return out;",
+28: "map<string,vector<string>> buckets;for(const string&w:strs){string key=w;sort(key.begin(),key.end());buckets[key].push_back(w);}vector<vector<string>> out;unordered_set<string> emitted;for(const string&w:strs){string key=w;sort(key.begin(),key.end());if(emitted.insert(key).second)out.push_back(buckets[key]);}return out;",
 29: "unordered_map<int,int> freq,first;for(int i=0;i<(int)nums.size();i++){freq[nums[i]]++;if(!first.count(nums[i]))first[nums[i]]=i;}vector<int> vals;for(auto &p:freq)vals.push_back(p.first);sort(vals.begin(),vals.end(),[&](int a,int b){return freq[a]!=freq[b]?freq[a]>freq[b]:first[a]<first[b];});if(k<(int)vals.size())vals.resize(k);return vals;"
 },
 "java": {
