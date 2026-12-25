@@ -314,10 +314,16 @@ PRACTICE_TESTS = [
     [("3\n1 2 3\n","1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"),("1\n8\n","8"),("2\n-1 0\n","-1 0\n0 -1")],
     [("3\n1 2 2\n","#\n1\n1 2\n1 2 2\n2\n2 2"),("4\n1 2 2 3\n","#\n1\n1 2\n1 2 2\n1 2 2 3\n1 2 3\n1 3\n2\n2 2\n2 2 3\n2 3\n3"),("1\n5\n","#\n5")],
     [("10 1 2 7 6 1 5\n8\n","1 1 6\n1 2 5\n1 7\n2 6"),("2 5 2 1 2\n5\n","1 2 2"),("3 3 1 3\n6\n","3 3")],
-    [("A B C E\nS F C S\nA D E E\nABCCED\n","true"),("A B C E\nS F C S\nA D E E\nABCB\n","false"),("A B\nC D\nABDC\n","true")],
+    [("3 4\nABCE\nSFCS\nADEE\nABCCED\n","true"),("3 4\nABCE\nSFCS\nADEE\nABCB\n","false"),("2 2\nAB\nCD\nABDC\n","true")],
     [("aab\n","a a b\naa b"),("a\n","a"),("aaa\n","a a a\na aa\naa a\naaa")],
     [("23\n","ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf"),("2\n","a\nb\nc"),("79\n","pw\npx\npy\npz\nqw\nqx\nqy\nqz\nrw\nrx\nry\nrz\nsw\nsx\nsy\nsz")],
-    [("4\n",".Q.. ...Q Q... ..Q.\n..Q. Q... ...Q .Q.."),("1\n","Q"),("2\n","")]
+    [("4\n",".Q.. ...Q Q... ..Q.\n..Q. Q... ...Q .Q.."),("1\n","Q"),("2\n","")],
+
+    [("6\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\n","true\nfalse\ntrue\ntrue"),("3\ninsert a\nsearch a\nstartsWith b\n","true\nfalse"),("2\ninsert hello\nstartsWith hell\n","true")],
+    [("5\naddWord bad\naddWord dad\nsearch pad\nsearch bad\nsearch .ad\n","false\ntrue\ntrue"),("2\naddWord a\nsearch .\n","true"),("3\naddWord at\naddWord bat\nsearch b..\n","true")],
+    [("1 1\na\n2\na\nb\n","a"),("2 2\na b\nc d\n1\nab\n","ab"),("1 2\na b\n1\nb\n","b")],
+    [("4 5\n11110\n11010\n11000\n00000\n","1"),("3 3\n110\n010\n001\n","2"),("1 1\n0\n","0")],
+    [("4\n2 2 4\n2 1 3\n2 2 4\n2 1 3\n","2 4\n1 3\n2 4\n1 3"),("1\n0\n",""),("2\n1 2\n1 1\n","2\n1")]
 
 ]
 def normalized(text: str) -> str:
