@@ -10,7 +10,8 @@ LANGUAGES=("c","cpp","java","python")
 
 PY={
 130:"        if n<=2: return n\n        a,b=1,2\n        for _ in range(3,n+1): a,b=b,a+b\n        return b",
-131:"        n=len(cost)\n        if n<=2: return min(cost) if n else 0\n        a,b=cost[0],cost[1]\n        for i in range(2,n): a,b=b,cost[i]+min(a,b)\n        return min(a,b)",
+131:"        n=len(cost)\n        if n<=1: return 0
+        if n==2: return min(cost)\n        a,b=cost[0],cost[1]\n        for i in range(2,n): a,b=b,cost[i]+min(a,b)\n        return min(a,b)",
 132:"        a=b=0\n        for x in nums: a,b=b,max(b,a+x)\n        return b",
 133:"        n=len(nums)\n        if n==0: return 0\n        if n==1: return nums[0]\n        def linear(a):\n            x=y=0\n            for v in a: x,y=y,max(y,x+v)\n            return y\n        return max(linear(nums[:-1]),linear(nums[1:]))",
 134:"        if not s: return ''\n        best=s[0]\n        for i in range(len(s)):\n            for l,r in ((i,i),(i,i+1)):\n                while l>=0 and r<len(s) and s[l]==s[r]:\n                    if r-l+1>len(best): best=s[l:r+1]\n                    l-=1; r+=1\n        return best",
@@ -22,7 +23,7 @@ PY={
 }
 CPP_BODY={
 130:"if(n<=2)return n;int a=1,b=2;for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;",
-131:"int n=cost.size();if(n<=2)return n?*min_element(cost.begin(),cost.end()):0;int a=cost[0],b=cost[1];for(int i=2;i<n;i++){int c=cost[i]+min(a,b);a=b;b=c;}return min(a,b);",
+131:"int n=cost.size();if(n<=1)return 0;if(n==2)return min(cost[0],cost[1]);int a=cost[0],b=cost[1];for(int i=2;i<n;i++){int c=cost[i]+min(a,b);a=b;b=c;}return min(a,b);",
 132:"long long a=0,b=0;for(int x:nums){long long c=max(b,a+x);a=b;b=c;}return (int)b;",
 133:"int n=nums.size();if(!n)return 0;if(n==1)return nums[0];auto f=[&](int l,int r){long long a=0,b=0;for(int i=l;i<r;i++){long long c=max(b,a+nums[i]);a=b;b=c;}return b;};return (int)max(f(0,n-1),f(1,n));",
 134:"if(s.empty())return \"\";int best=0,len=1;auto ex=[&](int l,int r){while(l>=0&&r<(int)s.size()&&s[l]==s[r]){if(r-l+1>len){best=l;len=r-l+1;}--l;++r;}};for(int i=0;i<(int)s.size();i++){ex(i,i);ex(i,i+1);}return s.substr(best,len);",
@@ -34,7 +35,7 @@ CPP_BODY={
 }
 JAVA_BODY={
 130:"if(n<=2)return n;int a=1,b=2;for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;",
-131:"int n=cost.length;if(n<=2){if(n==0)return 0;int m=cost[0];for(int x:cost)m=Math.min(m,x);return m;}int a=cost[0],b=cost[1];for(int i=2;i<n;i++){int c=cost[i]+Math.min(a,b);a=b;b=c;}return Math.min(a,b);",
+131:"int n=cost.length;if(n<=1)return 0;if(n==2)return Math.min(cost[0],cost[1]);int a=cost[0],b=cost[1];for(int i=2;i<n;i++){int c=cost[i]+Math.min(a,b);a=b;b=c;}return Math.min(a,b);",
 132:"long a=0,b=0;for(int x:nums){long c=Math.max(b,a+x);a=b;b=c;}return (int)b;",
 133:"int n=nums.length;if(n==0)return 0;if(n==1)return nums[0];long a=0,b=0;for(int i=0;i<n-1;i++){long c=Math.max(b,a+nums[i]);a=b;b=c;}long x=b;a=0;b=0;for(int i=1;i<n;i++){long c=Math.max(b,a+nums[i]);a=b;b=c;}return (int)Math.max(x,b);",
 134:"if(s.isEmpty())return \"\";int best=0,len=1;for(int i=0;i<s.length();i++)for(int k=0;k<2;k++){int l=i,r=i+k;while(l>=0&&r<s.length()&&s.charAt(l)==s.charAt(r)){if(r-l+1>len){best=l;len=r-l+1;}l--;r++;}}return s.substring(best,best+len);",
@@ -46,10 +47,10 @@ JAVA_BODY={
 }
 C_BODY={
 130:"if(n<=2)return n;int a=1,b=2;for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;",
-131:"int n=cost.size;if(n<=2){if(!n)return 0;int m=cost.data[0];for(int i=0;i<n;i++)if(cost.data[i]<m)m=cost.data[i];return m;}int a=cost.data[0],b=cost.data[1];for(int i=2;i<n;i++){int c=cost.data[i]+(a<b?a:b);a=b;b=c;}return a<b?a:b;",
+131:"int n=cost.size;if(n<=1)return 0;if(n==2)return cost.data[0]<cost.data[1]?cost.data[0]:cost.data[1];int a=cost.data[0],b=cost.data[1];for(int i=2;i<n;i++){int c=cost.data[i]+(a<b?a:b);a=b;b=c;}return a<b?a:b;",
 132:"long long a=0,b=0;for(int i=0;i<nums.size;i++){long long c=b>a+nums.data[i]?b:a+nums.data[i];a=b;b=c;}return (int)b;",
 133:"int n=nums.size;if(!n)return 0;if(n==1)return nums.data[0];long long a=0,b=0;for(int i=0;i<n-1;i++){long long c=b>a+nums.data[i]?b:a+nums.data[i];a=b;b=c;}long long x=b;a=b=0;for(int i=1;i<n;i++){long long c=b>a+nums.data[i]?b:a+nums.data[i];a=b;b=c;}return (int)(x>b?x:b);",
-134:"if(!s||!s[0])return dupstr(\"\");int best=0,len=1,n=strlen(s);for(int i=0;i<n;i++)for(int k=0;k<2;k++){int l=i,r=i+k;while(l>=0&&r<n&&s[l]==s[r]){if(r-l+1>len){best=l;len=r-l+1;}l--;r++;}}char*out=malloc((size_t)len+1);memcpy(out,s+best,(size_t)len);out[len]=0;return out;",
+134:"if(!s||!s[0]){char*z=malloc(1);z[0]=0;return z;}int best=0,len=1,n=strlen(s);for(int i=0;i<n;i++)for(int k=0;k<2;k++){int l=i,r=i+k;while(l>=0&&r<n&&s[l]==s[r]){if(r-l+1>len){best=l;len=r-l+1;}l--;r++;}}char*out=malloc((size_t)len+1);memcpy(out,s+best,(size_t)len);out[len]=0;return out;",
 135:"int n=strlen(s),ans=0;for(int i=0;i<n;i++)for(int k=0;k<2;k++){int l=i,r=i+k;while(l>=0&&r<n&&s[l]==s[r]){ans++;l--;r++;}}return ans;",
 136:"if(!s||!s[0]||s[0]=='0')return 0;int a=1,b=1;for(int i=1;s[i];i++){int c=0;if(s[i]!='0')c+=b;int v=(s[i-1]-'0')*10+s[i]-'0';if(v>=10&&v<=26)c+=a;a=b;b=c;}return b;",
 137:"int *dp=malloc((size_t)(amount+1)*sizeof(int));for(int i=0;i<=amount;i++)dp[i]=amount+1;dp[0]=0;for(int x=1;x<=amount;x++)for(int j=0;j<coins.size;j++){int c=coins.data[j];if(c<=x&&dp[x-c]+1<dp[x])dp[x]=dp[x-c]+1;}int ans=dp[amount]>amount?-1:dp[amount];free(dp);return ans;",
