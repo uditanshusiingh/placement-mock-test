@@ -653,19 +653,154 @@ def reference(problem, raw):
         n=int(lines[0]); values=list(map(int,lines[1].split())); k=int(lines[2])
         return str(sorted(values,reverse=True)[k-1])
 
+
+    if problem == 101:
+        from collections import Counter
+        tasks=lines[0].split(); cooldown=int(lines[1]); counts=Counter(tasks); top=max(counts.values()); tied=sum(v==top for v in counts.values())
+        return str(max(len(tasks),(top-1)*(cooldown+1)+tied))
+    if problem == 102:
+        q=int(lines[0]); tweets=[]; follows={}; out=[]
+        for timestamp,line in enumerate(lines[1:1+q]):
+            op,user,arg=map(int,line.split())
+            if op==1: tweets.append((timestamp,user,arg))
+            elif op==2:
+                visible={user}|follows.get(user,set())
+                feed=[tweet for _,owner,tweet in sorted(tweets,reverse=True) if owner in visible][:10]
+                out.append(" ".join(map(str,feed)))
+            elif op==3: follows.setdefault(user,set()).add(arg)
+            elif op==4: follows.setdefault(user,set()).discard(arg)
+        return "\n".join(out)
+    if problem == 103:
+        import statistics
+        q=int(lines[0]); values=[]; out=[]
+        for line in lines[1:1+q]:
+            op,value=map(int,line.split())
+            if op==1: values.append(value)
+            elif op==2:
+                ordered=sorted(values); n=len(ordered)
+                med=float(ordered[n//2]) if n%2 else (ordered[n//2-1]+ordered[n//2])/2
+                out.append(str(int(med)) if med.is_integer() else str(med))
+        return "\n".join(out)
+    if problem == 104:
+        n=int(lines[0]); vals=list(map(int,lines[1].split())) if n else []
+        out=[]
+        for mask in range(1<<n):
+            row=[vals[i] for i in range(n) if mask>>i&1]
+            out.append(tuple(row))
+        out.sort()
+        return "\n".join(" ".join(map(str,row)) if row else "#" for row in out)
+    if problem == 105:
+        n=int(lines[0]); cand=sorted(map(int,lines[1].split())); target=int(lines[2]); out=[]
+        def go(i,rem,row):
+            if rem==0: out.append(tuple(row)); return
+            for j in range(i,n):
+                if cand[j]>rem: break
+                go(j,rem-cand[j],row+[cand[j]])
+        go(0,target,[])
+        return "\n".join(" ".join(map(str,row)) for row in sorted(out))
+    if problem == 106:
+        import itertools
+        n=int(lines[0]); vals=list(map(int,lines[1].split()))
+        return "\n".join(" ".join(map(str,row)) for row in sorted(itertools.permutations(vals)))
+    if problem == 107:
+        n=int(lines[0]); vals=sorted(map(int,lines[1].split())); out=set()
+        for mask in range(1<<n):
+            out.add(tuple(vals[i] for i in range(n) if mask>>i&1))
+        return "\n".join(" ".join(map(str,row)) if row else "#" for row in sorted(out))
+    if problem == 108:
+        vals=sorted(map(int,lines[0].split())); target=int(lines[1]); out=[]
+        def go(i,rem,row):
+            if rem==0: out.append(tuple(row)); return
+            for j in range(i,len(vals)):
+                if j>i and vals[j]==vals[j-1]: continue
+                if vals[j]>rem: break
+                go(j+1,rem-vals[j],row+[vals[j]])
+        go(0,target,[])
+        return "\n".join(" ".join(map(str,row)) for row in out)
+    if problem == 109:
+        m,n=map(int,lines[0].split()); board=[list(x) for x in lines[1:1+m]]; word=lines[1+m]
+        def dfs(r,c,i):
+            if i==len(word): return True
+            if r<0 or r>=m or c<0 or c>=n or board[r][c]!=word[i]: return False
+            ch=board[r][c]; board[r][c]="#"
+            found=dfs(r+1,c,i+1) or dfs(r-1,c,i+1) or dfs(r,c+1,i+1) or dfs(r,c-1,i+1)
+            board[r][c]=ch
+            return found
+        return "true" if any(dfs(r,c,0) for r in range(m) for c in range(n)) else "false"
+    if problem == 110:
+        s=raw.strip(); out=[]
+        def go(i,row):
+            if i==len(s): out.append(" ".join(row)); return
+            for j in range(i+1,len(s)+1):
+                part=s[i:j]
+                if part==part[::-1]: go(j,row+[part])
+        go(0,[])
+        return "\n".join(out)
+    if problem == 111:
+        digits=raw.strip(); mapping=["","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"]; out=[""]
+        for digit in digits: out=[prefix+ch for prefix in out for ch in mapping[int(digit)]]
+        return "\n".join(out)
+    if problem == 112:
+        n=int(raw.strip()); out=[]; cols=set(); d1=set(); d2=set(); board=["."*n for _ in range(n)]
+        def go(r):
+            if r==n: out.append(" ".join(board)); return
+            for c in range(n):
+                if c in cols or r-c in d1 or r+c in d2: continue
+                cols.add(c); d1.add(r-c); d2.add(r+c); board[r]="."*c+"Q"+"."*(n-c-1)
+                go(r+1)
+                cols.remove(c); d1.remove(r-c); d2.remove(r+c)
+        go(0)
+        return "\n".join(out)
+    if problem == 113:
+        q=int(lines[0]); root={}; out=[]
+        for line in lines[1:1+q]:
+            op,word=line.split()
+            if op=="insert":
+                node=root
+                for ch in word: node=node.setdefault(ch,{})
+                node["$"]=True
+            else:
+                node=root
+                for ch in word:
+                    if ch not in node: node=None; break
+                    node=node[ch]
+                out.append("true" if node is not None and (op=="startsWith" or "$" in node) else "false")
+        return "\n".join(out)
+    if problem == 114:
+        q=int(lines[0]); words=set(); out=[]
+        for line in lines[1:1+q]:
+            op,pattern=line.split()
+            if op=="addWord": words.add(pattern)
+            else:
+                found=any(len(w)==len(pattern) and all(p=="." or p==c for p,c in zip(pattern,w)) for w in words)
+                out.append("true" if found else "false")
+        return "\n".join(out)
+    if problem == 115:
+        m,n=map(int,lines[0].split()); board=[list(x) for x in lines[1:1+m]]; count=int(lines[1+m]); words=lines[2+m:2+m+count]; found=[]
+        for word in words:
+            def dfs(r,c,i):
+                if i==len(word): return True
+                if r<0 or r>=m or c<0 or c>=n or board[r][c]!=word[i]: return False
+                ch=board[r][c]; board[r][c]="#"
+                ok=dfs(r+1,c,i+1) or dfs(r-1,c,i+1) or dfs(r,c+1,i+1) or dfs(r,c-1,i+1)
+                board[r][c]=ch
+                return ok
+            if any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
+        return "\n".join(found)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
     def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(101):
+        for problem in range(116):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
                     self.assertEqual(reference(problem, case["input"]), case["output"])
 
     def test_fixture_categories_and_size_limits(self):
-        for problem in range(101):
+        for problem in range(116):
             kinds = {case.get("kind") for case in BANK[problem]}
             self.assertTrue(kinds, f"problem {problem} has no classified fixture")
             for case in BANK[problem]:
