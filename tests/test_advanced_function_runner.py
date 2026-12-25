@@ -359,5 +359,50 @@ class AdvancedTestBankTests(unittest.TestCase):
         self.assertNotIn("range(138)", source)
 
 
+class RunnerVerdictTests(unittest.TestCase):
+    def test_output_comparison_handles_newlines_and_trailing_line_spaces(self):
+        from runner import outputs_match
+        self.assertTrue(outputs_match("1 2  \r\n3\r\n", "1 2\n3\n"))
+        self.assertTrue(outputs_match("", ""))
+        self.assertFalse(outputs_match("1  2", "1 2"))
+        self.assertFalse(outputs_match("1\n2", "1 2"))
+
+    def test_wrong_output_is_not_accepted(self):
+        from runner import Handler
+        rows = [{"passed": True}, {"passed": False, "hidden": True}]
+        summary = Handler.submission_summary(rows)
+        self.assertEqual(summary, {"verdict": "Wrong Answer", "passed": 1, "total": 2})
+
+    def test_runtime_and_timeout_verdicts_are_distinct(self):
+        from runner import Handler
+        runtime = Handler.submission_summary([{"passed": False, "runtime_error": True}])
+        timeout = Handler.submission_summary([{"passed": False, "error": "Time limit exceeded (2 seconds)."}])
+        self.assertEqual(runtime["verdict"], "Runtime Error")
+        self.assertEqual(timeout["verdict"], "Time Limit Exceeded")
+
+    def test_private_hidden_case_loader_accepts_empty_and_boundary_payloads(self):
+        import json
+        from unittest.mock import patch
+        from runner import load_advanced_hidden_cases
+        data = [[] for _ in range(145)]
+        data[0] = [{"input": "", "output": ""}, {"input": "x" * 16_000, "output": "y" * 16_000}]
+        with patch.dict("os.environ", {"NQT_ADVANCED_HIDDEN_CASES_JSON": json.dumps(data)}):
+            loaded = load_advanced_hidden_cases()
+        self.assertEqual(loaded[0], [("", ""), ("x" * 16_000, "y" * 16_000)])
+
+    def test_private_hidden_case_loader_rejects_invalid_shape_and_oversized_cases(self):
+        import json
+        from unittest.mock import patch
+        from runner import load_advanced_hidden_cases
+        with patch.dict("os.environ", {"NQT_ADVANCED_HIDDEN_CASES_JSON": "[]"}):
+            with self.assertRaises(ValueError):
+                load_advanced_hidden_cases()
+        data = [[] for _ in range(145)]
+        data[144] = [{"input": "x" * 16_001, "output": ""}]
+        with patch.dict("os.environ", {"NQT_ADVANCED_HIDDEN_CASES_JSON": json.dumps(data)}):
+            with self.assertRaises(ValueError):
+                load_advanced_hidden_cases()
+
+
 if __name__ == "__main__":
     unittest.main()
