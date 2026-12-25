@@ -1168,6 +1168,29 @@ aside>b{font-size:14px}
 .company-mock-card:hover,.company-mock-card:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 22px #142b4514;outline:none}
 .company-mock-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--side);color:var(--accent);font-size:18px;font-weight:900}
 .company-mock-card>b{font-size:16px}.company-mock-card>small{color:var(--muted);font-size:12px;line-height:1.4}
+
+/* Company cards: match the cool blue treatment used by Test Sections. */
+.company-mock-card{
+  background:linear-gradient(155deg,#f4f8ff 0%,#e8f0fc 100%);
+  border-color:#d3e1f3;
+  box-shadow:0 3px 12px rgba(30,64,110,.07);
+}
+.company-mock-card:hover,.company-mock-card:focus-visible{
+  border-color:#8eadd6;
+  box-shadow:0 10px 24px rgba(35,76,130,.14);
+}
+.company-mock-logo{background:#dce8f8;color:#315f9b}
+:root[data-theme=dark] .company-mock-card{
+  background:linear-gradient(145deg,#1a2a42 0%,#142239 100%);
+  border-color:#3a506f;
+  color:#edf3ff;
+  box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+:root[data-theme=dark] .company-mock-card:hover,
+:root[data-theme=dark] .company-mock-card:focus-visible{border-color:#789bc9;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+:root[data-theme=dark] .company-mock-logo{background:#263d5d;color:#a9c8f4}
+:root[data-theme=dark] .company-mock-card>small{color:#b7c5da}
+
 .company-mock-panel{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
 .company-mock-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .company-mock-panel-heading h3{margin:5px 0}.company-mock-panel-heading p,.company-coming-soon{color:var(--muted);font-size:13px;line-height:1.6}
