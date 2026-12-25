@@ -253,6 +253,12 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 105: ("vector<vector<int>> combinationSum(vector<int> candidates, int target)", r'''int n,target;cin>>n;vector<int>a(n);for(int &v:a)cin>>v;cin>>target;Solution x;auto r=x.combinationSum(a,target);for(auto &v:r)sort(v.begin(),v.end());sort(r.begin(),r.end());for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}'''),
 106: ("vector<vector<int>> permute(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int &v:a)cin>>v;Solution x;auto r=x.permute(a);sort(r.begin(),r.end());for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}'''),
 107: ("vector<vector<int>> subsetsWithDup(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int &v:a)cin>>v;Solution x;auto r=x.subsetsWithDup(a);sort(r.begin(),r.end());for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";if(r[i].empty()){cout<<"#";continue;}for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}''')
+108: ("vector<vector<int>> combinationSum2(vector<int> candidates, int target)", r'''string line;getline(cin>>ws,line);stringstream ss(line);vector<int>a;int v;while(ss>>v)a.push_back(v);int target;cin>>target;Solution x;auto r=x.combinationSum2(a,target);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}'''),
+109: ("bool exist(vector<string> board, string word)", r'''vector<string>b;string line;getline(cin>>ws,line);while(!line.empty()){string row;for(char ch:line)if(!isspace((unsigned char)ch))row.push_back(ch);b.push_back(row);if(!getline(cin,line))break;}string word=b.back();b.pop_back();Solution x;cout<<(x.exist(b,word)?"true":"false");'''),
+110: ("vector<vector<string>> partition(string s)", r'''string s;cin>>s;Solution x;auto r=x.partition(s);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}'''),
+111: ("vector<string> letterCombinations(string digits)", r'''string digits;cin>>digits;Solution x;auto r=x.letterCombinations(digits);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";cout<<r[i];}'''),
+112: ("vector<vector<string>> solveNQueens(int n)", r'''int n;cin>>n;Solution x;auto r=x.solveNQueens(n);for(size_t i=0;i<r.size();++i){if(i)cout<<"\n";for(size_t j=0;j<r[i].size();++j){if(j)cout<<" ";cout<<r[i][j];}}''')
+
 
 
 }
@@ -358,6 +364,10 @@ def starter(language: str, problem_index: int) -> str:
         cpp_note = "// operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
         comment_note = "# operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
         c_note = "/* operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order. */\n"
+    elif problem_index == 109:
+        cpp_note = "// Input: grid rows are whitespace-separated cells; final line is the target word.\\n    "
+        comment_note = "# Input: grid rows are whitespace-separated cells; final line is the target word.\\n    "
+        c_note = "/* Input: grid rows are whitespace-separated cells; final line is the target word. */\\n"
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
@@ -506,6 +516,12 @@ PYTHON_DRIVERS = {
 105: 'v=list(map(int,data.split()));n=v[0];target=v[n+1];r=sorted([sorted(row) for row in sol.combinationSum(v[1:n+1],target)]);out="\n".join(" ".join(map(str,row)) for row in r)',
 106: 'v=list(map(int,data.split()));n=v[0];r=sorted(sol.permute(v[1:1+n]));out="\n".join(" ".join(map(str,row)) for row in r)',
 107: 'v=list(map(int,data.split()));n=v[0];r=sorted(sol.subsetsWithDup(v[1:1+n]));out="\n".join(" ".join(map(str,row)) if row else "#" for row in r)'
+108: 'lines=data.splitlines(); candidates=list(map(int,lines[0].split())); target=int(lines[1]); r=sol.combinationSum2(candidates,target); out="\n".join(" ".join(map(str,row)) for row in r)',
+109: 'lines=[line.strip() for line in data.splitlines() if line.strip()]; board=["".join(line.split()) for line in lines[:-1]]; word=lines[-1]; out="true" if sol.exist(board,word) else "false"',
+110: 's=data.strip(); r=sol.partition(s); out="\n".join(" ".join(row) for row in r)',
+111: 'digits=data.strip(); out="\n".join(sol.letterCombinations(digits))',
+112: 'n=int(data.strip()); r=sol.solveNQueens(n); out="\n".join(" ".join(board) for board in r)'
+
 
 
 }
@@ -637,6 +653,12 @@ JAVA_DRIVERS = {
 105:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int target=sc.nextInt();List<List<Integer>>r=sol.combinationSum(a,target);for(List<Integer>x:r)Collections.sort(x);r.sort((x,y)->{int z=Math.min(x.size(),y.size());for(int i=0;i<z;i++){int c=Integer.compare(x.get(i),y.get(i));if(c!=0)return c;}return Integer.compare(x.size(),y.size());});for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
 106:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();List<List<Integer>>r=sol.permute(a);r.sort((x,y)->{for(int i=0;i<x.size();i++){int c=Integer.compare(x.get(i),y.get(i));if(c!=0)return c;}return 0;});for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
 107:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();List<List<Integer>>r=sol.subsetsWithDup(a);r.sort((x,y)->{int z=Math.min(x.size(),y.size());for(int i=0;i<z;i++){int c=Integer.compare(x.get(i),y.get(i));if(c!=0)return c;}return Integer.compare(x.size(),y.size());});for(int i=0;i<r.size();i++){if(i>0)System.out.println();if(r.get(i).isEmpty()){System.out.print("#");continue;}for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}'
+108:'String line=sc.nextLine();String[]p=line.trim().split("\\s+");int[]a=new int[p.length];for(int i=0;i<p.length;i++)a[i]=Integer.parseInt(p[i]);int target=sc.nextInt();List<List<Integer>>r=sol.combinationSum2(a,target);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+109:'List<String>lines=new ArrayList<>();while(sc.hasNextLine()){String line=sc.nextLine().trim();if(!line.isEmpty())lines.add(line);}String word=lines.remove(lines.size()-1);List<String>board=new ArrayList<>();for(String row:lines)board.add(row.replaceAll("\\s+",""));System.out.print(sol.exist(board,word)?"true":"false");',
+110:'String s=sc.next();List<List<String>>r=sol.partition(s);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
+111:'List<String>r=sol.letterCombinations(sc.next());for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
+112:'List<List<String>>r=sol.solveNQueens(sc.nextInt());for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}'
+
 
 
 }
@@ -771,6 +793,12 @@ C_DRIVERS = {
 105:'int n;scanf("%d",&n);IntArray a=read_ints(n);int target;scanf("%d",&target);IntMatrix r=combinationSum(a,target);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
 106:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntMatrix r=permute(a);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
 107:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntMatrix r=subsetsWithDup(a);for(int i=0;i<r.size;i++){if(i)putchar(10);if(r.data[i].size==0){putchar(35);continue;}print_ints(r.data[i]);}'
+108:'char *line=read_line();IntArray a={calloc(256,sizeof(int)),0};for(char *tok=strtok(line," ");tok;tok=strtok(NULL," "))a.data[a.size++]=atoi(tok);int target;scanf("%d",&target);IntMatrix r=combinationSum2(a,target);for(int i=0;i<r.size;i++){if(i)putchar(10);print_ints(r.data[i]);}',
+109:'StringArray lines={calloc(128,sizeof(char*)),0};char *line=read_line();while(line[0]&&lines.size<128){lines.data[lines.size++]=dupstr(line);line=read_line();}char *word=lines.data[--lines.size];StringArray board={calloc((size_t)lines.size,sizeof(char*)),lines.size};for(int i=0;i<lines.size;i++){char *src=lines.data[i],*dst=calloc(strlen(src)+1,1);int k=0;for(int j=0;src[j];j++)if(src[j]!=32&&src[j]!=9)dst[k++]=src[j];board.data[i]=dst;}printf("%s",exist(board,word)?"true":"false");',
+110:'char s[10005];scanf("%10000s",s);StringMatrix r=partition(s);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}',
+111:'char digits[10005];scanf("%10000s",digits);StringArray r=letterCombinations(digits);for(int i=0;i<r.size;i++){if(i)putchar(10);printf("%s",r.data[i]);}',
+112:'int n;scanf("%d",&n);StringMatrix r=solveNQueens(n);for(int i=0;i<r.size;i++){if(i)putchar(10);print_words(r.data[i]);}'
+
 
 
 }
