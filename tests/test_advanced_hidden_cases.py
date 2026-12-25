@@ -123,7 +123,7 @@ def reference(problem, raw):
                 lo = mid + 1
             else:
                 hi = mid
-        return str(lo if lo < n and values[lo] == target else -1)
+        return str(lo + 1 if lo < n and values[lo] == target else -1)
     if problem == 23:
         values, swaps = list(map(int, lines[1].split())), 0
         for end in range(len(values)-1, 0, -1):
