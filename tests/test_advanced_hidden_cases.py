@@ -788,19 +788,295 @@ def reference(problem, raw):
             if any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
         return "\n".join(found)
 
+
+    if problem == 116:
+        m,n=map(int,lines[0].split()); grid=[list(row.strip()) for row in lines[1:1+m]]
+        seen=set(); count=0
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c]=="1" and (r,c) not in seen:
+                    count+=1; stack=[(r,c)]; seen.add((r,c))
+                    while stack:
+                        x,y=stack.pop()
+                        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                            nx,ny=x+dx,y+dy
+                            if 0<=nx<m and 0<=ny<n and grid[nx][ny]=="1" and (nx,ny) not in seen:
+                                seen.add((nx,ny)); stack.append((nx,ny))
+        return str(count)
+    if problem == 117:
+        n=int(lines[0]); adj=[]
+        for line in lines[1:1+n]:
+            vals=list(map(int,line.split())); adj.append(vals[1:] if vals else [])
+        reachable=set(); stack=[1] if n else []
+        while stack:
+            u=stack.pop()
+            if u in reachable: continue
+            reachable.add(u); stack.extend(adj[u-1])
+        return "\n".join(" ".join(map(str,adj[i])) if i+1 in reachable else "" for i in range(n))
+    if problem == 118:
+        m,n=map(int,lines[0].split()); grid=[list(map(int,row.split())) for row in lines[1:1+m]]
+        seen=set(); best=0
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] and (r,c) not in seen:
+                    size=0; stack=[(r,c)]; seen.add((r,c))
+                    while stack:
+                        x,y=stack.pop(); size+=1
+                        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                            nx,ny=x+dx,y+dy
+                            if 0<=nx<m and 0<=ny<n and grid[nx][ny] and (nx,ny) not in seen:
+                                seen.add((nx,ny)); stack.append((nx,ny))
+                    best=max(best,size)
+        return str(best)
+    if problem == 119:
+        m,n=map(int,lines[0].split()); h=[list(map(int,row.split())) for row in lines[1:1+m]]
+        def flow(starts):
+            seen=set(starts); stack=list(starts)
+            while stack:
+                r,c=stack.pop()
+                for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                    nr,nc=r+dr,c+dc
+                    if 0<=nr<m and 0<=nc<n and (nr,nc) not in seen and h[nr][nc]>=h[r][c]:
+                        seen.add((nr,nc)); stack.append((nr,nc))
+            return seen
+        pac=flow([(r,0) for r in range(m)]+[(0,c) for c in range(n)])
+        atl=flow([(r,n-1) for r in range(m)]+[(m-1,c) for c in range(n)])
+        return "\n".join(f"{r} {c}" for r,c in sorted(pac&atl))
+    if problem == 120:
+        m,n=map(int,lines[0].split()); board=[list(row.split()) if " " in row else list(row.strip()) for row in lines[1:1+m]]
+        safe=set(); stack=[]
+        for r in range(m):
+            for c in range(n):
+                if (r in (0,m-1) or c in (0,n-1)) and board[r][c]=="O": safe.add((r,c)); stack.append((r,c))
+        while stack:
+            r,c=stack.pop()
+            for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                nr,nc=r+dr,c+dc
+                if 0<=nr<m and 0<=nc<n and board[nr][nc]=="O" and (nr,nc) not in safe:
+                    safe.add((nr,nc)); stack.append((nr,nc))
+        for r in range(m):
+            for c in range(n):
+                if board[r][c]=="O" and (r,c) not in safe: board[r][c]="X"
+        return "\n".join(" ".join(row) for row in board)
+    if problem == 121:
+        from collections import deque
+        m,n=map(int,lines[0].split()); grid=[list(map(int,row.split())) for row in lines[1:1+m]]
+        q=deque((r,c) for r in range(m) for c in range(n) if grid[r][c]==2)
+        fresh=sum(v==1 for row in grid for v in row); minutes=0
+        while q and fresh:
+            for _ in range(len(q)):
+                r,c=q.popleft()
+                for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                    nr,nc=r+dr,c+dc
+                    if 0<=nr<m and 0<=nc<n and grid[nr][nc]==1:
+                        grid[nr][nc]=2; fresh-=1; q.append((nr,nc))
+            minutes+=1
+        return str(minutes if fresh==0 else -1)
+    if problem in {122,123}:
+        n,m=map(int,lines[0].split()); adj=[[] for _ in range(n)]; indeg=[0]*n
+        for line in lines[1:1+m]:
+            course,pre=map(int,line.split()); adj[pre].append(course); indeg[course]+=1
+        from collections import deque
+        q=deque(i for i,d in enumerate(indeg) if d==0); order=[]
+        while q:
+            u=q.popleft(); order.append(u)
+            for v in adj[u]:
+                indeg[v]-=1
+                if indeg[v]==0:q.append(v)
+        if problem==122:return "true" if len(order)==n else "false"
+        return " ".join(map(str,order)) if len(order)==n else ""
+    if problem == 124:
+        from collections import deque
+        begin,end=lines[0].split(); words=set(lines[2:2+int(lines[1])])
+        if end not in words:return "0"
+        q=deque([(begin,1)]); seen={begin}
+        while q:
+            word,d=q.popleft()
+            if word==end:return str(d)
+            for i in range(len(word)):
+                for ch in "abcdefghijklmnopqrstuvwxyz":
+                    nxt=word[:i]+ch+word[i+1:]
+                    if nxt in words and nxt not in seen:
+                        seen.add(nxt); q.append((nxt,d+1))
+        return "0"
+    if problem == 125:
+        import heapq
+        n,m,src=map(int,lines[0].split()); graph=[[] for _ in range(n+1)]
+        for line in lines[1:1+m]:
+            u,v,w=map(int,line.split()); graph[u].append((v,w))
+        dist=[float("inf")]*(n+1); dist[src]=0; q=[(0,src)]
+        while q:
+            d,u=heapq.heappop(q)
+            if d!=dist[u]:continue
+            for v,w in graph[u]:
+                if d+w<dist[v]:dist[v]=d+w;heapq.heappush(q,(d+w,v))
+        far=max(dist[1:])
+        return str(int(far)) if far<float("inf") else "-1"
+
+
+    if problem == 126:
+        points=[tuple(map(int,line.split())) for line in lines[1:]]
+        if not points:return "0"
+        used={0}; best=[float("inf")]*len(points); best[0]=0; total=0
+        for _ in points:
+            u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i],default=None)
+            if u is None:break
+            if best[u]==float("inf"):break
+            used.add(u); total+=best[u]
+            for v in range(len(points)):
+                if v not in used:
+                    d=abs(points[u][0]-points[v][0])+abs(points[u][1]-points[v][1])
+                    best[v]=min(best[v],d)
+        return str(total)
+    if problem == 127:
+        n,m,src,dst,k=map(int,lines[0].split()); edges=[tuple(map(int,x.split())) for x in lines[1:1+m]]
+        dist=[float("inf")]*n; dist[src]=0
+        for _ in range(k+1):
+            nxt=dist[:]
+            for u,v,w in edges:
+                if dist[u]<float("inf"):nxt[v]=min(nxt[v],dist[u]+w)
+            dist=nxt
+        return str(int(dist[dst])) if dist[dst]<float("inf") else "-1"
+    if problem == 128:
+        import heapq
+        n=int(lines[0]); grid=[list(map(int,x.split())) for x in lines[1:1+n]]
+        best=[[float("inf")]*n for _ in range(n)];best[0][0]=grid[0][0];q=[(grid[0][0],0,0)]
+        while q:
+            cost,r,c=heapq.heappop(q)
+            if (r,c)==(n-1,n-1):return str(cost)
+            if cost!=best[r][c]:continue
+            for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                nr,nc=r+dr,c+dc
+                if 0<=nr<n and 0<=nc<n:
+                    ncst=max(cost,grid[nr][nc])
+                    if ncst<best[nr][nc]:best[nr][nc]=ncst;heapq.heappush(q,(ncst,nr,nc))
+    if problem == 129:
+        from collections import defaultdict
+        import heapq
+        graph=defaultdict(list)
+        for line in lines[1:1+int(lines[0])]:
+            a,b=line.split();heapq.heappush(graph[a],b)
+        route=[]
+        def visit(u):
+            while graph[u]:visit(heapq.heappop(graph[u]))
+            route.append(u)
+        visit("JFK")
+        return " ".join(route[::-1])
+    if problem == 130:
+        n=int(raw.strip());a=b=1
+        for _ in range(2,n):a,b=b,a+b
+        return str(1 if n<=2 else b)
+    if problem == 131:
+        cost=list(map(int,lines[1].split())) if int(lines[0]) else []
+        a=b=0
+        for x in cost:a,b=b,min(a,b)+x
+        return str(min(a,b))
+    if problem == 132:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else []
+        a=b=0
+        for x in nums:a,b=b,max(b,a+x)
+        return str(b)
+    if problem == 133:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else []
+        def linear(a):
+            x=y=0
+            for v in a:x,y=y,max(y,x+v)
+            return y
+        if len(nums)<=1:return str(sum(nums))
+        return str(max(linear(nums[:-1]),linear(nums[1:])))
+    if problem == 134:
+        s=raw.strip();best=""
+        for center in range(len(s)):
+            for left,right in ((center,center),(center,center+1)):
+                while left>=0 and right<len(s) and s[left]==s[right]:
+                    if right-left+1>len(best):best=s[left:right+1]
+                    left-=1;right+=1
+        return best
+    if problem == 135:
+        s=raw.strip();count=0
+        for center in range(len(s)):
+            for left,right in ((center,center),(center,center+1)):
+                while left>=0 and right<len(s) and s[left]==s[right]:
+                    count+=1;left-=1;right+=1
+        return str(count)
+
+
+    if problem == 136:
+        s=raw.strip()
+        if not s or s[0]=="0":return "0"
+        dp=[0]*(len(s)+1);dp[0]=1;dp[1]=1
+        for i in range(2,len(s)+1):
+            if s[i-1]!="0":dp[i]+=dp[i-1]
+            pair=int(s[i-2:i])
+            if 10<=pair<=26:dp[i]+=dp[i-2]
+        return str(dp[-1])
+    if problem == 137:
+        n=int(lines[0]);coins=list(map(int,lines[1].split())) if n else [];amount=int(lines[2])
+        dp=[0]+[amount+1]*amount
+        for x in coins:
+            for value in range(x,amount+1):dp[value]=min(dp[value],dp[value-x]+1)
+        return str(dp[amount] if dp[amount]<=amount else -1)
+    if problem == 138:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else []
+        if not nums:return "0"
+        mx=mn=best=nums[0]
+        for x in nums[1:]:
+            a,b=mx*x,mn*x
+            mx=max(x,a,b);mn=min(x,a,b);best=max(best,mx)
+        return str(best)
+    if problem == 139:
+        s,n=lines[0].split();words=set(lines[1:1+int(n)])
+        dp=[False]*(len(s)+1);dp[0]=True
+        for i in range(1,len(s)+1):
+            dp[i]=any(dp[j] and s[j:i] in words for j in range(i))
+        return "true" if dp[-1] else "false"
+    if problem == 140:
+        import bisect
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else [];tails=[]
+        for x in nums:
+            i=bisect.bisect_left(tails,x)
+            if i==len(tails):tails.append(x)
+            else:tails[i]=x
+        return str(len(tails))
+    if problem == 141:
+        import math
+        m,n=map(int,raw.split())
+        return str(math.comb(m+n-2,m-1))
+    if problem == 142:
+        a,b=raw.splitlines();dp=[0]*(len(b)+1)
+        for x in a:
+            nxt=[0]
+            for j,y in enumerate(b,1):nxt.append(dp[j-1]+1 if x==y else max(dp[j],nxt[-1]))
+            dp=nxt
+        return str(dp[-1])
+    if problem == 143:
+        a,b=raw.splitlines();dp=list(range(len(b)+1))
+        for i,x in enumerate(a,1):
+            nxt=[i]
+            for j,y in enumerate(b,1):nxt.append(min(dp[j]+1,nxt[-1]+1,dp[j-1]+(x!=y)))
+            dp=nxt
+        return str(dp[-1])
+    if problem == 144:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else [];vals=[1]+nums+[1];n=len(nums);dp=[[0]*(n+2) for _ in range(n+2)]
+        for length in range(1,n+1):
+            for left in range(1,n-length+2):
+                right=left+length-1
+                dp[left][right]=max(vals[left-1]*vals[k]*vals[right+1]+dp[left][k-1]+dp[k+1][right] for k in range(left,right+1))
+        return str(dp[1][n] if n else 0)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
-    def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(116):
+    def test_every_fixture_for_all_145_problems_matches_reference(self):
+        for problem in range(145):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
                     self.assertEqual(reference(problem, case["input"]), case["output"])
 
     def test_fixture_categories_and_size_limits(self):
-        for problem in range(116):
+        for problem in range(145):
             kinds = {case.get("kind") for case in BANK[problem]}
             self.assertTrue(kinds, f"problem {problem} has no classified fixture")
             for case in BANK[problem]:

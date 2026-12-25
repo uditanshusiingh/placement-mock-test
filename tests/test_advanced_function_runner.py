@@ -355,8 +355,7 @@ class AdvancedTestBankTests(unittest.TestCase):
 
     def test_adapter_compiler_and_smoke_loops_cover_145(self):
         source = Path(__file__).read_text(encoding="utf-8")
-        self.assertIn("range(145)", source)
-        self.assertNotIn("range(138)", source)
+        self.assertRegex(source, r"for problem_index in range\(145\):")
 
 
 class RunnerVerdictTests(unittest.TestCase):
