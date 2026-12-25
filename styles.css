@@ -3301,3 +3301,11 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 @media(max-width:520px){
   .home-hero{width:calc(100% - 20px);}
 }
+
+
+/* Standalone Test Structure section on the home page */
+#app>.test-structure-section{width:min(100% - 40px,1180px);margin:26px auto 34px;padding:clamp(18px,2.6vw,30px);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:22px;background:color-mix(in srgb,var(--surface) 96%,transparent);box-shadow:0 12px 38px #15395b0b}
+#app>.test-structure-section .test-sections-overview{margin:0}
+#app>.test-structure-section .mock-test-heading{margin-bottom:18px}
+#app>.test-structure-section .test-section-cards{margin-top:0}
+@media(max-width:650px){#app>.test-structure-section{width:calc(100% - 26px);margin:18px auto 24px;padding:16px 13px;border-radius:16px}}
