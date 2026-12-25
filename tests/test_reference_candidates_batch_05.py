@@ -4,7 +4,7 @@ import shutil
 import unittest
 from pathlib import Path
 
-from advanced_function_runner import starter, wrap_source, _c_default
+from advanced_function_runner import starter, wrap_source, _c_default, _split_signature
 from runner import Handler
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,7 +78,7 @@ def _candidate_source(language, problem, body):
         import advanced_function_runner as afr
         import re
         signature = afr.CPP[problem][0]
-        ret = signature.split(" ", 1)[0]
+        ret = _split_signature(signature)[0]
         source = re.sub(re.escape(_c_default(ret)), lambda _: body, source, count=1)
     elif language == "java" and problem == 47:
         helper = "    private void generate(int open, int close, int n, StringBuilder cur, List<String> out) {\n        if (open == n && close == n) { out.add(cur.toString()); return; }\n        if (open < n) { cur.append('('); generate(open + 1, close, n, cur, out); cur.deleteCharAt(cur.length() - 1); }\n        if (close < open) { cur.append(')'); generate(open, close + 1, n, cur, out); cur.deleteCharAt(cur.length() - 1); }\n    }\n"
