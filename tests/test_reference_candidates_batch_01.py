@@ -30,7 +30,7 @@ CORRECT = {
 6: "if(n<0)return 0; long long x=n; int digits=1; for(long long t=x;t>=10;t/=10)digits++; long long sum=0; do{int d=(int)(x%10);long long p=1;for(int i=0;i<digits;i++)p*=d;sum+=p;x/=10;}while(x); return sum==n;",
 7: "static long long out[2]; long long x=n,rev=0; out[0]=0; do{int d=(int)(x%10);out[0]+=d;rev=rev*10+d;x/=10;}while(x);out[1]=rev;return (LongArray){out,2};",
 8: "if(nums.size<2)return -1; qsort(nums.data,(size_t)nums.size,sizeof(int),cmp_desc); for(int i=1;i<nums.size;i++)if(nums.data[i]!=nums.data[0])return nums.data[i]; return -1;",
-9: "static char out[32001]; int count[256]={0}; for(const unsigned char*p=(const unsigned char*)s;*p;p++)count[*p]++; out[0]='\\0'; int first=1; for(int c=0;c<256;c++)if(count[c]){char part[32];snprintf(part,sizeof(part),"%s%c%d",first?"":" ",c,count[c]);strcat(out,part);first=0;} return out;"
+9: "static char out[32001]; int count[256]={0}; for(const unsigned char*p=(const unsigned char*)s;*p;p++)count[*p]++; out[0]='\\0'; int first=1; for(int c=0;c<256;c++)if(count[c]){char part[32];snprintf(part,sizeof(part),\"%s%c%d\",first?\"\":\" \",c,count[c]);strcat(out,part);first=0;} return out;"
 },
 "cpp": {
 0: "int l=0,r=(int)s.size()-1; while(l<r){if(s[l++]!=s[r--])return false;} return true;",
