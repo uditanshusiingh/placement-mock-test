@@ -1257,7 +1257,7 @@ function drawPracticeCoding(problemIndex){
  const saved=practiceSubmitted[problemIndex]||{};
  const functionMode=advancedCodingReturn;
  // Typed LeetCode-style execution is available for the first 68 indexed problems.
- const typedMode=functionMode&&problemIndex<128;
+ const typedMode=functionMode&&problemIndex<133;
  const functionSaved=typedMode?(advancedFunctionDrafts[problemIndex]||{}):saved;
  const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const sampleText=p[4],detail=CODING_PROBLEM_DETAILS[p[0]]||null;
