@@ -2876,3 +2876,18 @@ html{scroll-padding-top:0}
 .cbt-exam-shell .cbt-exam-toolbar{scroll-margin-top:0}
 .cbt-exam-shell .cbt-section-strip{position:relative;top:auto}
 .cbt-exam-shell .cbt-exam-toolbar{position:relative;top:auto}
+
+
+/* Refined custom-practice settings for reasoning sections */
+#reasoning-setup-form,#advanced-quant-reasoning-setup-form{display:grid;gap:20px}
+.practice-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.practice-setting-field{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.practice-setting-field label{display:block;margin:0;color:var(--fg);font-size:13px;font-weight:750;letter-spacing:.025em}
+.practice-setting-field input{display:block;width:100%;height:58px;min-width:0;padding:0 15px;border:1.5px solid var(--line);border-radius:11px;background:var(--side);color:var(--fg);font:700 23px/1 inherit; font-size:23px; font-weight:750; font-variant-numeric:tabular-nums;outline:none;transition:border-color .18s,box-shadow .18s}
+.practice-setting-field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.practice-setting-field input:hover{border-color:var(--accent)}
+.practice-setting-field input::-webkit-inner-spin-button,.practice-setting-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.practice-setting-field input{-moz-appearance:textfield;appearance:textfield}
+.practice-setting-field small{display:block;min-height:32px;margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+#reasoning-setup-form .section-setup-actions,#advanced-quant-reasoning-setup-form .section-setup-actions{margin-top:0}
+@media(max-width:520px){.practice-setting-grid{grid-template-columns:1fr;gap:11px}.practice-setting-field{padding:14px}.practice-setting-field input{height:52px}}
