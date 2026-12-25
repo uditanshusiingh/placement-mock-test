@@ -930,7 +930,7 @@ C_DRIVERS = {
 98:'int n;scanf("%d",&n);IntArray v=read_ints(n);printf("%d",lastStoneWeight(v));',
 99:'int n;scanf("%d",&n);IntMatrix p=read_int_matrix(n,2);int k;scanf("%d",&k);IntMatrix out=kClosest(p,k);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}',
 100:'int n;scanf("%d",&n);IntArray v=read_ints(n);int k;scanf("%d",&k);printf("%d",findKthLargest(v,k));',
-101:'char *line=read_line();StringArray tasks={calloc(128,sizeof(char*)),0};for(char *tok=strtok(line," ");tok;tok=strtok(NULL," "))tasks.data[tasks.size++]=dupstr(tok);int cooldown;scanf("%d",&cooldown);printf("%d",leastInterval(tasks,cooldown));',
+101:'char *line=read_line();StringArray tasks={NULL,0};for(char *tok=strtok(line," ");tok;tok=strtok(NULL," ")){tasks.data=realloc(tasks.data,(size_t)(tasks.size+1)*sizeof(char*));tasks.data[tasks.size++]=dupstr(tok);}int cooldown;scanf("%d",&cooldown);printf("%d",leastInterval(tasks,cooldown));',
 102:'int n;scanf("%d",&n);IntMatrix ops=read_int_matrix(n,3);IntMatrix out=designTwitter(ops);for(int i=0;i<out.size;i++){if(i)putchar(10);print_ints(out.data[i]);}',
 103:'int q;scanf("%d",&q);IntMatrix ops=read_int_matrix(q,2);StringArray out=medianFinder(ops);for(int i=0;i<out.size;i++){if(i)putchar(10);printf("%s",out.data[i]);}',
 104:'int n;scanf("%d",&n);IntArray a=read_ints(n);IntMatrix r=subsets(a);for(int i=0;i<r.size;i++){if(i)putchar(10);if(r.data[i].size==0){putchar(35);continue;}print_ints(r.data[i]);}',
