@@ -57,17 +57,17 @@ CORRECT = {
 74: "ListNode d={0,NULL},*t=&d;int carry=0;while(l1||l2||carry){int z=carry+(l1?l1->val:0)+(l2?l2->val:0);carry=z/10;t->next=calloc(1,sizeof(ListNode));t=t->next;t->val=z%10;if(l1)l1=l1->next;if(l2)l2=l2->next;}return d.next;",
 75: "int keys[200005],vals[200005],sz=0;int*out=malloc((size_t)operations.size*sizeof(int)),cnt=0;for(int i=0;i<operations.size;i++){int op=operations.data[i].data[0],k=operations.data[i].data[1],j;for(j=0;j<sz&&keys[j]!=k;j++);if(op==1){if(j<sz){for(int z=j;z>0;z--){keys[z]=keys[z-1];vals[z]=vals[z-1];}keys[0]=k;vals[0]=operations.data[i].data[2];}else if(capacity>0){if(sz<capacity)sz++;for(int z=sz-1;z>0;z--){keys[z]=keys[z-1];vals[z]=vals[z-1];}keys[0]=k;vals[0]=operations.data[i].data[2];}}else{if(j==sz)out[cnt++]=-1;else{int v=vals[j];for(int z=j;z>0;z--){keys[z]=keys[z-1];vals[z]=vals[z-1];}keys[0]=k;vals[0]=v;out[cnt++]=v;}}}return (IntArray){out,cnt};",
 76: "if(!lists.size)return NULL;for(int i=1;i<lists.size;i++){ListNode*d=calloc(1,sizeof(ListNode));ListNode*t=d,*a=lists.data[0],*b=lists.data[i];while(a&&b){if(a->val<=b->val){t->next=a;a=a->next;}else{t->next=b;b=b->next;}t=t->next;}t->next=a?a:b;lists.data[0]=d->next;}return lists.data[0];",
-77: "if(k<=1)return head;ListNode d={0,head},*before=&d;while(1){ListNode*end=before;for(int i=0;i<k&&end;i++)end=end->next;if(!end)break;ListNode*cur=before->next,*prev=end->next;while(cur!=end->next){ListNode*nx=cur->next;cur->next=prev;prev=cur;cur=nx;}ListNode*old=before->next;before->next=end;before=old;}return d.next;",
+77: "if(k<=1)return head;ListNode d={0,head},*before=&d;while(1){ListNode*end=before;for(int i=0;i<k&&end;i++)end=end->next;if(!end)break;ListNode*cur=before->next,*groupNext=end->next,*prev=groupNext;while(cur!=groupNext){ListNode*nx=cur->next;cur->next=prev;prev=cur;cur=nx;}ListNode*old=before->next;before->next=end;before=old;}return d.next;",
 78: "int x=0;for(int i=0;i<nums.size;i++)x^=nums.data[i];return x;",
 79: "int c=0;while(n){c+=(n&1u);n>>=1;}return c;"
 }
 }
 
 WRONG = {
-"cpp": {70:"return false;",71:"head=head;",72:"return head;",73:"return null;",74:"return l1;",75:"return {};",76:"return nullptr;",77:"return head;",78:"return 0;",79:"return 0;"},
+"cpp": {70:"return false;",71:"head=head;",72:"return head;",73:"return nullptr;",74:"return l1;",75:"return {};",76:"return nullptr;",77:"return head;",78:"return 0;",79:"return 0;"},
 "python": {70:"        return False",71:"        head = head",72:"        return head",73:"        return None",74:"        return l1",75:"        return []",76:"        return None",77:"        return head",78:"        return 0",79:"        return 0"},
-"java": {70:"return false;",71:"return;",72:"return head;",73:"return head;",74:"return l1;",75:"return new int[0];",76:"return null;",77:"return head;",78:"return 0;",79:"return 0;"},
-"c": {70:"return false;",71:"return;",72:"return head;",73:"return head;",74:"return l1;",75:"return (IntArray){NULL,0};",76:"return NULL;",77:"return head;",78:"return 0;",79:"return 0;"}
+"java": {70:"return false;",71:"head=head;",72:"return head;",73:"return null;",74:"return l1;",75:"return new int[0];",76:"return null;",77:"return head;",78:"return 0;",79:"return 0;"},
+"c": {70:"return false;",71:"head=head;",72:"return head;",73:"return NULL;",74:"return l1;",75:"return (IntArray){NULL,0};",76:"return NULL;",77:"return head;",78:"return 0;",79:"return 0;"}
 }
 
 def _candidate_source(language, problem, body):
