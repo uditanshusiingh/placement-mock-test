@@ -350,6 +350,8 @@ PRACTICE_TESTS = [
     [("8\n10 9 2 5 3 7 101 18\n","4"),("6\n0 1 0 3 2 3\n","4"),("5\n7 7 7 7 7\n","1")],
     [("3 7\n","28"),("3 2\n","3"),("1 1\n","1")],
     [("abcde\nace\n","3"),("abc\nabc\n","3"),("abc\ndef\n","0")],
+    [("horse\nros\n","3"),("intention\nexecution\n","5"),("abc\nabc\n","0")],
+    [("4\n3 1 5 8\n","167"),("2\n1 5\n","10"),("1\n7\n","7")],
 ]
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
