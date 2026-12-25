@@ -345,6 +345,11 @@ PRACTICE_TESTS = [
     [("abc\n","3"),("aaa\n","6"),("abba\n","6")],
     [("12\n","2"),("226\n","3"),("06\n","0")],
     [("3\n1 2 5\n11\n","3"),("1\n2\n3\n","-1"),("2\n1 2\n0\n","0")],
+    [("4\n2 3 -2 4\n","6"),("3\n-2 0 -1\n","0"),("3\n-2 3 -4\n","24")],
+    [("leetcode 2\nleet code\n","true"),("applepenapple 2\napple pen\n","true"),("catsandog 5\ncats dog sand and cat\n","false")],
+    [("8\n10 9 2 5 3 7 101 18\n","4"),("6\n0 1 0 3 2 3\n","4"),("5\n7 7 7 7 7\n","1")],
+    [("3 7\n","28"),("3 2\n","3"),("1 1\n","1")],
+    [("abcde\nace\n","3"),("abc\nabc\n","3"),("abc\ndef\n","0")],
 ]
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
