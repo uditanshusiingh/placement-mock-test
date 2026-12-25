@@ -10,7 +10,7 @@ on:
       - "tests/test_reference_candidates_batch_*.py"
       - ".github/workflows/reference-candidates.yml"
   push:
-    branches: [main]
+    branches: [main, 'fix/phase4-*']
     paths:
       - "advanced_function_runner.py"
       - "runner.py"
