@@ -43,14 +43,14 @@ CORRECT = {
 "java": {
 20: "Deque<Character> st=new ArrayDeque<>();for(char c:s.toCharArray()){if(c=='('||c=='['||c=='{')st.push(c);else{if(st.isEmpty())return false;char o=st.pop();if(!((o=='('&&c==')')||(o=='['&&c==']')||(o=='{'&&c=='}')))return false;}}return st.isEmpty();",
 21: "Map<Character,Integer> v=Map.of('I',1,'V',5,'X',10,'L',50,'C',100,'D',500,'M',1000);int total=0;for(int i=0;i<s.length();i++){int x=v.get(s.charAt(i));if(i+1<s.length()&&x<v.get(s.charAt(i+1)))total-=x;else total+=x;}return total;",
-22: "int lo=0,hi=nums.size();while(lo<hi){int mid=lo+(hi-lo)/2;if(nums.get(mid)<target)lo=mid+1;else hi=mid;}return lo+1;",
-23: "int swaps=0;for(int i=0;i<nums.size();i++){boolean changed=false;for(int j=0;j+1<nums.size()-i;j++)if(nums.get(j)>nums.get(j+1)){int t=nums.get(j);nums.set(j,nums.get(j+1));nums.set(j+1,t);swaps++;changed=true;}if(!changed)break;}return swaps;",
+22: "int lo=0,hi=nums.length;while(lo<hi){int mid=lo+(hi-lo)/2;if(nums[mid]<target)lo=mid+1;else hi=mid;}return lo;",
+23: "int[]a=nums.clone();int swaps=0;for(int i=0;i<a.length;i++){boolean changed=false;for(int j=0;j+1<a.length-i;j++)if(a[j]>a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;swaps++;changed=true;}if(!changed)break;}return swaps;",
 24: "if(strs.isEmpty())return \"\";String p=strs.get(0);for(int i=1;i<strs.size();i++){int j=0;while(j<p.length()&&j<strs.get(i).length()&&p.charAt(j)==strs.get(i).charAt(j))j++;p=p.substring(0,j);}return p;",
-25: "Map<Integer,Integer> seen=new HashMap<>();for(int i=0;i<nums.size();i++){int x=nums.get(i);if(seen.containsKey(target-x))return Arrays.asList(seen.get(target-x),i);seen.putIfAbsent(x,i);}return new ArrayList<>();",
+25: "Map<Integer,Integer>seen=new HashMap<>();for(int i=0;i<nums.length;i++){int x=nums[i];if(seen.containsKey(target-x))return new int[]{seen.get(target-x),i};seen.putIfAbsent(x,i);}return new int[0];",
 26: "Set<Integer> seen=new HashSet<>();for(int x:nums)if(!seen.add(x))return true;return false;",
 27: "if(s.length()!=t.length())return false;int[] f=new int[65536];for(char c:s.toCharArray())f[c]++;for(char c:t.toCharArray())f[c]--;for(int x:f)if(x!=0)return false;return true;",
 28: "Map<String,List<String>> buckets=new LinkedHashMap<>();for(String w:strs){char[] a=w.toCharArray();Arrays.sort(a);String key=new String(a);buckets.computeIfAbsent(key,z->new ArrayList<>()).add(w);}return new ArrayList<>(buckets.values());",
-29: "Map<Integer,Integer> freq=new HashMap<>(),first=new HashMap<>();for(int i=0;i<nums.size();i++){int x=nums.get(i);freq.put(x,freq.getOrDefault(x,0)+1);first.putIfAbsent(x,i);}List<Integer> out=new ArrayList<>(freq.keySet());out.sort((a,b)->freq.get(a).equals(freq.get(b))?Integer.compare(first.get(a),first.get(b)):Integer.compare(freq.get(b),freq.get(a)));return new ArrayList<>(out.subList(0,Math.min(k,out.size())));"
+29: "Map<Integer,Integer>freq=new HashMap<>(),first=new HashMap<>();for(int i=0;i<nums.length;i++){int x=nums[i];freq.put(x,freq.getOrDefault(x,0)+1);first.putIfAbsent(x,i);}List<Integer>out=new ArrayList<>(freq.keySet());out.sort((a,b)->freq.get(a).equals(freq.get(b))?Integer.compare(first.get(a),first.get(b)):Integer.compare(freq.get(b),freq.get(a)));int z=Math.min(k,out.size());int[]r=new int[z];for(int i=0;i<z;i++)r[i]=out.get(i);return r;"
 },
 "python": {
 20: "        pairs = {')': '(', ']': '[', '}': '{'}\n        stack = []\n        for ch in s:\n            if ch in '([{': stack.append(ch)\n            elif ch in pairs:\n                if not stack or stack.pop() != pairs[ch]: return False\n            else: return False\n        return not stack",
