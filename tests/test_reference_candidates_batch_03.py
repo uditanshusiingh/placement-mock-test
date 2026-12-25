@@ -69,7 +69,7 @@ CORRECT = {
 WRONG = {
 "c": {20:"return 0;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return (IntArray){NULL,0};",26:"return 0;",27:"return 0;",28:"return (StringMatrix){NULL,0};",29:"return (IntArray){NULL,0};"},
 "cpp": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return string();",25:"return {};",26:"return false;",27:"return false;",28:"return {};",29:"return {};"},
-"java": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return new ArrayList<>();",26:"return false;",27:"return false;",28:"return new ArrayList<>();",29:"return new ArrayList<>();"},
+"java": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return new int[0];",26:"return false;",27:"return false;",28:"return new ArrayList<>();",29:"return new int[0];"},
 "python": {20:"        return False",21:"        return 0",22:"        return 0",23:"        return 0",24:"        return ''",25:"        return []",26:"        return False",27:"        return False",28:"        return []",29:"        return []"}
 }
 
