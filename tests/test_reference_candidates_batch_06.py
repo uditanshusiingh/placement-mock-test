@@ -77,6 +77,7 @@ def _candidate_source(language, problem, body):
         import advanced_function_runner as afr
         ret = _split_signature(afr.CPP[problem][0])[0]
         source = re.sub(re.escape(_c_default(ret)), lambda _: body, source, count=1)
+        source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <limits.h>\nstatic char *dupstr(const char *s);", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
