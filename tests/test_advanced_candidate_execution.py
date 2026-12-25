@@ -59,6 +59,8 @@ class FourLanguageCandidateExecutionTests(unittest.TestCase):
             source = source.replace("        return False", implementation, 1)
         elif language == "c":
             source = source.replace("return 0;", implementation, 1)
+        elif language == "java":
+            source = source.replace("// TODO: implement this method\n        return false;", implementation, 1)
         else:
             source = source.replace("// TODO: implement this method", implementation, 1)
         return wrap_source(language, source, 0)
