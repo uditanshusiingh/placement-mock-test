@@ -317,7 +317,7 @@ PRACTICE_TESTS = [
     [("A B C E\nS F C S\nA D E E\nABCCED\n","true"),("A B C E\nS F C S\nA D E E\nABCB\n","false"),("A B\nC D\nABDC\n","true")],
     [("aab\n","a a b\naa b"),("a\n","a"),("aaa\n","a a a\na aa\naa a\naaa")],
     [("23\n","ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf"),("2\n","a\nb\nc"),("79\n","pw\npx\npy\npz\nqw\nqx\nqy\nqz\nrw\nrx\nry\nrz\nsw\nsx\nsy\nsz")],
-    [("4\n",".Q.. ...Q Q... ..Q.\n..Q. Q... ...Q .Q.."),("1\n","Q"),("2\n","")]
+    [("4\n",".Q.. ...Q Q... ..Q.\n..Q. Q... ...Q .Q.."),("1\n","Q"),("2\n","")],
 
     [("6\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\n","true\nfalse\ntrue\ntrue"),("3\ninsert a\nsearch a\nstartsWith b\n","true\nfalse"),("2\ninsert hello\nstartsWith hell\n","true")],
     [("5\naddWord bad\naddWord dad\nsearch pad\nsearch bad\nsearch .ad\n","false\ntrue\ntrue"),("2\naddWord a\nsearch .\n","true"),("3\naddWord at\naddWord bat\nsearch b..\n","true")],
