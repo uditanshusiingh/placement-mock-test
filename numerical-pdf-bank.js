@@ -180,5 +180,14 @@
     return true;
   });
   NUMERICAL_QUESTION_POOL.push(...additions);
+
+  // The homepage is rendered before this external bank loads, so refresh the
+  // Numerical Ability count after the PDF questions have been added.
+  const numericalCardCount = document.querySelector('[data-section-card="0"] .test-section-stat b');
+  if (numericalCardCount) numericalCardCount.textContent = NUMERICAL_QUESTION_POOL.length.toLocaleString('en-IN');
+
+  const heroStats = document.querySelectorAll('.home-hero-stats > div b');
+  if (heroStats[1]) heroStats[1].textContent = NUMERICAL_QUESTION_POOL.length.toLocaleString('en-IN') + '+';
+
   console.info('PDF Numerical Ability practice bank loaded:', additions.length, 'questions added; total:', NUMERICAL_QUESTION_POOL.length);
 })();
