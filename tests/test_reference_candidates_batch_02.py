@@ -75,7 +75,7 @@ WRONG = {
 10:"return false;",11:"return {};",12:"return 0;",13:"return false;",14:"return 0;",15:"return string();",16:"return {};",17:"return {0,0};",18:"return {\"0\",\"\"};",19:"return {};"
 },
 "java": {
-10:"return false;",11:"return new int[0];",12:"return 0;",13:"return false;",14:"return 0L;",15:"return \"0\";",16:"return new ArrayList<>();",17:"return Arrays.asList(0L,0L);",18:"return Arrays.asList(\"0\",\"\");",19:"return new ArrayList<>();"
+10:"return false;",11:"return new int[0];",12:"return 0;",13:"return false;",14:"return 0L;",15:"return \"0\";",16:"return new ArrayList<>();",17:"return Arrays.asList(0L,0L);",18:"return Arrays.asList(\"0\",\"\");",19:"return new int[0];"
 },
 "python": {
 10:"        return False",11:"        return []",12:"        return 0",13:"        return False",14:"        return 0",15:"        return '0'",16:"        return []",17:"        return [0, 0]",18:"        return ['0', '']",19:"        return []"
