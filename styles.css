@@ -2951,3 +2951,178 @@ button:active{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}
 }
+
+
+/* ==========================================================
+   Accessibility + visibility audit — global light/dark repair
+   Presentation only. No test, scoring, timer or navigation logic.
+   ========================================================== */
+:root{
+  --text:var(--fg);
+  --surface-2:var(--side);
+  --border:var(--line);
+  --bar-height:60px;
+  --muted:#4b5870;
+  --accent:#4338ca;
+  --result-correct:#137a58;
+  --result-wrong:#b42332;
+  --result-skipped:#526174;
+}
+:root[data-theme=light]{
+  --muted:#4b5870;
+  --accent:#4338ca;
+  --result-correct:#137a58;
+  --result-wrong:#b42332;
+  --result-skipped:#526174;
+}
+:root[data-theme=dark]{
+  --text:var(--fg);
+  --surface-2:var(--side);
+  --border:var(--line);
+  --muted:#b9c6d9;
+  --accent:#b5adff;
+  --result-correct:#65d9ae;
+  --result-wrong:#ff9da5;
+  --result-skipped:#c1ccda;
+}
+
+/* Keep secondary copy readable in both themes. */
+.mock-test-heading p,
+.mock-card-foot,
+.tracker-kicker,
+.tracker p,
+.tracker-stats small,
+.tracker-history-link,
+.attempt-history-heading p,
+.attempt-history-total small,
+.attempt-history-main small,
+.attempt-history-empty,
+.formula-heading p,
+.warmup-grid summary small,
+.warmup-level,
+.warmup-note,
+.premium-feature p,
+.premium-note,
+.premium-goal-count span,
+.premium-goal-form label,
+.premium-achievement-grid small,
+.premium-streak small,
+.premium-trend-tag,
+.premium-empty,
+.platform-muted,
+.platform-timer-unit{
+  color:var(--muted)!important;
+}
+.tracker-kicker,
+.tracker-stats b,
+.attempt-history-total b,
+.attempt-history-main span,
+.formula-grid summary,
+.warmup-number,
+.premium-kicker,
+.premium-goal-icon,
+.premium-award{
+  color:var(--accent);
+}
+.tracker-stats b,.attempt-history-total b,.attempt-history-main span{
+  color:var(--accent)!important;
+}
+.tracker-delete{
+  color:#a51f32;
+  border-color:#c66b79;
+}
+:root[data-theme=dark] .tracker-delete{
+  color:#ffabb2;
+  border-color:#a95c68;
+}
+.mock-card-foot{font-weight:550}
+.formula-grid summary,.warmup-grid summary{color:var(--fg)}
+:root[data-theme=dark] .formula-grid summary,
+:root[data-theme=dark] .warmup-grid summary{color:var(--fg)}
+/* Disabled controls stay visibly legible while remaining unmistakably disabled. */
+button:disabled,.premium-action:disabled,.premium-action-row button:disabled{
+  opacity:.72;
+  filter:saturate(.72);
+}
+button:disabled{color:var(--muted)}
+/* Fix legacy undefined aliases used by timer and layout components. */
+.practice-timer-controls input,
+.practice-timer-controls button{color:var(--fg)}
+.practice-timer-controls input::placeholder,
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+/* Exam question metadata and review actions: stronger foreground/background contrast. */
+.cbt-question-meta{background:#40536a;color:#fff}
+.cbt-bottom-actions .cbt-action-save,
+.cbt-bottom-actions .cbt-save-next{background:#137347;color:#fff;border-color:#137347}
+.cbt-bottom-actions .cbt-action-review,
+.cbt-bottom-actions .cbt-save-review{background:#f0b35a;color:#172338;border-color:#d99535}
+.cbt-bottom-actions .cbt-action-mark,
+.cbt-bottom-actions .cbt-mark-next{background:#1e6092;color:#fff;border-color:#1e6092}
+.cbt-bottom-actions .cbt-action-previous,
+.cbt-bottom-actions .cbt-previous{background:#eef2f7;color:#243449;border-color:#aebaca}
+.cbt-question-palette button.nv{color:#26364b}
+.cbt-question-palette button.an{background:#16734d;border-color:#16734d;color:#fff}
+.cbt-question-palette button.na{background:#a9471f;border-color:#a9471f;color:#fff}
+.cbt-question-palette button.mr{background:#68409a;border-color:#68409a;color:#fff}
+.cbt-question-palette button.am{background:#68409a;border-color:#68409a;color:#fff}
+.cbt-question-palette button.am:after{background:#16734d;color:#fff}
+.cbt-exam-shell .cbt-section-tab.is-complete:not(.is-active){background:#e3f4eb;color:#155d40;border-color:#9acdb5}
+.cbt-exam-shell .cbt-section-tab.is-complete:not(.is-active) b{background:#c8e8d8;color:#155d40}
+/* Instruction preview and mock-paper modal use a light canvas in both themes. */
+.mock-info-header{
+  background:linear-gradient(110deg,#143b5c,#1c5f91 65%,#1b5d8c);
+  color:#fff;
+}
+.mock-info-kicker{color:#e6f3ff}
+.mock-paper-section-no{color:#355d7d}
+.mock-paper-question>b{color:#1c5f91}
+.mock-paper-question p,.mock-paper-question ol,.mock-paper-summary ol{color:#26394a}
+.mock-paper-chip,.mock-paper-count{color:#194b70}
+.mock-info-footer span{color:#344d65}
+/* Result metrics use darker semantic colors on light surfaces and brighter ones on dark. */
+.results .result-card:nth-child(2) b{color:var(--result-correct)}
+.results .result-card:nth-child(3) b{color:var(--result-wrong)}
+.results .result-card:nth-child(4) b{color:var(--result-skipped)}
+.mock-completion.is-complete{color:#116548}
+:root[data-theme=dark] .mock-completion.is-complete{color:#72e0b7}
+/* Strengthen subtle labels, borders, selected states and keyboard focus. */
+:focus-visible{
+  outline:3px solid var(--accent)!important;
+  outline-offset:3px;
+}
+.q label,.result-section summary,.formula-grid summary,.warmup-grid summary{
+  color:var(--fg);
+}
+input,select,textarea{
+  color:var(--fg);
+  caret-color:var(--accent);
+}
+:root[data-theme=dark] input,
+:root[data-theme=dark] select,
+:root[data-theme=dark] textarea{
+  background-color:#0c1728;
+  border-color:#526783;
+  color:#edf3ff;
+}
+:root[data-theme=dark] input::placeholder,
+:root[data-theme=dark] textarea::placeholder{color:#b4c2d6}
+:root[data-theme=dark] .tracker-stats>div,
+:root[data-theme=dark] .attempt-history-item,
+:root[data-theme=dark] .attempt-history-total,
+:root[data-theme=dark] .formula-grid details,
+:root[data-theme=dark] .warmup-grid details{
+  background-color:var(--surface);
+  color:var(--fg);
+}
+:root[data-theme=dark] .formula-grid p,
+:root[data-theme=dark] .warmup-body,
+:root[data-theme=dark] .warmup-sample{
+  color:var(--fg);
+}
+:root[data-theme=dark] .warmup-sample{background:#1a2a42}
+:root[data-theme=dark] .mock-completion.is-pending{color:var(--muted)}
+:root[data-theme=dark] .cbt-question-meta{background:#263b55;color:#f4f8ff}
+@media(forced-colors:active){
+  *,*::before,*::after{forced-color-adjust:auto}
+  :focus-visible{outline:2px solid Highlight!important}
+}
