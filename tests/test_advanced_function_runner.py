@@ -226,7 +226,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             114:"2\naddWord a\nsearch .\n",
             115:"1 1\na\n1\na\n",
             116:"1 1\n1\n",
-            117:"1\n0\n",,
+            117:"1\n0\n",
             118:"3 4\n0 0 1 0\n1 1 1 0\n0 1 0 0\n",
             119:"3 3\n1 2 2\n3 2 3\n2 4 5\n",
             120:"4 4\nXXXX\nXOOX\nXXOX\nXOXX\n",
