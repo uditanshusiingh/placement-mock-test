@@ -43,7 +43,7 @@ CORRECT = {
 },
 "java": {
 10: "if(s.length()!=t.length())return false;int[] f=new int[65536];for(char c:s.toCharArray())f[c]++;for(char c:t.toCharArray())f[c]--;for(int x:f)if(x!=0)return false;return true;",
-11: "if(nums.isEmpty())return new ArrayList<>();int shift=((k%nums.size())+nums.size())%nums.size();List<Integer> out=new ArrayList<>();for(int i=0;i<nums.size();i++)out.add(nums.get((i+shift)%nums.size()));return out;",
+11: "int n=nums.length;if(n==0)return new int[0];int shift=((k%n)+n)%n;int[]out=new int[n];for(int i=0;i<n;i++)out[i]=nums[(i+shift)%n];return out;",
 12: "long sum=(long)n*(n+1)/2;for(int x:nums)sum-=x;return (int)sum;",
 13: "Set<Integer> seen=new HashSet<>();for(int x:nums){if(seen.contains(target-x))return true;seen.add(x);}return false;",
 14: "long best=Long.MIN_VALUE,cur=0;for(int x:nums){cur=Math.max((long)x,cur+x);best=Math.max(best,cur);}return best;",
@@ -51,7 +51,7 @@ CORRECT = {
 16: "List<List<Integer>> out=new ArrayList<>();for(int i=0;i<numRows;i++){List<Integer> row=new ArrayList<>(Collections.nCopies(i+1,1));for(int j=1;j<i;j++)row.set(j,out.get(i-1).get(j-1)+out.get(i-1).get(j));out.add(row);}return out;",
 17: "long a=0,b=0;for(int i=0;i<matrix.size();i++)for(int j=0;j<matrix.get(i).size();j++){if(i==j)a+=matrix.get(i).get(j);if(i+j==matrix.size()-1)b+=matrix.get(i).get(j);}return Arrays.asList(a,b);",
 18: "String[] words=s.trim().isEmpty()?new String[0]:s.trim().split(\"\\\\s+\");String longest=\"\";for(String w:words)if(w.length()>longest.length())longest=w;return Arrays.asList(Integer.toString(words.length),longest);",
-19: "List<Integer> out=new ArrayList<>();Set<Integer> seen=new HashSet<>();for(int x:nums)if(seen.add(x))out.add(x);return out;"
+19: "int[]out=new int[nums.length];Set<Integer>seen=new HashSet<>();int z=0;for(int x:nums)if(seen.add(x))out[z++]=x;return Arrays.copyOf(out,z);"
 },
 "python": {
 10: "        if len(s) != len(t): return False\n        from collections import Counter\n        return Counter(s) == Counter(t)",
