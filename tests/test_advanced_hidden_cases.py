@@ -1000,12 +1000,76 @@ def reference(problem, raw):
                     count+=1;left-=1;right+=1
         return str(count)
 
+
+    if problem == 136:
+        s=raw.strip()
+        if not s or s[0]=="0":return "0"
+        dp=[0]*(len(s)+1);dp[0]=1;dp[1]=1
+        for i in range(2,len(s)+1):
+            if s[i-1]!="0":dp[i]+=dp[i-1]
+            pair=int(s[i-2:i])
+            if 10<=pair<=26:dp[i]+=dp[i-2]
+        return str(dp[-1])
+    if problem == 137:
+        n=int(lines[0]);coins=list(map(int,lines[1].split())) if n else [];amount=int(lines[2])
+        dp=[0]+[amount+1]*amount
+        for x in coins:
+            for value in range(x,amount+1):dp[value]=min(dp[value],dp[value-x]+1)
+        return str(dp[amount] if dp[amount]<=amount else -1)
+    if problem == 138:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else []
+        if not nums:return "0"
+        mx=mn=best=nums[0]
+        for x in nums[1:]:
+            a,b=mx*x,mn*x
+            mx=max(x,a,b);mn=min(x,a,b);best=max(best,mx)
+        return str(best)
+    if problem == 139:
+        s,n=lines[0].split();words=set(lines[1:1+int(n)])
+        dp=[False]*(len(s)+1);dp[0]=True
+        for i in range(1,len(s)+1):
+            dp[i]=any(dp[j] and s[j:i] in words for j in range(i))
+        return "true" if dp[-1] else "false"
+    if problem == 140:
+        import bisect
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else [];tails=[]
+        for x in nums:
+            i=bisect.bisect_left(tails,x)
+            if i==len(tails):tails.append(x)
+            else:tails[i]=x
+        return str(len(tails))
+    if problem == 141:
+        import math
+        m,n=map(int,raw.split())
+        return str(math.comb(m+n-2,m-1))
+    if problem == 142:
+        a,b=raw.splitlines();dp=[0]*(len(b)+1)
+        for x in a:
+            nxt=[0]
+            for j,y in enumerate(b,1):nxt.append(dp[j-1]+1 if x==y else max(dp[j],nxt[-1]))
+            dp=nxt
+        return str(dp[-1])
+    if problem == 143:
+        a,b=raw.splitlines();dp=list(range(len(b)+1))
+        for i,x in enumerate(a,1):
+            nxt=[i]
+            for j,y in enumerate(b,1):nxt.append(min(dp[j]+1,nxt[-1]+1,dp[j-1]+(x!=y)))
+            dp=nxt
+        return str(dp[-1])
+    if problem == 144:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else [];vals=[1]+nums+[1];n=len(nums);dp=[[0]*(n+2) for _ in range(n+2)]
+        for length in range(1,n+1):
+            for left in range(1,n-length+2):
+                right=left+length-1
+                dp[left][right]=max(vals[left-1]*vals[k]*vals[right+1]+dp[left][k-1]+dp[k+1][right] for k in range(left,right+1))
+        return str(dp[1][n] if n else 0)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
     def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(136):
+        for problem in range(145):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
