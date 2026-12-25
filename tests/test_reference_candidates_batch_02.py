@@ -19,7 +19,7 @@ LANGUAGES = ("c", "cpp", "java", "python")
 CORRECT = {
 "c": {
 10: "int f[256]={0}; for(const unsigned char*p=(const unsigned char*)s;*p;p++)f[*p]++; for(const unsigned char*p=(const unsigned char*)t;*p;p++)f[*p]--; for(int i=0;i<256;i++)if(f[i])return 0; return 1;",
-11: "if(nums.size==0)return (IntArray){NULL,0}; int k=((k%nums.size)+nums.size)%nums.size; int*out=calloc((size_t)nums.size,sizeof(int)); for(int i=0;i<nums.size;i++)out[i]=nums.data[(i+k)%nums.size]; return (IntArray){out,nums.size};",
+11: "if(nums.size==0)return (IntArray){NULL,0}; int shift=((k%nums.size)+nums.size)%nums.size; int*out=calloc((size_t)nums.size,sizeof(int)); for(int i=0;i<nums.size;i++)out[i]=nums.data[(i+shift)%nums.size]; return (IntArray){out,nums.size};",
 12: "long long expected=(long long)n*(n+1)/2,actual=0; for(int i=0;i<nums.size;i++)actual+=nums.data[i]; return (int)(expected-actual);",
 13: "for(int i=0;i<nums.size;i++)for(int j=i+1;j<nums.size;j++)if(nums.data[i]+nums.data[j]==target)return 1; return 0;",
 14: "if(nums.size==0)return 0; long long best=nums.data[0],cur=best; for(int i=1;i<nums.size;i++){cur=cur>0?cur+nums.data[i]:nums.data[i];if(cur>best)best=cur;} return best;",
