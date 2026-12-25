@@ -323,8 +323,7 @@ PRACTICE_TESTS = [
     [("5\naddWord bad\naddWord dad\nsearch pad\nsearch bad\nsearch .ad\n","false\ntrue\ntrue"),("2\naddWord a\nsearch .\n","true"),("3\naddWord at\naddWord bat\nsearch b..\n","true")],
     [("1 1\na\n2\na\nb\n","a"),("2 2\na b\nc d\n1\nab\n","ab"),("1 2\na b\n1\nb\n","b")],
     [("4 5\n11110\n11010\n11000\n00000\n","1"),("3 3\n110\n010\n001\n","2"),("1 1\n0\n","0")],
-    [("4\n2 2 4\n2 1 3\n2 2 4\n2 1 3\n","2 4\n1 3\n2 4\n1 3"),("1\n0\n",""),("2\n1 2\n1 1\n","2\n1")]
-,
+    [("4\n2 2 4\n2 1 3\n2 2 4\n2 1 3\n","2 4\n1 3\n2 4\n1 3"),("1\n0\n",""),("2\n1 2\n1 1\n","2\n1")],
 
     [("3 4\n0 0 1 0\n1 1 1 0\n0 1 0 0\n","5"),("2 2\n1 1\n1 0\n","3"),("1 1\n0\n","0")],
     [("3 3\n1 2 2\n3 2 3\n2 4 5\n","0 2\n1 0\n1 2\n2 1\n2 2"),("2 2\n1 2\n4 3\n","0 1\n1 0\n1 1"),("1 1\n7\n","0 0")],
