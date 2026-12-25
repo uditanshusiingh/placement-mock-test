@@ -932,11 +932,12 @@ const MIN=25,DURATION=[25,26,25,25,35,55],app=document.getElementById('app');
 const configuredRunner=document.querySelector('meta[name="runner-api"]')?.content.trim();
 const RUNNER_BASE_URL=(configuredRunner||(location.protocol==='file:'?'http://127.0.0.1:8765':'')).replace(/\/+$/,'');
 const USE_VERCEL_JUDGE0=location.protocol!=='file:'&&!['localhost','127.0.0.1'].includes(location.hostname)&&!configuredRunner;
+function submissionSummary(results){const passed=results.filter(row=>row.passed).length,total=results.length,errors=results.map(row=>String(row.error||'')).join(' ').toLowerCase();let verdict='Wrong Answer';if(total>0&&passed===total)verdict='Accepted';else if(/time limit|timed out|execution time/.test(errors))verdict='Time Limit Exceeded';else if(/compilation|compiler/.test(errors))verdict='Compilation Error';else if(results.some(row=>row.runtime_error)||/runtime|program failed|exception|internal error/.test(errors))verdict='Runtime Error';return {verdict,passed,total};}
 async function runCodingRequest(payload){
  const response=await fetch(`${RUNNER_BASE_URL}/api/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  let data=await response.json().catch(()=>({error:'The coding service returned an invalid response.'}));
  if(!response.ok||data.error||data.compileError)return {response,data};
- if(Array.isArray(data.results))return {response,data};
+ if(Array.isArray(data.results)){if(payload.submit===true&&!data.verdict)Object.assign(data,submissionSummary(data.results));return {response,data};}
  if(!USE_VERCEL_JUDGE0||!Array.isArray(data.tokens)||!Array.isArray(data.cases))return {response:{ok:false},data:{error:'The coding service returned an incomplete execution response.'}};
  const deadline=Date.now()+45000;let submissions=[];
  while(Date.now()<deadline){
@@ -958,7 +959,7 @@ async function runCodingRequest(payload){
   else if(failedStatus)row.error=item.status?.description||'Execution failed.';
   return row;
  });
- return {response:{ok:true},data:{results}};
+ const finalData={results};if(payload.submit===true)Object.assign(finalData,submissionSummary(results));return {response:{ok:true},data:finalData};
 }
 let s=0,i=0,ans=[],mark=[],seen=[],end=0,timer=null,selectedMock=0,sectionElapsed=[],sectionStarted=0;
 let examActive=false,examViolations=0,examFinishing=false,lastViolationAt=0;
@@ -971,7 +972,7 @@ function clearCodingAnswers(){codingAnswers=[{},{}];try{localStorage.removeItem(
 let editorLanguage='python',codingAnswers=loadCodingAnswers();
 function theme(){let t=localStorage.getItem('nqt-theme')||'light';document.documentElement.dataset.theme=t;return t}
 function addThemeToggle(){const h=app.querySelector('header');if(!h)return;const b=document.createElement('button');b.className='theme-toggle';b.type='button';const sync=()=>{const dark=theme()==='dark';b.textContent=dark?'☀':'☾';b.title=dark?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',b.title)};b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nqt-theme',t);document.documentElement.dataset.theme=t;if(window.monaco?.editor)window.monaco.editor.setTheme(t==='dark'?'vs-dark':'vs');sync()};sync();h.appendChild(b);const timerLabel=h.querySelector('.time-left');if(timerLabel){h.classList.add('exam-timer-header');timerLabel.remove();b.insertAdjacentElement('afterend',timerLabel)}}
-function requestExamFullscreen(){const root=document.documentElement;if(!document.fullscreenElement&&root.requestFullscreen){try{const pending=root.requestFullscreen();if(pending&&typeof pending.catch==='function')pending.catch(()=>{})}catch(error){}}}
+function requestExamFullscreen(){if(document.fullscreenElement)return Promise.resolve();const root=document.documentElement;if(typeof root.requestFullscreen!=='function')return Promise.reject(new Error('This browser does not support fullscreen mode. Open the mock in a supported desktop browser.'));try{return Promise.resolve(root.requestFullscreen()).then(()=>{if(!document.fullscreenElement)throw new Error('Fullscreen could not be activated. Click Start mock test and allow the browser fullscreen request.');});}catch(error){return Promise.reject(error);}}
 const PERFORMANCE_KEY='nqt-performance-history-v1';
 function readPerformance(){try{const rows=JSON.parse(localStorage.getItem(PERFORMANCE_KEY)||'[]');return Array.isArray(rows)?rows:[]}catch(error){return []}}
 function performanceTracker(){const rows=readPerformance(),best=rows.length?Math.max(...rows.map(x=>Number(x.percent)||0)):0,last=rows[0];return `<section class="tracker"><div><span class="tracker-kicker">YOUR PROGRESS</span><h2>Performance Tracker</h2><p>Completed mock results are saved in this browser.</p></div><div class="tracker-stats"><div><small>Attempts</small><b>${rows.length}</b></div><div><small>Best score</small><b>${rows.length?best+'%':'?'}</b></div><div><small>Latest</small><b>${last?last.score+'/'+last.total:'?'}</b></div></div><div class="tracker-history-link"><span>${rows.length?rows.length+' saved attempts':'No attempts recorded yet'}</span><button type="button" class="p" id="open-attempt-history" ${rows.length?'':'disabled'}>View all attempt history →</button></div></section>`}
@@ -1146,11 +1147,11 @@ function drawAdvancedCodingPractice(){
  app.querySelectorAll('[data-advanced-problem]').forEach(button=>button.addEventListener('click',()=>{advancedCodingReturn=true;drawPracticeCoding(Number(button.dataset.advancedProblem))}));
 }
 let sectionOnlyMode=false,sectionOnlyIndex=-1,sectionMobilePractice=false;
-function startSectionPractice(sectionIndex){
+async function startSectionPractice(sectionIndex){
  if(sectionIndex===4&&isMobileDevice()){showMobileDeviceNotice();return}
  sectionMobilePractice=isMobileDevice();
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
- if(!sectionMobilePractice)requestExamFullscreen();
+ try{if(!sectionMobilePractice)await requestExamFullscreen()}catch(error){window.alert((error&&error.message?error.message:'Fullscreen permission is required.')+' Please allow fullscreen and select the section again.');return}
  if(sectionIndex===0){showNumericalPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
@@ -1334,6 +1335,34 @@ function drawPracticeCoding(problemIndex){
   }catch(error){out.textContent='Could not connect to the coding runner. Check that the runner service is running.'}
   finally{run.disabled=false}
  };
+ submit.onclick=async()=>{
+  if(!editor)return;
+  const source=editor.getValue();
+  if(typedMode){functionSaved[lang]=source;advancedFunctionDrafts[problemIndex]=functionSaved;saveAdvancedFunctionDrafts();}else{saved[lang]=source;practiceSubmitted[problemIndex]=saved;savePracticeSubmitted();}
+  submit.disabled=true;run.disabled=true;
+  const out=app.querySelector('#practice-results');out.textContent='Submitting code and checking all available test cases…';
+  try{
+   const sampleCases=(CODING_PROBLEM_DETAILS[p[0]]?.examples||[]).map(example=>({input:String(example.input??''),output:String(example.output??'')}));
+   const requestPayload={practiceProblem:problemIndex,language:lang,source,submit:true,...(typedMode?{advancedPractice:true}:{practiceCases:sampleCases})};
+   const {response,data}=await runCodingRequest(requestPayload);
+   out.replaceChildren();
+   if(!response.ok||data.error||data.compileError){
+    const verdict=data.verdict||(data.compileError?'Compilation Error':'Submission Failed');
+    const heading=document.createElement('h3');heading.textContent=verdict;heading.className='submission-verdict';out.appendChild(heading);
+    const message=document.createElement('p');message.textContent=data.error||data.compileError||'The submission could not be completed.';out.appendChild(message);return;
+   }
+   const summary=data.verdict?data:submissionSummary(data.results||[]);
+   const heading=document.createElement('h3');heading.textContent=summary.verdict+' · '+summary.passed+'/'+summary.total+' test cases passed';heading.className='submission-verdict';out.appendChild(heading);
+   (data.results||[]).forEach(row=>{
+    const card=document.createElement('div');card.className='review-item '+(row.passed?'correct':'wrong');
+    const title=document.createElement('b');title.textContent='Test '+row.case+': '+(row.passed?'Passed':'Failed')+(row.hidden?' · Hidden':'');card.appendChild(title);
+    if(!row.hidden){const details=document.createElement('pre');details.textContent='Input:\n'+row.input+'\nExpected:\n'+row.expected+'\nYour output:\n'+(row.actual||'(no output)')+(row.error?'\nError: '+row.error:'');card.appendChild(details)}
+    else if(row.error){const details=document.createElement('p');details.textContent=row.error;card.appendChild(details)}
+    out.appendChild(card);
+   });
+  }catch(error){out.textContent='Could not connect to the coding runner. Check that the runner service is running.'}
+  finally{submit.disabled=false;run.disabled=false}
+ };
 }
 
 function mockInstructionsMarkup(){return `<header><span>Mock Test ${selectedMock+1} · Instructions</span></header><div class="box instructions-page">
@@ -1354,7 +1383,7 @@ function mockInstructionsMarkup(){return `<header><span>Mock Test ${selectedMock
  <div class="instructions-start"><label class="instructions-ack"><input type="checkbox" id="c"> <span><b>I have read and understood the instructions.</b><small>Once you start, the section timer will begin.</small></span></label><button class="p instructions-start-button" id="go" disabled>Start mock test <span aria-hidden="true">→</span></button></div>
  </div>`;}
 function instructions(){app.innerHTML='<header><span>Mock Test '+(selectedMock+1)+' · Instructions</span></header>'+mockInstructionsMarkup();addThemeToggle();
-app.querySelector('#back').onclick=home;app.querySelector('#c').onchange=e=>app.querySelector('#go').disabled=!e.target.checked;app.querySelector('#go').onclick=()=>{ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);sectionElapsed=Array(DURATION.length).fill(0);start(0)}}
+app.querySelector('#back').onclick=home;app.querySelector('#c').onchange=e=>app.querySelector('#go').disabled=!e.target.checked;app.querySelector('#go').onclick=async()=>{const button=app.querySelector('#go');if(!button||!app.querySelector('#c').checked)return;button.disabled=true;let warning=app.querySelector('#fullscreen-start-error');if(warning)warning.remove();try{if(!sectionMobilePractice)await requestExamFullscreen();ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);sectionElapsed=Array(DURATION.length).fill(0);start(0)}catch(error){warning=document.createElement('p');warning.id='fullscreen-start-error';warning.setAttribute('role','alert');warning.className='instructions-notice';warning.textContent=(error&&error.message?error.message:'Fullscreen permission is required to start this mock test.')+' Please allow fullscreen and try again.';button.before(warning)}finally{if(button.isConnected)button.disabled=!app.querySelector('#c')?.checked}}}
 function openExamInfoModal(title,kicker,content){
  closeExamInfoModal();const overlay=document.createElement('div');overlay.className='mock-info-overlay';overlay.id='mock-info-overlay';
  overlay.innerHTML='<section class="mock-info-dialog" role="dialog" aria-modal="true" aria-labelledby="mock-info-title"><header class="mock-info-header"><div><span class="mock-info-kicker">'+escapeHtml(kicker)+'</span><h2 id="mock-info-title">'+escapeHtml(title)+'</h2></div><button type="button" class="mock-info-close" aria-label="Close dialog" title="Close">✕</button></header><div class="mock-info-content">'+content+'</div><footer class="mock-info-footer"><span>Mock test continues while this panel is open.</span><button type="button" class="p mock-info-close-action">Close</button></footer></section>';
@@ -1367,7 +1396,7 @@ function tcsQuestionPaperMarkup(){
 }
 
 function showTcsExamInstructions(){const content=mockInstructionsMarkup().replace(/<div class="instructions-nav">[\s\S]*?<\/div>/,'').replace(/<div class="instructions-start">[\s\S]*?<\/div>/,'');openExamInfoModal('Test instructions','BEFORE YOU BEGIN',content);}
-function start(n){if(n===0){if(!sectionMobilePractice)requestExamFullscreen();examActive=true;examViolations=0;examFinishing=false;document.body.classList.add('exam-active')}s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
+function start(n){if(n===0){examActive=true;examViolations=0;examFinishing=false;lastViolationAt=0;document.body.classList.add('exam-active')}s=n;i=0;sectionStarted=Date.now();end=sectionStarted+DURATION[n]*60000;clearInterval(timer);timer=setInterval(tick,500);draw()}
 function left(){const t=Math.max(0,Math.ceil((end-Date.now())/1000));return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function tick(){const e=document.getElementById('t');if(e)e.textContent=left();if(Date.now()>=end)next()}
 function next(){if(examFinishing)return;sectionElapsed[s]=Math.min(DURATION[s]*60,Math.max(0,Math.floor((Date.now()-sectionStarted)/1000)));clearInterval(timer);if(sectionOnlyMode){sectionPracticeResult();return}s<S.length-1?start(s+1):result()}
@@ -1381,7 +1410,7 @@ function resumeExamAfterWarning(){if(!examActive||!examWarningPausedAt)return;co
 function showExamNotice(message){pauseExamForWarning();let box=document.getElementById('exam-notice');if(!box){box=document.createElement('div');box.id='exam-notice';box.className='exam-warning';box.innerHTML='<div class="exam-warning-card" role="alertdialog" aria-modal="true"><h2>Exam warning</h2><p id="exam-warning-message"></p><div class="exam-warning-count" id="exam-warning-count"></div><button type="button" class="p" id="exam-warning-ok">Return to Fullscreen</button></div>';document.body.appendChild(box);document.body.classList.add('exam-warning-open');box.querySelector('#exam-warning-ok').onclick=()=>{const restore=()=>{if(window.innerWidth<900||window.innerHeight<550){box.querySelector('#exam-warning-message').textContent='Exam resume karne ke liye browser window ko kam se kam 900 × 550 pixels rakho. Window resize karke phir Return to Fullscreen click karo.';return}if(document.fullscreenElement){box.remove();document.body.classList.remove('exam-warning-open');resumeExamAfterWarning();return}box.querySelector('#exam-warning-message').textContent='Fullscreen abhi active nahi hai. Continue karne ke liye Return to Fullscreen click karo.'};if(document.fullscreenElement){restore();return}const root=document.documentElement;if(!root.requestFullscreen){box.querySelector('#exam-warning-message').textContent='Fullscreen is not supported. Use a supported desktop browser.';return}try{const pending=root.requestFullscreen();if(pending&&typeof pending.then==='function'){pending.then(restore).catch(()=>{box.querySelector('#exam-warning-message').textContent='Browser ne fullscreen request block kar di. Dobara button click karke try karo.'})}else restore()}catch(error){box.querySelector('#exam-warning-message').textContent='Browser ne fullscreen request block kar di. Dobara button click karke try karo.'}}}box.querySelector('#exam-warning-message').textContent=message;box.querySelector('#exam-warning-count').textContent=examViolations+' / 3 violations';}
 function forceSubmitAfterExamViolations(){if(!examActive||examFinishing)return;if(typeof gateStarted!=='undefined'&&gateStarted&&typeof gateSubmit==='function'){gateSubmit(true);return;}examFinishing=true;examActive=false;const notice=document.getElementById('exam-notice');if(notice)notice.remove();document.body.classList.remove('exam-warning-open','exam-active');examWarningPausedAt=0;examWarningRemaining=0;if(Array.isArray(sectionElapsed)&&Number.isInteger(s)&&s>=0)sectionElapsed[s]=Math.min((DURATION[s]||0)*60,Math.max(0,Math.floor((Date.now()-sectionStarted)/1000)));clearInterval(timer);timer=null;try{result();}catch(error){console.error('Automatic submission failed:',error);const root=document.getElementById('app');if(root)root.innerHTML='<header><span>Mock Test · Automatically submitted</span></header><main class="box results"><h2>Test submitted</h2><p>Your third exam warning triggered automatic submission, but the detailed report could not be rendered. Reload the page to view the dashboard.</p><button class="p" onclick="location.reload()">Return to dashboard</button></main>';}}
 function registerExamViolation(reason){if(!examActive||examFinishing||document.getElementById('exam-notice'))return;const now=Date.now();if(now-lastViolationAt<1400)return;lastViolationAt=now;examViolations=Math.min(3,examViolations+1);if(examViolations>=3){forceSubmitAfterExamViolations();return}showExamNotice(reason+' This is warning '+examViolations+' of 3. On the third violation, your mock test will be submitted automatically.');}
-// Tab switching no longer triggers an exam warning or automatic submission.
+document.addEventListener('visibilitychange',()=>{if(examActive&&!sectionMobilePractice&&document.hidden)registerExamViolation('Switching tabs or hiding the exam window is not allowed during the mock.')});
 
 ['copy','cut'].forEach(type=>document.addEventListener(type,e=>{if(!examActive||sectionMobilePractice)return;e.preventDefault();registerExamViolation('Copying and cutting are disabled throughout the mock, including the coding editor.')}));
 document.addEventListener('paste',e=>{if(!examActive||sectionMobilePractice)return;e.preventDefault();registerExamViolation('Pasting is disabled throughout the mock. Type your code directly in the editor.')});
