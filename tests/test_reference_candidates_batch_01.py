@@ -104,7 +104,7 @@ def _candidate_source(language, problem, body):
         if problem == 9:
             source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <stdio.h>")
     else:
-        source = __import__("re").sub(r"// TODO: implement this method(?:\\n[ \\t]*return [^;\\n]+;)?", body, source, count=1)
+        source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
 
 
