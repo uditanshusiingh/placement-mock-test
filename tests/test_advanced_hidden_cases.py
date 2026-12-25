@@ -373,19 +373,58 @@ def reference(problem, raw):
         for v in vals[1:]: cur=max(v,cur+v); best=max(best,cur)
         return str(best)
 
+
+    if problem == 63:
+        nums=list(map(int,lines[1].split())); far=0
+        for i,jump in enumerate(nums):
+            if i>far: return "false"
+            far=max(far,i+jump)
+        return "true"
+    if problem == 64:
+        nums=list(map(int,lines[1].split()))
+        if len(nums)<=1: return "0"
+        jumps=end=far=0
+        for i in range(len(nums)-1):
+            far=max(far,i+nums[i])
+            if i==end: jumps+=1; end=far
+        return str(jumps)
+    if problem == 65:
+        n=int(lines[0]); gas=list(map(int,lines[1].split())); cost=list(map(int,lines[2].split()))
+        if sum(gas)<sum(cost): return "-1"
+        start=total=0
+        for i in range(n):
+            total+=gas[i]-cost[i]
+            if total<0: start=i+1; total=0
+        return str(start)
+    if problem == 66:
+        n,k=map(int,lines[0].split()); from collections import Counter
+        counts=Counter(map(int,lines[1].split()))
+        for start in sorted(counts):
+            while counts[start]>0:
+                for x in range(start,start+k):
+                    if counts[x]<=0: return "false"
+                    counts[x]-=1
+        return "true"
+    if problem == 67:
+        s=lines[0]; last={ch:i for i,ch in enumerate(s)}; out=[]; start=end=0
+        for i,ch in enumerate(s):
+            end=max(end,last[ch])
+            if i==end: out.append(str(end-start+1)); start=i+1
+        return " ".join(out)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
     def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(63):
+        for problem in range(68):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
                     self.assertEqual(reference(problem, case["input"]), case["output"])
 
     def test_fixture_categories_and_size_limits(self):
-        for problem in range(63):
+        for problem in range(68):
             kinds = {case.get("kind") for case in BANK[problem]}
             self.assertTrue(kinds, f"problem {problem} has no classified fixture")
             for case in BANK[problem]:
