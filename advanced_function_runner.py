@@ -688,7 +688,7 @@ JAVA_DRIVERS = {
 35:'int n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.findMin(a));',
 36:'int n=sc.nextInt(),t=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.search(a,t));',
 37:'int n=sc.nextInt();List<List<String>>ops=new ArrayList<>();for(int i=0;i<n;i++){String op=sc.next(),key=sc.next();List<String> row=new ArrayList<>();row.add(op);row.add(key);if(op.equals("set")){row.add(sc.next());row.add(sc.next());}else row.add(sc.next());ops.add(row);}List<String>r=sol.timeMap(ops);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
-38:'int n=sc.nextInt(),m=sc.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=sc.nextInt();for(int i=0;i<m;i++)b[i]=sc.nextInt();System.out.printf("%.12g",sol.findMedianSortedArrays(a,b));',
+38:'int n=sc.nextInt(),m=sc.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=sc.nextInt();for(int i=0;i<m;i++)b[i]=sc.nextInt();double median=sol.findMedianSortedArrays(a,b);if(median==Math.rint(median))System.out.print((long)median);else System.out.printf("%.12g",median);',
 39:'String s=sc.nextLine(); System.out.print(sol.isPalindrome(s)?"true":"false");',
 40:'int n=sc.nextInt(),t=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();int[]r=sol.twoSum(a,t);for(int i=0;i<r.length;i++){if(i>0)System.out.print(" ");System.out.print(r[i]);}',
 41:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();List<List<Integer>>r=sol.threeSum(a);for(int i=0;i<r.size();i++){if(i>0)System.out.println();for(int j=0;j<r.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(r.get(i).get(j));}}',
