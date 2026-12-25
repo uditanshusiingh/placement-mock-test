@@ -268,9 +268,9 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 115: ("vector<string> findWords(vector<vector<char>> board, vector<string> words)", r'''int m,n;cin>>m>>n;vector<vector<char>>b(m,vector<char>(n));for(int i=0;i<m;i++){string row;cin>>row;for(int j=0;j<n;j++)b[i][j]=row[j];}int w;cin>>w;vector<string>words(w);for(auto &s:words)cin>>s;Solution x;auto r=x.findWords(b,words);for(size_t i=0;i<r.size();i++){if(i)cout<<"\n";cout<<r[i];}'''),
 116: ("int numIslands(vector<vector<char>> grid)", r'''int m,n;cin>>m>>n;vector<vector<char>>g(m,vector<char>(n));for(int i=0;i<m;i++){string row;cin>>row;for(int j=0;j<n;j++)g[i][j]=row[j];}Solution x;cout<<x.numIslands(g);'''),
 117: ("Node* cloneGraph(Node* node)", r'''int n;cin>>n;vector<Node*>nodes(n+1);for(int i=1;i<=n;i++)nodes[i]=new Node(i);for(int i=1;i<=n;i++){int d;cin>>d;while(d--){int v;cin>>v;nodes[i]->neighbors.push_back(nodes[v]);}}Solution x;Node*root=n?x.cloneGraph(nodes[1]):nullptr;vector<Node*>copy(n+1);if(root){queue<Node*>q;q.push(root);copy[root->val]=root;while(!q.empty()){Node*u=q.front();q.pop();for(Node*v:u->neighbors)if(!copy[v->val]){copy[v->val]=v;q.push(v);}}}for(int i=1;i<=n;i++){if(i>1)cout<<"\n";if(copy[i])for(size_t j=0;j<copy[i]->neighbors.size();j++){if(j)cout<<" ";cout<<copy[i]->neighbors[j]->val;}}''')
-
+,
 118: ("int maxAreaOfIsland(vector<vector<int>> grid)", r'''int m,n;cin>>m>>n;auto g=vector<vector<int>>(m,vector<int>(n));for(auto&row:g)for(int&v:row)cin>>v;Solution x;cout<<x.maxAreaOfIsland(g);'''),
-119: ("vector<vector<int>> pacificAtlantic(vector<vector<int>> heights)", r'''int m,n;cin>>m>>n;vector<vector<int>>g(m,vector<int>(n));for(auto&r:g)for(int&v:r)cin>>v;Solution x;auto a=x.pacificAtlantic(g);for(size_t i=0;i<a.size();i++){if(i)cout<<"\n";cout<<a[i][0]<<" "<<a[i][1];}'''),
+119: ("vector<vector<int>> pacificAtlantic(vector<vector<int>> heights)", r'''int m,n;cin>>m>>n;vector<vector<int>>g(m,vector<int>(n));for(auto&r:g)for(int&v:r)cin>>v;Solution x;auto a=x.pacificAtlantic(g);sort(a.begin(),a.end());for(size_t i=0;i<a.size();i++){if(i)cout<<"\n";cout<<a[i][0]<<" "<<a[i][1];}'''),
 120: ("vector<vector<char>> solve(vector<vector<char>> board)", r'''int m,n;cin>>m>>n;vector<vector<char>>b(m,vector<char>(n));for(auto&r:b)for(char&v:r)cin>>v;Solution x;auto a=x.solve(b);for(size_t i=0;i<a.size();i++){if(i)cout<<"\n";for(size_t j=0;j<a[i].size();j++){if(j)cout<<" ";cout<<a[i][j];}}'''),
 121: ("int orangesRotting(vector<vector<int>> grid)", r'''int m,n;cin>>m>>n;vector<vector<int>>g(m,vector<int>(n));for(auto&r:g)for(int&v:r)cin>>v;Solution x;cout<<x.orangesRotting(g);'''),
 122: ("bool canFinish(int numCourses, vector<vector<int>> prerequisites)", r'''int n,m;cin>>n>>m;vector<vector<int>>p(m,vector<int>(2));for(auto&r:p)cin>>r[0]>>r[1];Solution x;cout<<(x.canFinish(n,p)?"true":"false");''')
@@ -399,6 +399,26 @@ def starter(language: str, problem_index: int) -> str:
         cpp_note = "// Graph input: node count, then one row per node: degree followed by neighbor labels.\n    "
         comment_note = "# Graph input: node count, then one row per node: degree followed by neighbor labels.\n    "
         c_note = "/* Graph input: node count, then one row per node: degree followed by neighbor labels. */\n"
+    elif problem_index == 118:
+        cpp_note = "// Input: row count, column count, then the integer grid.\n    "
+        comment_note = "# Input: row count, column count, then the integer grid.\n    "
+        c_note = "/* Input: row count, column count, then the integer grid. */\n"
+    elif problem_index == 119:
+        cpp_note = "// Input: row count, column count, then heights; returns Pacific/Atlantic-reachable coordinates.\n    "
+        comment_note = "# Input: row count, column count, then heights; returns Pacific/Atlantic-reachable coordinates.\n    "
+        c_note = "/* Input: row count, column count, then heights; returns Pacific/Atlantic-reachable coordinates. */\n"
+    elif problem_index == 120:
+        cpp_note = "// Input: row count, column count, then compact X/O rows; returns the transformed board.\n    "
+        comment_note = "# Input: row count, column count, then compact X/O rows; returns the transformed board.\n    "
+        c_note = "/* Input: row count, column count, then compact X/O rows; returns the transformed board. */\n"
+    elif problem_index == 121:
+        cpp_note = "// Input: row count, column count, then the 0/1/2 orange grid.\n    "
+        comment_note = "# Input: row count, column count, then the 0/1/2 orange grid.\n    "
+        c_note = "/* Input: row count, column count, then the 0/1/2 orange grid. */\n"
+    elif problem_index == 122:
+        cpp_note = "// Input: course count, prerequisite-pair count, then prerequisite pairs.\n    "
+        comment_note = "# Input: course count, prerequisite-pair count, then prerequisite pairs.\n    "
+        c_note = "/* Input: course count, prerequisite-pair count, then prerequisite pairs. */\n"
     else:
         cpp_note = comment_note = c_note = ""
     if language == "cpp":
@@ -563,9 +583,9 @@ PYTHON_DRIVERS = {
 115: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; w=int(lines[2+m]); words=lines[3+m:3+m+w]; out="\\n".join(sol.findWords(board,words))',
 116: 'lines=data.split(); m,n=map(int,lines[:2]); grid=[list(row) for row in lines[2:2+m]]; out=str(sol.numIslands(grid))',
 117: 'lines=data.splitlines(); n=int(lines[0]); rows=[list(map(int,lines[i+1].split())) for i in range(n)]; nodes={i:Node(i) for i in range(1,n+1)}; [setattr(nodes[i],"neighbors",[nodes[v] for v in rows[i-1][1:]]) for i in range(1,n+1)]; root=sol.cloneGraph(nodes[1]) if n else None; copies={root.val:root} if root else {}; q=[root] if root else []; [(copies.setdefault(v.val,v),q.append(v)) for u in q for v in u.neighbors if v.val not in copies]; out="\\n".join(" ".join(str(v.val) for v in copies[i].neighbors) if i in copies else "" for i in range(1,n+1))'
-
+,
 118: 'lines=list(map(int,data.split())); m,n=lines[:2]; grid=[lines[2+i*n:2+(i+1)*n] for i in range(m)]; out=str(sol.maxAreaOfIsland(grid))',
-119: 'lines=list(map(int,data.split())); m,n=lines[:2]; grid=[lines[2+i*n:2+(i+1)*n] for i in range(m)]; out="\\n".join(" ".join(map(str,row)) for row in sol.pacificAtlantic(grid))',
+119: 'lines=list(map(int,data.split())); m,n=lines[:2]; grid=[lines[2+i*n:2+(i+1)*n] for i in range(m)]; out="\\n".join(" ".join(map(str,row)) for row in sorted(sol.pacificAtlantic(grid)))',
 120: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; ans=sol.solve(board); out="\\n".join(" ".join(row) for row in ans)',
 121: 'lines=list(map(int,data.split())); m,n=lines[:2]; grid=[lines[2+i*n:2+(i+1)*n] for i in range(m)]; out=str(sol.orangesRotting(grid))',
 122: 'lines=list(map(int,data.split())); n,m=lines[:2]; pre=[lines[2+2*i:4+2*i] for i in range(m)]; out="true" if sol.canFinish(n,pre) else "false"'
@@ -713,9 +733,9 @@ JAVA_DRIVERS = {
 115:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>b=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>cells=new ArrayList<>();for(int j=0;j<n;j++)cells.add(row.charAt(j));b.add(cells);}int w=sc.nextInt();List<String>words=new ArrayList<>();for(int i=0;i<w;i++)words.add(sc.next());List<String>r=sol.findWords(b,words);for(int i=0;i<r.size();i++){if(i>0)System.out.println();System.out.print(r.get(i));}',
 116:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>g=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>cells=new ArrayList<>();for(int j=0;j<n;j++)cells.add(row.charAt(j));g.add(cells);}System.out.print(sol.numIslands(g));',
 117:'int n=sc.nextInt();Node[]nodes=new Node[n+1];for(int i=1;i<=n;i++)nodes[i]=new Node(i);for(int i=1;i<=n;i++){int d=sc.nextInt();for(int j=0;j<d;j++)nodes[i].neighbors.add(nodes[sc.nextInt()]);}Node root=n>0?sol.cloneGraph(nodes[1]):null;Node[]copy=new Node[n+1];if(root!=null){Queue<Node>q=new LinkedList<>();q.add(root);copy[root.val]=root;while(!q.isEmpty()){Node u=q.remove();for(Node v:u.neighbors)if(copy[v.val]==null){copy[v.val]=v;q.add(v);}}}for(int i=1;i<=n;i++){if(i>1)System.out.println();if(copy[i]!=null)for(int j=0;j<copy[i].neighbors.size();j++){if(j>0)System.out.print(" ");System.out.print(copy[i].neighbors.get(j).val);}}'
-
+,
 118:'int m=sc.nextInt(),n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());g.add(row);}System.out.print(sol.maxAreaOfIsland(g));',
-119:'int m=sc.nextInt(),n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());g.add(row);}List<List<Integer>>a=sol.pacificAtlantic(g);for(int i=0;i<a.size();i++){if(i>0)System.out.println();System.out.print(a.get(i).get(0)+" "+a.get(i).get(1));}',
+119:'int m=sc.nextInt(),n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());g.add(row);}List<List<Integer>>a=sol.pacificAtlantic(g);a.sort((u,v)->u.get(0).equals(v.get(0))?u.get(1)-v.get(1):u.get(0)-v.get(0));for(int i=0;i<a.size();i++){if(i>0)System.out.println();System.out.print(a.get(i).get(0)+" "+a.get(i).get(1));}',
 120:'int m=sc.nextInt(),n=sc.nextInt();List<List<Character>>b=new ArrayList<>();for(int i=0;i<m;i++){String row=sc.next();List<Character>x=new ArrayList<>();for(int j=0;j<n;j++)x.add(row.charAt(j));b.add(x);}List<List<Character>>a=sol.solve(b);for(int i=0;i<a.size();i++){if(i>0)System.out.println();for(int j=0;j<a.get(i).size();j++){if(j>0)System.out.print(" ");System.out.print(a.get(i).get(j));}}',
 121:'int m=sc.nextInt(),n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();for(int j=0;j<n;j++)row.add(sc.nextInt());g.add(row);}System.out.print(sol.orangesRotting(g));',
 122:'int n=sc.nextInt(),m=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>row=new ArrayList<>();row.add(sc.nextInt());row.add(sc.nextInt());p.add(row);}System.out.print(sol.canFinish(n,p)?"true":"false");'
@@ -866,9 +886,9 @@ C_DRIVERS = {
 115:'int m,n;scanf("%d%d",&m,&n);CharMatrix board={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){char row[4096];scanf("%4095s",row);board.data[i].size=n;board.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)board.data[i].data[j]=row[j];}int w;scanf("%d",&w);StringArray words=read_words(w);StringArray r=findWords(board,words);print_words(r);',
 116:'int m,n;scanf("%d%d",&m,&n);CharMatrix grid={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){char row[4096];scanf("%4095s",row);grid.data[i].size=n;grid.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)grid.data[i].data[j]=row[j];}printf("%d",numIslands(grid));',
 117:'int n;scanf("%d",&n);Node **nodes=calloc((size_t)n+1,sizeof(Node*));for(int i=1;i<=n;i++){nodes[i]=calloc(1,sizeof(Node));nodes[i]->val=i;}for(int i=1;i<=n;i++){int d;scanf("%d",&d);nodes[i]->neighbors=calloc((size_t)d,sizeof(Node*));nodes[i]->neighborsSize=d;for(int j=0;j<d;j++){int v;scanf("%d",&v);nodes[i]->neighbors[j]=nodes[v];}}Node*root=n?cloneGraph(nodes[1]):NULL;Node**copy=calloc((size_t)n+1,sizeof(Node*));if(root){Node**q=calloc((size_t)n+1,sizeof(Node*));int head=0,tail=0;q[tail++]=root;copy[root->val]=root;while(head<tail){Node*u=q[head++];for(int j=0;j<u->neighborsSize;j++){Node*v=u->neighbors[j];if(!copy[v->val]){copy[v->val]=v;q[tail++]=v;}}}}for(int i=1;i<=n;i++){if(i>1)putchar(10);if(copy[i])for(int j=0;j<copy[i]->neighborsSize;j++){if(j)putchar(32);printf("%d",copy[i]->neighbors[j]->val);}}'
-
+,
 118:'int m,n;scanf("%d%d",&m,&n);IntMatrix g=read_int_matrix(m,n);printf("%d",maxAreaOfIsland(g));',
-119:'int m,n;scanf("%d%d",&m,&n);IntMatrix g=read_int_matrix(m,n);IntMatrix a=pacificAtlantic(g);for(int i=0;i<a.size;i++){if(i)putchar(10);print_ints(a.data[i]);}',
+119:'int m,n;scanf("%d%d",&m,&n);IntMatrix g=read_int_matrix(m,n);IntMatrix a=pacificAtlantic(g);for(int i=0;i<a.size;i++)for(int j=i+1;j<a.size;j++)if(a.data[i].data[0]>a.data[j].data[0]||(a.data[i].data[0]==a.data[j].data[0]&&a.data[i].data[1]>a.data[j].data[1])){IntArray z=a.data[i];a.data[i]=a.data[j];a.data[j]=z;}for(int i=0;i<a.size;i++){if(i)putchar(10);print_ints(a.data[i]);}',
 120:'int m,n;scanf("%d%d",&m,&n);CharMatrix b={calloc((size_t)m,sizeof(CharArray)),m};for(int i=0;i<m;i++){b.data[i].size=n;b.data[i].data=calloc((size_t)n,sizeof(char));for(int j=0;j<n;j++)scanf(" %c",&b.data[i].data[j]);}CharMatrix a=solve(b);for(int i=0;i<a.size;i++){if(i)putchar(10);for(int j=0;j<a.data[i].size;j++){if(j)putchar(32);putchar(a.data[i].data[j]);}}',
 121:'int m,n;scanf("%d%d",&m,&n);IntMatrix g=read_int_matrix(m,n);printf("%d",orangesRotting(g));',
 122:'int n,m;scanf("%d%d",&n,&m);IntMatrix p=read_int_matrix(m,2);printf("%s",canFinish(n,p)?"true":"false");'
