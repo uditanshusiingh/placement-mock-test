@@ -79,7 +79,7 @@ WRONG = {
 0:"return false;",1:"return {0,0};",2:"return 0;",3:"return 0;",4:"return false;",5:"return {0,0};",6:"return false;",7:"return {0,0};",8:"return -1;",9:"return string();"
 },
 "java": {
-0:"return false;",1:"return new int[]{0,0};",2:"return 0L;",3:"return 0L;",4:"return false;",5:"return Arrays.asList(0L,0L);",6:"return false;",7:"return Arrays.asList(0L,0L);",8:"return -1;",9:"return NULL;"
+0:"return false;",1:"return new int[]{0,0};",2:"return 0L;",3:"return 0L;",4:"return false;",5:"return Arrays.asList(0L,0L);",6:"return false;",7:"return Arrays.asList(0L,0L);",8:"return -1;",9:"return \"wrong\";"
 },
 "python": {
 0:"        return False",1:"        return [0, 0]",2:"        return 0",3:"        return 0",4:"        return False",5:"        return [0, 0]",6:"        return False",7:"        return [0, 0]",8:"        return -1",9:"        return ''"
