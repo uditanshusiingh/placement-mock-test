@@ -386,7 +386,7 @@
   [
     {
       "input": "0\n",
-      "output": "2",
+      "output": "0",
       "kind": "edge"
     },
     {
@@ -838,7 +838,7 @@
   [
     {
       "input": "3\n2 0 2\n",
-      "output": "0",
+      "output": "2",
       "kind": "edge"
     },
     {
