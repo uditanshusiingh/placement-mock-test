@@ -329,12 +329,27 @@ PRACTICE_TESTS = [
     [("3 3\n1 2 2\n3 2 3\n2 4 5\n","0 2\n1 0\n1 2\n2 1\n2 2"),("2 2\n1 1\n1 1\n","0 0\n0 1\n1 0\n1 1"),("1 1\n7\n","0 0")],
     [("4 4\nXXXX\nXOOX\nXXOX\nXOXX\n","X X X X\nX X X X\nX X X X\nX O X X"),("2 2\nOO\nOO\n","O O\nO O"),("1 1\nO\n","O")],
     [("3 3\n2 1 1\n1 1 0\n0 1 1\n","4"),("1 2\n2 1\n","1"),("1 2\n1 0\n","-1")],
-    [("2 1\n1 0\n","true"),("2 2\n1 0\n0 1\n","false"),("1 0\n","true")]
+    [("2 1\n1 0\n","true"),("2 2\n1 0\n0 1\n","false"),("1 0\n","true")],
     [("2 1\n1 0\n","0 1"),("3 2\n1 0\n2 0\n","0 1 2"),("2 2\n1 0\n0 1\n","")],
     [("hit cog\n6\nhot dot dog lot log cog\n","5"),("hot dog\n5\nhot dot dog lot log\n","3"),("a c\n1\nb\n","0")],
     [("4 3 2\n2 1 1\n2 3 1\n3 4 1\n","2"),("2 1 1\n1 2 5\n","5"),("3 1 1\n1 2 1\n","-1")],
     [("3\n0 0\n2 2\n3 10\n","13"),("1\n1 1\n","0"),("2\n0 0\n2 3\n","5")],
     [("4 4 0 3 1\n0 1 100\n1 2 100\n2 3 100\n0 3 500\n","500"),("3 3 0 2 1\n0 1 100\n1 2 100\n0 2 500\n","200"),("3 1 0 2 0\n0 1 100\n","-1")],
+    [("2\n0 2\n1 3\n","3"),("3\n0 1 2\n3 4 5\n6 7 8\n","8"),("1\n7\n","7")],
+    [("4\nJFK MUC\nMUC LHR\nLHR SFO\nSFO SJC\n","JFK MUC LHR SFO SJC"),("5\nJFK SFO\nJFK ATL\nSFO ATL\nATL JFK\nATL SFO\n","JFK ATL JFK SFO ATL SFO"),("1\nJFK KUL\n","JFK KUL")],
+    [("2\n","2"),("3\n","3"),("5\n","8")],
+    [("3\n10 15 20\n","15"),("10\n1 100 1 1 1 100 1 1 100 1\n","6"),("2\n10 15\n","10")],
+    [("4\n1 2 3 1\n","4"),("5\n2 7 9 3 1\n","12"),("3\n2 1 1\n","2")],
+    [("3\n2 3 2\n","3"),("4\n1 2 3 1\n","4"),("3\n1 2 3\n","3")],
+    [("babad\n","bab"),("cbbd\n","bb"),("a\n","a")],
+    [("abc\n","3"),("aaa\n","6"),("abba\n","6")],
+    [("12\n","2"),("226\n","3"),("06\n","0")],
+    [("3\n1 2 5\n11\n","3"),("1\n2\n3\n","-1"),("2\n1 2\n0\n","0")],
+    [("4\n2 3 -2 4\n","6"),("3\n-2 0 -1\n","0"),("3\n-2 3 -4\n","24")],
+    [("leetcode 2\nleet code\n","true"),("applepenapple 2\napple pen\n","true"),("catsandog 5\ncats dog sand and cat\n","false")],
+    [("8\n10 9 2 5 3 7 101 18\n","4"),("6\n0 1 0 3 2 3\n","4"),("5\n7 7 7 7 7\n","1")],
+    [("3 7\n","28"),("3 2\n","3"),("1 1\n","1")],
+    [("abcde\nace\n","3"),("abc\nabc\n","3"),("abc\ndef\n","0")],
 ]
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
