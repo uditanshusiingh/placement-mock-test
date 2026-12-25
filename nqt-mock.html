@@ -1203,7 +1203,18 @@ function showVerbalPracticeSetup(){
 }
 function showReasoningPracticeSetup(){
  const maxQuestions=REASONING_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="reasoning-setup-form"><label for="reasoning-question-count">Number of questions</label><input id="reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Reasoning Ability question bank.</small><label for="reasoning-time-limit">Time limit (minutes)</label><input id="reasoning-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ app.innerHTML=`<header><span>Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="reasoning-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="reasoning-question-count">Number of Questions</label>
+  <input id="reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="reasoning-time-limit">Time Limit</label>
+  <input id="reasoning-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>undefined</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
  app.querySelector('#reasoning-setup-back').onclick=()=>home();
  app.querySelector('#reasoning-setup-form').onsubmit=e=>{
@@ -1224,7 +1235,18 @@ function showReasoningPracticeSetup(){
 
 function showAdvancedQuantReasoningPracticeSetup(){
  const maxQuestions=ADVANCED_QUANT_REASONING_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Advanced Quantitative &amp; Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Advanced Quantitative &amp; Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="advanced-quant-reasoning-setup-form"><label for="advanced-quant-reasoning-question-count">Number of questions</label><input id="advanced-quant-reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(15,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Advanced Quantitative &amp; Reasoning Ability question bank.</small><label for="advanced-quant-reasoning-time-limit">Time limit (minutes)</label><input id="advanced-quant-reasoning-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="advanced-quant-reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="advanced-quant-reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ app.innerHTML=`<header><span>Advanced Quantitative &amp; Reasoning Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Advanced Quantitative &amp; Reasoning Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="advanced-quant-reasoning-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="advanced-quant-reasoning-question-count">Number of Questions</label>
+  <input id="advanced-quant-reasoning-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(15,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="advanced-quant-reasoning-time-limit">Time Limit</label>
+  <input id="advanced-quant-reasoning-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>undefined</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="advanced-quant-reasoning-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="advanced-quant-reasoning-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
  app.querySelector('#advanced-quant-reasoning-setup-back').onclick=()=>home();
  app.querySelector('#advanced-quant-reasoning-setup-form').onsubmit=e=>{
