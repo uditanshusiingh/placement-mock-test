@@ -3153,3 +3153,125 @@ button.instructions-start-button:disabled{
 }
 .home-hero-primary{gap:0!important}
 .premium-action span{margin-left:0!important}
+
+
+/* ==========================================================
+   Dashboard hierarchy, exam scroll alignment and theme clarity
+   ========================================================== */
+
+/* The old overview repeated score/attempt metrics already shown in
+   Performance at a glance. Keep the single consolidated dashboard. */
+.quick-dashboard{display:none!important}
+.tracker-history-only{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin:16px 0 24px;
+  padding:17px 20px;
+}
+.tracker-history-only h2{margin:4px 0;font-size:18px}
+.tracker-history-only p{margin:0;color:var(--muted);font-size:12px}
+.tracker-history-only .tracker-history-link{display:flex;align-items:center;gap:14px;margin:0;padding:0;border:0}
+.tracker-history-only .tracker-history-link>span{font-size:12px;color:var(--muted)}
+@media(max-width:650px){
+ .tracker-history-only{align-items:flex-start;flex-direction:column}
+ .tracker-history-only .tracker-history-link{width:100%;justify-content:space-between;flex-wrap:wrap}
+}
+
+/* GATE summary tiles need breathing room before the coverage table. */
+.instructions-summary{margin-bottom:20px;gap:10px}
+.instructions-summary>div{min-width:112px;padding:12px 15px}
+.instructions-table-wrap{clear:both}
+
+/* Company cards now use the same geometry and visual language as Test Sections. */
+.company-mock-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+  margin:18px 0 26px;
+}
+.company-mock-card{
+  min-height:220px;
+  padding:18px;
+  gap:14px;
+  border-radius:15px;
+  background:linear-gradient(155deg,var(--bg) 0%,var(--side) 155%);
+  box-shadow:0 3px 12px rgba(22,48,76,.045);
+}
+.company-mock-card .company-mock-logo{
+  width:42px;height:42px;border-radius:12px;
+  background:var(--surface);
+}
+.company-mock-card>b{font-size:17px}
+.company-mock-card>small{font-size:12px;line-height:1.55}
+@media(max-width:950px){.company-mock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.company-mock-grid{grid-template-columns:1fr;gap:12px}.company-mock-card{min-height:125px;padding:16px;gap:10px}}
+
+/* High-contrast, unmistakable light and dark appearances. */
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f4f7fc;
+  --fg:#172338;
+  --bar:#172b4d;
+  --side:#e8eef8;
+  --surface:#ffffff;
+  --line:#d2dbea;
+  --muted:#53627a;
+  --accent:#4338ca;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#070d19;
+  --fg:#edf3ff;
+  --bar:#050a14;
+  --side:#1a2a42;
+  --surface:#111e32;
+  --line:#354b69;
+  --muted:#b7c5da;
+  --accent:#a99fff;
+}
+:root[data-theme=light] body{background:var(--bg);color:var(--fg)}
+:root[data-theme=dark] body{background:var(--bg);color:var(--fg)}
+:root[data-theme=light] #app>.box,
+:root[data-theme=light] .test-sections-overview,
+:root[data-theme=light] .mock-test-section,
+:root[data-theme=light] .premium-dashboard,
+:root[data-theme=light] .tracker{background:#fff;border-color:#d2dbea}
+:root[data-theme=dark] #app>.box,
+:root[data-theme=dark] .test-sections-overview,
+:root[data-theme=dark] .mock-test-section,
+:root[data-theme=dark] .premium-dashboard,
+:root[data-theme=dark] .tracker{background:#111e32;border-color:#354b69}
+:root[data-theme=dark] .test-section-card,
+:root[data-theme=dark] .company-mock-card,
+:root[data-theme=dark] .premium-feature,
+:root[data-theme=dark] .tracker-stats>div{
+  background:linear-gradient(145deg,#1a2a42,#111d30);
+  border-color:#3a506f;
+  color:#edf3ff;
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+:root[data-theme=dark] .test-section-description,
+:root[data-theme=dark] .company-mock-card>small,
+:root[data-theme=dark] .premium-feature p,
+:root[data-theme=dark] .tracker-history-only p{color:#b7c5da}
+:root[data-theme=light] .test-section-card,
+:root[data-theme=light] .company-mock-card{
+  background:linear-gradient(155deg,#fff 0%,#eef3fb 155%);
+  border-color:#d2dbea;
+  color:#172338;
+}
+:root[data-theme=dark] .premium-dashboard-head h2,
+:root[data-theme=dark] .premium-feature h3,
+:root[data-theme=dark] .company-mock-card>b,
+:root[data-theme=dark] .test-section-card h3{color:#f1f5ff}
+
+/* Keep the question header, section strip and current question aligned
+   when moving from a long question back to the next question. */
+html{scroll-padding-top:0}
+.cbt-exam-shell .cbt-topbar,
+.cbt-exam-shell .cbt-section-strip,
+.cbt-exam-shell .cbt-exam-toolbar{scroll-margin-top:0}
+.cbt-exam-shell .cbt-section-strip{position:relative;top:auto}
+.cbt-exam-shell .cbt-exam-toolbar{position:relative;top:auto}
