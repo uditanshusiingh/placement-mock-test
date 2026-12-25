@@ -31,11 +31,13 @@ STATIC_ASSETS = {
     "/platform-enhancements.js",
     "/gate-mock.js",
     "/gate-mock-2022.js",
+    "/gate-mock-2023.js",
     "/numerical-pdf-bank.js",
     "/assets/company-logos/gate.svg",
     "/assets/company-logos/iit-logo.3r3on6zge1fms.webp",
     "/assets/gate/cs_2021.pdf",
     "/assets/gate/cs_2022.pdf",
+    "/assets/gate/cs_2023.pdf",
 }
 VISIBLE_TESTS = [
     [
