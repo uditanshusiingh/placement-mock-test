@@ -1163,7 +1163,18 @@ async function startSectionPractice(sectionIndex){
 }
 function showNumericalPracticeSetup(){
  const maxQuestions=NUMERICAL_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Numerical Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Numerical Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><label for="numerical-question-count">Number of questions</label><input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Numerical Ability question bank.</small><label for="numerical-time-limit">Time limit (minutes)</label><input id="numerical-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ app.innerHTML=`<header><span>Numerical Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Numerical Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="numerical-question-count">Number of Questions</label>
+  <input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="numerical-time-limit">Time Limit</label>
+  <input id="numerical-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>Set the total time for this practice test.</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
  app.querySelector('#numerical-setup-back').onclick=()=>home();
  app.querySelector('#numerical-setup-form').onsubmit=e=>{
@@ -1183,7 +1194,18 @@ function showNumericalPracticeSetup(){
 }
 function showVerbalPracticeSetup(){
  const maxQuestions=VERBAL_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Verbal Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Verbal Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="verbal-setup-form"><label for="verbal-question-count">Number of questions</label><input id="verbal-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Verbal Ability question bank.</small><label for="verbal-time-limit">Time limit (minutes)</label><input id="verbal-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="verbal-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="verbal-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ app.innerHTML=`<header><span>Verbal Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Verbal Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="verbal-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field">
+  <label for="verbal-question-count">Number of Questions</label>
+  <input id="verbal-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
+  <small>Choose how many questions to attempt.</small>
+ </div>
+ <div class="practice-setting-field">
+  <label for="verbal-time-limit">Time Limit</label>
+  <input id="verbal-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
+  <small>Set the total time for this practice test.</small>
+ </div>
+</div><div class="section-setup-actions"><button type="button" id="verbal-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="verbal-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
  app.querySelector('#verbal-setup-back').onclick=()=>home();
  app.querySelector('#verbal-setup-form').onsubmit=e=>{
