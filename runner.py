@@ -329,7 +329,7 @@ PRACTICE_TESTS = [
     [("3 3\n1 2 2\n3 2 3\n2 4 5\n","0 2\n1 0\n1 2\n2 1\n2 2"),("2 2\n1 1\n1 1\n","0 0\n0 1\n1 0\n1 1"),("1 1\n7\n","0 0")],
     [("4 4\nXXXX\nXOOX\nXXOX\nXOXX\n","X X X X\nX X X X\nX X X X\nX O X X"),("2 2\nOO\nOO\n","O O\nO O"),("1 1\nO\n","O")],
     [("3 3\n2 1 1\n1 1 0\n0 1 1\n","4"),("1 2\n2 1\n","1"),("1 2\n1 0\n","-1")],
-    [("2 1\n1 0\n","true"),("2 2\n1 0\n0 1\n","false"),("1 0\n","true")]
+    [("2 1\n1 0\n","true"),("2 2\n1 0\n0 1\n","false"),("1 0\n","true")],
     [("2 1\n1 0\n","0 1"),("3 2\n1 0\n2 0\n","0 1 2"),("2 2\n1 0\n0 1\n","")],
     [("hit cog\n6\nhot dot dog lot log cog\n","5"),("hot dog\n5\nhot dot dog lot log\n","3"),("a c\n1\nb\n","0")],
     [("4 3 2\n2 1 1\n2 3 1\n3 4 1\n","2"),("2 1 1\n1 2 5\n","5"),("3 1 1\n1 2 1\n","-1")],
