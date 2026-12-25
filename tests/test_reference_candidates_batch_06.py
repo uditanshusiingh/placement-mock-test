@@ -63,7 +63,7 @@ C = {
 }
 
 WRONG = {
-"c": {50:"return 0;",51:"return 0;",52:"return 0;",53:"return 0;",54:"return 0;",55:"return strdup(\"\");",56:"return (IntArray){NULL,0};",57:"return (IntMatrix){NULL,0};",58:"return (IntMatrix){NULL,0};",59:"return 0;"},
+"c": {50:"return 0;",51:"return 0;",52:"return 0;",53:"return 0;",54:"return 0;",55:"return dupstr(\"\");",56:"return (IntArray){NULL,0};",57:"return (IntMatrix){NULL,0};",58:"return (IntMatrix){NULL,0};",59:"return 0;"},
 "cpp": {50:"return 0;",51:"return 0;",52:"return 0;",53:"return 0;",54:"return false;",55:"return string();",56:"return {};",57:"return {};",58:"return {};",59:"return 0;"},
 "java": {50:"return 0L;",51:"return 0;",52:"return 0;",53:"return 0;",54:"return false;",55:"return \"\";",56:"return new int[0];",57:"return new ArrayList<>();",58:"return new ArrayList<>();",59:"return 0;"},
 "python": {50:"        return 0",51:"        return 0",52:"        return 0",53:"        return 0",54:"        return False",55:"        return ''",56:"        return []",57:"        return []",58:"        return []",59:"        return 0"}
