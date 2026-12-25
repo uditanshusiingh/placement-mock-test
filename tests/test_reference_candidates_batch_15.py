@@ -133,3 +133,4 @@ class ReferenceCandidateBatch15Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+# Phase 4 rerun trigger: execute all 140-144 candidates against the fixture bank.
