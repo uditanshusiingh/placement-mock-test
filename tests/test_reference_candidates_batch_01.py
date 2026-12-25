@@ -74,7 +74,6 @@ CORRECT = {
 # Mutants are type-correct, compile, execute, and must be rejected by output checks.
 WRONG = {
 "c": {
-0:"return 0;",1:"static int out[2]={0,0}; return (IntArray){out,2};",2:"return 0;",3:"return 0;",4:"return 0;",5:"static long long out[2]={0,0}; return (LongArray){out,2};",6:"return 0;",7:"static long long out[2]={0,0}; return (LongArray){out,2};",8:"return -1;",9:"return NULL;"
 0:"return 0;",1:"static int out[2]={0,0}; return (IntArray){out,2};",2:"return 0;",3:"return 0;",4:"return 0;",5:"static long long out[2]={0,0}; return (LongArray){out,2};",6:"return 0;",7:"static long long out[2]={0,0}; return (LongArray){out,2};",8:"return -1;",9:'return "";'
 },
 "cpp": {

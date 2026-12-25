@@ -169,7 +169,7 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxProfit(a);
 '''),
 52: ("int lengthOfLongestSubstring(string s)", r'''
 string first,s;getline(cin,first);bool numeric=!first.empty()&&all_of(first.begin(),first.end(),[](unsigned char c){return isdigit(c);});if(numeric)getline(cin,s);else s=first;Solution x;cout<<x.lengthOfLongestSubstring(s);
-string s;getline(cin,s);if(!s.empty()&&all_of(s.begin(),s.end(),[](unsigned char ch){return isdigit(ch);})){string rest;if(getline(cin,rest)&&rest.size()==(size_t)stoull(s))s=rest;}Solution x;cout<<x.lengthOfLongestSubstring(s);
+
 '''),
 53: ("int characterReplacement(string s, int k)", r'''
 string s;getline(cin,s);int k;cin>>k;Solution x;cout<<x.characterReplacement(s,k);
