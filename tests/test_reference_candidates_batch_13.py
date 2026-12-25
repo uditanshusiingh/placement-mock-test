@@ -84,7 +84,7 @@ class _Capture:
 def _execute(language,problem,source):
     cap=_Capture()
     Handler.run_solution(cap,language,problem,source,
-        [(x["input"],x["output"]) for x in BANK[problem]],visible_count=(len(BANK[problem]) if problem==129 else 0),submit_mode=True)
+        [(x["input"],x["output"]) for x in BANK[problem]],visible_count=0,submit_mode=True)
     if cap.status!=200: raise AssertionError((language,problem,cap.status,cap.payload))
     return cap.payload
 class ReferenceCandidateBatch13Tests(unittest.TestCase):
