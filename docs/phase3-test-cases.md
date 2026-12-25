@@ -31,10 +31,10 @@ Each problem may have up to 100 private cases. Input and expected output are str
 
 ## Coverage and independent verification
 
-- `advanced_hidden_cases.json` contains **451 problem-specific fixtures across all 145 indices**; no problem slot is empty.
+- `advanced_hidden_cases.json` contains **456 problem-specific fixtures across all 145 indices**; no problem slot is empty.
 - Fixtures cover edge/boundary conditions and large inputs, with duplicate/repeated-value cases where the problem semantics permit them.
 - `tests/test_advanced_hidden_cases.py` independently recomputes expected output for every fixture using separate Python reference algorithms. CI checks all 145 indices and enforces the 16 KB input/output limit for every case.
-- Batch 000–009 was strengthened with strict string, case-sensitive counting, zero/boundary, repeated-value, and 2,500-element cases. The final large-input gaps in indices 2, 13, 15, 21, and 87 were also filled; every problem now has at least one fixture tagged `large`.
+- Batch 000–009 was strengthened with strict string, case-sensitive counting, zero/boundary, repeated-value, and 2,500-element cases. The final large-input gaps in indices 2, 13, 15, 21, and 87 were filled. Single-input/one-word/one-element edge fixtures were also added to indices 10, 18, 19, 22, and 24. A bank audit confirms every problem has both an `edge` or `boundary` fixture and a `large` fixture.
 
 ## Security limitation
 
