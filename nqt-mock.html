@@ -1153,6 +1153,7 @@ async function startSectionPractice(sectionIndex){
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
  try{if(!sectionMobilePractice)await requestExamFullscreen()}catch(error){window.alert((error&&error.message?error.message:'Fullscreen permission is required.')+' Please allow fullscreen and select the section again.');return}
  if(sectionIndex===0){showNumericalPracticeSetup();return}
+ if(sectionIndex===1){showVerbalPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
@@ -1176,6 +1177,26 @@ function showNumericalPracticeSetup(){
   ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
   sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
   start(0);
+ };
+}
+function showVerbalPracticeSetup(){
+ const maxQuestions=VERBAL_QUESTION_POOL.length;
+ app.innerHTML=`<header><span>Verbal Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h2>Set up your Verbal Ability test</h2><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="verbal-setup-form"><label for="verbal-question-count">Number of questions</label><input id="verbal-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required><small>${maxQuestions} unique questions available in the Verbal Ability question bank.</small><label for="verbal-time-limit">Time limit (minutes)</label><input id="verbal-time-limit" type="number" min="1" max="180" value="25" required><small>Choose between 1 and 180 minutes.</small><div class="section-setup-actions"><button type="button" id="verbal-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="verbal-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+ addThemeToggle();
+ app.querySelector('#verbal-setup-back').onclick=()=>home();
+ app.querySelector('#verbal-setup-form').onsubmit=e=>{
+  e.preventDefault();
+  const count=Number(app.querySelector('#verbal-question-count').value),minutes=Number(app.querySelector('#verbal-time-limit').value),error=app.querySelector('#verbal-setup-error');
+  if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
+  if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
+  const shuffled=VERBAL_QUESTION_POOL.slice();
+  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
+  S[1].q=shuffled.slice(0,count);
+  DURATION[1]=minutes;
+  clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=1;
+  ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
+  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
+  start(1);
  };
 }
 function sectionPracticeResult(){
@@ -1224,7 +1245,7 @@ function home(){sectionOnlyMode=false;sectionOnlyIndex=-1;sectionMobilePractice=
 <article class="test-section-card" data-section-card="1" role="button" tabindex="0" aria-label="Start Verbal Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-number">02</span><h3>Verbal Ability</h3></div>
   <p class="test-section-description">English language, vocabulary, grammar and reading comprehension.</p>
-  <div class="test-section-meta"><span class="test-section-stat"><b>25</b><small>Questions</small></span></div>
+  <div class="test-section-meta"><span class="test-section-stat"><b>${VERBAL_QUESTION_POOL.length}</b><small>Questions available</small></span></div>
 </article>
 <article class="test-section-card" data-section-card="2" role="button" tabindex="0" aria-label="Start Reasoning Ability section practice">
   <div class="test-section-card-heading"><span class="test-section-number">03</span><h3>Reasoning Ability</h3></div>
@@ -1574,6 +1595,20 @@ const NUMERICAL_QUESTION_POOL = (() => {
  const seenQuestions = new Set();
  return sources.flat().filter(q => {
   const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!key || seenQuestions.has(key)) return false;
+  seenQuestions.add(key);
+  return true;
+ }).map(q => [q[0], Array.isArray(q[1]) ? q[1].slice() : [], q[2], q[3] || null, q[4] || null]);
+})();
+const VERBAL_QUESTION_POOL = (() => {
+ const sources = [
+  S[1].q,
+  MOCK1_VERBAL, MOCK2_VERBAL, MOCK3_VERBAL, MOCK4_VERBAL, MOCK5_VERBAL,
+  MOCK6_VERBAL, MOCK7_VERBAL, MOCK8_VERBAL, MOCK9_VERBAL, MOCK10_VERBAL
+ ];
+ const seenQuestions = new Set();
+ return sources.flat().filter(q => {
+  const key = String(q[0] || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
   if (!key || seenQuestions.has(key)) return false;
   seenQuestions.add(key);
   return true;
