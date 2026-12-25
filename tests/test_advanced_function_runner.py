@@ -235,7 +235,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<long long>":"return Arrays.asList(0L,0L);",
             "vector<string>":"return Arrays.asList(\"\",\"\");",
             "vector<vector<int>>":"return Arrays.asList(Arrays.asList(0,0));",
-            "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));", "vector<vector<char>>":"return new ArrayList<>()",
+            "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));", "vector<vector<char>>":"return new ArrayList<>();",
             "ListNode*":"return null;", "RandomNode*":"return null;", "TreeNode*":"return null;", "Node*":"return null;", "void":"return;",
         }
         python_returns = {
