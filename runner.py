@@ -335,6 +335,11 @@ PRACTICE_TESTS = [
     [("4 3 2\n2 1 1\n2 3 1\n3 4 1\n","2"),("2 1 1\n1 2 5\n","5"),("3 1 1\n1 2 1\n","-1")],
     [("3\n0 0\n2 2\n3 10\n","13"),("1\n1 1\n","0"),("2\n0 0\n2 3\n","5")],
     [("4 4 0 3 1\n0 1 100\n1 2 100\n2 3 100\n0 3 500\n","500"),("3 3 0 2 1\n0 1 100\n1 2 100\n0 2 500\n","200"),("3 1 0 2 0\n0 1 100\n","-1")],
+    [("2\n0 2\n1 3\n","3"),("3\n0 1 2\n3 4 5\n6 7 8\n","8"),("1\n7\n","7")],
+    [("4\nJFK MUC\nMUC LHR\nLHR SFO\nSFO SJC\n","JFK MUC LHR SFO SJC"),("5\nJFK SFO\nJFK ATL\nSFO ATL\nATL JFK\nATL SFO\n","JFK ATL JFK SFO ATL SFO"),("1\nJFK KUL\n","JFK KUL")],
+    [("2\n","2"),("3\n","3"),("5\n","8")],
+    [("3\n10 15 20\n","15"),("10\n1 100 1 1 1 100 1 1 100 1\n","6"),("2\n10 15\n","10")],
+    [("4\n1 2 3 1\n","4"),("5\n2 7 9 3 1\n","12"),("3\n2 1 1\n","2")],
 ]
 def normalized(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")

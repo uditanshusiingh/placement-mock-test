@@ -279,6 +279,11 @@ int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.maxSubArray(a
 125: ("int networkDelayTime(vector<vector<int>> times, int n, int k)", r'''int n,m,k;cin>>n>>m>>k;vector<vector<int>>t(m,vector<int>(3));for(auto&r:t)cin>>r[0]>>r[1]>>r[2];Solution x;cout<<x.networkDelayTime(t,n,k);'''),
 126: ("int minCostConnectPoints(vector<vector<int>> points)", r'''int n;cin>>n;vector<vector<int>>p(n,vector<int>(2));for(auto&r:p)cin>>r[0]>>r[1];Solution x;cout<<x.minCostConnectPoints(p);'''),
 127: ("int findCheapestPrice(int n, vector<vector<int>> flights, int src, int dst, int k)", r'''int n,m,s,d,k;cin>>n>>m>>s>>d>>k;vector<vector<int>>f(m,vector<int>(3));for(auto&r:f)cin>>r[0]>>r[1]>>r[2];Solution x;cout<<x.findCheapestPrice(n,f,s,d,k);''')
+128: ("int swimInWater(vector<vector<int>> grid)", r'''int n;cin>>n;vector<vector<int>>g(n,vector<int>(n));for(auto&r:g)for(int&v:r)cin>>v;Solution x;cout<<x.swimInWater(g);'''),
+129: ("vector<string> findItinerary(vector<vector<string>> tickets)", r'''int n;cin>>n;vector<vector<string>>t(n,vector<string>(2));for(auto&r:t)cin>>r[0]>>r[1];Solution x;auto a=x.findItinerary(t);for(size_t i=0;i<a.size();i++){if(i)cout<<" ";cout<<a[i];}'''),
+130: ("int climbStairs(int n)", r'''int n;cin>>n;Solution x;cout<<x.climbStairs(n);'''),
+131: ("int minCostClimbingStairs(vector<int> cost)", r'''int n;cin>>n;vector<int>c(n);for(int&v:c)cin>>v;Solution x;cout<<x.minCostClimbingStairs(c);'''),
+132: ("int rob(vector<int> nums)", r'''int n;cin>>n;vector<int>a(n);for(int&v:a)cin>>v;Solution x;cout<<x.rob(a);''')
 }
 
 
@@ -599,6 +604,11 @@ PYTHON_DRIVERS = {
 125: 'v=list(map(int,data.split())); n,m,k=v[:3]; times=[v[3+3*i:6+3*i] for i in range(m)]; out=str(sol.networkDelayTime(times,n,k))',
 126: 'v=list(map(int,data.split())); n=v[0]; points=[v[1+2*i:3+2*i] for i in range(n)]; out=str(sol.minCostConnectPoints(points))',
 127: 'v=list(map(int,data.split())); n,m,src,dst,k=v[:5]; flights=[v[5+3*i:8+3*i] for i in range(m)]; out=str(sol.findCheapestPrice(n,flights,src,dst,k))'
+128: 'v=list(map(int,data.split())); n=v[0]; grid=[v[1+i*n:1+(i+1)*n] for i in range(n)]; out=str(sol.swimInWater(grid))',
+129: 'lines=data.split(); n=int(lines[0]); tickets=[lines[1+2*i:3+2*i] for i in range(n)]; out=" ".join(sol.findItinerary(tickets))',
+130: 'n=int(data.strip()); out=str(sol.climbStairs(n))',
+131: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.minCostClimbingStairs(v[1:1+n]))',
+132: 'v=list(map(int,data.split())); n=v[0]; out=str(sol.rob(v[1:1+n]))'
 }
 
 def _python_driver(problem_index: int) -> str:
@@ -754,6 +764,11 @@ JAVA_DRIVERS = {
 125:'int n=sc.nextInt(),m=sc.nextInt(),k=sc.nextInt();List<List<Integer>>t=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>r=new ArrayList<>();for(int j=0;j<3;j++)r.add(sc.nextInt());t.add(r);}System.out.print(sol.networkDelayTime(t,n,k));',
 126:'int n=sc.nextInt();List<List<Integer>>p=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>r=new ArrayList<>();r.add(sc.nextInt());r.add(sc.nextInt());p.add(r);}System.out.print(sol.minCostConnectPoints(p));',
 127:'int n=sc.nextInt(),m=sc.nextInt(),src=sc.nextInt(),dst=sc.nextInt(),k=sc.nextInt();List<List<Integer>>f=new ArrayList<>();for(int i=0;i<m;i++){List<Integer>r=new ArrayList<>();for(int j=0;j<3;j++)r.add(sc.nextInt());f.add(r);}System.out.print(sol.findCheapestPrice(n,f,src,dst,k));'
+128:'int n=sc.nextInt();List<List<Integer>>g=new ArrayList<>();for(int i=0;i<n;i++){List<Integer>r=new ArrayList<>();for(int j=0;j<n;j++)r.add(sc.nextInt());g.add(r);}System.out.print(sol.swimInWater(g));',
+129:'int n=sc.nextInt();List<List<String>>t=new ArrayList<>();for(int i=0;i<n;i++){List<String>r=new ArrayList<>();r.add(sc.next());r.add(sc.next());t.add(r);}List<String>a=sol.findItinerary(t);for(int i=0;i<a.size();i++){if(i>0)System.out.print(" ");System.out.print(a.get(i));}',
+130:'System.out.print(sol.climbStairs(sc.nextInt()));',
+131:'int n=sc.nextInt();int[]c=new int[n];for(int i=0;i<n;i++)c[i]=sc.nextInt();System.out.print(sol.minCostClimbingStairs(c));',
+132:'int n=sc.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();System.out.print(sol.rob(a));'
 }
 
 def _java_driver(problem_index: int) -> str:
@@ -912,6 +927,11 @@ C_DRIVERS = {
 125:'int n,m,k;scanf("%d%d%d",&n,&m,&k);IntMatrix t=read_int_matrix(m,3);printf("%d",networkDelayTime(t,n,k));',
 126:'int n;scanf("%d",&n);IntMatrix p=read_int_matrix(n,2);printf("%d",minCostConnectPoints(p));',
 127:'int n,m,s,d,k;scanf("%d%d%d%d%d",&n,&m,&s,&d,&k);IntMatrix f=read_int_matrix(m,3);printf("%d",findCheapestPrice(n,f,s,d,k));'
+128:'int n;scanf("%d",&n);IntMatrix g=read_int_matrix(n,n);printf("%d",swimInWater(g));',
+129:'int n;scanf("%d",&n);StringMatrix t=read_string_matrix(n);StringArray a=findItinerary(t);for(int i=0;i<a.size;i++){if(i)putchar(32);printf("%s",a.data[i]);}',
+130:'int n;scanf("%d",&n);printf("%d",climbStairs(n));',
+131:'int n;scanf("%d",&n);IntArray c=read_ints(n);printf("%d",minCostClimbingStairs(c));',
+132:'int n;scanf("%d",&n);IntArray a=read_ints(n);printf("%d",rob(a));'
 }
 
 def _c_driver(problem_index: int) -> str:
