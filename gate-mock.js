@@ -105,7 +105,7 @@ function gateSubmit(auto){
  let score=0,correct=0,wrong=0,unanswered=0,negativeMarks=0,review='';
  const categories=Array.from(new Set(GATE_CSE_ACTIVE_MOCK.map(function(q){return q[0];}))),stats=categories.map(function(name){return {name:name,score:0,max:0,correct:0,wrong:0,unanswered:0,attempted:0,negative:0};});
  GATE_CSE_ACTIVE_MOCK.forEach(function(q,k){const a=gateAnswers[k],section=stats[categories.indexOf(q[0])];let ok=false,expected='',given='';
- if(q[1]==='MCQ'){ok=Array.isArray(q[5])?q[5].includes(a):a===q[5];expected=(Array.isArray(q[5])?q[5]:[q[5]]).map(v=>String.fromCharCode(65+v)).join(' or ');given=a==null?'Not answered':String.fromCharCode(65+a);}
+ if(q[1]==='MCQ'){ok=q[5]==='MTA'||(Array.isArray(q[5])?q[5].includes(a):a===q[5]);expected=q[5]==='MTA'?'Marks to all':(Array.isArray(q[5])?q[5]:[q[5]]).map(v=>String.fromCharCode(65+v)).join(' or ');given=a==null?'Not answered':String.fromCharCode(65+a);}
  else if(q[1]==='MSQ'){const expectedSets=Array.isArray(q[5][0])?q[5]:[q[5]],got=Array.isArray(a)?a.slice().sort((x,y)=>x-y):[];ok=expectedSets.some(function(set){const exp=set.slice().sort((x,y)=>x-y);return exp.length===got.length&&exp.every(function(v,i){return v===got[i];});});expected=expectedSets.map(function(set){return set.slice().sort((x,y)=>x-y).map(function(x){return String.fromCharCode(65+x);}).join(', ');}).join(' or ');given=got.length?got.map(x=>String.fromCharCode(65+x)).join(', '):'Not answered';}
  else{ok=gateNatCorrect(a,q[5]);expected=gateNatExpectedText(q[5]);given=a==null||a===''?'Not answered':String(a);}
  const empty=!gateHasAnswer(a);section.max+=q[2];if(empty){unanswered++;section.unanswered++;}else{section.attempted++;if(ok){correct++;section.correct++;}else{wrong++;section.wrong++;}}
