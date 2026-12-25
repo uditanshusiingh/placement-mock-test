@@ -191,10 +191,10 @@ def reference(problem, raw):
     if problem == 25:
         n, target = map(int, lines[0].split())
         values = list(map(int, lines[1].split()))
-        seen = {}
-        for i, value in enumerate(values[:n]):
-            if target - value in seen: return f"{seen[target-value]} {i}"
-            seen[value] = i
+        for i in range(n):
+            for j in range(i + 1, n):
+                if values[i] + values[j] == target:
+                    return f"{i} {j}"
         return ""
     if problem == 26:
         values = list(map(int, lines[1].split()))

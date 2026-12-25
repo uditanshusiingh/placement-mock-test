@@ -42,7 +42,6 @@ JAVA_BODY={
 136:"if(s.isEmpty()||s.charAt(0)=='0')return 0;int a=1,b=1;for(int i=1;i<s.length();i++){int c=0;if(s.charAt(i)!='0')c+=b;int v=(s.charAt(i-1)-'0')*10+s.charAt(i)-'0';if(v>=10&&v<=26)c+=a;a=b;b=c;}return b;",
 137:"int[]dp=new int[amount+1];Arrays.fill(dp,amount+1);dp[0]=0;for(int x=1;x<=amount;x++)for(int c:coins)if(c<=x)dp[x]=Math.min(dp[x],dp[x-c]+1);return dp[amount]>amount?-1:dp[amount];",
 138:"if(nums.length==0)return 0;int hi=nums[0],lo=nums[0],ans=nums[0];for(int i=1;i<nums.length;i++){int x=nums[i];if(x<0){int t=hi;hi=lo;lo=t;}hi=Math.max(x,hi*x);lo=Math.min(x,lo*x);ans=Math.max(ans,hi);}return ans;",
-139:"Set<String>w=new HashSet<>(wordDict);int max=0;for(String x:w)max=Math.max(max,x.length());boolean[]dp=new boolean[s.length()+1];dp[0]=true;for(int i=1;i<=s.length();i++)for(int j=Math.max(0,i-max);j<i;j++)if(dp[j]&&w.contains(s.substring(j,i))){dp[i]=true;break;}return dp[s.length()];"
 139:"Set<String>w=new HashSet<>(wordDict);int max=0;for(String z:w)max=Math.max(max,z.length());boolean[]dp=new boolean[s.length()+1];dp[0]=true;for(int i=1;i<=s.length();i++)for(int j=Math.max(0,i-max);j<i;j++)if(dp[j]&&w.contains(s.substring(j,i))){dp[i]=true;break;}return dp[s.length()];",
 }
 C_BODY={
