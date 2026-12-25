@@ -379,9 +379,9 @@ def starter(language: str, problem_index: int) -> str:
         comment_note = "# operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
         c_note = "/* operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order. */\n"
     elif problem_index == 109:
-        cpp_note = "// Input: row count, column count, compact grid rows, then target word.\n    "
-        comment_note = "# Input: grid rows are whitespace-separated cells; final line is the target word.\n    "
-        c_note = "/* Input: grid rows are whitespace-separated cells; final line is the target word. */\n"
+        cpp_note = "// Input: row count, column count, compact grid rows, then target word.\\n    "
+        comment_note = "# Input: row count, column count, compact grid rows, then target word.\\n    "
+        c_note = "/* Input: row count, column count, compact grid rows, then target word. */\\n"
     elif problem_index == 113:
         cpp_note = "// Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations.\n    "
         comment_note = "# Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations.\n    "
@@ -546,8 +546,7 @@ PYTHON_DRIVERS = {
 107: 'v=list(map(int,data.split()));n=v[0];r=sorted(sol.subsetsWithDup(v[1:1+n]));out="\\n".join(" ".join(map(str,row)) if row else "#" for row in r)',
 
 108: 'lines=data.splitlines(); candidates=list(map(int,lines[0].split())); target=int(lines[1]); r=sol.combinationSum2(candidates,target); out="\\n".join(" ".join(map(str,row)) for row in r)',
-109: 'lines=[line.strip() for line in data.splitlines() if line.strip()]; board=["".join(line.split()) for line in lines[:-1]]; word=lines[-1]; out="true" if sol.exist(board,word) else "false"',
-110: 's=data.strip(); r=sol.partition(s); out="\\n".join(" ".join(row) for row in r)',
+109: 'lines=data.split(); m,n=map(int,lines[:2]); board=[list(row) for row in lines[2:2+m]]; word=lines[2+m]; out="true" if sol.exist(board,word) else "false',110: 's=data.strip(); r=sol.partition(s); out="\\n".join(" ".join(row) for row in r)',
 111: 'digits=data.strip(); out="\\n".join(sol.letterCombinations(digits))',
 112: 'n=int(data.strip()); r=sol.solveNQueens(n); out="\\n".join(" ".join(board) for board in r)'
 
