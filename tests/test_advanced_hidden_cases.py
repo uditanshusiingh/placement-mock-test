@@ -913,12 +913,99 @@ def reference(problem, raw):
         far=max(dist[1:])
         return str(int(far)) if far<float("inf") else "-1"
 
+
+    if problem == 126:
+        points=[tuple(map(int,line.split())) for line in lines[1:]]
+        if not points:return "0"
+        used={0}; best=[float("inf")]*len(points); best[0]=0; total=0
+        for _ in points:
+            u=min((i for i in range(len(points)) if i not in used),key=lambda i:best[i],default=None)
+            if u is None:break
+            if best[u]==float("inf"):break
+            used.add(u); total+=best[u]
+            for v in range(len(points)):
+                if v not in used:
+                    d=abs(points[u][0]-points[v][0])+abs(points[u][1]-points[v][1])
+                    best[v]=min(best[v],d)
+        return str(total)
+    if problem == 127:
+        n,m,src,dst,k=map(int,lines[0].split()); edges=[tuple(map(int,x.split())) for x in lines[1:1+m]]
+        dist=[float("inf")]*n; dist[src]=0
+        for _ in range(k+1):
+            nxt=dist[:]
+            for u,v,w in edges:
+                if dist[u]<float("inf"):nxt[v]=min(nxt[v],dist[u]+w)
+            dist=nxt
+        return str(int(dist[dst])) if dist[dst]<float("inf") else "-1"
+    if problem == 128:
+        import heapq
+        n=int(lines[0]); grid=[list(map(int,x.split())) for x in lines[1:1+n]]
+        best=[[float("inf")]*n for _ in range(n)];best[0][0]=grid[0][0];q=[(grid[0][0],0,0)]
+        while q:
+            cost,r,c=heapq.heappop(q)
+            if (r,c)==(n-1,n-1):return str(cost)
+            if cost!=best[r][c]:continue
+            for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                nr,nc=r+dr,c+dc
+                if 0<=nr<n and 0<=nc<n:
+                    ncst=max(cost,grid[nr][nc])
+                    if ncst<best[nr][nc]:best[nr][nc]=ncst;heapq.heappush(q,(ncst,nr,nc))
+    if problem == 129:
+        from collections import defaultdict
+        import heapq
+        graph=defaultdict(list)
+        for line in lines[1:1+int(lines[0])]:
+            a,b=line.split();heapq.heappush(graph[a],b)
+        route=[]
+        def visit(u):
+            while graph[u]:visit(heapq.heappop(graph[u]))
+            route.append(u)
+        visit("JFK")
+        return " ".join(route[::-1])
+    if problem == 130:
+        n=int(raw.strip());a=b=1
+        for _ in range(2,n):a,b=b,a+b
+        return str(1 if n<=2 else b)
+    if problem == 131:
+        cost=list(map(int,lines[1].split())) if int(lines[0]) else []
+        a=b=0
+        for x in cost:a,b=b,min(a,b)+x
+        return str(min(a,b))
+    if problem == 132:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else []
+        a=b=0
+        for x in nums:a,b=b,max(b,a+x)
+        return str(b)
+    if problem == 133:
+        nums=list(map(int,lines[1].split())) if int(lines[0]) else []
+        def linear(a):
+            x=y=0
+            for v in a:x,y=y,max(y,x+v)
+            return y
+        if len(nums)<=1:return str(sum(nums))
+        return str(max(linear(nums[:-1]),linear(nums[1:])))
+    if problem == 134:
+        s=raw.strip();best=""
+        for center in range(len(s)):
+            for left,right in ((center,center),(center,center+1)):
+                while left>=0 and right<len(s) and s[left]==s[right]:
+                    if right-left+1>len(best):best=s[left:right+1]
+                    left-=1;right+=1
+        return best
+    if problem == 135:
+        s=raw.strip();count=0
+        for center in range(len(s)):
+            for left,right in ((center,center),(center,center+1)):
+                while left>=0 and right<len(s) and s[left]==s[right]:
+                    count+=1;left-=1;right+=1
+        return str(count)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
     def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(126):
+        for problem in range(136):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
