@@ -8,8 +8,8 @@ from advanced_function_runner import (AdvancedRunnerError, CPP, starter, wrap_so
 
 
 class AdvancedFunctionRunnerTests(unittest.TestCase):
-    def test_all_118_supported_problems_have_typed_cpp_methods_and_drivers(self):
-        self.assertEqual(set(CPP), set(range(118)))
+    def test_all_123_supported_problems_have_typed_cpp_methods_and_drivers(self):
+        self.assertEqual(set(CPP), set(range(123)))
         for problem_index, (signature, driver) in CPP.items():
             with self.subTest(problem=problem_index):
                 template = starter("cpp", problem_index)
@@ -52,6 +52,11 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         self.assertIn("vector<string> findWords(vector<vector<char>> board, vector<string> words)", starter("cpp", 115))
         self.assertIn("int numIslands(vector<vector<char>> grid)", starter("cpp", 116))
         self.assertIn("Node* cloneGraph(Node* node)", starter("cpp", 117))
+        self.assertIn("int maxAreaOfIsland(vector<vector<int>> grid)", starter("cpp", 118))
+        self.assertIn("vector<vector<int>> pacificAtlantic(vector<vector<int>> heights)", starter("cpp", 119))
+        self.assertIn("vector<vector<char>> solve(vector<vector<char>> board)", starter("cpp", 120))
+        self.assertIn("int orangesRotting(vector<vector<int>> grid)", starter("cpp", 121))
+        self.assertIn("bool canFinish(int numCourses, vector<vector<int>> prerequisites)", starter("cpp", 122))
         self.assertIn("bool isPalindrome(string s)", starter("cpp", 0))
         self.assertIn("vector<int> twoSum(vector<int> nums, int target)", starter("cpp", 25))
         self.assertIn("double findMedianSortedArrays", starter("cpp", 38))
@@ -96,7 +101,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_all_108_problems_have_typed_starters_in_four_languages(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(118):
+            for problem_index in range(123):
                 with self.subTest(language=language, problem=problem_index):
                     template = starter(language, problem_index)
                     self.assertTrue(template.strip())
@@ -121,8 +126,8 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             wrap_source("cpp", "x" * 64_001, 0)
 
 
-    def test_all_118_generated_python_adapters_are_syntactically_valid(self):
-        for problem_index in range(118):
+    def test_all_123_generated_python_adapters_are_syntactically_valid(self):
+        for problem_index in range(123):
             with self.subTest(problem=problem_index):
                 wrapped = wrap_source("python", starter("python", problem_index), problem_index)
                 compile(wrapped, f"problem_{problem_index}.py", "exec")
@@ -132,7 +137,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         compiler = shutil.which("gcc")
         if not compiler:
             self.skipTest("gcc is not installed")
-        for problem_index in range(118):
+        for problem_index in range(123):
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 wrapped = wrap_source("c", starter("c", problem_index), problem_index)
                 path = Path(temp) / "main.c"
@@ -145,7 +150,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         compiler = shutil.which("javac")
         if not compiler:
             self.skipTest("javac is not installed")
-        for problem_index in range(118):
+        for problem_index in range(123):
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 wrapped = wrap_source("java", starter("java", problem_index), problem_index)
                 path = Path(temp) / "Main.java"
@@ -156,7 +161,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_all_four_languages_generate_a_driver_for_every_supported_problem(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(118):
+            for problem_index in range(123):
                 with self.subTest(language=language, problem=problem_index):
                     wrapped = wrap_source(language, starter(language, problem_index), problem_index)
                     if language == "c":
@@ -221,7 +226,12 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             114:"2\naddWord a\nsearch .\n",
             115:"1 1\na\n1\na\n",
             116:"1 1\n1\n",
-            117:"1\n0\n",
+            117:"1\n0\n",,
+            118:"3 4\n0 0 1 0\n1 1 1 0\n0 1 0 0\n",
+            119:"3 3\n1 2 2\n3 2 3\n2 4 5\n",
+            120:"4 4\nXXXX\nXOOX\nXXOX\nXOXX\n",
+            121:"3 3\n2 1 1\n1 1 0\n0 1 1\n",
+            122:"2 1\n1 0\n",
         }
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
@@ -258,7 +268,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         }
 
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(118):
+            for problem_index in range(123):
                 with self.subTest(language=language, problem=problem_index), tempfile.TemporaryDirectory() as temp:
                     ret, _, _ = _split_signature(CPP[problem_index][0])
                     source = starter(language, problem_index)
