@@ -159,7 +159,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         compiler = shutil.which("gcc")
         if not compiler:
             self.skipTest("gcc is not installed")
-        for problem_index in range(138):
+        for problem_index in range(145):
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 wrapped = wrap_source("c", starter("c", problem_index), problem_index)
                 path = Path(temp) / "main.c"
@@ -172,7 +172,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         compiler = shutil.which("javac")
         if not compiler:
             self.skipTest("javac is not installed")
-        for problem_index in range(138):
+        for problem_index in range(145):
             with self.subTest(problem=problem_index), tempfile.TemporaryDirectory() as temp:
                 wrapped = wrap_source("java", starter("java", problem_index), problem_index)
                 path = Path(temp) / "Main.java"
@@ -183,7 +183,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
 
     def test_all_four_languages_generate_a_driver_for_every_supported_problem(self):
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(138):
+            for problem_index in range(145):
                 with self.subTest(language=language, problem=problem_index):
                     wrapped = wrap_source(language, starter(language, problem_index), problem_index)
                     if language == "c":
@@ -293,7 +293,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         }
 
         for language in ("c", "cpp", "java", "python"):
-            for problem_index in range(138):
+            for problem_index in range(145):
                 with self.subTest(language=language, problem=problem_index), tempfile.TemporaryDirectory() as temp:
                     ret, _, _ = _split_signature(CPP[problem_index][0])
                     source = starter(language, problem_index)
@@ -333,6 +333,30 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
                     ran = subprocess.run(command, input=smoke[problem_index], capture_output=True,
                                          text=True, cwd=temp, timeout=10)
                     self.assertEqual(ran.returncode, 0, ran.stderr)
+
+
+class AdvancedTestBankTests(unittest.TestCase):
+    def test_every_advanced_problem_has_three_existing_practice_cases(self):
+        from runner import PRACTICE_TESTS
+        self.assertEqual(len(PRACTICE_TESTS), 145)
+        for problem_index, cases in enumerate(PRACTICE_TESTS):
+            with self.subTest(problem=problem_index):
+                self.assertGreaterEqual(len(cases), 3)
+                for test_input, expected in cases:
+                    self.assertIsInstance(test_input, str)
+                    self.assertIsInstance(expected, str)
+                    self.assertLessEqual(len(test_input), 16_000)
+                    self.assertLessEqual(len(expected), 16_000)
+
+    def test_all_145_advanced_hidden_test_slots_exist(self):
+        from runner import ADVANCED_HIDDEN_TESTS
+        self.assertEqual(len(ADVANCED_HIDDEN_TESTS), 145)
+        self.assertTrue(all(isinstance(cases, list) for cases in ADVANCED_HIDDEN_TESTS))
+
+    def test_adapter_compiler_and_smoke_loops_cover_145(self):
+        source = Path(__file__).read_text(encoding="utf-8")
+        self.assertIn("range(145)", source)
+        self.assertNotIn("range(138)", source)
 
 
 if __name__ == "__main__":
