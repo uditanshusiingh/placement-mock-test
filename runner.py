@@ -314,7 +314,7 @@ PRACTICE_TESTS = [
     [("3\n1 2 3\n","1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"),("1\n8\n","8"),("2\n-1 0\n","-1 0\n0 -1")],
     [("3\n1 2 2\n","#\n1\n1 2\n1 2 2\n2\n2 2"),("4\n1 2 2 3\n","#\n1\n1 2\n1 2 2\n1 2 2 3\n1 2 3\n1 3\n2\n2 2\n2 2 3\n2 3\n3"),("1\n5\n","#\n5")],
     [("10 1 2 7 6 1 5\n8\n","1 1 6\n1 2 5\n1 7\n2 6"),("2 5 2 1 2\n5\n","1 2 2"),("3 3 1 3\n6\n","3 3")],
-    [("A B C E\nS F C S\nA D E E\nABCCED\n","true"),("A B C E\nS F C S\nA D E E\nABCB\n","false"),("A B\nC D\nABDC\n","true")],
+    [("3 4\nABCE\nSFCS\nADEE\nABCCED\n","true"),("3 4\nABCE\nSFCS\nADEE\nABCB\n","false"),("2 2\nAB\nCD\nABDC\n","true")],
     [("aab\n","a a b\naa b"),("a\n","a"),("aaa\n","a a a\na aa\naa a\naaa")],
     [("23\n","ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf"),("2\n","a\nb\nc"),("79\n","pw\npx\npy\npz\nqw\nqx\nqy\nqz\nrw\nrx\nry\nrz\nsw\nsx\nsy\nsz")],
     [("4\n",".Q.. ...Q Q... ..Q.\n..Q. Q... ...Q .Q.."),("1\n","Q"),("2\n","")],
