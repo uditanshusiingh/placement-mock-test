@@ -3184,29 +3184,7 @@ button.instructions-start-button:disabled{
 .instructions-summary>div{min-width:112px;padding:12px 15px}
 .instructions-table-wrap{clear:both}
 
-/* Company cards now use the same geometry and visual language as Test Sections. */
-.company-mock-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  align-items:stretch;
-  margin:18px 0 26px;
-}
-.company-mock-card{
-  min-height:220px;
-  padding:18px;
-  gap:14px;
-  border-radius:15px;
-  background:linear-gradient(155deg,var(--bg) 0%,var(--side) 155%);
-  box-shadow:0 3px 12px rgba(22,48,76,.045);
-}
-.company-mock-card .company-mock-logo{
-  width:42px;height:42px;border-radius:12px;
-  background:var(--surface);
-}
-.company-mock-card>b{font-size:17px}
-.company-mock-card>small{font-size:12px;line-height:1.55}
-@media(max-width:950px){.company-mock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.company-mock-grid{grid-template-columns:1fr;gap:12px}.company-mock-card{min-height:125px;padding:16px;gap:10px}}
+/* Company mock cards restored to their original compact layout. */
 
 /* High-contrast, unmistakable light and dark appearances. */
 :root[data-theme=light]{
@@ -3244,7 +3222,6 @@ button.instructions-start-button:disabled{
 :root[data-theme=dark] .premium-dashboard,
 :root[data-theme=dark] .tracker{background:#111e32;border-color:#354b69}
 :root[data-theme=dark] .test-section-card,
-:root[data-theme=dark] .company-mock-card,
 :root[data-theme=dark] .premium-feature,
 :root[data-theme=dark] .tracker-stats>div{
   background:linear-gradient(145deg,#1a2a42,#111d30);
@@ -3253,18 +3230,11 @@ button.instructions-start-button:disabled{
   box-shadow:0 8px 22px rgba(0,0,0,.22);
 }
 :root[data-theme=dark] .test-section-description,
-:root[data-theme=dark] .company-mock-card>small,
 :root[data-theme=dark] .premium-feature p,
 :root[data-theme=dark] .tracker-history-only p{color:#b7c5da}
 :root[data-theme=light] .test-section-card,
-:root[data-theme=light] .company-mock-card{
-  background:linear-gradient(155deg,#fff 0%,#eef3fb 155%);
-  border-color:#d2dbea;
-  color:#172338;
-}
 :root[data-theme=dark] .premium-dashboard-head h2,
 :root[data-theme=dark] .premium-feature h3,
-:root[data-theme=dark] .company-mock-card>b,
 :root[data-theme=dark] .test-section-card h3{color:#f1f5ff}
 
 /* Keep the question header, section strip and current question aligned
