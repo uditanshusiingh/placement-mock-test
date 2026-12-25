@@ -1,0 +1,37 @@
+name: Advanced reference candidate verification
+
+on:
+  pull_request:
+    paths:
+      - "advanced_function_runner.py"
+      - "runner.py"
+      - "advanced_hidden_cases.json"
+      - "tests/test_reference_candidates_batch_*.py"
+      - ".github/workflows/reference-candidates.yml"
+  push:
+    branches: [main]
+    paths:
+      - "advanced_function_runner.py"
+      - "runner.py"
+      - "advanced_hidden_cases.json"
+      - "tests/test_reference_candidates_batch_*.py"
+      - ".github/workflows/reference-candidates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reference-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install native toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc g++ default-jdk
+      - name: Run reference candidate verdict tests
+        run: python -m unittest discover -s tests -p "test_reference_candidates_batch_*.py" -v
