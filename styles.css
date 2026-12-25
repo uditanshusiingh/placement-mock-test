@@ -3203,3 +3203,75 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
   .cbt-exam-shell .cbt-bottom-actions { grid-template-columns: 1fr; }
   .cbt-exam-shell .cbt-question-palette { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
+
+
+/* Section-practice mobile refinements (Numerical, Verbal, Reasoning and Advanced Quantitative & Reasoning).
+   The separate Advanced Coding workspace is intentionally excluded. */
+@media (max-width: 760px) {
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-topbar {
+    min-height: 38px;
+    padding: 5px 10px;
+    gap: 5px;
+    align-items: center;
+    flex-direction: row;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-brand {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-bottom-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 10px 0 6px;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-bottom-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 7px 6px;
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-bottom-actions #b {
+    grid-column: 1 / -1;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-candidate-sidebar {
+    position: relative;
+    padding: 10px 42px 14px 12px;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-candidate-card {
+    min-height: 70px;
+    padding: 0 2px 9px;
+    align-items: center;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-sidebar-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: auto;
+    right: 8px;
+    top: 21px;
+    transform: none;
+    width: 28px;
+    height: 48px;
+    z-index: 5;
+    border-radius: 6px;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-palette-legend {
+    display: none !important;
+  }
+}
+@media (max-width: 380px) {
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-bottom-actions {
+    gap: 6px;
+  }
+  .cbt-exam-shell:has(.cbt-question-content) .cbt-bottom-actions button {
+    min-height: 48px;
+    padding: 6px 4px;
+    font-size: 10px;
+  }
+}
