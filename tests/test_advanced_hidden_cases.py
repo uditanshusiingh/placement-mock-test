@@ -2,6 +2,8 @@ import json
 import math
 import sys
 import unittest
+
+sys.setrecursionlimit(10000)
 from pathlib import Path
 
 sys.setrecursionlimit(10000)
@@ -189,9 +191,10 @@ def reference(problem, raw):
     if problem == 25:
         n, target = map(int, lines[0].split())
         values = list(map(int, lines[1].split()))
-        for i in range(n):
-            for j in range(i+1, n):
-                if values[i] + values[j] == target: return f"{i} {j}"
+        seen = {}
+        for i, value in enumerate(values[:n]):
+            if target - value in seen: return f"{seen[target-value]} {i}"
+            seen[value] = i
         return ""
     if problem == 26:
         values = list(map(int, lines[1].split()))
@@ -347,6 +350,8 @@ def reference(problem, raw):
         for v in p[1:]: best=max(best,v-low); low=min(low,v)
         return str(best)
     if problem == 52:
+        first=lines[0] if lines else ""
+        s=(lines[1] if len(lines)>1 else "") if first.isdigit() else first
         s=lines[0] if lines else ""
         if len(lines)>1 and s.isdigit() and len(lines[1])==int(s): s=lines[1]
         last={}; left=best=0
@@ -505,6 +510,10 @@ def reference(problem, raw):
                     value=cache.pop(key); cache[key]=value; out.append(str(value))
         return " ".join(out)
     if problem == 76:
+        tokens=list(map(int,raw.split())); k=tokens[0]; vals=[]; cursor=1
+        for _ in range(k):
+            n=tokens[cursor]; cursor+=1
+            vals.extend(tokens[cursor:cursor+n]); cursor+=n
         k=int(lines[0]); vals=[]
         for line in lines[1:1+k]:
             parts=list(map(int,line.split()))
@@ -782,7 +791,7 @@ def reference(problem, raw):
         return "\n".join(out)
     if problem == 115:
         m,n=map(int,lines[0].split()); board=[list(x) for x in lines[1:1+m]]; count=int(lines[1+m]); words=lines[2+m:2+m+count]; found=[]
-        for word in words:
+        for word in dict.fromkeys(words):
             def dfs(r,c,i):
                 if i==len(word): return True
                 if r<0 or r>=m or c<0 or c>=n or board[r][c]!=word[i]: return False
@@ -892,6 +901,7 @@ def reference(problem, raw):
         return " ".join(map(str,order)) if len(order)==n else ""
     if problem == 124:
         from collections import deque
+        begin,end=lines[0].split(); count=int(lines[1]); words=set(" ".join(lines[2:]).split()[:count])
         begin,end=lines[0].split(); words=set(" ".join(lines[2:]).split())
         if end not in words:return "0"
         q=deque([(begin,1)]); seen={begin}
@@ -967,6 +977,11 @@ def reference(problem, raw):
         visit("JFK")
         return " ".join(route[::-1])
     if problem == 130:
+        n=int(raw.strip())
+        if n<=2:return str(n)
+        a,b=1,2
+        for _ in range(3,n+1):a,b=b,a+b
+        return str(b)
         n=int(raw.strip());a,b=0,1
         for _ in range(n+1):a,b=b,a+b
         return str(a)
@@ -1029,6 +1044,7 @@ def reference(problem, raw):
             mx=max(x,a,b);mn=min(x,a,b);best=max(best,mx)
         return str(best)
     if problem == 139:
+        tokens=" ".join(lines).split();s=tokens[0];n=int(tokens[1]);words=set(tokens[2:2+n])
         s,n=lines[0].split();words=set(" ".join(lines[1:]).split())
         dp=[False]*(len(s)+1);dp[0]=True
         for i in range(1,len(s)+1):

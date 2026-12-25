@@ -22,7 +22,7 @@ CORRECT = {
 22: "int lo=0,hi=nums.size;while(lo<hi){int mid=lo+(hi-lo)/2;if(nums.data[mid]<target)lo=mid+1;else hi=mid;}return lo+1;",
 23: "long long swaps=0;for(int i=0;i<nums.size;i++){int changed=0;for(int j=0;j+1<nums.size-i;j++)if(nums.data[j]>nums.data[j+1]){int t=nums.data[j];nums.data[j]=nums.data[j+1];nums.data[j+1]=t;swaps++;changed=1;}if(!changed)break;}return (int)swaps;",
 24: "if(strs.size==0)return \"\";int len=(int)strlen(strs.data[0]);for(int i=1;i<strs.size;i++){int j=0;while(j<len&&strs.data[i][j]&&strs.data[i][j]==strs.data[0][j])j++;len=j;}char*out=malloc((size_t)len+1);memcpy(out,strs.data[0],(size_t)len);out[len]=0;return out;",
-25: "for(int i=0;i<nums.size;i++)for(int j=i+1;j<nums.size;j++)if(nums.data[i]+nums.data[j]==target){int*out=malloc(2*sizeof(int));out[0]=i;out[1]=j;return (IntArray){out,2};}return (IntArray){NULL,0};",
+25: "for(int j=0;j<nums.size;j++)for(int i=0;i<j;i++)if(nums.data[i]+nums.data[j]==target){int*out=malloc(2*sizeof(int));out[0]=i;out[1]=j;return (IntArray){out,2};}return (IntArray){NULL,0};",
 26: "for(int i=0;i<nums.size;i++)for(int j=0;j<i;j++)if(nums.data[i]==nums.data[j])return 1;return 0;",
 27: "int f[256]={0};if(strlen(s)!=strlen(t))return 0;for(const unsigned char*p=(const unsigned char*)s;*p;p++)f[*p]++;for(const unsigned char*p=(const unsigned char*)t;*p;p++)f[*p]--;for(int i=0;i<256;i++)if(f[i])return 0;return 1;",
 28: "StringArray *groups=calloc((size_t)strs.size,sizeof(StringArray));int (*freq)[256]=calloc((size_t)strs.size,sizeof(*freq));int gcount=0;for(int i=0;i<strs.size;i++){int f[256]={0};for(const unsigned char*p=(const unsigned char*)strs.data[i];*p;p++)f[*p]++;int g=0;for(;g<gcount;g++){int same=1;for(int c=0;c<256;c++)if(freq[g][c]!=f[c]){same=0;break;}if(same)break;}if(g==gcount){memcpy(freq[g],f,sizeof(f));groups[g].data=calloc((size_t)strs.size,sizeof(char*));groups[g].size=0;gcount++;}int n=groups[g].size++;groups[g].data[n]=malloc(strlen(strs.data[i])+1);strcpy(groups[g].data[n],strs.data[i]);}return (StringMatrix){groups,gcount};",
@@ -69,6 +69,7 @@ CORRECT = {
 WRONG = {
 "c": {20:"return 0;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return (IntArray){NULL,0};",26:"return 0;",27:"return 0;",28:"return (StringMatrix){NULL,0};",29:"return (IntArray){NULL,0};"},
 "cpp": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return string();",25:"return {};",26:"return false;",27:"return false;",28:"return {};",29:"return {};"},
+"java": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return new int[0];",26:"return false;",27:"return false;",28:"return new ArrayList<>();",29:"return new int[0];"},
 "java": {20:"return false;",21:"return 0;",22:"return 0;",23:"return 0;",24:"return \"\";",25:"return new int[]{-1,-1};",26:"return false;",27:"return false;",28:"return new ArrayList<>();",29:"return new int[0];"},
 "python": {20:"        return False",21:"        return 0",22:"        return 0",23:"        return 0",24:"        return ''",25:"        return []",26:"        return False",27:"        return False",28:"        return []",29:"        return []"}
 }

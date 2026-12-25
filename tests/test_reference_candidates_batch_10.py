@@ -51,6 +51,8 @@ CORRECT = {
 },
 "c": {
 90: "IntArray out={calloc(200000,sizeof(int)),0};if(!root)return out;TreeNode**q=calloc(200000,sizeof(TreeNode*));int h=0,t=0;q[t++]=root;while(h<t){int z=t-h;for(int i=0;i<z;i++){TreeNode*x=q[h++];if(i==z-1)out.data[out.size++]=x->val;if(x->left)q[t++]=x->left;if(x->right)q[t++]=x->right;}}return out;",
+91: "if(!root)return 0;TreeNode**q=calloc(200000,sizeof(TreeNode*));int*mx=calloc(200000,sizeof(int));int h=0,t=0,ans=0;q[t]=root;mx[t++]=root->val;while(h<t){TreeNode*x=q[h];int high=mx[h++];if(x->val>=high)ans++;int next=high>x->val?high:x->val;if(x->left){q[t]=x->left;mx[t++]=next;}if(x->right){q[t]=x->right;mx[t++]=next;}}return ans;",
+92: "TreeNode**q=calloc(200000,sizeof(TreeNode*));long long*lo=calloc(200000,sizeof(long long)),*hi=calloc(200000,sizeof(long long));int h=0,t=0;if(root){q[t]=root;lo[t]=LLONG_MIN;hi[t++]=LLONG_MAX;}while(h<t){TreeNode*x=q[h];long long a=lo[h],b=hi[h++];if(x->val<=a||x->val>=b)return 0;if(x->left){q[t]=x->left;lo[t]=a;hi[t++]=x->val;}if(x->right){q[t]=x->right;lo[t]=x->val;hi[t++]=b;}}return 1;",
 91: "if(!root)return 0;TreeNode**q=calloc(200000,sizeof(TreeNode*));int*mx=calloc(200000,sizeof(int));int h=0,t=0,ans=0;q[t]=root;mx[t++]=root->val;while(h<t){TreeNode*x=q[h];int high=mx[h++];if(x->val>=high)ans++;if(x->left){q[t]=x->left;mx[t++]=high>x->val?high:x->val;}if(x->right){q[t]=x->right;mx[t++]=high>x->val?high:x->val;}}return ans;",
 92: "TreeNode**q=calloc(200000,sizeof(TreeNode*));long long*lo=calloc(200000,sizeof(long long)),*hi=calloc(200000,sizeof(long long));int h=0,t=0;if(root){q[t]=root;lo[t]=(-2147483649LL);hi[t++]=2147483648LL;}while(h<t){TreeNode*x=q[h];long long a=lo[h],b=hi[h++];if(x->val<=a||x->val>=b)return 0;if(x->left){q[t]=x->left;lo[t]=a;hi[t++]=x->val;}if(x->right){q[t]=x->right;lo[t]=x->val;hi[t++]=b;}}return 1;",
 93: "TreeNode**st=calloc(200000,sizeof(TreeNode*));int top=0;TreeNode*x=root;while(x||top){while(x){st[top++]=x;x=x->left;}x=st[--top];if(--k==0)return x->val;x=x->right;}return -1;",
@@ -122,6 +124,8 @@ def _candidate_source(language, problem, body):
         import advanced_function_runner as afr
         ret = _split_signature(afr.CPP[problem][0])[0]
         source = re.sub(re.escape(_c_default(ret)), lambda _: body, source, count=1)
+        if problem == 92:
+            source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <limits.h>", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
