@@ -7,7 +7,7 @@ import json
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
-from advanced_function_runner import AdvancedRunnerError, starter
+from advanced_function_runner import AdvancedRunnerError, CPP, starter
 
 
 class handler(BaseHTTPRequestHandler):
@@ -20,8 +20,8 @@ class handler(BaseHTTPRequestHandler):
             if not raw_problem.isdigit():
                 raise ValueError("Choose a valid Advanced Coding problem.")
             problem_index = int(raw_problem)
-            if problem_index < 0 or problem_index >= 39:
-                raise ValueError("Typed starter code is available for problems 1–39.")
+            if problem_index not in CPP:
+                raise ValueError("Typed starter code is not available for this problem.")
             code = starter(language, problem_index)
             self._send_json(200, {"starter": code})
         except (AdvancedRunnerError, ValueError, KeyError) as exc:
