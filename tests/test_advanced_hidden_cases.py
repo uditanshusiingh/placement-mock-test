@@ -412,19 +412,91 @@ def reference(problem, raw):
             if i==end: out.append(str(end-start+1)); start=i+1
         return " ".join(out)
 
+
+    if problem == 68:
+        n=int(lines[0]); values=list(map(int,lines[1].split())) if n else []
+        return " ".join(map(str,values[::-1]))
+    if problem == 69:
+        n,m=map(int,lines[0].split()); a=list(map(int,lines[1].split())) if n else []; b=list(map(int,lines[2].split())) if m else []
+        return " ".join(map(str,sorted(a+b)))
+    if problem == 70:
+        n,pos=map(int,lines[0].split())
+        return "true" if n>0 and pos>=0 else "false"
+    if problem == 71:
+        vals=list(map(int,lines[1].split())); out=[]; l=0; r=len(vals)-1
+        while l<=r:
+            out.append(vals[l]); l+=1
+            if l<=r: out.append(vals[r]); r-=1
+        return " ".join(map(str,out))
+    if problem == 72:
+        n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split()))
+        if 1<=k<=n: vals.pop(n-k)
+        return " ".join(map(str,vals))
+    if problem == 73:
+        n=int(lines[0]); vals=[tuple(map(int,line.split())) for line in lines[1:1+n]]
+        return " ".join(f"{v}:{p if 0<=p<n else -1}" for v,p in vals)
+    if problem == 74:
+        n,m=map(int,lines[0].split()); a=list(map(int,lines[1].split())); b=list(map(int,lines[2].split()))
+        carry=0; out=[]; i=j=0
+        while i<n or j<m or carry:
+            total=carry+(a[i] if i<n else 0)+(b[j] if j<m else 0)
+            out.append(total%10); carry=total//10; i+=1; j+=1
+        return " ".join(map(str,out))
+    if problem == 75:
+        from collections import OrderedDict
+        cap,q=map(int,lines[0].split()); cache=OrderedDict(); out=[]
+        for line in lines[1:1+q]:
+            p=line.split()
+            if p[0]=="put":
+                key,value=int(p[1]),int(p[2])
+                if key in cache: del cache[key]
+                cache[key]=value
+                if len(cache)>cap: cache.popitem(last=False)
+            else:
+                key=int(p[1])
+                if key not in cache: out.append("-1")
+                else:
+                    value=cache.pop(key); cache[key]=value; out.append(str(value))
+        return " ".join(out)
+    if problem == 76:
+        k=int(lines[0]); vals=[]; cursor=1
+        for _ in range(k):
+            n=int(lines[cursor]); cursor+=1
+            if n: vals.extend(map(int,lines[cursor].split()))
+            cursor+=1
+        return " ".join(map(str,sorted(vals)))
+    if problem == 77:
+        n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split())); out=[]
+        for i in range(0,n,k):
+            group=vals[i:i+k]
+            out.extend(group[::-1] if len(group)==k else group)
+        return " ".join(map(str,out))
+    if problem == 78:
+        value=0
+        for x in map(int,lines[1].split()): value^=x
+        return str(value)
+    if problem == 79:
+        return str(int(raw.strip()).bit_count())
+    if problem == 80:
+        n=int(raw.strip())
+        return " ".join(str(i.bit_count()) for i in range(n+1))
+    if problem == 81:
+        a,b=map(int,raw.split())
+        return str(a+b)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
     def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(68):
+        for problem in range(82):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
                     self.assertEqual(reference(problem, case["input"]), case["output"])
 
     def test_fixture_categories_and_size_limits(self):
-        for problem in range(68):
+        for problem in range(82):
             kinds = {case.get("kind") for case in BANK[problem]}
             self.assertTrue(kinds, f"problem {problem} has no classified fixture")
             for case in BANK[problem]:
