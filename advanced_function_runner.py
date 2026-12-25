@@ -379,9 +379,9 @@ def starter(language: str, problem_index: int) -> str:
         comment_note = "# operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order.\n    "
         c_note = "/* operations: [1,value]=add number, [2,0]=emit current median; returns median strings in query order. */\n"
     elif problem_index == 109:
-        cpp_note = "// Input: row count, column count, compact grid rows, then target word.\\n    "
-        comment_note = "# Input: row count, column count, compact grid rows, then target word.\\n    "
-        c_note = "/* Input: row count, column count, compact grid rows, then target word. */\\n"
+        cpp_note = "// Input: row count, column count, compact grid rows, then target word.\n    "
+        comment_note = "# Input: row count, column count, compact grid rows, then target word.\n    "
+        c_note = "/* Input: row count, column count, compact grid rows, then target word. */\n"
     elif problem_index == 113:
         cpp_note = "// Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations.\n    "
         comment_note = "# Wrapper input: insert word | search word | startsWith prefix; emits booleans for query operations.\n    "
