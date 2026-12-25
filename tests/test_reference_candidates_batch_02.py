@@ -26,7 +26,7 @@ CORRECT = {
 15: "static char out[40]; int i=0; unsigned int x=(unsigned int)n; do{out[i++]=(char)('0'+(x&1u));x>>=1;}while(x); for(int j=0;j<i/2;j++){char c=out[j];out[j]=out[i-1-j];out[i-1-j]=c;}out[i]=0;return out;",
 16: "IntArray *rows=calloc((size_t)numRows,sizeof(IntArray)); for(int i=0;i<numRows;i++){rows[i].size=i+1;rows[i].data=calloc((size_t)(i+1),sizeof(int));rows[i].data[0]=rows[i].data[i]=1;for(int j=1;j<i;j++)rows[i].data[j]=rows[i-1].data[j-1]+rows[i-1].data[j];} return (IntMatrix){rows,numRows};",
 17: "static long long sums[2];sums[0]=sums[1]=0;for(int i=0;i<matrix.size;i++)for(int j=0;j<matrix.data[i].size;j++){if(i==j)sums[0]+=matrix.data[i].data[j];if(i+j==matrix.size-1)sums[1]+=matrix.data[i].data[j];}return (LongArray){sums,2};",
-18: "static char countbuf[32],longest[4096];static char*parts[2];char *copy=dupstr(s);int count=0,best=0;longest[0]=0;char *tok=strtok(copy,\" \\t\\r\\n\");while(tok){count++;int len=(int)strlen(tok);if(len>best){best=len;strncpy(longest,tok,sizeof(longest)-1);longest[sizeof(longest)-1]=0;}tok=strtok(NULL,\" \\t\\r\\n\");}snprintf(countbuf,sizeof(countbuf),\"%d\",count);parts[0]=countbuf;parts[1]=longest;return (StringArray){parts,2};",
+18: "static char countbuf[32],longest[4096];static char*parts[2];char *copy=dupstr(s);int count=0,best=0;longest[0]=0;char *tok=strtok(copy,\" \\t\\r\n\");while(tok){count++;int len=(int)strlen(tok);if(len>best){best=len;strncpy(longest,tok,sizeof(longest)-1);longest[sizeof(longest)-1]=0;}tok=strtok(NULL,\" \\t\\r\n\");}snprintf(countbuf,sizeof(countbuf),\"%d\",count);parts[0]=countbuf;parts[1]=longest;return (StringArray){parts,2};",
 19: "int *out=calloc((size_t)nums.size,sizeof(int));int n=0;for(int i=0;i<nums.size;i++){int seen=0;for(int j=0;j<n;j++)if(out[j]==nums.data[i]){seen=1;break;}if(!seen)out[n++]=nums.data[i];}return (IntArray){out,n};"
 },
 "cpp": {
@@ -95,7 +95,7 @@ def _candidate_source(language, problem, body):
     elif language == "c":
         ret = _split_signature(__import__("advanced_function_runner").CPP[problem][0])[0]
         source = source.replace(_c_default(ret), body, 1)
-        source = source.replace("#include <ctype.h>", "#include <ctype.h>\\nstatic char *dupstr(const char *s);", 1)
+        source = source.replace("#include <ctype.h>", "#include <ctype.h>\nstatic char *dupstr(const char *s);", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
     return wrap_source(language, source, problem)
