@@ -3315,3 +3315,9 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 #app>.home-resource-drawer>summary{padding:20px 24px}
 #app>.home-resource-drawer .home-resource-content{padding:8px 22px 22px}
 @media(max-width:650px){#app>.home-resource-drawer{width:calc(100% - 26px);margin:18px auto 24px;border-radius:15px}#app>.home-resource-drawer>summary{padding:15px 14px}#app>.home-resource-drawer .home-resource-content{padding:4px 10px 12px}}
+
+
+/* Keep Your Records / Attempt History as a standalone homepage section */
+#app>.records-section-wrap{box-sizing:border-box;width:min(calc(100% - 40px),1180px);margin:18px auto 26px}
+#app>.records-section-wrap>.tracker{box-sizing:border-box;width:100%;margin:0;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px #15395b0a}
+@media(max-width:650px){#app>.records-section-wrap{width:calc(100% - 26px);margin:12px auto 20px}#app>.records-section-wrap>.tracker{padding:15px}}
