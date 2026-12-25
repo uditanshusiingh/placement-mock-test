@@ -129,6 +129,8 @@ def _candidate_source(language, problem, body):
         ret = _split_signature(__import__("advanced_function_runner").CPP[problem][0])[0]
         source = re.sub(re.escape(_c_default(ret)), lambda _: body, source, count=1)
         source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <limits.h>\nstatic char *dupstr(const char *s);", 1)
+        if problem == 103:
+            source = source.replace("#include <ctype.h>", "#include <ctype.h>\n#include <stdio.h>", 1)
     else:
         source = __import__("re").sub(r"// TODO: implement this method(?:\n[ \t]*return [^;\n]+;)?", body, source, count=1)
         if language == "java" and problem in JAVA_HELPERS:
