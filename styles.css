@@ -3321,3 +3321,26 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 #app>.records-section-wrap{box-sizing:border-box;width:min(calc(100% - 40px),1180px);margin:18px auto 26px}
 #app>.records-section-wrap>.tracker{box-sizing:border-box;width:100%;margin:0;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px #15395b0a}
 @media(max-width:650px){#app>.records-section-wrap{width:calc(100% - 26px);margin:12px auto 20px}#app>.records-section-wrap>.tracker{padding:15px}}
+
+
+/* Keep Placement Practice Library as an independent homepage section. */
+#app>.placement-practice-section{
+  box-sizing:border-box;
+  width:min(calc(100% - 40px),1180px);
+  margin:28px auto 30px;
+  padding:clamp(20px,3vw,32px);
+  border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  border-radius:22px;
+  background:color-mix(in srgb,var(--surface) 96%,transparent);
+  box-shadow:0 12px 34px #15395b0d;
+}
+#app>.placement-practice-section .mock-test-heading{margin-bottom:20px}
+#app>.placement-practice-section .company-mock-grid{margin-top:0}
+@media(max-width:650px){
+  #app>.placement-practice-section{
+    width:calc(100% - 26px);
+    margin:20px auto 24px;
+    padding:16px;
+    border-radius:16px;
+  }
+}
