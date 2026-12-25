@@ -66,8 +66,8 @@ CORRECT = {
 WRONG = {
 "cpp": {70:"return false;",71:"return;",72:"return head;",73:"return nullptr;",74:"return l1;",75:"return {};",76:"return nullptr;",77:"return head;",78:"return 0;",79:"return 0;"},
 "python": {70:"        return False",71:"        return",72:"        return head",73:"        return None",74:"        return l1",75:"        return []",76:"        return None",77:"        return head",78:"        return 0",79:"        return 0"},
-"java": {70:"return false;",71:"return;",72:"return head;",73:"return null;",74:"return l1;",75:"return new int[0];",76:"return null;",77:"return head;",78:"return 0;",79:"return 0;"},
-"c": {70:"return false;",71:"/* no-op */",72:"return head;",73:"return head;",74:"return l1;",75:"return (IntArray){NULL,0};",76:"return NULL;",77:"return head;",78:"return 0;",79:"return 0;"}
+"java": {70:"return false;",71:"/* no-op */",72:"return head;",73:"return null;",74:"return l1;",75:"return new int[0];",76:"return null;",77:"return head;",78:"return 0;",79:"return 0;"},
+"c": {70:"return false;",71:"/* no-op */",72:"return head;",73:"return NULL;",74:"return l1;",75:"return (IntArray){NULL,0};",76:"return NULL;",77:"return head;",78:"return 0;",79:"return 0;"}
 }
 
 def _candidate_source(language, problem, body):
