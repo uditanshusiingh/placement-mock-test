@@ -49,8 +49,8 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         self.assertIn("vector<vector<string>> solveNQueens(int n)", starter("cpp", 112))
         self.assertIn("vector<string> trie(vector<vector<string>> operations)", starter("cpp", 113))
         self.assertIn("vector<string> wordDictionary(vector<vector<string>> operations)", starter("cpp", 114))
-        self.assertIn("vector<string> findWords(vector<string> board, vector<string> words)", starter("cpp", 115))
-        self.assertIn("int numIslands(vector<string> grid)", starter("cpp", 116))
+        self.assertIn("vector<string> findWords(vector<vector<char>> board, vector<string> words)", starter("cpp", 115))
+        self.assertIn("int numIslands(vector<vector<char>> grid)", starter("cpp", 116))
         self.assertIn("Node* cloneGraph(Node* node)", starter("cpp", 117))
         self.assertIn("bool isPalindrome(string s)", starter("cpp", 0))
         self.assertIn("vector<int> twoSum(vector<int> nums, int target)", starter("cpp", 25))
@@ -226,7 +226,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
         cpp_returns = {
             "bool":"false", "int":"0", "long long":"0", "double":"0.0", "string":'""',
             "vector<int>":"{0,0}", "vector<long long>":"{0,0}", "vector<string>":'{"",""}',
-            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "ListNode*":"nullptr", "RandomNode*":"nullptr", "TreeNode*":"nullptr", "Node*":"nullptr", "void":"",
+            "vector<vector<int>>":"{{0,0}}", "vector<vector<string>>":'{{""}}', "vector<vector<char>>":"{{'a'}}", "ListNode*":"nullptr", "RandomNode*":"nullptr", "TreeNode*":"nullptr", "Node*":"nullptr", "void":"",
         }
         java_returns = {
             "bool":"return false;", "int":"return 0;", "long long":"return 0L;",
@@ -235,7 +235,7 @@ class AdvancedFunctionRunnerTests(unittest.TestCase):
             "vector<long long>":"return Arrays.asList(0L,0L);",
             "vector<string>":"return Arrays.asList(\"\",\"\");",
             "vector<vector<int>>":"return Arrays.asList(Arrays.asList(0,0));",
-            "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));",
+            "vector<vector<string>>":"return Arrays.asList(Arrays.asList(\"\"));", "vector<vector<char>>":"return new ArrayList<>()",
             "ListNode*":"return null;", "RandomNode*":"return null;", "TreeNode*":"return null;", "Node*":"return null;", "void":"return;",
         }
         python_returns = {
