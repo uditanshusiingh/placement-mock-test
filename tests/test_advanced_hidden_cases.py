@@ -7,6 +7,47 @@ ROOT = Path(__file__).resolve().parents[1]
 BANK = json.loads((ROOT / "advanced_hidden_cases.json").read_text(encoding="utf-8"))
 
 
+
+def parse_level_tree(tokens):
+    if not tokens or tokens[0] == "null":
+        return None
+    root = {"v": int(tokens[0]), "l": None, "r": None}
+    queue, cursor = [root], 1
+    for node in queue:
+        for side in ("l", "r"):
+            if cursor < len(tokens) and tokens[cursor] != "null":
+                child = {"v": int(tokens[cursor]), "l": None, "r": None}
+                node[side] = child
+                queue.append(child)
+            cursor += 1
+            if cursor >= len(tokens):
+                break
+        if cursor >= len(tokens):
+            break
+    return root
+
+
+def tree_levels(root):
+    if root is None:
+        return []
+    queue, out = [root], []
+    while queue:
+        row, next_queue = [], []
+        for node in queue:
+            row.append(node["v"])
+            if node["l"] is not None: next_queue.append(node["l"])
+            if node["r"] is not None: next_queue.append(node["r"])
+        out.append(row)
+        queue = next_queue
+    return out
+
+
+def tree_equal(a, b):
+    if a is None or b is None:
+        return a is b
+    return a["v"] == b["v"] and tree_equal(a["l"], b["l"]) and tree_equal(a["r"], b["r"])
+
+
 def reference(problem, raw):
     lines = raw.splitlines()
     if problem == 0:
@@ -412,19 +453,354 @@ def reference(problem, raw):
             if i==end: out.append(str(end-start+1)); start=i+1
         return " ".join(out)
 
+
+    if problem == 68:
+        n=int(lines[0]); values=list(map(int,lines[1].split())) if n else []
+        return " ".join(map(str,values[::-1]))
+    if problem == 69:
+        n,m=map(int,lines[0].split()); a=list(map(int,lines[1].split())) if n else []; b=list(map(int,lines[2].split())) if m else []
+        return " ".join(map(str,sorted(a+b)))
+    if problem == 70:
+        n,pos=map(int,lines[0].split())
+        return "true" if n>0 and pos>=0 else "false"
+    if problem == 71:
+        vals=list(map(int,lines[1].split())); out=[]; l=0; r=len(vals)-1
+        while l<=r:
+            out.append(vals[l]); l+=1
+            if l<=r: out.append(vals[r]); r-=1
+        return " ".join(map(str,out))
+    if problem == 72:
+        n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split()))
+        if 1<=k<=n: vals.pop(n-k)
+        return " ".join(map(str,vals))
+    if problem == 73:
+        n=int(lines[0]); vals=[tuple(map(int,line.split())) for line in lines[1:1+n]]
+        return " ".join(f"{v}:{p if 0<=p<n else -1}" for v,p in vals)
+    if problem == 74:
+        n,m=map(int,lines[0].split()); a=list(map(int,lines[1].split())); b=list(map(int,lines[2].split()))
+        carry=0; out=[]; i=j=0
+        while i<n or j<m or carry:
+            total=carry+(a[i] if i<n else 0)+(b[j] if j<m else 0)
+            out.append(total%10); carry=total//10; i+=1; j+=1
+        return " ".join(map(str,out))
+    if problem == 75:
+        from collections import OrderedDict
+        cap,q=map(int,lines[0].split()); cache=OrderedDict(); out=[]
+        for line in lines[1:1+q]:
+            p=line.split()
+            if p[0]=="put":
+                key,value=int(p[1]),int(p[2])
+                if key in cache: del cache[key]
+                cache[key]=value
+                if len(cache)>cap: cache.popitem(last=False)
+            else:
+                key=int(p[1])
+                if key not in cache: out.append("-1")
+                else:
+                    value=cache.pop(key); cache[key]=value; out.append(str(value))
+        return " ".join(out)
+    if problem == 76:
+        k=int(lines[0]); vals=[]; cursor=1
+        for _ in range(k):
+            n=int(lines[cursor]); cursor+=1
+            if n: vals.extend(map(int,lines[cursor].split()))
+            cursor+=1
+        return " ".join(map(str,sorted(vals)))
+    if problem == 77:
+        n,k=map(int,lines[0].split()); vals=list(map(int,lines[1].split())); out=[]
+        for i in range(0,n,k):
+            group=vals[i:i+k]
+            out.extend(group[::-1] if len(group)==k else group)
+        return " ".join(map(str,out))
+    if problem == 78:
+        value=0
+        for x in map(int,lines[1].split()): value^=x
+        return str(value)
+    if problem == 79:
+        return str(int(raw.strip()).bit_count())
+    if problem == 80:
+        n=int(raw.strip())
+        return " ".join(str(i.bit_count()) for i in range(n+1))
+    if problem == 81:
+        a,b=map(int,raw.split())
+        return str(a+b)
+
+
+    if problem == 82:
+        n=int(lines[0]); vals=list(map(int,lines[1].split())) if n else []
+        out=[]
+        if n:
+            queue=[0]
+            while queue:
+                i=queue.pop(0)
+                out.append(vals[i])
+                left,right=2*i+2,2*i+1
+                if left<n: queue.append(left)
+                if right<n: queue.append(right)
+        return " ".join(map(str,out))
+    if problem in {83,84,85,91,92,95}:
+        root=parse_level_tree(lines[0].split())
+        if problem == 83:
+            def depth(node):
+                return 0 if node is None else 1+max(depth(node["l"]),depth(node["r"]))
+            return str(depth(root))
+        if problem == 84:
+            best=[0]
+            def height(node):
+                if node is None: return 0
+                l,r=height(node["l"]),height(node["r"])
+                best[0]=max(best[0],l+r)
+                return 1+max(l,r)
+            height(root); return str(best[0])
+        if problem == 85:
+            def balanced(node):
+                if node is None: return 0
+                l,r=balanced(node["l"]),balanced(node["r"])
+                if l<0 or r<0 or abs(l-r)>1: return -1
+                return 1+max(l,r)
+            return "true" if balanced(root)>=0 else "false"
+        if problem == 91:
+            def good(node, mx):
+                if node is None: return 0
+                ok=int(node["v"]>=mx)
+                return ok+good(node["l"],max(mx,node["v"]))+good(node["r"],max(mx,node["v"]))
+            return str(good(root,root["v"])) if root else "0"
+        if problem == 92:
+            def valid(node, lo, hi):
+                if node is None: return True
+                return lo<node["v"]<hi and valid(node["l"],lo,node["v"]) and valid(node["r"],node["v"],hi)
+            return "true" if valid(root,-float("inf"),float("inf")) else "false"
+        if problem == 95:
+            best=[-float("inf")]
+            def gain(node):
+                if node is None: return 0
+                l=max(0,gain(node["l"])); r=max(0,gain(node["r"]))
+                best[0]=max(best[0],node["v"]+l+r)
+                return node["v"]+max(l,r)
+            gain(root); return str(int(best[0]))
+    if problem == 86:
+        a=parse_level_tree(lines[0].split()); b=parse_level_tree(lines[1].split())
+        return "true" if tree_equal(a,b) else "false"
+    if problem == 87:
+        root=parse_level_tree(lines[0].split()); sub=parse_level_tree(lines[1].split())
+        def contains(node, target):
+            if target is None: return True
+            if node is None: return False
+            return tree_equal(node,target) or contains(node["l"],target) or contains(node["r"],target)
+        return "true" if contains(root,sub) else "false"
+    if problem == 88:
+        root=parse_level_tree(lines[0].split()); p,q=map(int,lines[1].split())
+        node=root
+        while node and not (min(p,q)<=node["v"]<=max(p,q)):
+            node=node["l"] if max(p,q)<node["v"] else node["r"]
+        return str(node["v"])
+    if problem == 89:
+        root=parse_level_tree(lines[0].split())
+        return "\n".join(" ".join(map(str,row)) for row in tree_levels(root))
+    if problem == 90:
+        root=parse_level_tree(lines[0].split())
+        return " ".join(str(row[-1]) for row in tree_levels(root))
+    if problem == 93:
+        root=parse_level_tree(lines[0].split()); k=int(lines[1])
+        vals=[]
+        def inorder(node):
+            if node:
+                inorder(node["l"]); vals.append(node["v"]); inorder(node["r"])
+        inorder(root); return str(vals[k-1])
+    if problem == 94:
+        n=int(lines[0]); pre=list(map(int,lines[1].split())); ino=list(map(int,lines[2].split()))
+        pos={v:i for i,v in enumerate(ino)}
+        def build(lo,hi,index):
+            if lo>=hi: return None,index
+            value=pre[index]; index+=1; mid=pos[value]
+            node={"v":value,"l":None,"r":None}
+            node["l"],index=build(lo,mid,index)
+            node["r"],index=build(mid+1,hi,index)
+            return node,index
+        root,_=build(0,n,0)
+        return " ".join(str(v) for row in tree_levels(root) for v in row)
+    if problem == 96:
+        root=parse_level_tree(lines[0].split())
+        if root is None: return "null\n"
+        tokens=[]; queue=[root]
+        while queue:
+            node=queue.pop(0)
+            if node is None: tokens.append("null")
+            else:
+                tokens.append(str(node["v"])); queue.extend([node["l"],node["r"]])
+        while tokens and tokens[-1]=="null": tokens.pop()
+        flat=[str(v) for row in tree_levels(root) for v in row]
+        return ",".join(tokens)+"\n"+" ".join(flat)
+    if problem == 97:
+        first=list(map(int,lines[0].split())); k=first[0]; values=first[1:]; out=[]
+        for value in map(int,lines[1].split()):
+            values.append(value)
+            ordered=sorted(values,reverse=True)
+            out.append(str(ordered[k-1]) if len(ordered)>=k else "-1")
+        return " ".join(out)
+    if problem == 98:
+        import heapq
+        stones=list(map(int,lines[1].split())); heap=[-x for x in stones]; heapq.heapify(heap)
+        while len(heap)>1:
+            a=-heapq.heappop(heap); b=-heapq.heappop(heap)
+            if a!=b: heapq.heappush(heap,-(a-b))
+        return str(-heap[0] if heap else 0)
+    if problem == 99:
+        n=int(lines[0]); points=[tuple(map(int,x.split())) for x in lines[1:1+n]]; k=int(lines[1+n])
+        chosen=sorted(points,key=lambda p:p[0]*p[0]+p[1]*p[1])[:k]
+        return "\n".join(f"{x} {y}" for x,y in chosen)
+    if problem == 100:
+        n=int(lines[0]); values=list(map(int,lines[1].split())); k=int(lines[2])
+        return str(sorted(values,reverse=True)[k-1])
+
+
+    if problem == 101:
+        from collections import Counter
+        tasks=lines[0].split(); cooldown=int(lines[1]); counts=Counter(tasks); top=max(counts.values()); tied=sum(v==top for v in counts.values())
+        return str(max(len(tasks),(top-1)*(cooldown+1)+tied))
+    if problem == 102:
+        q=int(lines[0]); tweets=[]; follows={}; out=[]
+        for timestamp,line in enumerate(lines[1:1+q]):
+            op,user,arg=map(int,line.split())
+            if op==1: tweets.append((timestamp,user,arg))
+            elif op==2:
+                visible={user}|follows.get(user,set())
+                feed=[tweet for _,owner,tweet in sorted(tweets,reverse=True) if owner in visible][:10]
+                out.append(" ".join(map(str,feed)))
+            elif op==3: follows.setdefault(user,set()).add(arg)
+            elif op==4: follows.setdefault(user,set()).discard(arg)
+        return "\n".join(out)
+    if problem == 103:
+        import statistics
+        q=int(lines[0]); values=[]; out=[]
+        for line in lines[1:1+q]:
+            op,value=map(int,line.split())
+            if op==1: values.append(value)
+            elif op==2:
+                ordered=sorted(values); n=len(ordered)
+                med=float(ordered[n//2]) if n%2 else (ordered[n//2-1]+ordered[n//2])/2
+                out.append(str(int(med)) if med.is_integer() else str(med))
+        return "\n".join(out)
+    if problem == 104:
+        n=int(lines[0]); vals=list(map(int,lines[1].split())) if n else []
+        out=[]
+        for mask in range(1<<n):
+            row=[vals[i] for i in range(n) if mask>>i&1]
+            out.append(tuple(row))
+        out.sort()
+        return "\n".join(" ".join(map(str,row)) if row else "#" for row in out)
+    if problem == 105:
+        n=int(lines[0]); cand=sorted(map(int,lines[1].split())); target=int(lines[2]); out=[]
+        def go(i,rem,row):
+            if rem==0: out.append(tuple(row)); return
+            for j in range(i,n):
+                if cand[j]>rem: break
+                go(j,rem-cand[j],row+[cand[j]])
+        go(0,target,[])
+        return "\n".join(" ".join(map(str,row)) for row in sorted(out))
+    if problem == 106:
+        import itertools
+        n=int(lines[0]); vals=list(map(int,lines[1].split()))
+        return "\n".join(" ".join(map(str,row)) for row in sorted(itertools.permutations(vals)))
+    if problem == 107:
+        n=int(lines[0]); vals=sorted(map(int,lines[1].split())); out=set()
+        for mask in range(1<<n):
+            out.add(tuple(vals[i] for i in range(n) if mask>>i&1))
+        return "\n".join(" ".join(map(str,row)) if row else "#" for row in sorted(out))
+    if problem == 108:
+        vals=sorted(map(int,lines[0].split())); target=int(lines[1]); out=[]
+        def go(i,rem,row):
+            if rem==0: out.append(tuple(row)); return
+            for j in range(i,len(vals)):
+                if j>i and vals[j]==vals[j-1]: continue
+                if vals[j]>rem: break
+                go(j+1,rem-vals[j],row+[vals[j]])
+        go(0,target,[])
+        return "\n".join(" ".join(map(str,row)) for row in out)
+    if problem == 109:
+        m,n=map(int,lines[0].split()); board=[list(x) for x in lines[1:1+m]]; word=lines[1+m]
+        def dfs(r,c,i):
+            if i==len(word): return True
+            if r<0 or r>=m or c<0 or c>=n or board[r][c]!=word[i]: return False
+            ch=board[r][c]; board[r][c]="#"
+            found=dfs(r+1,c,i+1) or dfs(r-1,c,i+1) or dfs(r,c+1,i+1) or dfs(r,c-1,i+1)
+            board[r][c]=ch
+            return found
+        return "true" if any(dfs(r,c,0) for r in range(m) for c in range(n)) else "false"
+    if problem == 110:
+        s=raw.strip(); out=[]
+        def go(i,row):
+            if i==len(s): out.append(" ".join(row)); return
+            for j in range(i+1,len(s)+1):
+                part=s[i:j]
+                if part==part[::-1]: go(j,row+[part])
+        go(0,[])
+        return "\n".join(out)
+    if problem == 111:
+        digits=raw.strip(); mapping=["","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"]; out=[""]
+        for digit in digits: out=[prefix+ch for prefix in out for ch in mapping[int(digit)]]
+        return "\n".join(out)
+    if problem == 112:
+        n=int(raw.strip()); out=[]; cols=set(); d1=set(); d2=set(); board=["."*n for _ in range(n)]
+        def go(r):
+            if r==n: out.append(" ".join(board)); return
+            for c in range(n):
+                if c in cols or r-c in d1 or r+c in d2: continue
+                cols.add(c); d1.add(r-c); d2.add(r+c); board[r]="."*c+"Q"+"."*(n-c-1)
+                go(r+1)
+                cols.remove(c); d1.remove(r-c); d2.remove(r+c)
+        go(0)
+        return "\n".join(out)
+    if problem == 113:
+        q=int(lines[0]); root={}; out=[]
+        for line in lines[1:1+q]:
+            op,word=line.split()
+            if op=="insert":
+                node=root
+                for ch in word: node=node.setdefault(ch,{})
+                node["$"]=True
+            else:
+                node=root
+                for ch in word:
+                    if ch not in node: node=None; break
+                    node=node[ch]
+                out.append("true" if node is not None and (op=="startsWith" or "$" in node) else "false")
+        return "\n".join(out)
+    if problem == 114:
+        q=int(lines[0]); words=set(); out=[]
+        for line in lines[1:1+q]:
+            op,pattern=line.split()
+            if op=="addWord": words.add(pattern)
+            else:
+                found=any(len(w)==len(pattern) and all(p=="." or p==c for p,c in zip(pattern,w)) for w in words)
+                out.append("true" if found else "false")
+        return "\n".join(out)
+    if problem == 115:
+        m,n=map(int,lines[0].split()); board=[list(x) for x in lines[1:1+m]]; count=int(lines[1+m]); words=lines[2+m:2+m+count]; found=[]
+        for word in words:
+            def dfs(r,c,i):
+                if i==len(word): return True
+                if r<0 or r>=m or c<0 or c>=n or board[r][c]!=word[i]: return False
+                ch=board[r][c]; board[r][c]="#"
+                ok=dfs(r+1,c,i+1) or dfs(r-1,c,i+1) or dfs(r,c+1,i+1) or dfs(r,c-1,i+1)
+                board[r][c]=ch
+                return ok
+            if any(dfs(r,c,0) for r in range(m) for c in range(n)): found.append(word)
+        return "\n".join(found)
+
     raise AssertionError(f"No independent oracle for problem {problem}")
 
 
 class HiddenFixtureReferenceTests(unittest.TestCase):
     def test_every_fixture_for_first_25_problems_matches_reference(self):
-        for problem in range(68):
+        for problem in range(116):
             self.assertTrue(BANK[problem], f"problem {problem} has no hidden fixtures")
             for case_number, case in enumerate(BANK[problem], 1):
                 with self.subTest(problem=problem, case=case_number, kind=case.get("kind")):
                     self.assertEqual(reference(problem, case["input"]), case["output"])
 
     def test_fixture_categories_and_size_limits(self):
-        for problem in range(68):
+        for problem in range(116):
             kinds = {case.get("kind") for case in BANK[problem]}
             self.assertTrue(kinds, f"problem {problem} has no classified fixture")
             for case in BANK[problem]:
