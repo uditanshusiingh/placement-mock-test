@@ -660,7 +660,7 @@ class Handler(SimpleHTTPRequestHandler):
             if custom_mode:
                 payload["custom"] = True
             if submit_mode:
-                payload.update(self.submission_summary(results))
+                payload.update(Handler.submission_summary(results))
             self.send_json(200, payload)
 
     @staticmethod
