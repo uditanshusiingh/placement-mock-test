@@ -4147,3 +4147,139 @@ a:hover,
 #app > main#home-main > #dashboard-extras > .premium-quick-actions{
   margin:0 0 26px!important;
 }
+
+
+/* TCS workspace responsive pass: desktop, tablet, mobile and narrow screens */
+#company-mock-page:has(.tcs-workspace),
+#company-mock-page:has(.tcs-workspace) *{
+  box-sizing:border-box;
+}
+#company-mock-page:has(.tcs-workspace){
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+#company-mock-page:has(.tcs-workspace) .company-mock-panel,
+#company-mock-page:has(.tcs-workspace) .tcs-workspace,
+#company-mock-page:has(.tcs-workspace) .tcs-workspace-layout,
+#company-mock-page:has(.tcs-workspace) .tcs-workspace-content{
+  min-width:0;
+  max-width:100%;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-test-filters,
+#company-mock-page:has(.tcs-workspace) .tcs-content-heading,
+#company-mock-page:has(.tcs-workspace) .tcs-mock-card,
+#company-mock-page:has(.tcs-workspace) .tcs-section-test-card{
+  min-width:0;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-test-search input,
+#company-mock-page:has(.tcs-workspace) .tcs-test-filters select{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-mock-stats>div{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-section-test-meta{
+  flex-wrap:wrap;
+}
+@media (max-width: 1024px){
+  #company-mock-page:has(.tcs-workspace){padding:20px 16px}
+  .tcs-workspace-layout{
+    grid-template-columns:minmax(210px,260px) minmax(0,1fr);
+    gap:14px;
+    min-height:0;
+  }
+  .tcs-sidebar{min-height:0;max-height:calc(100dvh - 100px)}
+  .tcs-workspace-content{min-height:0}
+  .tcs-rich-test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 760px){
+  #company-mock-page:has(.tcs-workspace){
+    padding:14px 12px;
+    min-height:100dvh;
+  }
+  .tcs-workspace-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px;
+    min-height:0;
+  }
+  .tcs-sidebar{
+    width:100%;
+    min-height:0;
+    max-height:none;
+    padding:10px;
+  }
+  .tcs-sidebar-nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    overflow:visible;
+    padding:0;
+  }
+  .tcs-nav-item{
+    min-width:0;
+    min-height:58px;
+    padding:8px;
+    gap:7px;
+  }
+  .tcs-nav-label{overflow-wrap:anywhere}
+  .tcs-nav-label b{font-size:11px}
+  .tcs-nav-label small{font-size:9px}
+  .tcs-nav-chevron{display:none}
+  .tcs-workspace-content{
+    width:100%;
+    min-height:0;
+    padding:16px;
+  }
+  .tcs-content-heading{
+    align-items:flex-start;
+    flex-direction:row;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .tcs-content-heading>div{min-width:0;flex:1 1 220px}
+  .tcs-test-grid,.tcs-rich-test-grid,.tcs-section-test-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .tcs-mock-card{padding:14px}
+  .tcs-mock-card h3{font-size:16px;overflow-wrap:anywhere}
+  .tcs-test-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width: 480px){
+  #company-mock-page:has(.tcs-workspace){padding:10px 8px}
+  .tcs-sidebar{padding:8px;border-radius:14px}
+  .tcs-sidebar-title{padding:6px 7px 10px}
+  .tcs-sidebar-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tcs-nav-item{min-height:54px;padding:7px;gap:6px}
+  .tcs-nav-number{flex-basis:26px;width:26px;height:26px;font-size:9px}
+  .tcs-nav-label b{font-size:10px;line-height:1.25}
+  .tcs-nav-label small{font-size:8px}
+  .tcs-workspace-content{padding:12px;border-radius:14px}
+  .tcs-content-heading h2{font-size:clamp(19px,5vw,24px)}
+  .tcs-content-heading p{font-size:12px}
+  .tcs-test-filters{grid-template-columns:minmax(0,1fr)!important}
+  .tcs-test-search,#tcs-filter-count{grid-column:auto!important}
+  .tcs-rich-test-grid,.tcs-test-grid,.tcs-section-test-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .tcs-mock-card,.tcs-section-test-card{padding:13px}
+  .tcs-mock-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .tcs-mock-stats>div{padding:8px 6px}
+  .tcs-mock-stats small{font-size:8px}
+  .tcs-mock-stats b{font-size:12px}
+  .tcs-best-score{margin-left:0}
+  .tcs-section-test-meta{font-size:9px}
+  .tcs-empty-state{min-height:240px;padding:18px}
+}
+@media (max-width: 350px){
+  #company-mock-page:has(.tcs-workspace){padding:8px 6px}
+  .tcs-sidebar-nav{grid-template-columns:minmax(0,1fr)}
+  .tcs-nav-item{min-height:48px}
+  .tcs-content-heading{flex-direction:column}
+  .tcs-availability{align-self:flex-start}
+  .tcs-mock-stats{grid-template-columns:minmax(0,1fr)}
+  .tcs-mock-stats>div{display:grid;grid-template-columns:1fr auto;align-items:center}
+}
