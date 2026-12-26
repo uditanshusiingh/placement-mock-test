@@ -1514,6 +1514,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
  companyPanel.querySelectorAll('[data-tcs-section]').forEach(btn=>btn.addEventListener('click',()=>renderTcsSection(btn.dataset.tcsSection)));
  renderTcsSection(activeTcs);
  }else if(company==='gate'){ const gateOpener=companyGrid.querySelector('[data-company="gate"]'); companyGrid.hidden=true;companyPanel.hidden=true;companyPanel.innerHTML='';tcsList.hidden=true; const gatePage=document.createElement('div'); gatePage.id='gate-mock-page'; gatePage.className='company-mock-page gate-mock-page gate-modal-overlay'; gatePage.setAttribute('role','dialog'); gatePage.setAttribute('aria-modal','true'); gatePage.setAttribute('aria-labelledby','gate-modal-title'); document.body.appendChild(gatePage); document.body.classList.add('gate-library-open');
+ let closeGateModal=()=>{};
  const renderGateSubjects=()=>{
   gatePage.innerHTML=`<div class="gate-modal-shell"><div class="gate-modal-header"><button type="button" class="gate-back-companies" id="gate-back-companies">← Back to companies</button></div><div class="gate-modal-body gate-workspace-body"><aside class="gate-subject-sidebar" aria-label="GATE subject navigation"><div class="gate-subject-tools" role="search" aria-label="Search and filter GATE subjects">
  <label class="gate-subject-search"><span aria-hidden="true">⌕</span><input id="gate-subject-search" type="search" placeholder="Search subject or paper code…" autocomplete="off" aria-label="Search GATE subjects"></label>
@@ -1563,7 +1564,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
    gatePage.querySelectorAll('[data-gate-subject]').forEach(card=>card.classList.toggle('is-selected',card===subjectCard));
    renderGateDetail(code,selected);
   }));  let gateClosed=false;
-  const closeGateModal=()=>{if(gateClosed)return;gateClosed=true;document.removeEventListener('keydown',closeOnEscape);document.body.classList.remove('gate-library-open');deactivateAccessibleModal(gatePage);gatePage.remove();
+  closeGateModal=()=>{if(gateClosed)return;gateClosed=true;document.removeEventListener('keydown',closeOnEscape);document.body.classList.remove('gate-library-open');deactivateAccessibleModal(gatePage);gatePage.remove();
   // Restore the company cards to their original homepage positions before leaving GATE.
   companyOriginals.forEach(({node,placeholder})=>{
    if(!node||!placeholder||!placeholder.parentNode)return;
