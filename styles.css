@@ -4102,3 +4102,32 @@ a:hover,
     width:calc(100% - 20px)!important;
   }
 }
+
+
+/* Learning Journey is rendered inside #home-main, not directly inside #app.
+   Match the Test Structure section's 296px mobile content width. */
+#app > main#home-main > #dashboard-extras{
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:18px 0 26px!important;
+  padding:0!important;
+}
+#app > main#home-main > #dashboard-extras > .premium-dashboard-head,
+#app > main#home-main > #dashboard-extras > .premium-feature-grid,
+#app > main#home-main > #dashboard-extras > .premium-quick-actions,
+#app > main#home-main > #dashboard-extras > .premium-feature-grid > .continue-feature{
+  box-sizing:border-box!important;
+  display:flex;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#app > main#home-main > #dashboard-extras > .premium-feature-grid{
+  display:grid!important;
+}
