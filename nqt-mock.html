@@ -1409,7 +1409,20 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
   if(companyHeading){
    const backButton=companyHeading.querySelector('#company-page-home');
    companyHeading.replaceChildren();
-   if(backButton)companyHeading.appendChild(backButton);
+   if(backButton){
+    const companiesBack=backButton.cloneNode(true);
+    companiesBack.id='tcs-back-to-companies';
+    companiesBack.textContent='← Back to companies';
+    companiesBack.addEventListener('click',event=>{
+     event.preventDefault();
+     companyPanel.hidden=true;
+     companyPanel.innerHTML='';
+     tcsList.hidden=true;
+     companyGrid.hidden=false;
+     companyGrid.querySelector('[data-company="tcs"]')?.focus({preventScroll:true});
+    });
+    companyHeading.appendChild(companiesBack);
+   }
   }
  const tcsSections=[
   {id:'nqt',name:'TCS NQT',sub:'Full-length mock tests',kind:'full'},
