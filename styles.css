@@ -3504,6 +3504,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 #gate-mock-page .gate-filter-chip.gate-available-filter{margin-left:0}
 #gate-mock-page .gate-subject-result-count{margin-bottom:0}
 #gate-mock-page .gate-subject-list{display:flex;flex:1 1 0;flex-direction:column;gap:6px;min-height:0;height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 5px 8px 0}
+#gate-mock-page .gate-subject-list>.gate-subject-card{flex:0 0 auto}
 #gate-mock-page .gate-subject-card{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 9px;min-height:62px;padding:9px 11px;text-align:left;border-radius:11px}
 #gate-mock-page .gate-subject-card .mock-card-top{grid-row:1/3;grid-column:1;align-self:center;padding:0}
 #gate-mock-page .gate-subject-card .mock-index{width:30px;height:30px}
