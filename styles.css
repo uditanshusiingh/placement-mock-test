@@ -4581,3 +4581,47 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 @media(max-width:760px){
   #gate-mock-page .gate-modal-header{padding:4px 16px!important}
 }
+
+
+/* GATE mobile layout: keep the subject navigation full-width above the selected-subject workspace. */
+@media (max-width:760px){
+  #gate-mock-page .gate-modal-body.gate-workspace-body{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(260px,42%) minmax(0,1fr)!important;
+    align-content:stretch!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:calc(100% - 52px)!important;
+    flex:1 1 auto!important;
+    overflow:hidden!important;
+  }
+  #gate-mock-page .gate-subject-sidebar{
+    grid-column:1!important;
+    grid-row:1!important;
+    order:0!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:8px 10px!important;
+    border-right:0!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  #gate-mock-page .gate-subject-workspace{
+    grid-column:1!important;
+    grid-row:2!important;
+    order:1!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:100%!important;
+    min-height:0!important;
+    overflow:auto!important;
+  }
+}
