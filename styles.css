@@ -4521,3 +4521,9 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 #gate-mock-page .gate-modal-header{
   border-bottom:0!important;
 }
+
+
+/* GATE workspace: move the left subject section slightly upward. */
+#gate-mock-page .gate-subject-sidebar{
+  padding-top:8px!important;
+}
