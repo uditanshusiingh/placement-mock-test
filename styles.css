@@ -4966,3 +4966,8 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 }
 .numerical-mock-page .numerical-subpage-heading,
 .numerical-mock-page .numerical-mock-grid{width:100%}
+
+/* Slightly lower the Back button on the Numerical Ability mock-test page */
+.numerical-mock-page .numerical-subpage-heading .numerical-practice-back{
+ margin-top:16px;
+}
