@@ -4489,3 +4489,29 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 
 /* Ensure the standalone company workspace is actually hidden when a mock launches. */
 #company-mock-page[hidden]{display:none!important}
+
+/* GATE library: return to the homepage Company Mock Tests section. */
+.gate-back-companies{
+  min-height:44px;
+  padding:0 15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.gate-back-companies:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.gate-back-companies:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  outline-offset:2px;
+}
