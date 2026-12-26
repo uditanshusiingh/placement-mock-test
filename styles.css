@@ -4485,3 +4485,7 @@ body:has(#company-mock-panel:not([hidden]) .tcs-workspace){
 #company-mock-page:has(.tcs-workspace) .tcs-nav-chevron{
   display:none!important;
 }
+
+
+/* Ensure the standalone company workspace is actually hidden when a mock launches. */
+#company-mock-page[hidden]{display:none!important}
