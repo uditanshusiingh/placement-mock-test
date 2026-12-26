@@ -158,15 +158,16 @@ function renderDashboardExtras(){
  const continueMock=()=>{if(!latest)return;if(latest.type==='gate'){const gateId=Number(latest.mockId)||Number(String(latest.mock||'').replace(/\D/g,''));if(gateId===1||gateId===2){if(typeof launchGateMock==='function'){launchGateMock(gateId);return;}const gateCard=app.querySelector('[data-company="gate"]');if(gateCard){gateCard.click();setTimeout(()=>app.querySelector('#gate-mock-'+gateId)?.click(),0);}return;}}const index=Math.max(0,Math.min(9,Number(latest.mock)-1));if(Number.isInteger(index)&&typeof openMockFromCard==='function')openMockFromCard(index);};
  const journeyMore=dashboard.querySelector('#journey-more-content'),journeyToggle=dashboard.querySelector('#journey-view-more');
  journeyToggle?.addEventListener('click',()=>{
-  const homeBox=dashboard;
-  if(!journeyMore||!homeBox)return;
+  if(!journeyMore)return;
   const originalParent=journeyMore.parentElement,originalNext=journeyMore.nextSibling;
+  const homeContent=document.createDocumentFragment();
+  Array.from(app.childNodes).forEach(node=>homeContent.appendChild(node));
   const page=document.createElement('main');page.id='learning-journey-page';page.className='learning-journey-page';
   page.innerHTML='<div class="learning-journey-page-head"><button type="button" class="learning-journey-back" id="learning-journey-back">← Back to Home</button><div><span class="premium-kicker">YOUR LEARNING JOURNEY</span><h1>Learning Journey</h1><p>Track your daily practice, consistency, performance and milestones.</p></div></div>';
-  page.appendChild(journeyMore);journeyMore.hidden=false;homeBox.hidden=true;app.appendChild(page);
+  page.appendChild(journeyMore);journeyMore.hidden=false;app.appendChild(page);
   page.querySelector('#learning-journey-back').addEventListener('click',()=>{
    if(originalNext&&originalNext.parentNode===originalParent)originalParent.insertBefore(journeyMore,originalNext);else originalParent.appendChild(journeyMore);
-   journeyMore.hidden=true;page.remove();homeBox.hidden=false;
+   journeyMore.hidden=true;page.remove();app.appendChild(homeContent);
   });
  });
  dashboard.querySelector('#premium-continue')?.addEventListener('click',continueMock);
