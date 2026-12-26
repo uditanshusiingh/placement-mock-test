@@ -3319,10 +3319,10 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 @media(max-width:650px){#app>.test-structure-section{width:calc(100% - 26px);margin:18px auto 24px;padding:16px 13px;border-radius:16px}}
 
 /* Study Resources as a separate homepage section */
-#app>.placement-practice-section>.home-resource-drawer{box-sizing:border-box;width:100%;margin:18px 0 22px;border-radius:16px;box-shadow:0 8px 22px rgba(21,57,91,.05)}
-#app>.placement-practice-section>.home-resource-drawer>summary{padding:17px 20px}
-#app>.placement-practice-section>.home-resource-drawer .home-resource-content{padding:8px 18px 18px}
-@media(max-width:650px){#app>.placement-practice-section>.home-resource-drawer{width:100%;margin:14px 0 18px;border-radius:14px}#app>.placement-practice-section>.home-resource-drawer>summary{padding:14px 12px}#app>.placement-practice-section>.home-resource-drawer .home-resource-content{padding:4px 10px 12px}}
+#app>.home-resource-drawer{box-sizing:border-box;width:100%;margin:18px 0 22px;border-radius:16px;box-shadow:0 8px 22px rgba(21,57,91,.05)}
+#app>.home-resource-drawer>summary{padding:17px 20px}
+#app>.home-resource-drawer .home-resource-content{padding:8px 18px 18px}
+@media(max-width:650px){#app>.home-resource-drawer{width:100%;margin:14px 0 18px;border-radius:14px}#app>.home-resource-drawer>summary{padding:14px 12px}#app>.home-resource-drawer .home-resource-content{padding:4px 10px 12px}}
 
 
 /* Keep Your Records / Attempt History as a standalone homepage section */
