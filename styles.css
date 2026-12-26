@@ -3892,3 +3892,9 @@ a:hover,
 .analysis-status.correct::before{content:"✓ ";font-weight:900}
 .analysis-status.wrong::before{content:"✕ ";font-weight:900}
 .analysis-status.unanswered::before{content:"! ";font-weight:900}
+
+/* Mobile CLS guard: reserve hero visual space and avoid late web-font metric swaps inside the card. */
+@media(max-width:520px){
+  .home-hero-visual{min-height:210px;}
+  .hero-focus-card{min-height:190px;font-family:Arial,sans-serif;}
+}
