@@ -1221,7 +1221,7 @@ async function startSectionPractice(sectionIndex){
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
  try{if(!sectionMobilePractice)await requestExamFullscreen()}catch(error){window.alert((error&&error.message?error.message:'Fullscreen permission is required.')+' Please allow fullscreen and select the section again.');return}
  if(sectionIndex===0){showNumericalPracticeSetup();return}
- if(sectionIndex===1){showVerbalPracticeSetup();return}
+ if(sectionIndex===1){renderVerbalAbilityHub();return}
  if(sectionIndex===2){showReasoningPracticeSetup();return}
  if(sectionIndex===3){showAdvancedQuantReasoningPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
@@ -1308,36 +1308,77 @@ function showNumericalPracticeSetup(questionPool=NUMERICAL_QUESTION_POOL,title='
   start(0);
  };
 }
-function showVerbalPracticeSetup(){
- const maxQuestions=VERBAL_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Verbal Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h1>Set up your Verbal Ability test</h1><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="verbal-setup-form"><div class="practice-setting-grid">
- <div class="practice-setting-field">
-  <label for="verbal-question-count">Number of Questions</label>
-  <input id="verbal-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
-  <small>Choose how many questions to attempt.</small>
- </div>
- <div class="practice-setting-field">
-  <label for="verbal-time-limit">Time Limit</label>
-  <input id="verbal-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
-  <small>Set the total time for this practice test.</small>
- </div>
-</div><div class="section-setup-actions"><button type="button" id="verbal-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="verbal-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+function showVerbalPracticeSetup(questionPool=VERBAL_QUESTION_POOL,title='Verbal Ability Practice',backAction=home,defaultCount=20,defaultMinutes=25,randomize=true){
+ const maxQuestions=questionPool.length;
+ if(!maxQuestions){window.alert('No questions are available for this selection yet.');backAction();return}
+ app.innerHTML=`<header><span>${title} · Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">VERBAL ABILITY</span><h1>Set up your test</h1><p>Choose the number of questions and time limit. The test will submit automatically when the timer ends.</p><form id="verbal-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field"><label for="verbal-question-count">Number of Questions</label><input id="verbal-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(defaultCount,maxQuestions)}" required inputmode="numeric"><small>Available: ${maxQuestions} questions.</small></div>
+ <div class="practice-setting-field"><label for="verbal-time-limit">Time Limit (minutes)</label><input id="verbal-time-limit" type="number" min="1" max="180" value="${defaultMinutes}" required inputmode="numeric"><small>Set the total time for this attempt.</small></div>
+ </div><div class="section-setup-actions"><button type="button" id="verbal-setup-back">Back</button><button class="p" type="submit">Start test</button></div><p id="verbal-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
- app.querySelector('#verbal-setup-back').onclick=()=>home();
+ app.querySelector('#verbal-setup-back').onclick=backAction;
  app.querySelector('#verbal-setup-form').onsubmit=e=>{
   e.preventDefault();
   const count=Number(app.querySelector('#verbal-question-count').value),minutes=Number(app.querySelector('#verbal-time-limit').value),error=app.querySelector('#verbal-setup-error');
   if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
   if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
-  const shuffled=VERBAL_QUESTION_POOL.slice();
-  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
-  S[1].q=shuffled.slice(0,count);
+  const selected=questionPool.slice();
+  if(randomize){for(let k=selected.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[selected[k],selected[j]]=[selected[j],selected[k]]}}
+  S[1].q=selected.slice(0,count);
   DURATION[1]=minutes;
   clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=1;
   ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
   sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
   start(1);
  };
+}
+const VERBAL_TOPIC_DEFINITIONS=[
+ {name:'Vocabulary',test:/\\b(synonym|antonym|meaning of|closest in meaning|opposite in meaning|one.word substitution|word that means|word most nearly)\\b/i},
+ {name:'Grammar',test:/\\b(tense|verb|subject.verb|article|preposition|conjunction|pronoun|adjective|adverb|grammatical|correct form)\\b/i},
+ {name:'Error Spotting',test:/\\b(error|incorrect part|part containing|identify the part|find the part)\\b/i},
+ {name:'Sentence Correction',test:/\\b(sentence correction|improve the sentence|correctly rewritten|replace the underlined|grammatically correct)\\b/i},
+ {name:'Fill in the Blanks',test:/\\b(fill in|blank|complete the sentence|suitable word|appropriate word)\\b/i},
+ {name:'Idioms & Phrases',test:/\\b(idiom|phrase|proverb|break the ice|ace up|meaning of the expression)\\b/i},
+ {name:'Reading Comprehension',test:/\\b(passage|according to the passage|main idea|central idea|tone of the passage|author)\\b/i},
+ {name:'Para Jumbles',test:/\\b(para jumble|paragraph|sentences in the correct order|rearrange the sentences|sequence of sentences)\\b/i}
+];
+function verbalTopicQuestions(topicName){
+ const topic=VERBAL_TOPIC_DEFINITIONS.find(x=>x.name===topicName);
+ if(!topic)return VERBAL_QUESTION_POOL.slice();
+ return VERBAL_QUESTION_POOL.filter(q=>topic.test.test(String(q[0]||'')));
+}
+const VERBAL_MOCK_TESTS=[
+ {name:'Verbal Ability Mock Test 1',questions:MOCK1_VERBAL},
+ {name:'Verbal Ability Mock Test 2',questions:MOCK2_VERBAL},
+ {name:'Verbal Ability Mock Test 3',questions:MOCK3_VERBAL},
+ {name:'Verbal Ability Mock Test 4',questions:MOCK4_VERBAL},
+ {name:'Verbal Ability Mock Test 5',questions:MOCK5_VERBAL},
+ {name:'Verbal Ability Mock Test 6',questions:MOCK6_VERBAL},
+ {name:'Verbal Ability Mock Test 7',questions:MOCK7_VERBAL},
+ {name:'Verbal Ability Mock Test 8',questions:MOCK8_VERBAL},
+ {name:'Verbal Ability Mock Test 9',questions:MOCK9_VERBAL},
+ {name:'Verbal Ability Mock Test 10',questions:MOCK10_VERBAL}
+];
+function renderVerbalAbilityHub(backAction=home){
+ app.innerHTML=`<div class="numerical-hub-page"><div class="numerical-hub-topbar"><button type="button" class="numerical-back-link numerical-home-back">← Back to Test Sections</button><span class="tracker-kicker">TEST SECTION · VERBAL ABILITY</span></div><div class="tcs-content-heading"><div><h2>Verbal Ability</h2><p>Choose topic-wise practice or attempt a complete timed verbal ability mock test.</p></div><span class="tcs-availability">2 MODES</span></div><div class="numerical-mode-grid">
+  <button type="button" class="numerical-mode-card" data-verbal-mode="practice"><span class="numerical-mode-icon">📚</span><span class="numerical-mode-kicker">LEARN BY TOPIC</span><strong>Practice</strong><small>Build vocabulary, grammar and comprehension skills with focused practice or mixed questions.</small><span class="numerical-mode-action">Explore practice →</span></button>
+  <button type="button" class="numerical-mode-card" data-verbal-mode="mocks"><span class="numerical-mode-icon">📝</span><span class="numerical-mode-kicker">PLACEMENT PATTERN</span><strong>Mock Tests</strong><small>Attempt complete verbal ability papers with a fixed question order and timed assessment.</small><span class="numerical-mode-action">View mock tests →</span></button>
+ </div><div class="numerical-hub-footnote"><b>${VERBAL_QUESTION_POOL.length.toLocaleString('en-IN')} questions</b> available across the Verbal Ability question bank.</div></div>`;
+ app.querySelector('.numerical-home-back').onclick=backAction;
+ app.querySelector('[data-verbal-mode="practice"]').onclick=renderVerbalTopics;
+ app.querySelector('[data-verbal-mode="mocks"]').onclick=renderVerbalMockTests;
+}
+function renderVerbalTopics(){
+ const topics=VERBAL_TOPIC_DEFINITIONS.map(topic=>({name:topic.name,questions:verbalTopicQuestions(topic.name)})).filter(x=>x.questions.length);
+ app.innerHTML=`<div class="numerical-practice-page"><div class="numerical-subpage-heading"><button type="button" class="numerical-back-link numerical-practice-back"><span aria-hidden="true">←</span><span>Back to Verbal Ability</span></button><span class="tracker-kicker numerical-practice-kicker">TOPIC-WISE LEARNING</span><h2>Choose a topic</h2><p>Select a focused verbal topic, or practise questions from the complete verbal question bank.</p></div><div class="numerical-topic-grid"><button type="button" class="numerical-topic-card numerical-topic-mixed" data-verbal-mixed><span>✦</span><strong>Mixed Practice</strong><small>${VERBAL_QUESTION_POOL.length} questions</small><b>Practice all topics →</b></button>${topics.map((topic,index)=>`<button type="button" class="numerical-topic-card" data-verbal-topic="${index}"><span>${String(index+1).padStart(2,'0')}</span><strong>${topic.name}</strong><small>${topic.questions.length} questions</small><b>Start practice →</b></button>`).join('')}</div></div>`;
+ app.querySelector('.numerical-back-link').onclick=renderVerbalAbilityHub;
+ app.querySelector('[data-verbal-mixed]').onclick=()=>showVerbalPracticeSetup(VERBAL_QUESTION_POOL,'Verbal Ability · Mixed Practice',renderVerbalTopics,20,25,true);
+ app.querySelectorAll('[data-verbal-topic]').forEach(button=>button.onclick=()=>{const topic=topics[Number(button.dataset.verbalTopic)];showVerbalPracticeSetup(topic.questions,'Verbal Practice · '+topic.name,renderVerbalTopics,Math.min(15,topic.questions.length),Math.max(10,Math.ceil(Math.min(15,topic.questions.length)*1.25)),true)});
+}
+function renderVerbalMockTests(){
+ app.innerHTML=`<div class="numerical-mock-page"><div class="numerical-subpage-heading"><button type="button" class="numerical-back-link numerical-practice-back"><span aria-hidden="true">←</span><span>Back to Verbal Ability</span></button><span class="tracker-kicker numerical-practice-kicker">PLACEMENT PATTERN</span><h2>Verbal Ability Mock Tests</h2><p>Choose a complete verbal ability paper. Questions stay in their original paper order.</p></div><div class="numerical-mock-grid">${VERBAL_MOCK_TESTS.map((test,index)=>`<article class="numerical-mock-card"><span class="numerical-mock-number">${String(index+1).padStart(2,'0')}</span><div><strong>${test.name}</strong><small>${test.questions.length} questions · Timed assessment</small></div><button type="button" data-verbal-mock="${index}">Start test →</button></article>`).join('')}</div></div>`;
+ app.querySelector('.numerical-back-link').onclick=renderVerbalAbilityHub;
+ app.querySelectorAll('[data-verbal-mock]').forEach(button=>button.onclick=()=>{const test=VERBAL_MOCK_TESTS[Number(button.dataset.verbalMock)];showVerbalPracticeSetup(test.questions,test.name,renderVerbalMockTests,test.questions.length,25,false)});
 }
 function showReasoningPracticeSetup(){
  const maxQuestions=REASONING_QUESTION_POOL.length;
