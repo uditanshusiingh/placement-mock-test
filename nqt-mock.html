@@ -1377,7 +1377,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
    gatePage.querySelectorAll('[data-gate-subject]').forEach(card=>card.classList.toggle('is-selected',card===subjectCard));
    renderGateDetail(code,selected);
   }));
-  const closeGateModal=()=>{gatePage.remove();companyGrid.hidden=false;companyPanel.hidden=true;companyPanel.innerHTML='';tcsList.hidden=true;};
+  const closeGateModal=()=>{gatePage.remove();companyGrid.hidden=false;companyPanel.hidden=true;companyPanel.innerHTML='';tcsList.hidden=true;document.removeEventListener('keydown',closeOnEscape);};
   gatePage.querySelector('#gate-modal-close').onclick=closeGateModal;
   gatePage.addEventListener('click',event=>{if(event.target===gatePage)closeGateModal();});
   const closeOnEscape=event=>{if(event.key==='Escape'){closeGateModal();document.removeEventListener('keydown',closeOnEscape);}};
