@@ -3408,3 +3408,13 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
     width:calc(100% - 20px)!important;
   }
 }
+
+
+/* Dedicated GATE dashboard subject and paper grids. */
+.gate-mock-page .company-mock-panel-heading{margin-bottom:22px}
+.gate-mock-page .company-mock-panel-heading h1{margin:5px 0;font-size:clamp(26px,3vw,34px)}
+.gate-mock-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.gate-mock-list>.mock-card{min-width:0;height:100%}
+.gate-subject-card .mock-card-foot{margin-top:auto;color:var(--muted);font-size:12px;font-weight:700}
+@media(max-width:900px){.gate-mock-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gate-mock-list{grid-template-columns:minmax(0,1fr);gap:10px}.gate-mock-page{width:auto;margin:12px;padding:14px}.gate-mock-page .company-mock-panel-heading{align-items:flex-start;flex-direction:column}}
