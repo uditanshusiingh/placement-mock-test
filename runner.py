@@ -43,6 +43,7 @@ STATIC_ASSETS = {
     "/assets/aptitude/Mixtures.png",
     "/assets/aptitude/Probability%20and%20counting.png",
     "/assets/aptitude/Mensuration.png",
+    "/assets/notes/DSA%20With%20CPP.pdf",
     "/assets/company-logos/gate.svg",
     "/assets/company-logos/iit-logo.3r3on6zge1fms.webp",
     "/assets/gate/cs_2021.pdf",
