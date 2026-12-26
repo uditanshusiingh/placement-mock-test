@@ -3488,7 +3488,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 .gate-subject-card[hidden]{display:none!important}
 .gate-subject-card.has-mock-tests{position:relative;border-color:color-mix(in srgb,#168653 48%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,#168653 5%,var(--surface)),var(--surface) 72%)}
 .gate-subject-card.has-mock-tests:after{content:"AVAILABLE";position:absolute;top:12px;right:12px;padding:4px 7px;border-radius:999px;background:color-mix(in srgb,#168653 12%,var(--surface));color:#168653;font-size:9px;font-weight:850;letter-spacing:.045em}
-.gate-subject-card.has-mock-tests .mock-card-foot{color:#168653;font-weight:850}
+.gate-subject-card.has-mock-tests .mock-card-foot{color:var(--muted);font-weight:700}
 .gate-subject-card.has-mock-tests .mock-card-top{padding-right:78px}
 @media(max-width:600px){.gate-subject-tools{padding-bottom:10px}.gate-filter-row{gap:6px}.gate-filter-chip{font-size:10px;padding:6px 8px}.gate-filter-chip.gate-available-filter{margin-left:0}}
 
