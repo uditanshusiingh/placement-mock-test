@@ -3735,3 +3735,160 @@ body.gate-library-open{overflow:hidden!important}
 #company-mock-page{position:fixed!important;inset:0!important;z-index:9990!important;box-sizing:border-box!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:clamp(18px,3vw,42px)!important;overflow-x:hidden!important;overflow-y:auto!important;border:0!important;border-radius:0!important;background:var(--bg)!important;overscroll-behavior:contain}
 #company-mock-page>.company-page-heading,#company-mock-page>.company-mock-panel{width:100%;}
 @media(max-width:620px){#company-mock-page{padding:14px 10px!important}}
+
+
+/* ==========================================================
+   Visual accessibility pass — contrast, state cues and reflow
+   ========================================================== */
+
+/* Keep disabled controls readable: disabled must not mean faded
+   into the surrounding surface. Native disabled semantics remain intact. */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"]{
+  opacity:1 !important;
+  cursor:not-allowed !important;
+  filter:none !important;
+}
+button:disabled,
+[role="button"][aria-disabled="true"]{
+  color:var(--fg) !important;
+  background:var(--side) !important;
+  border:2px solid var(--muted) !important;
+  box-shadow:none !important;
+  text-decoration:line-through;
+  text-decoration-thickness:1px;
+}
+input:disabled,
+select:disabled,
+textarea:disabled{
+  color:var(--fg) !important;
+  background:var(--side) !important;
+  border:1px solid var(--muted) !important;
+  -webkit-text-fill-color:var(--fg);
+}
+
+/* Selected/current states use shape, weight and outline as well as color. */
+[aria-pressed="true"],
+[aria-selected="true"],
+[aria-current="page"],
+[aria-current="step"],
+.is-active,
+.active,
+.selected,
+.tabs .on{
+  outline:2px solid currentColor;
+  outline-offset:2px;
+  border-bottom:3px solid currentColor !important;
+  font-weight:800 !important;
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+[aria-pressed="true"]::after,
+[aria-selected="true"]::after,
+[aria-current="page"]::after,
+[aria-current="step"]::after{
+  content:" ✓";
+  font-weight:900;
+}
+button:hover:not(:disabled),
+a:hover,
+[role="button"]:hover:not([aria-disabled="true"]){
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+:focus-visible{
+  outline:3px solid #b45309 !important;
+  outline-offset:3px !important;
+}
+:root[data-theme="dark"] :focus-visible{
+  outline-color:#fbbf24 !important;
+}
+
+/* 200% browser zoom commonly produces a narrow CSS viewport. Reflow
+   multi-column regions instead of shrinking text or forcing page width. */
+@media (max-width: 760px){
+  .mock-list,
+  .tcs-rich-test-grid,
+  .tcs-test-grid,
+  .tcs-section-test-grid,
+  .performance-stat-grid,
+  .performance-lower-grid,
+  .analysis-summary-grid,
+  .analysis-section-grid,
+  .gate-subject-grid,
+  .company-mock-grid,
+  .practice-editor-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .tcs-test-filters,
+  .analysis-review-tools{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .tcs-test-search,
+  #tcs-filter-count,
+  .analysis-review-tools span{
+    grid-column:auto !important;
+  }
+  .performance-heading,
+  .analysis-review-heading,
+  .tcs-workspace-header{
+    align-items:stretch;
+    flex-direction:column;
+  }
+  .tcs-workspace-layout{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .tcs-sidebar-nav{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .performance-stat-grid>article,
+  .analysis-summary-grid article,
+  .mock-card,
+  .tcs-mock-card{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  table{
+    display:block;
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  pre,code{
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+  }
+  img,video,canvas,svg{
+    max-width:100%;
+  }
+  input,select,textarea,button{
+    max-width:100%;
+  }
+}
+@media (max-width: 420px){
+  .box{padding-inline:12px}
+  .performance-dashboard,
+  .performance-section-breakdown,
+  .performance-recent,
+  .tcs-workspace-content{padding:12px}
+  .tcs-sidebar-nav{grid-template-columns:minmax(0,1fr)}
+  .history-item-actions{width:100%}
+  .history-item-actions>*{max-width:100%}
+}
+
+/* Ensure status is never communicated by hue alone. */
+.analysis-status.correct,
+.analysis-status.wrong,
+.analysis-status.unanswered,
+.tcs-mock-status,
+.tcs-best-score{
+  font-weight:800;
+}
+.analysis-status.correct::before{content:"✓ ";font-weight:900}
+.analysis-status.wrong::before{content:"✕ ";font-weight:900}
+.analysis-status.unanswered::before{content:"! ";font-weight:900}
