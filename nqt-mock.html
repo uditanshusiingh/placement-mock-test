@@ -1563,7 +1563,20 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
    gatePage.querySelectorAll('[data-gate-subject]').forEach(card=>card.classList.toggle('is-selected',card===subjectCard));
    renderGateDetail(code,selected);
   }));  let gateClosed=false;
-  const closeGateModal=()=>{if(gateClosed)return;gateClosed=true;document.removeEventListener('keydown',closeOnEscape);document.body.classList.remove('gate-library-open');deactivateAccessibleModal(gatePage);gatePage.remove();companyGrid.hidden=false;companyPanel.hidden=true;companyPanel.innerHTML='';tcsList.hidden=true;requestAnimationFrame(()=>{if(gateOpener?.isConnected)gateOpener.focus({preventScroll:true});});};
+  const closeGateModal=()=>{if(gateClosed)return;gateClosed=true;document.removeEventListener('keydown',closeOnEscape);document.body.classList.remove('gate-library-open');deactivateAccessibleModal(gatePage);gatePage.remove();
+  // Restore the company cards to their original homepage positions before leaving GATE.
+  companyOriginals.forEach(({node,placeholder})=>{
+   if(!node||!placeholder||!placeholder.parentNode)return;
+   placeholder.replaceWith(node);
+  });
+  companyGrid.hidden=false;companyPanel.hidden=true;companyPanel.innerHTML='';tcsList.hidden=true;
+  if(companyPage){companyPage.remove();companyPage=null;}
+  companyHome.hidden=false;
+  requestAnimationFrame(()=>{
+   companyHome.scrollIntoView({behavior:'auto',block:'start'});
+   if(gateOpener?.isConnected)gateOpener.focus({preventScroll:true});
+  });
+ };
   const closeOnEscape=event=>{if(event.key==='Escape'){event.preventDefault();closeGateModal();}};
   gatePage.querySelector('#gate-modal-close').onclick=closeGateModal;
   gatePage.querySelector('#gate-back-companies').onclick=closeGateModal;
