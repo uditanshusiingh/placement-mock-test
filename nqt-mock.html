@@ -1384,7 +1384,7 @@ function openCompanyPage(){
  if(companyPage)return;
  companyPage=document.createElement('main');companyPage.id='company-mock-page';companyPage.className='company-mock-page';
  companyPage.innerHTML='<div class="company-page-heading"><button type="button" id="company-page-home" class="company-page-back">← Back to Home</button><div><span class="tracker-kicker">PLACEMENT PRACTICE LIBRARY</span><h1>Company Mock Tests</h1><p>Select a company to view its available practice tests.</p></div></div>';
- companyPage.append(companyGrid,companyPanel,tcsList);app.appendChild(companyPage);companyHome.hidden=true;
+ companyPage.append(companyGrid,companyPanel,tcsList);document.body.appendChild(companyPage);companyHome.hidden=true;
  companyPage.querySelector('#company-page-home').addEventListener('click',()=>{
   companyOriginals.forEach(({node,placeholder})=>{
    if(!node||!placeholder||!placeholder.parentNode)return;
