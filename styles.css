@@ -4784,3 +4784,41 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
     align-self:start!important;
   }
 }
+
+
+/* GATE desktop: keep the page fixed in the viewport; only inner panels scroll. */
+@media (min-width:761px){
+  #gate-mock-page.gate-modal-overlay{
+    position:fixed!important;
+    inset:0!important;
+    height:100dvh!important;
+    overflow:hidden!important;
+  }
+  #gate-mock-page .gate-modal-shell{
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #gate-mock-page .gate-modal-body.gate-workspace-body{
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    align-items:stretch!important;
+  }
+  #gate-mock-page .gate-subject-sidebar{
+    height:85dvh!important;
+    max-height:85dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    align-self:start!important;
+  }
+  #gate-mock-page .gate-subject-list{
+    min-height:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  #gate-mock-page .gate-subject-workspace{
+    min-height:0!important;
+    overflow-y:auto!important;
+  }
+}
