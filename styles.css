@@ -3494,7 +3494,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 /* Dedicated GATE subject workspace with a persistent left navigation rail. */
 #gate-mock-page.gate-modal-overlay{place-items:stretch;padding:clamp(10px,2vw,26px)}
 #gate-mock-page .gate-modal-shell{width:min(1500px,100%);height:min(940px,calc(100dvh - 40px));margin:auto}
-#gate-mock-page .gate-modal-body.gate-workspace-body{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+#gate-mock-page .gate-modal-body.gate-workspace-body{display:grid;grid-template-columns:minmax(360px,420px) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
 #gate-mock-page .gate-subject-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;padding:15px;border-right:1px solid var(--line);background:var(--bg);overflow:hidden}
 #gate-mock-page .gate-subject-tools{position:relative;top:auto;flex:0 0 auto;margin:0;padding:0 0 12px;background:transparent}
 #gate-mock-page .gate-filter-row{gap:6px}
@@ -3523,7 +3523,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
  #gate-mock-page.gate-modal-overlay{padding:0}
  #gate-mock-page .gate-modal-shell{width:100%;height:100dvh;max-height:none;border-radius:0}
  #gate-mock-page .gate-modal-header{padding:14px 16px}
- #gate-mock-page .gate-modal-body.gate-workspace-body{grid-template-columns:minmax(125px,38%) minmax(0,1fr)}
+ #gate-mock-page .gate-modal-body.gate-workspace-body{grid-template-columns:minmax(170px,44%) minmax(0,1fr)}
  #gate-mock-page .gate-subject-sidebar{padding:9px}
  #gate-mock-page .gate-filter-row{gap:4px}
  #gate-mock-page .gate-filter-chip{font-size:9px;padding:4px 6px}
