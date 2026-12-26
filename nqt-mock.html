@@ -17,7 +17,7 @@
     content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout."
   >
   <meta name="runner-api" content="">
-  <link rel="stylesheet" href="./styles.css?v=20261226-learning-journey-test-structure-width">
+  <link rel="stylesheet" href="./styles.css?v=20261227-numerical-three-modes">
   <script>
     window.MonacoEnvironment = {
       getWorkerUrl: function () {
@@ -1229,30 +1229,79 @@ async function startSectionPractice(sectionIndex){
  sectionElapsed=Array(DURATION.length).fill(0);examActive=true;examViolations=0;examFinishing=false;
  start(sectionIndex);
 }
-function showNumericalPracticeSetup(){
- const maxQuestions=NUMERICAL_QUESTION_POOL.length;
- app.innerHTML=`<header><span>Numerical Ability · Practice Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">CUSTOM PRACTICE</span><h1>Set up your Numerical Ability test</h1><p>Choose how many random questions you want and how much time you need. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><div class="practice-setting-grid">
- <div class="practice-setting-field">
-  <label for="numerical-question-count">Number of Questions</label>
-  <input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(20,maxQuestions)}" required inputmode="numeric">
-  <small>Choose how many questions to attempt.</small>
- </div>
- <div class="practice-setting-field">
-  <label for="numerical-time-limit">Time Limit</label>
-  <input id="numerical-time-limit" type="number" min="1" max="180" value="25" required inputmode="numeric">
-  <small>Set the total time for this practice test.</small>
- </div>
-</div><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back to sections</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
+const NUMERICAL_TOPIC_DEFINITIONS=[
+ {name:'Percentages',test:/\\b(percent|percentage|%|increases? by|decreases? by)\\b/i},
+ {name:'Profit, Loss & Discount',test:/\\b(profit|loss|discount|cost price|selling price|marked price)\\b/i},
+ {name:'Simple & Compound Interest',test:/\\b(interest|principal|compound)\\b/i},
+ {name:'Ratio & Proportion',test:/\\b(ratio|proportion|divided in the ratio)\\b/i},
+ {name:'Averages',test:/\\b(average|mean|median)\\b/i},
+ {name:'Time & Work',test:/\\b(work|workers?|pipes?|cistern|complete a job|days? to complete)\\b/i},
+ {name:'Time, Speed & Distance',test:/\\b(speed|distance|train|km\\/h|m\\/s|travels?|journey)\\b/i},
+ {name:'Mixtures & Allegations',test:/\\b(mixture|alligation|milk|water)\\b/i},
+ {name:'Number System',test:/\\b(hcf|lcm|remainder|divisib|prime number|natural numbers?)\\b/i},
+ {name:'Algebra',test:/\\b(find x|value of x|equation|simplif|solve for|variable)\\b/i},
+ {name:'Mensuration & Geometry',test:/\\b(area|perimeter|volume|radius|diameter|triangle|square|rectangle|circle|cuboid|cm²|cm³)\\b/i},
+ {name:'Probability & Counting',test:/\\b(probability|permutation|combination|ways to|arrangements?)\\b/i},
+ {name:'Ages',test:/\\b(age|years older|years younger)\\b/i},
+ {name:'Data Interpretation',test:/\\b(table|chart|graph|data set|following data)\\b/i}
+];
+function numericalTopicQuestions(topicName){
+ const topic=NUMERICAL_TOPIC_DEFINITIONS.find(x=>x.name===topicName);
+ if(!topic)return NUMERICAL_QUESTION_POOL.slice();
+ return NUMERICAL_QUESTION_POOL.filter(q=>topic.test.test(String(q[0]||'')));
+}
+function renderNumericalAbilityHub(target){
+ target.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · NUMERICAL ABILITY</span><h2>Numerical Ability</h2><p>Choose how you want to prepare: learn one topic, take a timed sectional test, or attempt placement-pattern numerical mocks.</p></div><span class="tcs-availability">3 MODES</span></div>
+ <div class="numerical-mode-grid">
+  <button type="button" class="numerical-mode-card" data-numerical-mode="practice"><span class="numerical-mode-icon">📚</span><span class="numerical-mode-kicker">LEARN BY TOPIC</span><strong>Practice</strong><small>Choose a topic and solve focused questions at your own pace.</small><span class="numerical-mode-action">Explore topics →</span></button>
+  <button type="button" class="numerical-mode-card" data-numerical-mode="sectional"><span class="numerical-mode-icon">⏱️</span><span class="numerical-mode-kicker">TIMED ASSESSMENT</span><strong>Sectional Tests</strong><small>Attempt a complete Numerical Ability test with a time limit.</small><span class="numerical-mode-action">View sectional test →</span></button>
+  <button type="button" class="numerical-mode-card" data-numerical-mode="mocks"><span class="numerical-mode-icon">📝</span><span class="numerical-mode-kicker">PLACEMENT PATTERN</span><strong>Mock Tests</strong><small>Attempt numerical question sets drawn from the placement mock papers.</small><span class="numerical-mode-action">View mock tests →</span></button>
+ </div><div class="numerical-hub-footnote"><b>${NUMERICAL_QUESTION_POOL.length.toLocaleString('en-IN')} questions</b> available across the Numerical Ability question bank.</div>`;
+ target.querySelector('[data-numerical-mode="practice"]').onclick=()=>renderNumericalTopics(target);
+ target.querySelector('[data-numerical-mode="sectional"]').onclick=()=>showNumericalPracticeSetup(NUMERICAL_QUESTION_POOL,'Numerical Ability · Sectional Test',()=>renderNumericalAbilityHub(target),20,25,true);
+ target.querySelector('[data-numerical-mode="mocks"]').onclick=()=>renderNumericalMockTests(target);
+}
+function renderNumericalTopics(target){
+ const topics=NUMERICAL_TOPIC_DEFINITIONS.map(topic=>({name:topic.name,questions:numericalTopicQuestions(topic.name)})).filter(x=>x.questions.length);
+ target.innerHTML=`<div class="numerical-subpage-heading"><button type="button" class="numerical-back-link">← Numerical Ability</button><span class="tracker-kicker">TOPIC-WISE LEARNING</span><h2>Choose a topic</h2><p>Questions are grouped from the available numerical question bank. Select a topic to start focused practice.</p></div><div class="numerical-topic-grid">${topics.map((topic,index)=>`<button type="button" class="numerical-topic-card" data-topic-index="${index}"><span>${String(index+1).padStart(2,'0')}</span><strong>${topic.name}</strong><small>${topic.questions.length} questions</small><b>Start practice →</b></button>`).join('')}<button type="button" class="numerical-topic-card numerical-topic-mixed" data-topic-mixed><span>✦</span><strong>Mixed Practice</strong><small>${NUMERICAL_QUESTION_POOL.length} questions</small><b>Practice all topics →</b></button></div>`;
+ target.querySelector('.numerical-back-link').onclick=()=>renderNumericalAbilityHub(target);
+ target.querySelectorAll('[data-topic-index]').forEach(button=>button.onclick=()=>{const topic=topics[Number(button.dataset.topicIndex)];showNumericalPracticeSetup(topic.questions,'Practice · '+topic.name,()=>renderNumericalTopics(target),Math.min(15,topic.questions.length),0,true)});
+ target.querySelector('[data-topic-mixed]').onclick=()=>showNumericalPracticeSetup(NUMERICAL_QUESTION_POOL,'Practice · Mixed Numerical Ability',()=>renderNumericalTopics(target),20,0,true);
+}
+const NUMERICAL_MOCK_TESTS=[
+ {name:'Numerical Mock Test 1',questions:MOCK1_NUMERICAL},
+ {name:'Numerical Mock Test 2',questions:MOCK2_NUMERICAL},
+ {name:'Numerical Mock Test 3',questions:MOCK3_NUMERICAL},
+ {name:'Numerical Mock Test 4',questions:MOCK4_NUMERICAL},
+ {name:'Numerical Mock Test 5',questions:MOCK5_NUMERICAL},
+ {name:'Numerical Mock Test 6',questions:MOCK6_NUMERICAL},
+ {name:'Numerical Mock Test 7',questions:MOCK7_NUMERICAL},
+ {name:'Numerical Mock Test 8',questions:MOCK8_NUMERICAL},
+ {name:'Numerical Mock Test 9',questions:MOCK9_NUMERICAL},
+ {name:'Numerical Mock Test 10',questions:MOCK10_NUMERICAL}
+];
+function renderNumericalMockTests(target){
+ target.innerHTML=`<div class="numerical-subpage-heading"><button type="button" class="numerical-back-link">← Numerical Ability</button><span class="tracker-kicker">PLACEMENT PATTERN</span><h2>Numerical Ability Mock Tests</h2><p>Choose a paper-based numerical test. Questions stay in their original paper order.</p></div><div class="numerical-mock-grid">${NUMERICAL_MOCK_TESTS.map((test,index)=>`<article class="numerical-mock-card"><span class="numerical-mock-number">${String(index+1).padStart(2,'0')}</span><div><strong>${test.name}</strong><small>${test.questions.length} questions · Timed assessment</small></div><button type="button" data-numerical-mock="${index}">Start test →</button></article>`).join('')}</div>`;
+ target.querySelector('.numerical-back-link').onclick=()=>renderNumericalAbilityHub(target);
+ target.querySelectorAll('[data-numerical-mock]').forEach(button=>button.onclick=()=>{const test=NUMERICAL_MOCK_TESTS[Number(button.dataset.numericalMock)];showNumericalPracticeSetup(test.questions,test.name,()=>renderNumericalMockTests(target),test.questions.length,25,false)});
+}
+function showNumericalPracticeSetup(questionPool=NUMERICAL_QUESTION_POOL,title='Numerical Ability · Sectional Test',backAction=home,defaultCount=20,defaultMinutes=25,randomize=true){
+ const maxQuestions=questionPool.length;
+ if(!maxQuestions){window.alert('No questions are available for this selection yet.');backAction();return}
+ app.innerHTML=`<header><span>${title} · Setup</span></header><main class="section-setup-wrap"><section class="section-setup-card"><span class="tracker-kicker">NUMERICAL ABILITY</span><h1>Set up your test</h1><p>Choose the number of questions and time limit. The test will submit automatically when the timer ends.</p><form id="numerical-setup-form"><div class="practice-setting-grid">
+ <div class="practice-setting-field"><label for="numerical-question-count">Number of Questions</label><input id="numerical-question-count" type="number" min="1" max="${maxQuestions}" value="${Math.min(defaultCount,maxQuestions)}" required inputmode="numeric"><small>Available: ${maxQuestions} questions.</small></div>
+ <div class="practice-setting-field"><label for="numerical-time-limit">Time Limit (minutes)</label><input id="numerical-time-limit" type="number" min="1" max="180" value="${defaultMinutes||Math.max(1,Math.ceil(Math.min(defaultCount,maxQuestions)*1.25))}" required inputmode="numeric"><small>Set the total time for this attempt.</small></div>
+ </div><div class="section-setup-actions"><button type="button" id="numerical-setup-back">Back</button><button class="p" type="submit">Start test</button></div><p id="numerical-setup-error" class="section-setup-error" role="alert"></p></form></section></main>`;
  addThemeToggle();
- app.querySelector('#numerical-setup-back').onclick=()=>home();
+ app.querySelector('#numerical-setup-back').onclick=backAction;
  app.querySelector('#numerical-setup-form').onsubmit=e=>{
   e.preventDefault();
   const count=Number(app.querySelector('#numerical-question-count').value),minutes=Number(app.querySelector('#numerical-time-limit').value),error=app.querySelector('#numerical-setup-error');
   if(!Number.isInteger(count)||count<1||count>maxQuestions){error.textContent='Enter a question count between 1 and '+maxQuestions+'.';return}
   if(!Number.isInteger(minutes)||minutes<1||minutes>180){error.textContent='Enter a time limit between 1 and 180 minutes.';return}
-  const shuffled=NUMERICAL_QUESTION_POOL.slice();
-  for(let k=shuffled.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
-  S[0].q=shuffled.slice(0,count);
+  const selected=questionPool.slice();
+  if(randomize){for(let k=selected.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[selected[k],selected[j]]=[selected[j],selected[k]]}}
+  S[0].q=selected.slice(0,count);
   DURATION[0]=minutes;
   clearInterval(timer);sectionOnlyMode=true;sectionOnlyIndex=0;
   ans=S.map(x=>[]);mark=S.map(x=>[]);seen=S.map(x=>[]);
@@ -1545,6 +1594,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
   }else if(item.kind==='section'){
    const sectionNames={0:'Numerical Ability',1:'Verbal Ability',2:'Reasoning Ability',3:'Advanced Quantitative & Reasoning Ability',4:'Coding'};
    const description={0:'Practice quantitative aptitude topics with a dedicated timed section test.',1:'Practice vocabulary, grammar, comprehension and verbal questions.',2:'Build speed in logical, analytical and pattern-based questions.',3:'The current advanced practice set combines quantitative and reasoning questions.',4:'Solve programming problems in the coding practice environment.'};
+   if(item.section===0){renderNumericalAbilityHub(workspace);return}
    workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · SECTION PRACTICE</span><h2>${item.name}</h2><p>${description[item.section]}</p></div><span class="tcs-availability">PRACTICE</span></div><div class="tcs-section-test-grid"><article class="tcs-section-test-card"><div class="tcs-section-test-top"><span class="tcs-test-index">01</span><span class="tcs-test-tag">SECTION TEST</span></div><h3>${sectionNames[item.section]} Practice</h3><p>${item.section===4?'Coding problems and programming practice.':'Timed practice using the existing question bank.'}</p><div class="tcs-section-test-meta"><span>${item.section===4?'Coding':'Section-wise questions'}</span><span>${item.section===4?'Practice mode':'Timed practice'}</span></div><button type="button" class="tcs-start-section" data-start-tcs-section="${item.section}">Start Practice <span>→</span></button></article></div>`;
    workspace.querySelector('[data-start-tcs-section]').addEventListener('click',()=>startSectionPractice(Number(item.section)));
   }else{
