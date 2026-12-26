@@ -1920,7 +1920,7 @@ const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePerce
   let lastHeading='';
   let headingTimer=0;
   const announceScreen=()=>{
-    const heading=app.querySelector('h1,h2,[role="heading"]');
+    const heading=document.querySelector('[role="dialog"] h1,[role="dialog"] h2')||app.querySelector('h1,h2,[role="heading"]');
     const value=heading?.textContent?.replace(/\s+/g,' ').trim();
     if(value&&value!==lastHeading){lastHeading=value;announce(value)}
   };
@@ -1932,7 +1932,7 @@ const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePerce
     clearTimeout(headingTimer);
     headingTimer=setTimeout(announceScreen,180);
   });
-  observer.observe(app,{childList:true,subtree:true});
+  observer.observe(document.body,{childList:true,subtree:true});
   document.addEventListener('input',event=>{
     const field=event.target;
     if(!field.matches?.('input,select,textarea'))return;
