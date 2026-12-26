@@ -3319,10 +3319,10 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 @media(max-width:650px){#app>.test-structure-section{width:calc(100% - 26px);margin:18px auto 24px;padding:16px 13px;border-radius:16px}}
 
 /* Study Resources as a separate homepage section */
-#app>.home-resource-drawer{box-sizing:border-box;width:min(calc(100% - 40px),1180px);margin:28px auto 34px;border-radius:18px;box-shadow:0 10px 30px rgba(21,57,91,.06)}
-#app>.home-resource-drawer>summary{padding:20px 24px}
-#app>.home-resource-drawer .home-resource-content{padding:8px 22px 22px}
-@media(max-width:650px){#app>.home-resource-drawer{width:calc(100% - 26px);margin:18px auto 24px;border-radius:15px}#app>.home-resource-drawer>summary{padding:15px 14px}#app>.home-resource-drawer .home-resource-content{padding:4px 10px 12px}}
+#app .home-resource-drawer{box-sizing:border-box;width:min(calc(100% - 40px),1180px);margin:28px auto 34px;border-radius:18px;box-shadow:0 10px 30px rgba(21,57,91,.06)}
+#app .home-resource-drawer>summary{padding:20px 24px}
+#app .home-resource-drawer .home-resource-content{padding:8px 22px 22px}
+@media(max-width:650px){#app .home-resource-drawer{width:calc(100% - 26px);margin:18px auto 24px;border-radius:15px}#app .home-resource-drawer>summary{padding:15px 14px}#app .home-resource-drawer .home-resource-content{padding:4px 10px 12px}}
 
 
 /* Keep Your Records / Attempt History as a standalone homepage section */
@@ -3357,7 +3357,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 #app>.records-section-wrap,
 #app>.test-structure-section,
 #app>.placement-practice-section,
-#app>.home-resource-drawer,
+#app .home-resource-drawer,
 #app>#learning-hub,
 #app>.premium-dashboard-head,
 #app>.continue-feature,
@@ -3370,7 +3370,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
   #app>.records-section-wrap,
   #app>.test-structure-section,
   #app>.placement-practice-section,
-  #app>.home-resource-drawer,
+  #app .home-resource-drawer,
   #app>#learning-hub,
   #app>.premium-dashboard-head,
   #app>.continue-feature,
@@ -3382,7 +3382,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
   #app>.records-section-wrap,
   #app>.test-structure-section,
   #app>.placement-practice-section,
-  #app>.home-resource-drawer,
+  #app .home-resource-drawer,
   #app>#learning-hub,
   #app>.premium-dashboard-head,
   #app>.continue-feature,
