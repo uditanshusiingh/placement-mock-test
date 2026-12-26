@@ -3485,7 +3485,7 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 .gate-filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:33px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:11px;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
 .gate-filter-chip:hover,.gate-filter-chip.is-active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent)}
 .gate-filter-chip span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));font-size:10px}
-.gate-filter-chip.gate-available-filter{margin-left:auto;border-color:color-mix(in srgb,#168653 45%,var(--line));color:#168653}
+.gate-filter-chip.gate-available-filter{margin-left:auto;border-color:color-mix(in srgb,#168653 45%,var(--line));color:#116b42}
 .gate-filter-chip.gate-available-filter.is-active{background:color-mix(in srgb,#168653 11%,var(--surface));border-color:#168653}
 .gate-subject-result-count{margin:9px 2px 0;color:var(--muted);font-size:11px}
 .gate-subject-card[hidden]{display:none!important}
