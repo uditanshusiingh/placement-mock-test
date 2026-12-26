@@ -4031,20 +4031,19 @@ a:hover,
 }
 
 
-/* Learning Journey: size the dashboard container itself to the same
-   content width as the adjacent homepage sections. The three visible
-   panels then fill that container instead of calculating width against
-   their own padded/grid context. */
+/* Match the Learning Journey outer container to the same width rules
+   used by the adjacent homepage sections. */
 #app > #dashboard-extras{
   display:block!important;
   box-sizing:border-box!important;
-  width:min(calc(100% - 40px),1180px)!important;
-  max-width:1180px!important;
+  width:min(calc(100% - 64px),1480px)!important;
+  max-width:1480px!important;
   margin:18px auto 26px!important;
   min-width:0!important;
   padding:0!important;
 }
 #app > #dashboard-extras > .premium-dashboard-head,
+#app > #dashboard-extras > .premium-feature-grid,
 #app > #dashboard-extras > .premium-feature-grid > .continue-feature,
 #app > #dashboard-extras > .premium-quick-actions{
   box-sizing:border-box!important;
@@ -4054,18 +4053,15 @@ a:hover,
   margin-left:0!important;
   margin-right:0!important;
 }
-@media(max-width:650px){
+@media(max-width:760px){
   #app > #dashboard-extras{
-    width:calc(100% - 26px)!important;
+    width:calc(100% - 28px)!important;
     margin:12px auto 20px!important;
-    padding:12px!important;
+    padding:0!important;
   }
-  #app > #dashboard-extras > .premium-dashboard-head,
-  #app > #dashboard-extras > .premium-feature-grid > .continue-feature,
-  #app > #dashboard-extras > .premium-quick-actions{
-    width:100%!important;
-    max-width:none!important;
-    margin-left:0!important;
-    margin-right:0!important;
+}
+@media(max-width:520px){
+  #app > #dashboard-extras{
+    width:calc(100% - 20px)!important;
   }
 }
