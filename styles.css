@@ -4727,15 +4727,23 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
     align-items:start!important;
   }
   #gate-mock-page .gate-subject-sidebar{
-    height:auto!important;
-    min-height:100dvh!important;
-    overflow:visible!important;
+    display:flex!important;
+    flex-direction:column!important;
+    height:100dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #gate-mock-page .gate-subject-tools{
+    flex:0 0 auto!important;
   }
   #gate-mock-page .gate-subject-list{
-    flex:0 0 auto!important;
-    height:auto!important;
-    max-height:none!important;
-    overflow:visible!important;
+    flex:1 1 0!important;
+    min-height:0!important;
+    height:0!important;
+    max-height:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
   }
 }
 
