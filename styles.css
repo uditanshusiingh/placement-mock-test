@@ -3671,3 +3671,35 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 .history-section-chips span{padding:5px 7px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:9px}
 @media(max-width:800px){.performance-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-lower-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.performance-heading{flex-direction:column}.performance-heading>button{width:100%}.performance-stat-grid>article{padding:12px}.performance-subheading{align-items:flex-start;flex-direction:column}}
+
+
+/* TCS mock search, filters and revision tools */
+.tcs-test-filters{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(150px,1fr) minmax(150px,1fr) auto;align-items:center;gap:9px;margin:18px 0 14px}
+.tcs-test-search{display:flex;align-items:center;gap:8px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted)}
+.tcs-test-search input{width:100%;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:12px}
+.tcs-test-filters select{min-width:0;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:11px}
+#tcs-filter-count{color:var(--muted);font-size:10px;white-space:nowrap}
+.tcs-rich-test-grid .tcs-mock-card[hidden]{display:none}
+.tcs-revision-shortcuts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.tcs-revision-shortcuts button{padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:11px;font-weight:750;cursor:pointer}
+.cbt-question-bookmark-row{display:flex;justify-content:flex-end;margin:0 0 12px}
+.cbt-bookmark-button{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:11px;font-weight:800;cursor:pointer}
+.revision-question-list{display:grid;gap:13px;margin-top:16px}
+.revision-question-card{padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.revision-question-meta{display:flex;justify-content:space-between;gap:10px;margin-bottom:11px;color:var(--muted);font-size:10px;font-weight:800}
+.revision-question-text{color:var(--text);font-size:13px;line-height:1.7}
+.revision-options{display:grid;gap:7px;margin-top:12px}
+.revision-options>div{padding:9px 11px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:11px}
+.revision-options>div.is-correct{border-color:#168653;background:color-mix(in srgb,#168653 9%,var(--surface))}
+.revision-user-answer,.revision-explanation{margin:11px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.revision-remove{margin-top:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer}
+.history-item-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.history-item-actions .p{padding:8px 10px;font-size:10px}
+.analysis-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.analysis-summary-grid article{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.analysis-summary-grid small{color:var(--muted);font-size:10px}
+.analysis-summary-grid b{color:var(--text);font-size:20px}
+.analysis-status{padding:4px 7px;border-radius:99px;background:var(--surface-secondary);font-size:9px;text-transform:capitalize}
+.analysis-status.wrong{color:#c44747}.analysis-status.correct{color:#168653}.analysis-status.unanswered{color:#a66b16}
+@media(max-width:900px){.tcs-test-filters{grid-template-columns:1fr 1fr}.tcs-test-search{grid-column:1/-1}#tcs-filter-count{grid-column:1/-1}}
+@media(max-width:620px){.tcs-test-filters{grid-template-columns:1fr}.tcs-test-search{grid-column:auto}.history-item-actions{flex-direction:column;align-items:stretch}.analysis-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
