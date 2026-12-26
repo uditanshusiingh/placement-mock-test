@@ -4331,3 +4331,40 @@ a:hover,
     overflow:visible;
   }
 }
+
+
+/* TCS workspace: lock the complete page to the viewport; do not create inner scroll areas. */
+#company-mock-page:has(.tcs-workspace){
+  position:fixed!important;
+  inset:0!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-workspace-layout{
+  height:calc(100dvh - 36px)!important;
+  max-height:calc(100dvh - 36px)!important;
+  overflow:hidden!important;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-sidebar,
+#company-mock-page:has(.tcs-workspace) .tcs-workspace-content{
+  height:100%!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+@media(max-width:760px){
+  #company-mock-page:has(.tcs-workspace){padding:10px 8px!important}
+  #company-mock-page:has(.tcs-workspace) .tcs-workspace-layout{
+    height:calc(100dvh - 20px)!important;
+    max-height:calc(100dvh - 20px)!important;
+    overflow:hidden!important;
+  }
+  #company-mock-page:has(.tcs-workspace) .tcs-sidebar,
+  #company-mock-page:has(.tcs-workspace) .tcs-workspace-content{
+    height:auto!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+  }
+}
