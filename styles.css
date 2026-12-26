@@ -4131,3 +4131,19 @@ a:hover,
 #app > main#home-main > #dashboard-extras > .premium-feature-grid{
   display:grid!important;
 }
+
+
+/* Render Learning Journey's three main blocks independently,
+   without the shared premium-dashboard outer box. */
+#app > main#home-main > #dashboard-extras{
+  display:contents!important;
+}
+#app > main#home-main > #dashboard-extras > .premium-dashboard-head{
+  margin:18px 0 14px!important;
+}
+#app > main#home-main > #dashboard-extras > .premium-feature-grid{
+  margin:0 0 14px!important;
+}
+#app > main#home-main > #dashboard-extras > .premium-quick-actions{
+  margin:0 0 26px!important;
+}
