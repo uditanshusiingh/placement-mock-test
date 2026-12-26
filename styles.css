@@ -4417,3 +4417,16 @@ a:hover,
     overflow-x:hidden!important;
   }
 }
+
+
+/* Keep the TCS back navigation visible at the upper-left of its workspace. */
+#company-mock-page:has(.tcs-workspace) .tcs-back-companies{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:5;
+  margin:0 0 14px!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
