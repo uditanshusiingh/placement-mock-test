@@ -1423,7 +1423,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
  ];
  let activeTcs='nqt';
  companyPanel.innerHTML=`<section class="tcs-workspace" aria-label="TCS mock test workspace">
-  <header class="tcs-workspace-header"><button type="button" class="company-page-back" id="tcs-back-companies">← Back to companies</button></header>
+  
   <div class="tcs-workspace-layout">
    <aside class="tcs-sidebar" aria-label="TCS categories"><div class="tcs-sidebar-title">EXAM CATEGORIES</div><nav class="tcs-sidebar-nav" id="tcs-sidebar-nav" aria-label="TCS practice sections">
     ${tcsSections.map((item,i)=>`<button type="button" class="tcs-nav-item ${i===0?'is-active':''}" data-tcs-section="${item.id}" aria-pressed="${i===0?'true':'false'}"><span class="tcs-nav-number">${String(i+1).padStart(2,'0')}</span><span class="tcs-nav-label"><b>${item.name}</b><small>${item.sub}</small></span><span class="tcs-nav-chevron">›</span></button>`).join('')}
