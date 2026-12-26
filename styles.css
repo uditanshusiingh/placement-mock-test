@@ -4941,3 +4941,8 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 @media(max-width:600px){
  .numerical-subpage-heading .numerical-practice-back{margin-bottom:16px;padding:8px 12px}
 }
+
+
+.numerical-subpage-heading .numerical-practice-kicker{
+ display:block;width:fit-content;margin:0 0 7px;
+}
