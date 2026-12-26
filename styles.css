@@ -4018,3 +4018,14 @@ a:hover,
     padding:18px 14px!important;
   }
 }
+
+/* Mobile: align Learning Journey panels with the full-width dashboard sections. */
+@media(max-width:760px){
+  #dashboard-extras .premium-dashboard-head,
+  #dashboard-extras .continue-feature,
+  #dashboard-extras .premium-quick-actions{
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
