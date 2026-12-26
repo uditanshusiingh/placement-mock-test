@@ -4515,3 +4515,9 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
   outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);
   outline-offset:2px;
 }
+
+
+/* GATE workspace: remove the horizontal divider below the top header. */
+#gate-mock-page .gate-modal-header{
+  border-bottom:0!important;
+}
