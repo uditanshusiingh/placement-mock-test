@@ -2052,6 +2052,8 @@ window.codingPracticeSection = codingPracticeSection;
   window.__nqtScreenReaderSupport=true;
   const app=document.getElementById('app');
   if(!app)return;
+  // GATE mock scripts are separate classic scripts and need a shared app root.
+  window.app=app;
   const status=document.createElement('div');
   status.id='nqt-sr-announcer';
   status.className='nqt-sr-only';
