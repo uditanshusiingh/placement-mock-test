@@ -1406,24 +1406,7 @@ function openCompanyPage(){
 }
 app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('click',()=>{openCompanyPage();const company=card.dataset.company,label=card.querySelector('b').textContent;companyGrid.hidden=true;companyPanel.hidden=false;if(company==='tcs'){
   const companyHeading=companyPage?.querySelector('.company-page-heading');
-  if(companyHeading){
-   const backButton=companyHeading.querySelector('#company-page-home');
-   companyHeading.replaceChildren();
-   if(backButton){
-    const companiesBack=backButton.cloneNode(true);
-    companiesBack.id='tcs-back-to-companies';
-    companiesBack.textContent='← Back to companies';
-    companiesBack.addEventListener('click',event=>{
-     event.preventDefault();
-     companyPanel.hidden=true;
-     companyPanel.innerHTML='';
-     tcsList.hidden=true;
-     companyGrid.hidden=false;
-     companyGrid.querySelector('[data-company="tcs"]')?.focus({preventScroll:true});
-    });
-    companyHeading.appendChild(companiesBack);
-   }
-  }
+  if(companyHeading)companyHeading.replaceChildren();
  const tcsSections=[
   {id:'nqt',name:'TCS NQT',sub:'Full-length mock tests',kind:'full'},
   {id:'numerical',name:'Numerical Ability',sub:'Quantitative aptitude practice',kind:'section',section:0},
@@ -1436,7 +1419,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
  ];
  let activeTcs='nqt';
  companyPanel.innerHTML=`<section class="tcs-workspace" aria-label="TCS mock test workspace">
-  
+  <button type="button" class="company-page-back tcs-back-companies" id="tcs-back-to-companies">← Back to companies</button>
   <div class="tcs-workspace-layout">
    <aside class="tcs-sidebar" aria-label="TCS categories"><div class="tcs-sidebar-title">EXAM CATEGORIES</div><nav class="tcs-sidebar-nav" id="tcs-sidebar-nav" aria-label="TCS practice sections">
     ${tcsSections.map((item,i)=>`<button type="button" class="tcs-nav-item ${i===0?'is-active':''}" data-tcs-section="${item.id}" aria-pressed="${i===0?'true':'false'}"><span class="tcs-nav-number">${String(i+1).padStart(2,'0')}</span><span class="tcs-nav-label"><b>${item.name}</b><small>${item.sub}</small></span><span class="tcs-nav-chevron">›</span></button>`).join('')}
@@ -1445,6 +1428,13 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
   </div>
  </section>`;
  const workspace=companyPanel.querySelector('#tcs-workspace-content');
+ companyPanel.querySelector('#tcs-back-to-companies')?.addEventListener('click',()=>{
+  companyPanel.hidden=true;
+  companyPanel.innerHTML='';
+  tcsList.hidden=true;
+  companyGrid.hidden=false;
+  companyGrid.querySelector('[data-company="tcs"]')?.focus({preventScroll:true});
+ });
  const renderTcsSection=(id)=>{
   activeTcs=id;
   const item=tcsSections.find(x=>x.id===id)||tcsSections[0];
