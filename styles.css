@@ -4858,6 +4858,8 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 }
 .formula-popup-close:hover{background:var(--side);border-color:var(--accent)}
 .formula-popup-content p{margin:9px 0;font-size:14px;line-height:1.6}
+.formula-popup-content{display:flex;justify-content:center;align-items:flex-start}
+.formula-topic-image{display:block;width:100%;height:auto;max-height:calc(70dvh - 105px);object-fit:contain;object-position:top center;border-radius:8px}
 @media(max-width:600px){
  .formula-guide{padding:15px}
  .formula-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
