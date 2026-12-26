@@ -4439,3 +4439,28 @@ body:has(#company-mock-panel:not([hidden]) .tcs-workspace){
   overflow:hidden!important;
   overscroll-behavior:none!important;
 }
+
+
+/* Keep the TCS sidebar border fully inside the viewport below the back button. */
+@media(min-width:761px){
+  #company-mock-page:has(.tcs-workspace) .tcs-workspace-layout{
+    box-sizing:border-box!important;
+    height:calc(100dvh - 94px)!important;
+    max-height:calc(100dvh - 94px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #company-mock-page:has(.tcs-workspace) .tcs-sidebar{
+    box-sizing:border-box!important;
+    height:100%!important;
+    max-height:100%!important;
+    min-height:0!important;
+    align-self:stretch!important;
+  }
+  #company-mock-page:has(.tcs-workspace) .tcs-workspace-content{
+    box-sizing:border-box!important;
+    height:100%!important;
+    max-height:100%!important;
+    min-height:0!important;
+  }
+}
