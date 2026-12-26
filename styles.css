@@ -4708,6 +4708,37 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 }
 
 
+/* GATE desktop: make the full subject library page scrollable without resizing cards. */
+@media (min-width:761px){
+  #gate-mock-page.gate-modal-overlay{
+    height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  #gate-mock-page .gate-modal-shell{
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  #gate-mock-page .gate-modal-body.gate-workspace-body{
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+    align-items:start!important;
+  }
+  #gate-mock-page .gate-subject-sidebar{
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  #gate-mock-page .gate-subject-list{
+    flex:0 0 auto!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+}
+
 /* GATE desktop: add a small inset from the left edge for the subject sidebar. */
 @media (min-width:761px){
   #gate-mock-page .gate-modal-body.gate-workspace-body{
