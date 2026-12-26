@@ -4625,3 +4625,20 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
     overflow:auto!important;
   }
 }
+
+
+/* GATE desktop: reduce the vertical gap between the top navigation and subject sidebar. */
+@media (min-width:761px){
+  #gate-mock-page .gate-modal-header{
+    flex:0 0 44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    padding:4px 24px!important;
+  }
+  #gate-mock-page .gate-modal-body.gate-workspace-body{
+    flex:1 1 calc(100% - 44px)!important;
+    height:calc(100% - 44px)!important;
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+}
