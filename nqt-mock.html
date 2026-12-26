@@ -1333,14 +1333,14 @@ function showVerbalPracticeSetup(questionPool=VERBAL_QUESTION_POOL,title='Verbal
  };
 }
 const VERBAL_TOPIC_DEFINITIONS=[
- {name:'Vocabulary',test:/\\b(synonym|antonym|meaning of|closest in meaning|opposite in meaning|one.word substitution|word that means|word most nearly)\\b/i},
- {name:'Grammar',test:/\\b(tense|verb|subject.verb|article|preposition|conjunction|pronoun|adjective|adverb|grammatical|correct form)\\b/i},
- {name:'Error Spotting',test:/\\b(error|incorrect part|part containing|identify the part|find the part)\\b/i},
- {name:'Sentence Correction',test:/\\b(sentence correction|improve the sentence|correctly rewritten|replace the underlined|grammatically correct)\\b/i},
- {name:'Fill in the Blanks',test:/\\b(fill in|blank|complete the sentence|suitable word|appropriate word)\\b/i},
- {name:'Idioms & Phrases',test:/\\b(idiom|phrase|proverb|break the ice|ace up|meaning of the expression)\\b/i},
- {name:'Reading Comprehension',test:/\\b(passage|according to the passage|main idea|central idea|tone of the passage|author)\\b/i},
- {name:'Para Jumbles',test:/\\b(para jumble|paragraph|sentences in the correct order|rearrange the sentences|sequence of sentences)\\b/i}
+ {name:'Vocabulary',test:/\b(synonym|antonym|meaning of|closest in meaning|opposite in meaning|one.word substitution|word that means|word most nearly)\b/i},
+ {name:'Grammar',test:/\b(tense|verb|subject.verb|article|preposition|conjunction|pronoun|adjective|adverb|grammatical|correct form)\b/i},
+ {name:'Error Spotting',test:/\b(error|incorrect part|part containing|identify the part|find the part)\b/i},
+ {name:'Sentence Correction',test:/\b(sentence correction|improve the sentence|correctly rewritten|replace the underlined|grammatically correct)\b/i},
+ {name:'Fill in the Blanks',test:/\b(fill in|blank|complete the sentence|suitable word|appropriate word)\b/i},
+ {name:'Idioms & Phrases',test:/\b(idiom|phrase|proverb|break the ice|ace up|meaning of the expression)\b/i},
+ {name:'Reading Comprehension',test:/\b(passage|according to the passage|main idea|central idea|tone of the passage|author)\b/i},
+ {name:'Para Jumbles',test:/\b(para jumble|paragraph|sentences in the correct order|rearrange the sentences|sequence of sentences)\b/i}
 ];
 function verbalTopicQuestions(topicName){
  const topic=VERBAL_TOPIC_DEFINITIONS.find(x=>x.name===topicName);
