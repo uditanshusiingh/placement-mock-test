@@ -4919,7 +4919,7 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 /* Practice topics: clearer back navigation */
 .numerical-subpage-heading .numerical-practice-back{
  display:inline-flex;align-items:center;gap:9px;
- margin:0 0 20px;padding:9px 14px;
+ margin:10px 0 20px;padding:9px 14px;
  border:1px solid var(--line);border-radius:10px;
  background:var(--surface,var(--bg));color:var(--text);
  font-size:13px;font-weight:750;line-height:1.2;
