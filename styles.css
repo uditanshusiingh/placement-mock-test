@@ -4479,3 +4479,9 @@ body:has(#company-mock-panel:not([hidden]) .tcs-workspace){
   border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line))!important;
   box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)!important;
 }
+
+
+/* Hide the right-side chevron on TCS sidebar navigation options. */
+#company-mock-page:has(.tcs-workspace) .tcs-nav-chevron{
+  display:none!important;
+}
