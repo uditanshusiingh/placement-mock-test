@@ -10,7 +10,7 @@
     content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout."
   >
   <meta name="runner-api" content="">
-  <link rel="stylesheet" href="./styles.css?v=20261226-performance-tracker">
+  <link rel="stylesheet" href="./styles.css?v=20261226-additional-features">
   <script>
     window.MonacoEnvironment = {
       getWorkerUrl: function () {
@@ -1421,7 +1421,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
    const grid=workspace.querySelector('#tcs-full-test-grid');
    const cards=[...tcsList.querySelectorAll('[data-mock]')];
    cards.forEach(card=>{
-    const mock=Number(card.dataset.mock),attempts=readPerformance().filter(x=>Number(x.mock)===mock+1);
+    const mock=Number(card.dataset.mock),attempts=readPerformance().filter(x=>(x.type==='tcs'||!x.type)&&Number(x.mock)===mock+1);
     const completed=attempts.length>0,best=attempts.reduce((score,x)=>Math.max(score,Number(x.percent)||0),0);
     const item=document.createElement('article');
     item.className='tcs-mock-card';
