@@ -4971,3 +4971,11 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 .numerical-mock-page .numerical-subpage-heading .numerical-practice-back{
  margin-top:16px;
 }
+
+/* Keep PLACEMENT PATTERN directly below the Back button */
+.numerical-mock-page .numerical-subpage-heading .numerical-practice-kicker{
+ display:block;
+ clear:both;
+ width:fit-content;
+ margin:0 0 7px;
+}
