@@ -51,6 +51,12 @@ STATIC_ASSETS = {
     "/assets/gate/cs_2026_1.pdf",
     "/assets/gate/cs_2026_2.pdf",
 }
+JS_ASSETS = {
+    f"/js/{Path(asset).name}"
+    for asset in STATIC_ASSETS
+    if asset.endswith(".js")
+}
+
 VISIBLE_TESTS = [
     [
         ("xyzxyabe\n", "6"),
@@ -494,7 +500,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.path = "/nqt-mock.html"
             super().do_GET()
             return
-        if route in STATIC_ASSETS:
+        if route in STATIC_ASSETS or route in JS_ASSETS:
             # Serve only the assets required by the single-page app. The
             # base handler still performs its normal path normalization.
             self.path = route + (("?" + parsed.query) if parsed.query else "")
