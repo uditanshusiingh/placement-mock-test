@@ -1402,7 +1402,15 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
   const item=tcsSections.find(x=>x.id===id)||tcsSections[0];
   companyPanel.querySelectorAll('[data-tcs-section]').forEach(btn=>{const active=btn.dataset.tcsSection===id;btn.classList.toggle('is-active',active);btn.setAttribute('aria-current',active?'page':'false');});
   if(item.kind==='full'){
-   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · FULL-LENGTH EXAM</span><h2>TCS NQT Mock Tests</h2><p>Review the test format and your attempt status before starting.</p></div><span class="tcs-availability">10 MOCK TESTS</span></div><div class="tcs-test-grid tcs-rich-test-grid" id="tcs-full-test-grid"></div>`;
+   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · FULL-LENGTH EXAM</span><h2>TCS NQT Mock Tests</h2><p>Search tests or filter by difficulty and attempt status.</p></div><span class="tcs-availability">10 MOCK TESTS</span></div>
+    <div class="tcs-test-filters" role="search" aria-label="Filter TCS mock tests">
+     <label class="tcs-test-search"><span aria-hidden="true">⌕</span><input id="tcs-test-search" type="search" placeholder="Search mock tests…" aria-label="Search mock tests"></label>
+     <select id="tcs-difficulty-filter" aria-label="Filter by difficulty"><option value="all">All difficulty levels</option><option value="mixed">Mixed difficulty</option></select>
+     <select id="tcs-attempt-filter" aria-label="Filter by attempt status"><option value="all">All attempts</option><option value="attempted">Attempted</option><option value="not-attempted">Not attempted</option></select>
+     <span id="tcs-filter-count" aria-live="polite">10 tests</span>
+    </div>
+    <div class="tcs-test-grid tcs-rich-test-grid" id="tcs-full-test-grid"></div>
+    <div class="tcs-revision-shortcuts"><button type="button" class="p" id="open-wrong-revision">Revise wrong questions</button><button type="button" id="open-bookmarks">Bookmarked questions</button></div>`;
    const grid=workspace.querySelector('#tcs-full-test-grid');
    const cards=[...tcsList.querySelectorAll('[data-mock]')];
    cards.forEach(card=>{
@@ -1418,8 +1426,27 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
      <div class="tcs-mock-status"><span class="tcs-status-dot ${completed?'is-done':''}"></span><span>Attempt status: <b>${completed?'Attempted':'Not attempted'}</b></span>${completed?`<span class="tcs-best-score">Best: ${best}%</span>`:''}</div>
      <button type="button" class="tcs-start-test" data-start-mock="${mock}">${completed?'Retake Test':'Start Test'} <span aria-hidden="true">→</span></button>`;
     item.querySelector('[data-start-mock]').addEventListener('click',()=>openMockFromCard(mock));
+    item.dataset.searchText=('TCS Mock Test '+(mock+1)).toLowerCase();
+    item.dataset.difficulty='mixed';
+    item.dataset.attempted=completed?'yes':'no';
     grid.appendChild(item);
    });
+   const applyTcsFilters=()=>{
+    const query=(workspace.querySelector('#tcs-test-search').value||'').trim().toLowerCase();
+    const difficulty=workspace.querySelector('#tcs-difficulty-filter').value;
+    const status=workspace.querySelector('#tcs-attempt-filter').value;
+    let visible=0;
+    grid.querySelectorAll('.tcs-mock-card').forEach(card=>{
+     const show=card.dataset.searchText.includes(query)&&(difficulty==='all'||card.dataset.difficulty===difficulty)&&(status==='all'||(status==='attempted'?card.dataset.attempted==='yes':card.dataset.attempted==='no'));
+     card.hidden=!show;if(show)visible++;
+    });
+    workspace.querySelector('#tcs-filter-count').textContent=visible+' test'+(visible===1?'':'s');
+   };
+   workspace.querySelector('#tcs-test-search').addEventListener('input',applyTcsFilters);
+   workspace.querySelector('#tcs-difficulty-filter').addEventListener('change',applyTcsFilters);
+   workspace.querySelector('#tcs-attempt-filter').addEventListener('change',applyTcsFilters);
+   workspace.querySelector('#open-wrong-revision').onclick=showWrongQuestionRevision;
+   workspace.querySelector('#open-bookmarks').onclick=showBookmarkedQuestions;
   }else if(item.kind==='section'){
    const sectionNames={0:'Numerical Ability',1:'Verbal Ability',2:'Reasoning Ability',3:'Advanced Quantitative & Reasoning Ability',4:'Coding'};
    const description={0:'Practice quantitative aptitude topics with a dedicated timed section test.',1:'Practice vocabulary, grammar, comprehension and verbal questions.',2:'Build speed in logical, analytical and pattern-based questions.',3:'The current advanced practice set combines quantitative and reasoning questions.',4:'Solve programming problems in the coding practice environment.'};
