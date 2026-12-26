@@ -4723,3 +4723,15 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
     top:8px!important;
   }
 }
+
+
+/* GATE desktop: move sidebar search, filters and subject list upward. */
+@media (min-width:761px){
+  #gate-mock-page .gate-subject-sidebar{
+    padding-top:12px!important;
+  }
+  #gate-mock-page .gate-subject-tools{
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+}
