@@ -4774,3 +4774,13 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
     padding-top:0!important;
   }
 }
+
+
+/* GATE desktop: reduce the left subject sidebar height while keeping its list independently scrollable. */
+@media (min-width:761px){
+  #gate-mock-page .gate-subject-sidebar{
+    height:85dvh!important;
+    max-height:85dvh!important;
+    align-self:start!important;
+  }
+}
