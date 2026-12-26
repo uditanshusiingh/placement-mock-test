@@ -4946,3 +4946,13 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 .numerical-subpage-heading .numerical-practice-kicker{
  display:block;width:fit-content;margin:0 0 7px;
 }
+
+
+/* Horizontal breathing room for Practice topic page only */
+.numerical-practice-page{
+ box-sizing:border-box;
+ width:100%;
+ padding-inline:clamp(16px,3vw,36px);
+}
+.numerical-practice-page .numerical-subpage-heading,
+.numerical-practice-page .numerical-topic-grid{width:100%}
