@@ -4714,3 +4714,12 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
     padding-left:16px!important;
   }
 }
+
+
+/* GATE desktop: align Back to companies with the sidebar inset and lower it slightly. */
+@media (min-width:761px){
+  #gate-mock-page .gate-modal-header{
+    left:16px!important;
+    top:8px!important;
+  }
+}
