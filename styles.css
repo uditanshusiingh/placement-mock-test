@@ -3516,11 +3516,6 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 #gate-mock-page .gate-subject-card .mock-card-meta{grid-column:2;grid-row:2;font-size:10px}
 #gate-mock-page .gate-subject-card .mock-card-foot{grid-column:2;grid-row:2;font-size:10px;align-self:start;margin-top:1px}
 #gate-mock-page .gate-subject-card.has-mock-tests:after{top:7px;right:7px;font-size:8px;padding:3px 5px}
-@media (min-width:761px){
- #gate-mock-page .gate-subject-list>.gate-subject-card.has-mock-tests{min-height:50px;padding:5px 11px;gap:1px 9px}
- #gate-mock-page .gate-subject-list>.gate-subject-card.has-mock-tests .mock-card-top{align-self:center}
- #gate-mock-page .gate-subject-list>.gate-subject-card.has-mock-tests .mock-card-foot{line-height:1.1;margin-top:0}
-}
 #gate-mock-page .gate-subject-card.has-mock-tests>b{padding-right:63px}
 #gate-mock-page .gate-subject-card.is-selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:inset 3px 0 0 var(--accent)}
 #gate-mock-page .gate-subject-workspace{min-width:0;min-height:0;overflow:auto;padding:clamp(20px,3vw,38px);background:var(--surface)}
