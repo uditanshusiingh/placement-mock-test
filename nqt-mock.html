@@ -1007,11 +1007,31 @@ function showPreviousTestAnalysis(record){
 function aptitudeFormulas(){return `<section class="formula-guide"><div class="formula-heading"><span class="tracker-kicker">QUICK REFERENCE</span><h2>Aptitude Formulas</h2><p>Select a topic to view its formulas in a compact popup.</p></div><div class="formula-grid"><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Percentages</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Percentage = (part / whole) ? 100</p><p>Percentage change = ((new value ? original value) / original value) ? 100</p><p>After x% increase: value ? (1 + x/100). After x% decrease: value ? (1 ? x/100).</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Profit, loss and discount</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Profit = SP ? CP; Loss = CP ? SP</p><p>Profit or loss % = (profit or loss / CP) ? 100</p><p>Discount = MP ? SP; Discount % = (discount / MP) ? 100</p><p>Successive discounts a%, b%: equivalent discount = a + b ? ab/100.</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Interest</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Simple interest: SI = (P ? R ? T) / 100; Amount = P + SI</p><p>Compound amount: A = P(1 + R/100)<sup>T</sup>; CI = A ? P</p><p>For half-yearly compounding, use rate R/2 and 2T periods.</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Ratio, proportion and averages</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>If a:b = m:n and total is S, the parts are Sm/(m+n) and Sn/(m+n).</p><p>Average = sum of values / number of values</p><p>Combined average = combined sum / combined count</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Time, speed and distance</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Distance = speed ? time; Speed = distance / time</p><p>1 km/h = 5/18 m/s; 1 m/s = 18/5 km/h</p><p>Equal distances at speeds a and b: average speed = 2ab/(a+b).</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Work and pipes</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Work rate = 1 / time taken</p><p>Combined rates add; an outlet or leak has a negative rate.</p><p>Work completed = rate ? time.</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Mixtures</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Mean price = total mixture cost / total quantity</p><p>Alligation ratio (cheaper : dearer) = (dearer price ? mean price) : (mean price ? cheaper price).</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Probability and counting</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Probability = favourable outcomes / total equally likely outcomes</p><p>n! = n(n?1)?1; permutations: nPr = n!/(n?r)!</p><p>Combinations: nCr = n!/[r!(n?r)!]</p></div></div><div class="formula-topic-card"><button type="button" class="formula-topic-button" onclick="openFormulaTopic(this)" aria-haspopup="dialog"><span>Mensuration</span><span aria-hidden="true">↗</span></button><div class="formula-topic-data" hidden><p>Rectangle: area = l ? b; perimeter = 2(l+b)</p><p>Circle: area = ?r?; circumference = 2?r</p><p>Cylinder: volume = ?r?h; curved area = 2?rh</p><p>Cone: volume = ?r?h/3; sphere: volume = 4?r?/3</p></div></div></div><div class="formula-popup-backdrop" hidden onclick="closeFormulaPopup()"><section class="formula-popup" role="dialog" aria-modal="true" aria-labelledby="formula-popup-title" onclick="event.stopPropagation()"><div class="formula-popup-header"><h3 id="formula-popup-title"></h3><button type="button" class="formula-popup-close" aria-label="Close" onclick="closeFormulaPopup()">×</button></div><div class="formula-popup-content"></div></section></div></section>`}
 function openFormulaTopic(button){
  const guide=button.closest('.formula-guide');
- const source=button.closest('.formula-topic-card')?.querySelector('.formula-topic-data');
  const backdrop=guide?.querySelector('.formula-popup-backdrop');
- if(!source||!backdrop)return;
- guide.querySelector('#formula-popup-title').textContent=button.querySelector('span')?.textContent||'Aptitude formulas';
- guide.querySelector('.formula-popup-content').innerHTML=source.innerHTML;
+ if(!backdrop)return;
+ const title=button.querySelector('span')?.textContent?.trim()||'Aptitude formulas';
+ const imageFiles={
+  'Percentages':'Percentages.png',
+  'Profit, loss and discount':'Profit, loss and discount.png',
+  'Interest':'Interest.png',
+  'Ratio, proportion and averages':'Ratio, proportion and averages.png',
+  'Time, speed and distance':'Time, speed and distance.png',
+  'Work and pipes':'Work and pipes.png',
+  'Mixtures':'Mixtures.png',
+  'Probability and counting':'Probability and counting.png',
+  'Mensuration':'Mensuration.png'
+ };
+ const imageFile=imageFiles[title];
+ if(!imageFile)return;
+ guide.querySelector('#formula-popup-title').textContent=title;
+ const content=guide.querySelector('.formula-popup-content');
+ content.innerHTML='';
+ const image=document.createElement('img');
+ image.className='formula-topic-image';
+ image.src='./assets/aptitude/'+encodeURI(imageFile);
+ image.alt=title+' aptitude formula sheet';
+ image.loading='eager';
+ content.appendChild(image);
  backdrop.hidden=false;
  const close=backdrop.querySelector('.formula-popup-close');
  close?.focus();
