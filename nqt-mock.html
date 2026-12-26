@@ -10,7 +10,7 @@
     content="Unofficial practice mock test for TCS NQT style aptitude exams. Timed Numerical, Verbal and Reasoning sections with a question palette, mark for review and a score report, in a computer-based exam layout."
   >
   <meta name="runner-api" content="">
-  <link rel="stylesheet" href="./styles.css?v=20261226-tcs-sidebar">
+  <link rel="stylesheet" href="./styles.css?v=20261226-tcs-test-cards">
   <script>
     window.MonacoEnvironment = {
       getWorkerUrl: function () {
@@ -1395,11 +1395,24 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
   const item=tcsSections.find(x=>x.id===id)||tcsSections[0];
   companyPanel.querySelectorAll('[data-tcs-section]').forEach(btn=>{const active=btn.dataset.tcsSection===id;btn.classList.toggle('is-active',active);btn.setAttribute('aria-current',active?'page':'false');});
   if(item.kind==='full'){
-   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · FULL-LENGTH EXAM</span><h2>TCS NQT Mock Tests</h2><p>Complete timed mock tests covering the existing TCS NQT sections.</p></div><span class="tcs-availability">10 MOCK TESTS</span></div><div class="tcs-test-grid" id="tcs-full-test-grid"></div>`;
+   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · FULL-LENGTH EXAM</span><h2>TCS NQT Mock Tests</h2><p>Review the test format and your attempt status before starting.</p></div><span class="tcs-availability">10 MOCK TESTS</span></div><div class="tcs-test-grid tcs-rich-test-grid" id="tcs-full-test-grid"></div>`;
    const grid=workspace.querySelector('#tcs-full-test-grid');
    const cards=[...tcsList.querySelectorAll('[data-mock]')];
-   cards.forEach(card=>grid.appendChild(card.cloneNode(true)));
-   grid.querySelectorAll('[data-mock]').forEach(card=>card.addEventListener('click',()=>openMockFromCard(Number(card.dataset.mock))));
+   cards.forEach(card=>{
+    const mock=Number(card.dataset.mock),attempts=readPerformance().filter(x=>Number(x.mock)===mock+1);
+    const completed=attempts.length>0,best=attempts.reduce((score,x)=>Math.max(score,Number(x.percent)||0),0);
+    const item=document.createElement('article');
+    item.className='tcs-mock-card';
+    item.innerHTML=`<div class="tcs-mock-card-head"><span class="tcs-test-index">MOCK ${String(mock+1).padStart(2,'0')}</span><span class="tcs-mock-difficulty">Mixed difficulty</span></div>
+     <h3>TCS Mock Test ${mock+1}</h3>
+     <div class="tcs-mock-stats">
+      <div><small>Total questions</small><b>82</b></div><div><small>Total marks</small><b>82</b></div><div><small>Duration</small><b>191 min</b></div>
+     </div>
+     <div class="tcs-mock-status"><span class="tcs-status-dot ${completed?'is-done':''}"></span><span>Attempt status: <b>${completed?'Attempted':'Not attempted'}</b></span>${completed?`<span class="tcs-best-score">Best: ${best}%</span>`:''}</div>
+     <button type="button" class="tcs-start-test" data-start-mock="${mock}">${completed?'Retake Test':'Start Test'} <span aria-hidden="true">→</span></button>`;
+    item.querySelector('[data-start-mock]').addEventListener('click',()=>openMockFromCard(mock));
+    grid.appendChild(item);
+   });
   }else if(item.kind==='section'){
    const sectionNames={0:'Numerical Ability',1:'Verbal Ability',2:'Reasoning Ability',3:'Advanced Quantitative & Reasoning Ability',4:'Coding'};
    const description={0:'Practice quantitative aptitude topics with a dedicated timed section test.',1:'Practice vocabulary, grammar, comprehension and verbal questions.',2:'Build speed in logical, analytical and pattern-based questions.',3:'The current advanced practice set combines quantitative and reasoning questions.',4:'Solve programming problems in the coding practice environment.'};
