@@ -155,7 +155,28 @@ function renderDashboardExtras(){
  '</div><div class="premium-quick-actions"><div><span class="premium-kicker">JUMP BACK IN</span><h3>Quick actions</h3></div><div class="premium-action-row"><button type="button" id="premium-resume" '+(latest?'':'disabled')+'><span>Resume Mock</span></button><button type="button" id="premium-coding">⌘ <span>Practice Coding</span></button><button type="button" id="premium-results" '+(history.length?'':'disabled')+'>▤ <span>View Results</span></button></div></div>';
  const anchor=appRoot.querySelector('.records-section-wrap')||appRoot.querySelector('.home-hero');
  if(anchor)anchor.insertAdjacentElement('afterend',dashboard);else appRoot.appendChild(dashboard);
- const continueMock=()=>{if(!latest)return;if(latest.type==='gate'){const gateId=Number(latest.mockId)||Number(String(latest.mock||'').replace(/\D/g,''));if(Number.isInteger(gateId)&&gateId>=1&&gateId<=10&&typeof launchGateMock==='function'){launchGateMock(gateId);return;}const gateCard=app.querySelector('[data-company="gate"]');if(gateCard){gateCard.click();return;}}const index=Math.max(0,Math.min(9,Number(latest.mock)-1));if(Number.isInteger(index)&&typeof openMockFromCard==='function')openMockFromCard(index);};
+ const continueMock=()=>{
+  if(!latest)return;
+  const identity=[latest.type,latest.category,latest.label,latest.mockName,latest.mockTitle,latest.testName,latest.exam,latest.mock].filter(Boolean).join(' ');
+  const gateMatch=identity.match(/gate[\\s\\S]{0,35}?(?:mock\\s*test\\s*)?(\\d{1,2})/i)||identity.match(/(?:mock\\s*test\\s*)(\\d{1,2})[\\s\\S]{0,25}?gate/i);
+  const gateId=Number(latest.mockId)||Number(gateMatch?.[1])||(String(latest.type||'').toLowerCase()==='gate'?Number(String(latest.mock||'').replace(/\\D/g,'')):0);
+  if((String(latest.type||'').toLowerCase()==='gate'||/gate/i.test(identity))&&Number.isInteger(gateId)&&gateId>=1&&gateId<=10&&typeof launchGateMock==='function'){
+    launchGateMock(gateId);return;
+  }
+  if(/coding|practice\\s*problem|advanced/i.test(identity)){
+    const codingCard=app.querySelector('[data-section-card="4"]');
+    if(codingCard){codingCard.click();return;}
+    if(typeof codingPracticeSection==='function'){app.innerHTML=codingPracticeSection();return;}
+  }
+  const rawMock=latest.mockId??latest.mock;
+  const match=String(rawMock??'').match(/(\\d{1,2})/);
+  const mockNumber=Number(match?.[1]);
+  if(Number.isInteger(mockNumber)&&mockNumber>=1&&mockNumber<=10&&typeof openMockFromCard==='function'){
+    openMockFromCard(mockNumber-1);return;
+  }
+  const tcsCard=app.querySelector('[data-company="tcs"]');
+  if(tcsCard)tcsCard.click();
+};
  const journeyMore=dashboard.querySelector('#journey-more-content'),journeyToggle=dashboard.querySelector('#journey-view-more');
  journeyToggle?.addEventListener('click',()=>{
   if(!journeyMore)return;
