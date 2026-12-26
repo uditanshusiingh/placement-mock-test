@@ -89,9 +89,12 @@ function mountStudyResourceNotes(){
  content.appendChild(panel);
  const form=panel.querySelector('#resource-note-form'),title=panel.querySelector('#resource-note-title'),body=panel.querySelector('#resource-note-body'),list=panel.querySelector('#resource-notes-list'),count=panel.querySelector('#resource-notes-count'),cancel=panel.querySelector('#resource-note-cancel');
  let editingId=null;
- const reset=()=>{editingId=null;form.reset();form.querySelector('.resource-note-save').textContent='Save note';cancel.hidden=true};
+ const resizeNoteBody=()=>{body.style.height='auto';body.style.height=Math.max(body.scrollHeight,105)+'px'};
+ body.style.resize='none';body.style.overflowY='hidden';
+ body.addEventListener('input',resizeNoteBody);
+ const reset=()=>{editingId=null;form.reset();resizeNoteBody();form.querySelector('.resource-note-save').textContent='Save note';cancel.hidden=true};
  const render=()=>{const rows=notesRead();count.textContent=rows.length+' '+(rows.length===1?'note':'notes');list.innerHTML=rows.slice().reverse().map(n=>'<article class="resource-note-card"><div class="resource-note-card-head"><b>'+esc(n.title)+'</b><small>'+esc(new Date(n.updatedAt||n.createdAt||Date.now()).toLocaleDateString())+'</small></div><p>'+esc(n.body).replace(/\n/g,'<br>')+'</p><div class="resource-note-card-actions"><button type="button" data-note-edit="'+esc(n.id)+'">Edit</button><button type="button" data-note-delete="'+esc(n.id)+'">Delete</button></div></article>').join('')||'<div class="resource-notes-empty">No notes yet. Add your first revision note above.</div>';
-  list.querySelectorAll('[data-note-edit]').forEach(btn=>btn.onclick=()=>{const n=notesRead().find(x=>x.id===btn.dataset.noteEdit);if(!n)return;editingId=n.id;title.value=n.title;body.value=n.body;form.querySelector('.resource-note-save').textContent='Update note';cancel.hidden=false;title.focus()});
+  list.querySelectorAll('[data-note-edit]').forEach(btn=>btn.onclick=()=>{const n=notesRead().find(x=>x.id===btn.dataset.noteEdit);if(!n)return;editingId=n.id;title.value=n.title;body.value=n.body;resizeNoteBody();form.querySelector('.resource-note-save').textContent='Update note';cancel.hidden=false;title.focus()});
   list.querySelectorAll('[data-note-delete]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.noteDelete;write(key,notesRead().filter(x=>x.id!==id));if(editingId===id)reset();render()});
  };
  form.onsubmit=e=>{e.preventDefault();const t=title.value.trim(),b=body.value.trim();if(!t||!b)return;const rows=notesRead(),now=new Date().toISOString();if(editingId){const n=rows.find(x=>x.id===editingId);if(n){n.title=t;n.body=b;n.updatedAt=now}}else rows.push({id:'note-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),title:t,body:b,createdAt:now,updatedAt:now});write(key,rows);const wasEditing=!!editingId;reset();render();toast(wasEditing?'Note updated':'Note saved')};
