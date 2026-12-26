@@ -4914,3 +4914,30 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 .numerical-hub-page .tcs-content-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 .numerical-hub-page .numerical-hub-footnote{margin-top:4px}
 @media(max-width:760px){.numerical-hub-page{width:calc(100% - 28px);padding:18px 0 32px}.numerical-hub-topbar{align-items:flex-start;flex-direction:column;gap:5px}.numerical-hub-page .tcs-content-heading{align-items:flex-start;flex-direction:column;gap:10px}}
+
+
+/* Practice topics: clearer back navigation */
+.numerical-subpage-heading .numerical-practice-back{
+ display:inline-flex;align-items:center;gap:9px;
+ margin:0 0 20px;padding:9px 14px;
+ border:1px solid var(--line);border-radius:10px;
+ background:var(--surface,var(--bg));color:var(--text);
+ font-size:13px;font-weight:750;line-height:1.2;
+ box-shadow:0 2px 7px rgba(0,0,0,.045);
+ transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.numerical-subpage-heading .numerical-practice-back span:first-child{
+ display:grid;place-items:center;width:22px;height:22px;
+ border-radius:7px;background:var(--bg);color:var(--accent);
+ font-size:17px;line-height:1;
+}
+.numerical-subpage-heading .numerical-practice-back:hover{
+ border-color:var(--accent);background:var(--bg);
+ transform:translateX(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.numerical-subpage-heading .numerical-practice-back:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px;
+}
+@media(max-width:600px){
+ .numerical-subpage-heading .numerical-practice-back{margin-bottom:16px;padding:8px 12px}
+}
