@@ -1405,6 +1405,12 @@ function openCompanyPage(){
  });
 }
 app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('click',()=>{openCompanyPage();const company=card.dataset.company,label=card.querySelector('b').textContent;companyGrid.hidden=true;companyPanel.hidden=false;if(company==='tcs'){
+  const companyHeading=companyPage?.querySelector('.company-page-heading');
+  if(companyHeading){
+   const backButton=companyHeading.querySelector('#company-page-home');
+   companyHeading.replaceChildren();
+   if(backButton)companyHeading.appendChild(backButton);
+  }
  const tcsSections=[
   {id:'nqt',name:'TCS NQT',sub:'Full-length mock tests',kind:'full'},
   {id:'numerical',name:'Numerical Ability',sub:'Quantitative aptitude practice',kind:'section',section:0},
