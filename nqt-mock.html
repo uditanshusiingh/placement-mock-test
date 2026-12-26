@@ -1429,11 +1429,19 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
  </section>`;
  const workspace=companyPanel.querySelector('#tcs-workspace-content');
  companyPanel.querySelector('#tcs-back-to-companies')?.addEventListener('click',()=>{
+  companyOriginals.forEach(({node,placeholder})=>{
+   if(!node||!placeholder||!placeholder.parentNode)return;
+   placeholder.replaceWith(node);
+  });
+  companyGrid.hidden=false;
   companyPanel.hidden=true;
   companyPanel.innerHTML='';
   tcsList.hidden=true;
-  companyGrid.hidden=false;
-  companyGrid.querySelector('[data-company="tcs"]')?.focus({preventScroll:true});
+  if(companyPage){companyPage.remove();companyPage=null;}
+  companyHome.hidden=false;
+  const companySection=app.querySelector('.mock-test-section');
+  if(companySection){companySection.scrollIntoView({behavior:'auto',block:'start'});}
+  else companyGrid.scrollIntoView({behavior:'auto',block:'start'});
  });
  const renderTcsSection=(id)=>{
   activeTcs=id;
