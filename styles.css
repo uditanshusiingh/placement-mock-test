@@ -3703,3 +3703,19 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 .analysis-status.wrong{color:#c44747}.analysis-status.correct{color:#168653}.analysis-status.unanswered{color:#a66b16}
 @media(max-width:900px){.tcs-test-filters{grid-template-columns:1fr 1fr}.tcs-test-search{grid-column:1/-1}#tcs-filter-count{grid-column:1/-1}}
 @media(max-width:620px){.tcs-test-filters{grid-template-columns:1fr}.tcs-test-search{grid-column:auto}.history-item-actions{flex-direction:column;align-items:stretch}.analysis-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* TCS previous-test analysis refinements */
+.analysis-section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 28px}
+.analysis-section-card{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface, var(--card))}
+.analysis-section-card>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.analysis-section-card strong{font-size:1.1rem}
+.analysis-section-card p{margin:9px 0;color:var(--muted);font-size:.88rem}
+.analysis-section-card>small{display:block;margin-top:8px;color:var(--muted)}
+.analysis-review-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.analysis-review-heading span{color:var(--muted);font-size:.88rem}
+.analysis-review-tools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,220px) auto;gap:10px;align-items:center;margin:12px 0 16px}
+.analysis-review-tools input,.analysis-review-tools select{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface, var(--card));color:var(--text)}
+.analysis-review-tools span{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.analysis-question-card[hidden]{display:none!important}
+@media(max-width:640px){.analysis-review-tools{grid-template-columns:1fr 1fr}.analysis-review-tools span{grid-column:1/-1}.analysis-review-heading{align-items:flex-start;flex-direction:column}}
