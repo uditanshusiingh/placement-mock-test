@@ -2726,6 +2726,11 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
   outline:3px solid var(--accent)!important;
   outline-offset:3px;
 }
+
+/* Keyboard access: custom interactive cards expose the same visible focus as native controls. */
+[role="button"]:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible{outline:3px solid #e8a317!important;outline-offset:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 85%,transparent)}
+button,a,input,select,textarea,summary,[role="button"],[tabindex]:not([tabindex="-1"]){scroll-margin-block:12px}
+@media (forced-colors:active){:focus-visible{outline:2px solid Highlight!important;outline-offset:3px}}
 .q label,.result-section summary,.formula-grid summary,.warmup-grid summary{
   color:var(--fg);
 }
