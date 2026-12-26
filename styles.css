@@ -3945,3 +3945,41 @@ a:hover,
     padding:18px 16px!important;
   }
 }
+
+
+/* FINAL FIX: the homepage .box is a <main>, and the global main layout
+   was arranging its children side-by-side. Stack the library and resources,
+   then let the library span the full viewport. */
+#app>main.box:has(>.placement-practice-section){
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin:0 0 56px calc(50% - 50vw)!important;
+  padding:clamp(24px,3.4vw,64px)!important;
+}
+#app>main.box:has(>.placement-practice-section)>.placement-practice-section{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 22px!important;
+  padding:clamp(22px,2.6vw,42px)!important;
+  border-radius:22px!important;
+}
+#app>main.box:has(>.placement-practice-section)>.home-resource-drawer{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 24px!important;
+}
+@media(max-width:760px){
+  #app>main.box:has(>.placement-practice-section){
+    padding:18px 12px!important;
+  }
+  #app>main.box:has(>.placement-practice-section)>.placement-practice-section{
+    padding:18px 14px!important;
+    border-radius:16px!important;
+  }
+}
