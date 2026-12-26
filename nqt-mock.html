@@ -1359,7 +1359,7 @@ const VERBAL_MOCK_TESTS=[
  {name:'Verbal Ability Mock Test 9',questions:MOCK9_VERBAL},
  {name:'Verbal Ability Mock Test 10',questions:MOCK10_VERBAL}
 ];
-function renderVerbalAbilityHub(backAction=()=>window.location.reload()){
+function renderVerbalAbilityHub(backAction=home){
  app.innerHTML=`<div class="numerical-hub-page"><div class="numerical-hub-topbar"><button type="button" class="numerical-back-link numerical-home-back">← Back to Test Sections</button><span class="tracker-kicker">TEST SECTION · VERBAL ABILITY</span></div><div class="tcs-content-heading"><div><h2>Verbal Ability</h2><p>Choose topic-wise practice or attempt a complete timed verbal ability mock test.</p></div><span class="tcs-availability">2 MODES</span></div><div class="numerical-mode-grid">
   <button type="button" class="numerical-mode-card" data-verbal-mode="practice"><span class="numerical-mode-icon">📚</span><span class="numerical-mode-kicker">LEARN BY TOPIC</span><strong>Practice</strong><small>Build vocabulary, grammar and comprehension skills with focused practice or mixed questions.</small><span class="numerical-mode-action">Explore practice →</span></button>
   <button type="button" class="numerical-mode-card" data-verbal-mode="mocks"><span class="numerical-mode-icon">📝</span><span class="numerical-mode-kicker">PLACEMENT PATTERN</span><strong>Mock Tests</strong><small>Attempt complete verbal ability papers with a fixed question order and timed assessment.</small><span class="numerical-mode-action">View mock tests →</span></button>
