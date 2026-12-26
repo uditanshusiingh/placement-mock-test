@@ -3449,3 +3449,22 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 @media(max-width:1050px){.gate-modal-body{grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:12px;padding:12px}.gate-subject-browser .gate-mock-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gate-detail-panel{padding:15px}}
 @media(max-width:720px){.gate-modal-overlay{padding:0}.gate-modal-shell{width:100%;height:100dvh;border-radius:0}.gate-modal-header{padding:16px}.gate-modal-body{grid-template-columns:1fr;grid-template-rows:minmax(230px,.9fr) minmax(260px,1.1fr);overflow:auto}.gate-subject-browser{overflow:visible}.gate-subject-browser .gate-mock-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gate-detail-panel{overflow:visible}.gate-detail-empty{min-height:180px}}
 @media(max-width:420px){.gate-subject-browser .gate-mock-list{grid-template-columns:1fr}.gate-modal-header{gap:10px}.gate-modal-close{width:40px;height:40px;flex-basis:40px}}
+
+/* GATE right-side navigation drawer: dashboard stays visible underneath. */
+.gate-modal-overlay{position:fixed!important;inset:0;z-index:10000;display:block!important;width:100%;height:100dvh;margin:0!important;padding:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible;pointer-events:none}
+.gate-modal-shell{position:absolute;top:0;right:0;box-sizing:border-box;width:min(680px,94vw);height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-right:0;border-top:0;border-bottom:0;border-radius:20px 0 0 20px;background:var(--surface);box-shadow:-22px 0 70px rgba(12,31,52,.2);pointer-events:auto;animation:gateDrawerEnter .28s cubic-bezier(.2,.75,.25,1)}
+@keyframes gateDrawerEnter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.gate-modal-header{flex:0 0 auto;padding:22px 24px}
+.gate-modal-body{display:block;flex:1;min-height:0;padding:16px 20px;overflow:hidden}
+.gate-subject-browser.gate-drawer-content{box-sizing:border-box;width:100%;height:100%;min-height:0;overflow:auto;padding:0 6px 8px 0}
+.gate-subject-browser .gate-mock-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.gate-subject-browser .gate-subject-card{min-height:112px;padding:13px}
+.gate-detail-heading{position:relative;margin-bottom:12px;padding:0 0 16px}
+.gate-detail-heading h2{margin:12px 0 7px;font-size:22px}
+.gate-detail-back{display:block;margin:0 0 17px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.gate-detail-tests{gap:10px;padding:4px 0 12px}
+.gate-detail-test{padding:14px}
+.gate-detail-test b{font-size:14px}
+.gate-detail-test small{font-size:12px}
+.gate-detail-empty{min-height:260px}
+@media(max-width:600px){.gate-modal-shell{width:min(100%,520px);border-radius:0}.gate-modal-header{padding:17px}.gate-modal-body{padding:12px}.gate-subject-browser .gate-mock-list{grid-template-columns:1fr}.gate-subject-browser .gate-subject-card{min-height:92px}.gate-detail-heading h2{font-size:19px}}
