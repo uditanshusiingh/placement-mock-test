@@ -4542,3 +4542,15 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 #gate-mock-page .gate-modal-body.gate-workspace-body{
   margin-top:0!important;
 }
+
+
+/* GATE workspace: reduce the header's vertical space so the full left panel sits just below Back to companies. */
+#gate-mock-page .gate-modal-header{
+  box-sizing:border-box!important;
+  padding:12px 24px 8px!important;
+  min-height:0!important;
+}
+#gate-mock-page .gate-modal-body.gate-workspace-body{
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
