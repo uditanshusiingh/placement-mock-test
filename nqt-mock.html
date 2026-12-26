@@ -1508,7 +1508,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
    const category=code.startsWith('XH-')?'humanities':engineeringCodes.has(code)?'engineering':'science';
    const available=code==='CS-1';
    card.dataset.category=category;card.dataset.available=String(available);
-   if(available){card.classList.add('has-mock-tests');card.setAttribute('aria-label',card.querySelector('b').textContent+', 10 mock tests available');}
+   if(available){card.classList.add('has-mock-tests');card.removeAttribute('aria-label');}
   });
   let activeGateFilter='all';
   const searchInput=gatePage.querySelector('#gate-subject-search');
