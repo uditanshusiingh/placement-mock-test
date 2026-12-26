@@ -1811,7 +1811,7 @@ finally{button.disabled=false}
 function mockSectionStrip(active){
  if(sectionOnlyMode&&active>=0&&active<=3)return '';
  const names=S.map(section=>section.n);
- return '<div class="cbt-section-strip" aria-label="Mock test progress"><ol>'+names.map((name,k)=>'<li class="cbt-section-tab '+(k===active?'is-active':'')+' '+(k<active?'is-complete':'')+'" '+(k===active?'aria-current="step"':'')+'><span class="cbt-section-number">'+(k+1)+'</span><span>'+escapeHtml(name)+'</span></li>').join('')+'</ol></div>';
+ return '<div class="cbt-section-strip" aria-label="Mock test progress"><ol>'+names.map((name,k)=>'<li class="cbt-section-tab '+(k===active?'is-active':'')+' '+(k<active?'is-complete':'')+'" '+(k===active?'aria-current="step"':'')+'><b>'+(k+1)+'</b><span>'+escapeHtml(name)+'</span></li>').join('')+'</ol></div>';
 }
 const QUESTION_BOOKMARK_KEY='tcs-question-bookmarks-v1',WRONG_QUESTION_KEY='tcs-wrong-question-revision-v1';
 function readQuestionStore(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(error){return []}}
