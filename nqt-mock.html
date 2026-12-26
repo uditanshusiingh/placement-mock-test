@@ -1219,9 +1219,9 @@ async function startSectionPractice(sectionIndex){
  if(sectionIndex===4&&isMobileDevice()){showMobileDeviceNotice();return}
  sectionMobilePractice=isMobileDevice();
  if(sectionIndex===4){drawAdvancedCodingPractice();return}
+ if(sectionIndex===1){renderVerbalAbilityHub();return}
  try{if(!sectionMobilePractice)await requestExamFullscreen()}catch(error){window.alert((error&&error.message?error.message:'Fullscreen permission is required.')+' Please allow fullscreen and select the section again.');return}
  if(sectionIndex===0){showNumericalPracticeSetup();return}
- if(sectionIndex===1){renderVerbalAbilityHub();return}
  if(sectionIndex===2){showReasoningPracticeSetup();return}
  if(sectionIndex===3){showAdvancedQuantReasoningPracticeSetup();return}
  clearInterval(timer);prepareMock(0);sectionOnlyMode=true;sectionOnlyIndex=sectionIndex;
