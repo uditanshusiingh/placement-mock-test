@@ -1251,7 +1251,7 @@ function numericalTopicQuestions(topicName){
  return NUMERICAL_QUESTION_POOL.filter(q=>topic.test.test(String(q[0]||'')));
 }
 function renderNumericalAbilityHub(target,backAction=home){
- target.innerHTML=`<main class="numerical-hub-page"><div class="numerical-hub-topbar"><button type="button" class="numerical-back-link numerical-home-back">← Back to Test Sections</button><span class="tracker-kicker">TEST SECTION · NUMERICAL ABILITY</span></div><div class="tcs-content-heading"><div><h2>Numerical Ability</h2><p>Choose how you want to prepare: learn one topic, take timed sectional tests, or attempt placement-pattern numerical mocks.</p></div><span class="tcs-availability">3 MODES</span></div>
+ target.innerHTML=`<div class="numerical-hub-page"><div class="numerical-hub-topbar"><button type="button" class="numerical-back-link numerical-home-back">← Back to Test Sections</button><span class="tracker-kicker">TEST SECTION · NUMERICAL ABILITY</span></div><div class="tcs-content-heading"><div><h2>Numerical Ability</h2><p>Choose how you want to prepare: learn one topic, take timed sectional tests, or attempt placement-pattern numerical mocks.</p></div><span class="tcs-availability">3 MODES</span></div>
  <div class="numerical-mode-grid">
   <button type="button" class="numerical-mode-card" data-numerical-mode="practice"><span class="numerical-mode-icon">📚</span><span class="numerical-mode-kicker">LEARN BY TOPIC</span><strong>Practice</strong><small>Choose a topic and solve focused questions at your own pace.</small><span class="numerical-mode-action">Explore topics →</span></button>
   <button type="button" class="numerical-mode-card" data-numerical-mode="sectional"><span class="numerical-mode-icon">⏱️</span><span class="numerical-mode-kicker">TIMED ASSESSMENT</span><strong>Sectional Tests</strong><small>Attempt a complete Numerical Ability test with a time limit.</small><span class="numerical-mode-action">View sectional test →</span></button>
@@ -1261,7 +1261,7 @@ function renderNumericalAbilityHub(target,backAction=home){
  target.querySelector('[data-numerical-mode="practice"]').onclick=()=>renderNumericalTopics(target);
  target.querySelector('[data-numerical-mode="sectional"]').onclick=()=>renderNumericalSectionalTests(target);
  target.querySelector('[data-numerical-mode="mocks"]').onclick=()=>renderNumericalMockTests(target);
- target.insertAdjacentHTML('beforeend','</main>');
+ target.insertAdjacentHTML('beforeend','</div>');
 }
 function renderNumericalSectionalTests(target){
  target.innerHTML=`<div class="numerical-subpage-heading"><button type="button" class="numerical-back-link">← Numerical Ability</button><span class="tracker-kicker">TIMED ASSESSMENT</span><h2>Numerical Ability Sectional Tests</h2><p>Choose a timed test. Each attempt selects questions from the complete numerical question bank.</p></div><div class="numerical-mock-grid">${Array.from({length:5},(_,index)=>`<article class="numerical-mock-card"><span class="numerical-mock-number">${String(index+1).padStart(2,'0')}</span><div><strong>Sectional Test ${index+1}</strong><small>20 questions · 25 minutes · Randomized</small></div><button type="button" data-numerical-sectional="${index}">Start test →</button></article>`).join('')}</div>`;
