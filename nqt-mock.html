@@ -1261,8 +1261,7 @@ function renderNumericalAbilityHub(target,backAction=home){
  target.querySelector('[data-numerical-mode="practice"]').onclick=()=>renderNumericalTopics(target);
  target.querySelector('[data-numerical-mode="sectional"]').onclick=()=>renderNumericalSectionalTests(target);
  target.querySelector('[data-numerical-mode="mocks"]').onclick=()=>renderNumericalMockTests(target);
- target.insertAdjacentHTML('beforeend','</div>');
-}
+ }
 function renderNumericalSectionalTests(target){
  target.innerHTML=`<div class="numerical-subpage-heading"><button type="button" class="numerical-back-link">← Numerical Ability</button><span class="tracker-kicker">TIMED ASSESSMENT</span><h2>Numerical Ability Sectional Tests</h2><p>Choose a timed test. Each attempt selects questions from the complete numerical question bank.</p></div><div class="numerical-mock-grid">${Array.from({length:5},(_,index)=>`<article class="numerical-mock-card"><span class="numerical-mock-number">${String(index+1).padStart(2,'0')}</span><div><strong>Sectional Test ${index+1}</strong><small>20 questions · 25 minutes · Randomized</small></div><button type="button" data-numerical-sectional="${index}">Start test →</button></article>`).join('')}</div>`;
  target.querySelector('.numerical-back-link').onclick=()=>renderNumericalAbilityHub(target);
