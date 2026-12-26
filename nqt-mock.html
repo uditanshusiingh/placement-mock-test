@@ -1908,7 +1908,7 @@ const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePerce
   enhance(document.body);
   const liveTargets=[
     '#analysis-question-count','#tcs-filter-count','#gate-subject-result-count',
-    '#practice-timer-display','#tcs-workspace-content'
+    '#practice-timer-display'
   ];
   const markLive=()=>{
     liveTargets.forEach(selector=>document.querySelectorAll(selector).forEach(el=>{
@@ -1958,7 +1958,7 @@ const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePerce
   function clearFieldError(field){
     field.removeAttribute('aria-invalid');
     const id=field.getAttribute('data-nqt-error-id');
-    if(id){document.getElementById(id)?.remove();field.removeAttribute('data-nqt-error-id')}
+    if(id){document.getElementById(id)?.remove();field.removeAttribute('data-nqt-error-id');const refs=(field.getAttribute('aria-describedby')||'').split(/\s+/).filter(ref=>ref&&ref!==id);if(refs.length)field.setAttribute('aria-describedby',refs.join(' '));else field.removeAttribute('aria-describedby')}
   }
   document.addEventListener('invalid',event=>{
     const field=event.target;
