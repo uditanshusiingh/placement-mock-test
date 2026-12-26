@@ -4903,3 +4903,14 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 @media(max-width:900px){.numerical-mode-grid{grid-template-columns:1fr}.numerical-mode-card{min-height:0}.numerical-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.numerical-topic-grid,.numerical-mock-grid{grid-template-columns:1fr}.numerical-mock-card{align-items:flex-start;flex-wrap:wrap}.numerical-mock-card button{margin-left:50px}}
 
+
+
+/* Homepage Test > Numerical Ability workspace */
+.numerical-hub-page{width:min(1180px,calc(100% - 40px));min-height:100dvh;margin:0 auto;padding:28px 0 48px;color:var(--text)}
+.numerical-hub-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.numerical-hub-topbar .numerical-back-link{margin:0}
+.numerical-hub-page .tcs-content-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 12px}
+.numerical-hub-page .tcs-content-heading h2{margin:0 0 7px;color:var(--text);font-size:clamp(25px,3vw,34px)}
+.numerical-hub-page .tcs-content-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.numerical-hub-page .numerical-hub-footnote{margin-top:4px}
+@media(max-width:760px){.numerical-hub-page{width:calc(100% - 28px);padding:18px 0 32px}.numerical-hub-topbar{align-items:flex-start;flex-direction:column;gap:5px}.numerical-hub-page .tcs-content-heading{align-items:flex-start;flex-direction:column;gap:10px}}
