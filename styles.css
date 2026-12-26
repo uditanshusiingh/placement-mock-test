@@ -4433,8 +4433,8 @@ a:hover,
 
 
 /* Lock document-level scrolling only while the TCS workspace is open. */
-html:has(#company-mock-panel:not([hidden]) .tcs-workspace),
-body:has(#company-mock-panel:not([hidden]) .tcs-workspace){
+html:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs-workspace),
+body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs-workspace){
   height:100%!important;
   overflow:hidden!important;
   overscroll-behavior:none!important;
