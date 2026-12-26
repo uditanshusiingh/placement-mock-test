@@ -4554,3 +4554,30 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
   flex:1 1 auto!important;
   min-height:0!important;
 }
+
+
+/* GATE workspace: compact the entire top bar so the left subject section starts immediately below Back to companies. */
+#gate-mock-page .gate-modal-header{
+  display:flex!important;
+  flex:0 0 52px!important;
+  height:52px!important;
+  min-height:52px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  padding:4px 24px!important;
+  margin:0!important;
+}
+#gate-mock-page .gate-modal-body.gate-workspace-body{
+  flex:1 1 calc(100% - 52px)!important;
+  height:calc(100% - 52px)!important;
+  margin:0!important;
+  padding:0!important;
+}
+#gate-mock-page .gate-subject-sidebar{
+  height:100%!important;
+  padding-top:0!important;
+  margin-top:0!important;
+}
+@media(max-width:760px){
+  #gate-mock-page .gate-modal-header{padding:4px 16px!important}
+}
