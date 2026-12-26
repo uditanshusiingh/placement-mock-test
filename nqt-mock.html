@@ -1978,6 +1978,11 @@ nqtInstallBackNavigation();
 theme();
 home();
 
+// Expose shared data and section renderers to deferred feature scripts.
+window.NUMERICAL_QUESTION_POOL = NUMERICAL_QUESTION_POOL;
+window.CODING_WARMUPS = CODING_WARMUPS;
+window.codingPracticeSection = codingPracticeSection;
+
 </script>
   <script defer src="js/gate-mock-2022.js?v=20261226-gate-mock-3"></script>
   <script defer src="js/gate-mock.js?v=20261226-gate-mock-3"></script>
