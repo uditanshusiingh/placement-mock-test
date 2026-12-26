@@ -4956,3 +4956,13 @@ body:has(#company-mock-page:not([hidden]) #company-mock-panel:not([hidden]) .tcs
 }
 .numerical-practice-page .numerical-subpage-heading,
 .numerical-practice-page .numerical-topic-grid{width:100%}
+
+
+/* Horizontal breathing room for Numerical Ability mock-test list */
+.numerical-mock-page{
+ box-sizing:border-box;
+ width:100%;
+ padding-inline:clamp(16px,3vw,36px);
+}
+.numerical-mock-page .numerical-subpage-heading,
+.numerical-mock-page .numerical-mock-grid{width:100%}
