@@ -13,17 +13,3 @@ launchGateMock = function(number) {
   }
   return launchGateMockBefore2026CS2(number);
 };
-function addGateMock10Card() {
-  const list = document.querySelector('.gate-mock-list');
-  if (!list || document.getElementById('gate-mock-10')) return;
-  const card = document.createElement('button');
-  card.type = 'button';
-  card.className = 'mock-card';
-  card.id = 'gate-mock-10';
-  card.innerHTML = '<span class="mock-card-top"><span class="mock-index">10</span></span><b>GATE CSE Mock Test 10</b><span class="mock-card-meta">GATE 2026 · CS Set-2</span><span class="mock-card-foot">65 questions <i></i> 100 marks <i></i> 180 min</span>';
-  card.addEventListener('click', () => launchGateMock(10));
-  list.appendChild(card);
-}
-addGateMock10Card();
-const gateMock10Observer = new MutationObserver(addGateMock10Card);
-gateMock10Observer.observe(document.body, { childList: true, subtree: true });
