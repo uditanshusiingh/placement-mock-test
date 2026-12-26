@@ -1369,32 +1369,49 @@ function openCompanyPage(){
  });
 }
 app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('click',()=>{openCompanyPage();const company=card.dataset.company,label=card.querySelector('b').textContent;companyGrid.hidden=true;companyPanel.hidden=false;if(company==='tcs'){
- companyPanel.innerHTML=`<section class="tcs-dashboard" aria-label="TCS mock test dashboard">
-  <div class="tcs-dashboard-heading"><div><span class="tracker-kicker">TATA CONSULTANCY SERVICES</span><h2>TCS Mock Test Dashboard</h2><p>Choose an exam category to explore its mock tests and practice material.</p></div><button type="button" class="company-page-back" id="tcs-back-companies">← Back to companies</button></div>
-  <div class="tcs-category-grid">
-   <button type="button" class="tcs-category-card tcs-category-available" data-tcs-category="nqt"><span class="tcs-category-icon">N</span><span class="tcs-category-copy"><b>TCS NQT</b><small>Foundation and advanced aptitude practice</small><em>10 mock tests available</em></span><span class="tcs-category-arrow">→</span></button>
-   <button type="button" class="tcs-category-card" data-tcs-category="ninja"><span class="tcs-category-icon">NJ</span><span class="tcs-category-copy"><b>TCS Ninja</b><small>Role-focused preparation and practice</small><em>Content coming soon</em></span><span class="tcs-category-arrow">→</span></button>
-   <button type="button" class="tcs-category-card" data-tcs-category="digital"><span class="tcs-category-icon">D</span><span class="tcs-category-copy"><b>TCS Digital</b><small>Advanced aptitude and technical preparation</small><em>Content coming soon</em></span><span class="tcs-category-arrow">→</span></button>
-   <button type="button" class="tcs-category-card" data-tcs-category="prime"><span class="tcs-category-icon">P</span><span class="tcs-category-copy"><b>TCS Prime</b><small>Higher-difficulty technical preparation</small><em>Content coming soon</em></span><span class="tcs-category-arrow">→</span></button>
-   <button type="button" class="tcs-category-card" data-tcs-category="previous"><span class="tcs-category-icon">PY</span><span class="tcs-category-copy"><b>TCS Previous Year Papers</b><small>Past papers and year-wise practice</small><em>Content coming soon</em></span><span class="tcs-category-arrow">→</span></button>
-   <button type="button" class="tcs-category-card" data-tcs-category="practice"><span class="tcs-category-icon">✓</span><span class="tcs-category-copy"><b>TCS Practice Tests</b><small>Topic-wise and custom practice sets</small><em>Content coming soon</em></span><span class="tcs-category-arrow">→</span></button>
+ const tcsSections=[
+  {id:'nqt',name:'TCS NQT',sub:'Full-length mock tests',kind:'full'},
+  {id:'numerical',name:'Numerical Ability',sub:'Quantitative aptitude practice',kind:'section',section:0},
+  {id:'verbal',name:'Verbal Ability',sub:'English and communication practice',kind:'section',section:1},
+  {id:'reasoning',name:'Reasoning Ability',sub:'Logical and analytical reasoning',kind:'section',section:2},
+  {id:'advanced-quant',name:'Advanced Quantitative',sub:'Advanced aptitude practice',kind:'section',section:3},
+  {id:'advanced-reasoning',name:'Advanced Reasoning',sub:'Advanced quantitative and reasoning practice',kind:'section',section:3},
+  {id:'coding',name:'Coding',sub:'Programming practice',kind:'section',section:4},
+  {id:'previous',name:'Previous Year Papers',sub:'Year-wise question papers',kind:'empty'}
+ ];
+ let activeTcs='nqt';
+ companyPanel.innerHTML=`<section class="tcs-workspace" aria-label="TCS mock test workspace">
+  <header class="tcs-workspace-header"><div><span class="tracker-kicker">TATA CONSULTANCY SERVICES</span><h2>TCS Preparation</h2><p>Choose a section from the sidebar to view available practice tests.</p></div><button type="button" class="company-page-back" id="tcs-back-companies">← Back to companies</button></header>
+  <div class="tcs-workspace-layout">
+   <aside class="tcs-sidebar" aria-label="TCS categories"><div class="tcs-sidebar-title">EXAM CATEGORIES</div><nav class="tcs-sidebar-nav" id="tcs-sidebar-nav">
+    ${tcsSections.map((item,i)=>`<button type="button" class="tcs-nav-item ${i===0?'is-active':''}" data-tcs-section="${item.id}" aria-current="${i===0?'page':'false'}"><span class="tcs-nav-number">${String(i+1).padStart(2,'0')}</span><span class="tcs-nav-label"><b>${item.name}</b><small>${item.sub}</small></span><span class="tcs-nav-chevron">›</span></button>`).join('')}
+   </nav></aside>
+   <section class="tcs-workspace-content" id="tcs-workspace-content" aria-live="polite"></section>
   </div>
  </section>`;
- const renderTcsCategory=(category)=>{
-  const names={nqt:'TCS NQT',ninja:'TCS Ninja',digital:'TCS Digital',prime:'TCS Prime',previous:'TCS Previous Year Papers',practice:'TCS Practice Tests'};
-  if(category==='nqt'){
-   companyPanel.innerHTML=`<div class="tcs-category-heading"><button type="button" class="company-page-back" id="tcs-back-categories">← Back to TCS categories</button><div><span class="tracker-kicker">TCS · NQT</span><h2>TCS NQT Mock Tests</h2><p>Choose one of the 10 available full-length practice tests.</p></div></div>`;
-   companyPanel.appendChild(tcsList);tcsList.hidden=false;
+ const workspace=companyPanel.querySelector('#tcs-workspace-content');
+ const renderTcsSection=(id)=>{
+  activeTcs=id;
+  const item=tcsSections.find(x=>x.id===id)||tcsSections[0];
+  companyPanel.querySelectorAll('[data-tcs-section]').forEach(btn=>{const active=btn.dataset.tcsSection===id;btn.classList.toggle('is-active',active);btn.setAttribute('aria-current',active?'page':'false');});
+  if(item.kind==='full'){
+   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · FULL-LENGTH EXAM</span><h2>TCS NQT Mock Tests</h2><p>Complete timed mock tests covering the existing TCS NQT sections.</p></div><span class="tcs-availability">10 MOCK TESTS</span></div><div class="tcs-test-grid" id="tcs-full-test-grid"></div>`;
+   const grid=workspace.querySelector('#tcs-full-test-grid');
+   const cards=[...tcsList.querySelectorAll('[data-mock]')];
+   cards.forEach(card=>grid.appendChild(card.cloneNode(true)));
+   grid.querySelectorAll('[data-mock]').forEach(card=>card.addEventListener('click',()=>openMockFromCard(Number(card.dataset.mock))));
+  }else if(item.kind==='section'){
+   const sectionNames={0:'Numerical Ability',1:'Verbal Ability',2:'Reasoning Ability',3:'Advanced Quantitative & Reasoning Ability',4:'Coding'};
+   const description={0:'Practice quantitative aptitude topics with a dedicated timed section test.',1:'Practice vocabulary, grammar, comprehension and verbal questions.',2:'Build speed in logical, analytical and pattern-based questions.',3:'The current advanced practice set combines quantitative and reasoning questions.',4:'Solve programming problems in the coding practice environment.'};
+   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · SECTION PRACTICE</span><h2>${item.name}</h2><p>${description[item.section]}</p></div><span class="tcs-availability">PRACTICE</span></div><div class="tcs-section-test-grid"><article class="tcs-section-test-card"><div class="tcs-section-test-top"><span class="tcs-test-index">01</span><span class="tcs-test-tag">SECTION TEST</span></div><h3>${sectionNames[item.section]} Practice</h3><p>${item.section===4?'Coding problems and programming practice.':'Timed practice using the existing question bank.'}</p><div class="tcs-section-test-meta"><span>${item.section===4?'Coding':'Section-wise questions'}</span><span>${item.section===4?'Practice mode':'Timed practice'}</span></div><button type="button" class="tcs-start-section" data-start-tcs-section="${item.section}">Start Practice <span>→</span></button></article></div>`;
+   workspace.querySelector('[data-start-tcs-section]').addEventListener('click',()=>startSectionPractice(Number(item.section)));
   }else{
-   companyPanel.innerHTML=`<div class="tcs-category-heading"><button type="button" class="company-page-back" id="tcs-back-categories">← Back to TCS categories</button><div><span class="tracker-kicker">TCS · ${category.toUpperCase()}</span><h2>${names[category]}</h2><p>Dedicated practice material for this category will be added here.</p></div></div><div class="tcs-coming-soon"><span aria-hidden="true">📚</span><h3>Practice content coming soon</h3><p>This section is ready for its own mock tests, previous papers and preparation resources. Existing TCS NQT tests remain available under TCS NQT.</p></div>`;
+   workspace.innerHTML=`<div class="tcs-content-heading"><div><span class="tracker-kicker">TCS · QUESTION PAPERS</span><h2>Previous Year Papers</h2><p>Year-wise TCS question papers and official paper-based mock tests will appear here.</p></div></div><div class="tcs-empty-state"><span aria-hidden="true">▤</span><h3>No previous-year papers added yet</h3><p>There are no verified TCS previous-year paper files in this section yet. Existing TCS NQT mock tests are available from the sidebar.</p></div>`;
   }
-  companyPanel.querySelector('#tcs-back-categories').onclick=()=>{tcsList.hidden=true;companyPanel.innerHTML=`<section class="tcs-dashboard" aria-label="TCS mock test dashboard"><div class="tcs-dashboard-heading"><div><span class="tracker-kicker">TATA CONSULTANCY SERVICES</span><h2>TCS Mock Test Dashboard</h2><p>Choose an exam category to explore its mock tests and practice material.</p></div><button type="button" class="company-page-back" id="tcs-back-companies">← Back to companies</button></div><div class="tcs-category-grid">${['nqt','ninja','digital','prime','previous','practice'].map((key)=>{const title=names[key],desc={nqt:'Foundation and advanced aptitude practice',ninja:'Role-focused preparation and practice',digital:'Advanced aptitude and technical preparation',prime:'Higher-difficulty technical preparation',previous:'Past papers and year-wise practice',practice:'Topic-wise and custom practice sets'}[key],status=key==='nqt'?'10 mock tests available':'Content coming soon',icon={nqt:'N',ninja:'NJ',digital:'D',prime:'P',previous:'PY',practice:'✓'}[key];return `<button type="button" class="tcs-category-card ${key==='nqt'?'tcs-category-available':''}" data-tcs-category="${key}"><span class="tcs-category-icon">${icon}</span><span class="tcs-category-copy"><b>${title}</b><small>${desc}</small><em>${status}</em></span><span class="tcs-category-arrow">→</span></button>`}).join('')}</div></section>`;
-   companyPanel.querySelector('#tcs-back-companies').onclick=()=>{tcsList.hidden=true;companyPanel.hidden=true;companyPanel.innerHTML='';companyGrid.hidden=false;};
-   companyPanel.querySelectorAll('[data-tcs-category]').forEach(btn=>btn.onclick=()=>renderTcsCategory(btn.dataset.tcsCategory));
-  };
  };
- companyPanel.querySelector('#tcs-back-companies').onclick=()=>{tcsList.hidden=true;companyPanel.hidden=true;companyPanel.innerHTML='';companyGrid.hidden=false;};
- companyPanel.querySelectorAll('[data-tcs-category]').forEach(btn=>btn.onclick=()=>renderTcsCategory(btn.dataset.tcsCategory));
+ companyPanel.querySelector('#tcs-back-companies').onclick=()=>{companyPanel.hidden=true;companyPanel.innerHTML='';companyGrid.hidden=false;};
+ companyPanel.querySelectorAll('[data-tcs-section]').forEach(btn=>btn.addEventListener('click',()=>renderTcsSection(btn.dataset.tcsSection)));
+ renderTcsSection(activeTcs);
  }else if(company==='gate'){ companyGrid.hidden=false;companyPanel.hidden=true;companyPanel.innerHTML='';tcsList.hidden=true; const gatePage=document.createElement('main'); gatePage.id='gate-mock-page'; gatePage.className='company-mock-page gate-mock-page gate-modal-overlay'; gatePage.setAttribute('role','dialog'); gatePage.setAttribute('aria-modal','false'); gatePage.setAttribute('aria-label','GATE mock test library'); app.appendChild(gatePage);
  const renderGateSubjects=()=>{
   gatePage.innerHTML=`<div class="gate-modal-shell"><div class="gate-modal-header"><div><span class="tracker-kicker">GATE · MOCK TEST LIBRARY</span><h1>GATE Mock Tests</h1><p>Select a subject to view its available mock tests.</p></div><button type="button" class="gate-modal-close" id="gate-modal-close" aria-label="Close GATE modal">×</button></div><div class="gate-modal-body gate-workspace-body"><aside class="gate-subject-sidebar" aria-label="GATE subject navigation"><div class="gate-subject-tools" role="search" aria-label="Search and filter GATE subjects">
