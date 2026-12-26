@@ -3794,12 +3794,12 @@ textarea:disabled{
   content:" ✓";
   font-weight:900;
 }
+/* Hover feedback comes from each component's existing surface, border and shadow styles.
+   Keep text decoration unchanged; keyboard focus remains visible via :focus-visible. */
 button:hover:not(:disabled),
 a:hover,
 [role="button"]:hover:not([aria-disabled="true"]){
-  text-decoration:underline;
-  text-decoration-thickness:2px;
-  text-underline-offset:3px;
+  text-decoration:none;
 }
 :focus-visible{
   outline:3px solid #b45309 !important;
