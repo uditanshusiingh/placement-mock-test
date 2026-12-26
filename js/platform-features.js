@@ -21,6 +21,9 @@ const hubStyle=document.createElement('style');hubStyle.textContent="\n/* Learni
 #study-resource-notes .resource-note-save{background:var(--bar);border-color:var(--bar);color:#fff}
 #study-resource-notes .resource-notes-list{display:grid;gap:9px}
 #study-resource-notes .resource-note-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+#study-resource-notes .resource-pdf-note{margin:10px 0 16px;background:var(--surface)}
+#study-resource-notes .resource-pdf-open{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:var(--fg);text-decoration:none;font-size:13px;font-weight:700}
+#study-resource-notes .resource-pdf-open:first-child{background:var(--bar);border-color:var(--bar);color:#fff}
 #study-resource-notes .resource-note-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 #study-resource-notes .resource-note-card-head b{overflow-wrap:anywhere}
 #study-resource-notes .resource-note-card-head small{color:var(--muted);white-space:nowrap;font-size:11px}
@@ -82,7 +85,7 @@ function mountStudyResourceNotes(){
  const key='nqt-study-resource-notes-v1';
  const notesRead=()=>read(key,[]);
  const panel=document.createElement('section');panel.id='study-resource-notes';panel.className='resource-notes-panel';
- panel.innerHTML='<div class="resource-notes-heading"><div><h3>My Notes</h3><p>Save your own revision notes and important concepts.</p></div><span id="resource-notes-count">0 notes</span></div><form id="resource-note-form"><input id="resource-note-title" maxlength="100" placeholder="Note title (e.g. Percentage formulas)" required><textarea id="resource-note-body" maxlength="10000" rows="4" placeholder="Write your notes here..." required></textarea><div class="resource-note-actions"><button class="resource-note-save" type="submit">Save note</button><button id="resource-note-cancel" type="button" hidden>Cancel edit</button></div></form><div id="resource-notes-list" class="resource-notes-list"></div>';
+ panel.innerHTML='<div class="resource-notes-heading"><div><h3>My Notes</h3><p>Save your own revision notes and important concepts.</p></div><span id="resource-notes-count">0 notes</span></div><article class="resource-note-card resource-pdf-note"><div class="resource-note-card-head"><b>DSA With CPP</b><small>PDF · Study material</small></div><p>C++ Data Structures and Algorithms notes.</p><div class="resource-note-card-actions"><a class="resource-pdf-open" href="./assets/notes/DSA%20With%20CPP.pdf" target="_blank" rel="noopener">View PDF ↗</a><a class="resource-pdf-open" href="./assets/notes/DSA%20With%20CPP.pdf" download="DSA With CPP.pdf">Download</a></div></article><form id="resource-note-form"><input id="resource-note-title" maxlength="100" placeholder="Note title (e.g. Percentage formulas)" required><textarea id="resource-note-body" maxlength="10000" rows="4" placeholder="Write your notes here..." required></textarea><div class="resource-note-actions"><button class="resource-note-save" type="submit">Save note</button><button id="resource-note-cancel" type="button" hidden>Cancel edit</button></div></form><div id="resource-notes-list" class="resource-notes-list"></div>';
  content.appendChild(panel);
  const form=panel.querySelector('#resource-note-form'),title=panel.querySelector('#resource-note-title'),body=panel.querySelector('#resource-note-body'),list=panel.querySelector('#resource-notes-list'),count=panel.querySelector('#resource-notes-count'),cancel=panel.querySelector('#resource-note-cancel');
  let editingId=null;
