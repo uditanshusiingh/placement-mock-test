@@ -1585,7 +1585,7 @@ app.querySelectorAll('[data-company]').forEach(card=>card.addEventListener('clic
   const panel=gatePage.querySelector('#gate-subject-workspace');
   const isCS=code==='CS-1';
   panel.innerHTML=`<div class="gate-detail-heading"><span class="tracker-kicker">GATE · ${code}</span><h2>${selected[1]}</h2><p>GATE paper code: ${code}${isCS?' · 10 full-length papers · 100 marks · 180 minutes each':''}</p></div>${isCS?`<div class="gate-detail-tests">${Array.from({length:10},(_,i)=>{const n=i+1;return `<button type="button" class="gate-detail-test" id="gate-mock-${n}"><span class="mock-index">${String(n).padStart(2,'0')}</span><span><b>GATE CSE Mock Test ${n}</b></span><span class="gate-detail-arrow">→</span></button>`;}).join('')}</div>`:`<div class="gate-detail-empty gate-detail-coming"><span class="gate-detail-icon">◷</span><h3>No mock tests available yet</h3><p>Mock tests for ${selected[1]} will appear here when they are added.</p></div>`}`;
-  if(isCS)[1,2,3,4,5,6,7,8,9,10].forEach(n=>panel.querySelector(`#gate-mock-${n}`)?.addEventListener('click',()=>launchGateMock(n)));
+  if(isCS)[1,2,3,4,5,6,7,8,9,10].forEach(n=>panel.querySelector(`#gate-mock-${n}`)?.addEventListener('click',()=>{closeGateModal();app.hidden=false;launchGateMock(n);}));
  };
 
  renderGateSubjects(); return;
