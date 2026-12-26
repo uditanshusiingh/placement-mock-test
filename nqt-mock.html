@@ -1856,7 +1856,141 @@ S.forEach((section,a)=>{const time=fmtTime(sectionElapsed[a]);if(section.coding!
 let correct=0,wrong=0,unanswered=0,items='';section.q.forEach((q,k)=>{const picked=ans[a][k],status=picked==null?'unanswered':picked===q[2]?'correct':'wrong',userAnswer=picked==null?'Not answered':String.fromCharCode(65+picked)+'. '+q[1][picked],correctAnswer=String.fromCharCode(65+q[2])+'. '+q[1][q[2]];questionReviewRows.push({section:section.n,index:k,question:q[0],options:q[1],userAnswer,correct:q[2],correctAnswer,status,explanation:q[5]||''});if(status==='wrong')wrongRevisionRows.push({mock:selectedMock+1,section:section.n,index:k,question:q[0],options:q[1],userAnswer,correct:q[2],correctAnswer,explanation:q[5]||'',date:new Date().toISOString()});if(status==='correct')correct++;else if(status==='wrong')wrong++;else unanswered++;const selected=picked==null?'Not answered':`${String.fromCharCode(65+picked)}. ${q[1][picked]}`,expected=`${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}`;items+=`<article class="review-item ${status}"><h4>Question ${k+1} · ${status==='correct'?'Correct':status==='wrong'?'Incorrect':'Not answered'}</h4>${q[3]?`<div class="passage"><b>Shared information</b><div>${q[3]}</div></div>`:''}${q[4]?`<img class="question-image" alt="Question data table" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(q[4])}">`:''}<p>${q[0]}</p><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${expected}</p></article>`});totalCorrect+=correct;totalWrong+=wrong;totalUnanswered+=unanswered;max+=section.q.length;sectionPerformance.push({name:section.n,correct,wrong,unanswered,attempted:correct+wrong,accuracy:section.q.length?Math.round(correct/section.q.length*100):0,time:sectionElapsed[a]||0});sections+=`<details class="result-section"><summary>${section.n} · ${time} used · ${correct} correct · ${wrong} incorrect · ${unanswered} unanswered</summary><div class="result-details"><p><b>Section score:</b> ${correct}/${section.q.length}</p><div class="section-performance"><div><span>Accuracy in this section</span><b>${Math.round(correct/section.q.length*100)}%</b></div><div class="progress-track"><i style="width:${Math.round(correct/section.q.length*100)}%"></i></div></div>${items}</div></details>`});
 const rankedSections=sectionPerformance.slice().sort((a,b)=>b.accuracy-a.accuracy),strongestSection=rankedSections[0],weakestSection=rankedSections[rankedSections.length-1];
 const performanceRows=readPerformance();performanceRows.unshift({type:'tcs',mock:selectedMock+1,label:'TCS Mock Test '+(selectedMock+1),score:totalCorrect,total:max,attempted:totalCorrect+totalWrong,correct:totalCorrect,wrong:totalWrong,unanswered:totalUnanswered,percent:max?Math.round(totalCorrect/max*100):0,accuracy:(totalCorrect+totalWrong)?Math.round(totalCorrect/(totalCorrect+totalWrong)*100):0,sections:sectionPerformance.map(section=>({name:section.name,correct:section.correct,wrong:section.wrong,unanswered:section.unanswered,attempted:section.attempted,accuracy:section.accuracy,time:section.time})),questionReview:questionReviewRows,date:new Date().toISOString()});try{localStorage.setItem(PERFORMANCE_KEY,JSON.stringify(performanceRows.slice(0,50)))}catch(error){}if(wrongRevisionRows.length)writeQuestionStore(WRONG_QUESTION_KEY,readQuestionStore(WRONG_QUESTION_KEY).concat(wrongRevisionRows));
-const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePercent=max?Math.round(totalCorrect/max*100):0,attempted=totalCorrect+totalWrong,accuracy=attempted?Math.round(totalCorrect/attempted*100):0,avgTime=attempted?fmtTime(Math.round(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)/attempted)):"—";app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Results</span></header><div class="box results"><section class="result-overview"><div><span class="result-kicker">MOCK TEST COMPLETED</span><h2>Your performance</h2><p>Review your score, accuracy and section-wise progress.</p></div><div class="result-score-ring"><b>${scorePercent}%</b><small>Overall score</small></div></section><div class="result-insight-grid"><article><small>Accuracy</small><b>${accuracy}%</b></article><article><small>Attempted</small><b>${attempted}/${max}</b></article><article><small>Avg. time / question</small><b>${avgTime}</b></article></div><div class="result-strength-grid"><article><small>Strongest section</small><b>${strongestSection?escapeHtml(strongestSection.name):'—'}</b><span>${strongestSection?strongestSection.accuracy:0}% accuracy</span></article><article><small>Needs improvement</small><b>${weakestSection?escapeHtml(weakestSection.name):'—'}</b><span>${weakestSection?weakestSection.accuracy:0}% accuracy</span></article></div><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h3>Section results</h3><p>Select a section to expand its questions and review your answers.</p><div class="result-content">${sections}</div><div class="result-actions"><button class="p" id="download-result">Download result report</button><button id="print-result">Print / Save as PDF</button><button id="r">Retake this mock</button><button id="all">Choose another mock</button></div></div>`;addThemeToggle();app.querySelector('#print-result')?.addEventListener('click',()=>window.print());app.querySelector('#download-result').onclick=()=>{const content=app.querySelector('.result-content').innerHTML;const report=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock Test ${selectedMock+1} Result</title><link rel="stylesheet" href="/styles.css?v=20261225-original-exam-ui"></head><body class="report-page"><h1>Mock Test ${selectedMock+1} · Result</h1><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h2>Section results and answer review</h2>${content}<script src="platform-enhancements.js"><${"/"}script></body></html>`;const url=URL.createObjectURL(new Blob([report],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=`mock-test-${selectedMock+1}-result.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};app.querySelector('#r').onclick=()=>{clearCodingAnswers();prepareMock(selectedMock);instructions()};app.querySelector('#all').onclick=home}
+const totalTime=fmtTime(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)),scorePercent=max?Math.round(totalCorrect/max*100):0,attempted=totalCorrect+totalWrong,accuracy=attempted?Math.round(totalCorrect/attempted*100):0,avgTime=attempted?fmtTime(Math.round(sectionElapsed.reduce((sum,t)=>sum+(t||0),0)/attempted)):"—";app.innerHTML=`<header><span>Mock Test ${selectedMock+1} · Results</span></header><div class="box results"><section class="result-overview"><div><span class="result-kicker">MOCK TEST COMPLETED</span><h2>Your performance</h2><p>Review your score, accuracy and section-wise progress.</p></div><div class="result-score-ring"><b>${scorePercent}%</b><small>Overall score</small></div></section><div class="result-insight-grid"><article><small>Accuracy</small><b>${accuracy}%</b></article><article><small>Attempted</small><b>${attempted}/${max}</b></article><article><small>Avg. time / question</small><b>${avgTime}</b></article></div><div class="result-strength-grid"><article><small>Strongest section</small><b>${strongestSection?escapeHtml(strongestSection.name):'—'}</b><span>${strongestSection?strongestSection.accuracy:0}% accuracy</span></article><article><small>Needs improvement</small><b>${weakestSection?escapeHtml(weakestSection.name):'—'}</b><span>${weakestSection?weakestSection.accuracy:0}% accuracy</span></article></div><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h3>Section results</h3><p>Select a section to expand its questions and review your answers.</p><div class="result-content">${sections}</div><div class="result-actions"><button class="p" id="download-result">Download result report</button><button id="print-result">Print / Save as PDF</button><button id="r">Retake this mock</button><button id="all">Choose another mock</button></div></div>`;addThemeToggle();app.querySelector('#print-result')?.addEventListener('click',()=>window.print());app.querySelector('#download-result').onclick=()=>{const content=app.querySelector('.result-content').innerHTML;const report=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock Test ${selectedMock+1} Result</title><link rel="stylesheet" href="/styles.css?v=20261225-original-exam-ui"></head><body class="report-page"><h1>Mock Test ${selectedMock+1} · Result</h1><div class="result-summary"><div class="result-card">Total score<b>${totalCorrect}/${max}</b></div><div class="result-card">Correct<b>${totalCorrect}</b></div><div class="result-card">Incorrect<b>${totalWrong}</b></div><div class="result-card">Unanswered<b>${totalUnanswered}</b></div><div class="result-card">Time used<b>${totalTime}</b></div></div><h2>Section results and answer review</h2>${content}<script src="platform-enhancements.js"><${"/"}script>
+<script>
+/* Screen-reader support for static and dynamically rendered practice screens. */
+(function installScreenReaderSupport(){
+  if(window.__nqtScreenReaderSupport)return;
+  window.__nqtScreenReaderSupport=true;
+  const app=document.getElementById('app');
+  if(!app)return;
+  const status=document.createElement('div');
+  status.id='nqt-sr-announcer';
+  status.className='nqt-sr-only';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-live','polite');
+  status.setAttribute('aria-atomic','true');
+  document.body.appendChild(status);
+  const announce=message=>{
+    if(!message)return;
+    status.textContent='';
+    window.setTimeout(()=>{status.textContent=String(message).trim()},40);
+  };
+  const words=value=>String(value||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
+  const hasName=el=>!!(el.getAttribute('aria-label')||el.getAttribute('aria-labelledby')||el.labels?.length||el.closest('label')||el.getAttribute('title'));
+  function enhance(root){
+    if(!root||root.nodeType!==1)return;
+    root.querySelectorAll?.('button').forEach(button=>{
+      const name=(button.getAttribute('aria-label')||button.innerText||button.textContent||'').replace(/[←→⌕×▤ⓘ⌘☰✕✎]/g,' ').trim();
+      if(!hasName(button)&&!name){
+        const fallback=words(button.id||button.className||'Action');
+        button.setAttribute('aria-label',fallback);
+      }
+    });
+    root.querySelectorAll?.('input:not([type="hidden"]),select,textarea').forEach(field=>{
+      if(!hasName(field)){
+        const fallback=field.getAttribute('placeholder')||field.getAttribute('name')||field.id;
+        if(fallback)field.setAttribute('aria-label',words(fallback));
+      }
+    });
+    root.querySelectorAll?.('img').forEach(img=>{
+      if(!img.hasAttribute('alt'))img.alt='';
+    });
+    root.querySelectorAll?.('svg').forEach(svg=>{
+      if(!svg.hasAttribute('role')&&!svg.hasAttribute('aria-label')&&!svg.querySelector('title,desc'))svg.setAttribute('aria-hidden','true');
+    });
+    root.querySelectorAll?.('span,i').forEach(icon=>{
+      if(icon.hasAttribute('aria-label')||icon.hasAttribute('role')||icon.querySelector('img,svg'))return;
+      const value=(icon.textContent||'').trim();
+      if(value&&value.length<=3&&/^[←→⌕×▤ⓘ⌘☰✕✎★☆✓✔✗⚙☀☾▣•·]+$/.test(value))icon.setAttribute('aria-hidden','true');
+    });
+  }
+  enhance(document.body);
+  const liveTargets=[
+    '#analysis-question-count','#tcs-filter-count','#gate-subject-result-count',
+    '#practice-timer-display','#tcs-workspace-content'
+  ];
+  const markLive=()=>{
+    liveTargets.forEach(selector=>document.querySelectorAll(selector).forEach(el=>{
+      if(!el.hasAttribute('aria-live'))el.setAttribute('aria-live','polite');
+      if(!el.hasAttribute('aria-atomic'))el.setAttribute('aria-atomic','true');
+    }));
+  };
+  markLive();
+  let lastHeading='';
+  let headingTimer=0;
+  const announceScreen=()=>{
+    const heading=app.querySelector('h1,h2,[role="heading"]');
+    const value=heading?.textContent?.replace(/\s+/g,' ').trim();
+    if(value&&value!==lastHeading){lastHeading=value;announce(value)}
+  };
+  const observer=new MutationObserver(records=>{
+    for(const record of records)for(const node of record.addedNodes){
+      if(node.nodeType===1)enhance(node);
+    }
+    markLive();
+    clearTimeout(headingTimer);
+    headingTimer=setTimeout(announceScreen,180);
+  });
+  observer.observe(app,{childList:true,subtree:true});
+  document.addEventListener('input',event=>{
+    const field=event.target;
+    if(!field.matches?.('input,select,textarea'))return;
+    if(field.getAttribute('aria-invalid')==='true')clearFieldError(field);
+    if(field.type==='search'||/search|filter/i.test(field.id+' '+field.name)){
+      window.clearTimeout(field._nqtAnnounceTimer);
+      field._nqtAnnounceTimer=window.setTimeout(()=>{
+        const scope=field.closest('[role="search"],.tcs-test-filters,.gate-subject-tools,.attempt-history-page')||app;
+        const count=scope.querySelector('#tcs-filter-count,#gate-subject-result-count,#analysis-question-count');
+        if(count)announce(count.textContent);
+      },250);
+    }
+  },true);
+  document.addEventListener('change',event=>{
+    const field=event.target;
+    if(!field.matches?.('select,input[type="checkbox"],input[type="radio"]'))return;
+    if(field.tagName==='SELECT'||/filter/i.test(field.id+' '+field.name)){
+      const scope=field.closest('.tcs-test-filters,.gate-subject-tools,.attempt-history-page')||app;
+      const count=scope.querySelector('#tcs-filter-count,#gate-subject-result-count,#analysis-question-count');
+      if(count)announce(count.textContent);
+    }
+  },true);
+  function clearFieldError(field){
+    field.removeAttribute('aria-invalid');
+    const id=field.getAttribute('data-nqt-error-id');
+    if(id){document.getElementById(id)?.remove();field.removeAttribute('data-nqt-error-id')}
+  }
+  document.addEventListener('invalid',event=>{
+    const field=event.target;
+    if(!field.matches?.('input,select,textarea'))return;
+    field.setAttribute('aria-invalid','true');
+    const id=field.id||('nqt-field-'+Math.random().toString(36).slice(2,9));
+    const errorId=id+'-sr-error';
+    let error=document.getElementById(errorId);
+    if(!error){
+      error=document.createElement('span');
+      error.id=errorId;
+      error.className='nqt-sr-only';
+      error.setAttribute('role','alert');
+      field.insertAdjacentElement('afterend',error);
+    }
+    error.textContent=field.validity?.valueMissing?'This field is required.':field.validity?.typeMismatch?'Enter a value in the required format.':field.validity?.rangeUnderflow?'The value is below the minimum allowed.':field.validity?.rangeOverflow?'The value exceeds the maximum allowed.':field.validity?.stepMismatch?'Enter a permitted value.':'Please correct this field.';
+    field.setAttribute('data-nqt-error-id',errorId);
+    const described=(field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+    if(!described.includes(errorId))field.setAttribute('aria-describedby',[...described,errorId].join(' '));
+  },true);
+  document.addEventListener('input',event=>{
+    const field=event.target;
+    if(field.matches?.('input,select,textarea')&&field.validity?.valid)clearFieldError(field);
+  },true);
+  const style=document.createElement('style');
+  style.textContent='.nqt-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important} [aria-invalid="true"]{outline:2px solid #b42318!important;outline-offset:2px}';
+  document.head.appendChild(style);
+  window.nqtAnnounce=announce;
+})();
+</script>
+
+</body></html>`;const url=URL.createObjectURL(new Blob([report],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=`mock-test-${selectedMock+1}-result.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};app.querySelector('#r').onclick=()=>{clearCodingAnswers();prepareMock(selectedMock);instructions()};app.querySelector('#all').onclick=home}
 
 const profitLossQuestions = [
 ["The cost price of an article is Rs. 550 and marked up by X% above its cost price. The shopkeeper allows a discount of 30% on marked price and earns a profit of 12%. If the cost price of another article is Rs. (X + 450) and the shopkeeper suffers a loss of 20% on it, find the selling price of the new article.",["Rs. 420","Rs. 408","Rs. 492","Rs. 422"],1,"550 × 1.12 = 70% of MP, so MP = 880 and markup = 60%; X = 60. New CP = 510. At 20% loss, SP = Rs. 408."],
