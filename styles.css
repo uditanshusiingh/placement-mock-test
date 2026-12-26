@@ -3781,11 +3781,8 @@ textarea:disabled{
 .tabs .on{
   outline:2px solid currentColor;
   outline-offset:2px;
-  border-bottom:3px solid currentColor !important;
   font-weight:800 !important;
-  text-decoration:underline;
-  text-decoration-thickness:2px;
-  text-underline-offset:3px;
+  text-decoration:none !important;
 }
 [aria-pressed="true"]::after,
 [aria-selected="true"]::after,
