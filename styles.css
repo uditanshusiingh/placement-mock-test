@@ -4065,3 +4065,40 @@ a:hover,
     width:calc(100% - 20px)!important;
   }
 }
+
+
+/* Learning Journey: use the exact outer width of the Test Structure section. */
+#app > #dashboard-extras{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:min(calc(100% - 64px),1480px)!important;
+  max-width:1480px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:0!important;
+}
+#app > #dashboard-extras > .premium-dashboard-head,
+#app > #dashboard-extras > .premium-feature-grid,
+#app > #dashboard-extras > .premium-quick-actions,
+#app > #dashboard-extras > .premium-feature-grid > .continue-feature{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+@media(max-width:760px){
+  #app > #dashboard-extras{
+    width:calc(100% - 28px)!important;
+  }
+}
+@media(max-width:650px){
+  #app > #dashboard-extras{
+    width:calc(100% - 26px)!important;
+  }
+}
+@media(max-width:520px){
+  #app > #dashboard-extras{
+    width:calc(100% - 20px)!important;
+  }
+}
