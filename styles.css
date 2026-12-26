@@ -3725,3 +3725,8 @@ body:has(.premium-dashboard) button:not(.cbt-exam-shell button){
 body.gate-library-open{overflow:hidden!important}
 #gate-mock-page.gate-modal-overlay{position:fixed!important;inset:0!important;z-index:10000!important;display:block!important;box-sizing:border-box;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;pointer-events:auto!important;background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #gate-mock-page .gate-modal-shell{position:relative!important;inset:auto!important;box-sizing:border-box;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;animation:none!important}
+
+/* Company Mock Tests: render the category library as a true standalone view */
+#company-mock-page{position:fixed!important;inset:0!important;z-index:9990!important;box-sizing:border-box!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:clamp(18px,3vw,42px)!important;overflow-x:hidden!important;overflow-y:auto!important;border:0!important;border-radius:0!important;background:var(--bg)!important;overscroll-behavior:contain}
+#company-mock-page>.company-page-heading,#company-mock-page>.company-mock-panel{width:100%;}
+@media(max-width:620px){#company-mock-page{padding:14px 10px!important}}
