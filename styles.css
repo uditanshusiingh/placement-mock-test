@@ -3916,3 +3916,32 @@ a:hover,
     border-radius:0;
   }
 }
+
+
+/* Correct full-width placement library inside the actual .box parent.
+   Keep Study Resources on its own row instead of beside the library. */
+.box>.placement-practice-section{
+  grid-column:1 / -1!important;
+  box-sizing:border-box!important;
+  position:relative;
+  left:50%;
+  width:calc(100vw - 16px)!important;
+  max-width:none!important;
+  margin:28px 0 30px!important;
+  transform:translateX(-50%);
+  border-left:0!important;
+  border-right:0!important;
+  border-radius:0!important;
+}
+.box>.home-resource-drawer{
+  grid-column:1 / -1!important;
+  width:100%;
+  box-sizing:border-box;
+}
+@media(max-width:760px){
+  .box>.placement-practice-section{
+    width:100vw!important;
+    margin:20px 0 24px!important;
+    padding:18px 16px!important;
+  }
+}
