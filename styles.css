@@ -4029,3 +4029,42 @@ a:hover,
     margin-right:0!important;
   }
 }
+
+
+/* Learning Journey: size the dashboard container itself to the same
+   content width as the adjacent homepage sections. The three visible
+   panels then fill that container instead of calculating width against
+   their own padded/grid context. */
+#app > #dashboard-extras{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:min(calc(100% - 40px),1180px)!important;
+  max-width:1180px!important;
+  margin:18px auto 26px!important;
+  min-width:0!important;
+}
+#app > #dashboard-extras > .premium-dashboard-head,
+#app > #dashboard-extras > .premium-feature-grid > .continue-feature,
+#app > #dashboard-extras > .premium-quick-actions{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+@media(max-width:650px){
+  #app > #dashboard-extras{
+    width:calc(100% - 26px)!important;
+    margin:12px auto 20px!important;
+    padding:12px!important;
+  }
+  #app > #dashboard-extras > .premium-dashboard-head,
+  #app > #dashboard-extras > .premium-feature-grid > .continue-feature,
+  #app > #dashboard-extras > .premium-quick-actions{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
