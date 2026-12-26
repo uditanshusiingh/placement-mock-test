@@ -1230,20 +1230,20 @@ async function startSectionPractice(sectionIndex){
  start(sectionIndex);
 }
 const NUMERICAL_TOPIC_DEFINITIONS=[
- {name:'Percentages',test:/\\b(percent|percentage|%|increases? by|decreases? by)\\b/i},
- {name:'Profit, Loss & Discount',test:/\\b(profit|loss|discount|cost price|selling price|marked price)\\b/i},
- {name:'Simple & Compound Interest',test:/\\b(interest|principal|compound)\\b/i},
- {name:'Ratio & Proportion',test:/\\b(ratio|proportion|divided in the ratio)\\b/i},
- {name:'Averages',test:/\\b(average|mean|median)\\b/i},
- {name:'Time & Work',test:/\\b(work|workers?|pipes?|cistern|complete a job|days? to complete)\\b/i},
- {name:'Time, Speed & Distance',test:/\\b(speed|distance|train|km\\/h|m\\/s|travels?|journey)\\b/i},
- {name:'Mixtures & Allegations',test:/\\b(mixture|alligation|milk|water)\\b/i},
- {name:'Number System',test:/\\b(hcf|lcm|remainder|divisib|prime number|natural numbers?)\\b/i},
- {name:'Algebra',test:/\\b(find x|value of x|equation|simplif|solve for|variable)\\b/i},
- {name:'Mensuration & Geometry',test:/\\b(area|perimeter|volume|radius|diameter|triangle|square|rectangle|circle|cuboid|cm²|cm³)\\b/i},
- {name:'Probability & Counting',test:/\\b(probability|permutation|combination|ways to|arrangements?)\\b/i},
- {name:'Ages',test:/\\b(age|years older|years younger)\\b/i},
- {name:'Data Interpretation',test:/\\b(table|chart|graph|data set|following data)\\b/i}
+ {name:'Percentages',test:/\b(percent|percentage|%|increases? by|decreases? by)\b/i},
+ {name:'Profit, Loss & Discount',test:/\b(profit|loss|discount|cost price|selling price|marked price)\b/i},
+ {name:'Simple & Compound Interest',test:/\b(interest|principal|compound)\b/i},
+ {name:'Ratio & Proportion',test:/\b(ratio|proportion|divided in the ratio)\b/i},
+ {name:'Averages',test:/\b(average|mean|median)\b/i},
+ {name:'Time & Work',test:/\b(work|workers?|pipes?|cistern|complete a job|days? to complete)\b/i},
+ {name:'Time, Speed & Distance',test:/\b(speed|distance|train|km\/h|m\/s|travels?|journey)\b/i},
+ {name:'Mixtures & Allegations',test:/\b(mixture|alligation|milk|water)\b/i},
+ {name:'Number System',test:/\b(hcf|lcm|remainder|divisib|prime number|natural numbers?)\b/i},
+ {name:'Algebra',test:/\b(find x|value of x|equation|simplif|solve for|variable)\b/i},
+ {name:'Mensuration & Geometry',test:/\b(area|perimeter|volume|radius|diameter|triangle|square|rectangle|circle|cuboid|cm²|cm³)\b/i},
+ {name:'Probability & Counting',test:/\b(probability|permutation|combination|ways to|arrangements?)\b/i},
+ {name:'Ages',test:/\b(age|years older|years younger)\b/i},
+ {name:'Data Interpretation',test:/\b(table|chart|graph|data set|following data)\b/i}
 ];
 function numericalTopicQuestions(topicName){
  const topic=NUMERICAL_TOPIC_DEFINITIONS.find(x=>x.name===topicName);
