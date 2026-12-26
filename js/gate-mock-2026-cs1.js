@@ -15,4 +15,4 @@ launchGateMock = function(number) {
 };
 
 // Load the separate GATE 2026 CS-2 paper and Mock Test 10.
-(function(){const s=document.createElement('script');s.src='gate-mock-2026-cs2.js?v=20261226-gate-mock-10';document.body.appendChild(s);})();
+(function(){const s=document.createElement('script');s.src='js/gate-mock-2026-cs2.js?v=20261226-gate-mock-10';document.body.appendChild(s);})();
