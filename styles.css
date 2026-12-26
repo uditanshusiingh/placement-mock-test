@@ -4464,3 +4464,18 @@ body:has(#company-mock-panel:not([hidden]) .tcs-workspace){
     min-height:0!important;
   }
 }
+
+
+/* Prevent the selected TCS sidebar option outline from being clipped on the left. */
+#company-mock-page:has(.tcs-workspace) .tcs-sidebar-nav{
+  box-sizing:border-box!important;
+  padding:4px 5px 6px!important;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-sidebar-nav .tcs-nav-item,
+#company-mock-page:has(.tcs-workspace) .tcs-sidebar-nav .tcs-nav-item.is-active{
+  outline:none!important;
+}
+#company-mock-page:has(.tcs-workspace) .tcs-sidebar-nav .tcs-nav-item.is-active{
+  border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line))!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)!important;
+}
